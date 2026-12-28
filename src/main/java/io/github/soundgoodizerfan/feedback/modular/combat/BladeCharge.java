@@ -50,7 +50,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * <p><b>Jab</b>: an ordinary stab. A long weapon is clumsy point blank: inside {@code min_range} blocks the blow loses
  * damage, the more the longer its reach ({@link ModularTuning#CLOSE_PENALTY}).
  *
- * <p><b>Charge</b>: hold the use key (standing; sneak and hold throws a balanced build instead, and a guard or spring
+ * <p><b>Charge</b>: hold the use key (standing; under the throw style it throws instead, and a guard or spring
  * on the weapon takes the key) and run at things. While held, every living thing in the point's line between
  * {@code min_range} and {@code charge_reach} that closes fast enough is struck once, its damage by the closing speed,
  * the weapon's mass and its stab fit ({@link ModularTuning#CHARGE_REFERENCE_FIT}). From {@code knockback_speed} the
@@ -164,14 +164,6 @@ public final class BladeCharge {
         return head == null ? 0f : Math.max(0f, head.axis("barb", 0f));
     }
 
-    /** Whether the build is thrown on release rather than charged: a spring on it, or balanced toward the middle of the haft. */
-    public static boolean thrower(ItemStack weapon) {
-        if (SpringPart.of(weapon).isPresent())
-            return true;
-        ModularFigures figures = ModularStacks.figures(weapon);
-        return figures != null && figures.get(Fig.BALANCE) < ModularTuning.THROW_BALANCE;
-    }
-
     /**
      * The share of a blow one target takes from a head of {@code tines}: every tine past the first costs a share of the thrust, and
      * the thinner section pierces armour less, by {@code 1 - 1 / sqrt(tines)} of what the target's armour would have stopped.
@@ -225,7 +217,9 @@ public final class BladeCharge {
     }
 
     /** Whether the style {@code who} strikes {@code stack} with charges on use. */
-    private static boolean charges(LivingEntity who, ItemStack stack) {
+    public static boolean charges(LivingEntity who, ItemStack stack) {
+        if (Strike.throwing(who, stack))
+            return false;
         var chosen = Strike.of(who, stack);
         return chosen != null && chosen.style().use() == StrikeStyle.Use.CHARGE;
     }

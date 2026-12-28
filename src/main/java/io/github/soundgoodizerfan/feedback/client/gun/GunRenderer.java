@@ -175,7 +175,7 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
     /** Fit the whole gun into the item's square: side on, muzzle to the right, long guns laid on the diagonal. */
     private static void fit(PoseStack pose, GunView view, ItemDisplayContext context) {
         float front = -(view.muzzle() + view.muzzleReach()), back = view.rear();
-        float top = view.top() + (view.has("S") ? 1.75f : 0.5f), bottom = view.bottom();
+        float top = view.height(), bottom = view.bottom();
         float length = back - front, height = top - bottom;
         boolean flat = context == ItemDisplayContext.GUI || context == ItemDisplayContext.FIXED;
         float tilt = flat && view.longGun() ? 30f : flat ? 8f : 0f;

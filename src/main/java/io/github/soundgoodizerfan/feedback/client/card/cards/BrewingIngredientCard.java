@@ -77,7 +77,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
         var card = this;
         CardLayout builder = new CardLayout();
 
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.material().shownStacks(card.id()));
+        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addMaterial(card.id(), card.material());
         // Where it is stirred (the curve) and where it is cut (a longer curve).
         builder.addSlot(CardSlot.Role.CATALYST, 26, ROW_Y).setStandardSlotBackground().addItemStack(new net.minecraft.world.item.ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.BREWING_STAND.get()))
                 .addTooltip(Component.translatable("feedback.jei.brewing_ingredient.stand"));

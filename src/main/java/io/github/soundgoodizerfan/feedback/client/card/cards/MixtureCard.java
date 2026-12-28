@@ -20,7 +20,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 
 /**
  * A mixture card: a part slot per constituent, each with a share bar showing the window it must sit in; one stacked bar of the whole mix with
@@ -63,25 +62,26 @@ public record MixtureCard(Mixture recipe) implements CardView {
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        // Parts are material amounts, not items: each part's slot cycles every item of that material, so a lookup on any of them lists the mix under Uses.
+        // Parts are material amounts, not items: each part's slot shows one plain form and names the material; a lookup on any item of it still lists the mix under Uses.
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
         int row = 0;
         for (var id : recipe.parts().keySet()) {
             int y = TOP + ROW * row++;
             var trait = Mixture.traitOf(id);
             if (trait != null) {
-                // A trait part: any material with the trait, each as its stock.
-                var stacks = materials.entrySet().stream().filter(e -> e.getValue().traits().contains(trait))
-                        .flatMap(e -> e.getValue().shownStacks(e.getKey()).stream()).toList();
-                if (!stacks.isEmpty())
-                    builder.addInputSlot(1, y).setStandardSlotBackground().addItemStacks(stacks)
-                            .addTooltip(Component.translatable("feedback.jei.mixture.trait." + trait.name().toLowerCase(Locale.ROOT)));
+                // A trait part: cycles the materials with the trait, one plain form each.
+                var having = materials.entrySet().stream().filter(e -> e.getValue().traits().contains(trait) && !e.getValue().plainStack(e.getKey()).isEmpty()).toList();
+                if (having.isEmpty())
+                    continue;
+                var slot = builder.addInputSlot(1, y).setStandardSlotBackground();
+                having.forEach(e -> slot.addPlain(e.getKey(), e.getValue()));
+                slot.addTooltip(Component.translatable("feedback.jei.mixture.trait." + trait.name().toLowerCase(Locale.ROOT)))
+                        .addTooltip(window(recipe.parts().get(id)));
                 continue;
             }
             var material = materials.get(id);
-            var shown = material == null ? List.<ItemStack>of() : material.shownStacks(id);
-            if (!shown.isEmpty())
-                builder.addInputSlot(1, y).setStandardSlotBackground().addItemStacks(shown);
+            if (material != null && !material.plainStack(id).isEmpty())
+                builder.addInputSlot(1, y).setStandardSlotBackground().addMaterial(id, material).addTooltip(window(recipe.parts().get(id)));
         }
         if (recipe.hasFluidResult())
             builder.addOutputSlot(WIDTH - 19, 1).setOutputSlotBackground()
@@ -89,6 +89,11 @@ public record MixtureCard(Mixture recipe) implements CardView {
         else
             builder.addOutputSlot(WIDTH - 19, 1).setOutputSlotBackground().addItemStack(recipe.result());
         return builder.slots();
+    }
+
+    /** "This part must be 55 to 65% of the mix." */
+    private static Component window(Mixture.Range part) {
+        return Component.translatable("feedback.jei.mixture.window", Math.round(part.min() * 100), Math.round(part.max() * 100));
     }
 
     private List<CardChip> chips() {
@@ -125,7 +130,7 @@ public record MixtureCard(Mixture recipe) implements CardView {
         for (var part : recipe.parts().values()) {
             int y = TOP + ROW * row++;
             if (mouseX >= BAR_X && mouseX < BAR_X + BAR_W + 40 && mouseY >= y && mouseY < y + 16)
-                return List.of(Component.translatable("feedback.jei.mixture.window", Math.round(part.min() * 100), Math.round(part.max() * 100)));
+                return List.of(window(part));
         }
         if (mouseX >= BAR_X && mouseX < BAR_X + BAR_W && mouseY >= barY() - 2 && mouseY <= barY() + 8)
             return List.of(recipe.stray() > 0 ? Component.translatable("feedback.jei.mixture.stray", Math.round(recipe.stray() * 100))

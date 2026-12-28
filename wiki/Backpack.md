@@ -15,6 +15,18 @@ The [Blueprint Table](Blueprint_Table.md) shows the slots, the carry rating, the
 
 Wear it in the back slot and press **B** (Open Backpack) to open its contents as a chest screen. A pack cannot go into a pack. A worn pack shows on your back in the fabric and colors of its material, with its fittings, and a lit lantern in a lamp bracket.
 
+## Setting it down
+
+Sneak and use a held backpack on a block to set it there, pocket facing you. It keeps its contents, wear and fittings.
+
+- Use it to open it. Any player can, and several can have it open at once. A pack with a spent strap opens this way too.
+- Sneak and use it with an empty main hand to put it on your back. If the back slot is taken, it goes into your hand.
+- Breaking it, instant by hand, drops the pack with everything inside.
+
+Hoppers, pipes and machines cannot reach into it.
+
+While you look at a set-down pack, **N** opens its crafting pad and the comma key beds you down in its bedroll. If that pack lacks the fitting, the key uses your worn pack's. A lantern in its lamp bracket lights the area around it.
+
 ## Carry rating
 
 The rating is the strap's strength times 8, and it falls as the strap wears. The load is the mass in Mu of the pack plus everything in it, store slots included; the rest of your inventory does not count. A pack going on or off, or its contents changing, is weighed at once.
@@ -42,9 +54,9 @@ A finished pack takes **fittings**: fit them on the [Fit tab](Engineering_Table.
 | Bottle loops | 1 leather strip | 1 | Three store slots for potions, flasks and fluid containers. |
 | Bandolier | 2 leather strips | 1 | Three store slots for rounds and arrows. |
 | Bedroll lashing | 2 sticks | 1 | One store slot that takes only a [bed](Bed.md) built with no frame (a bedroll). |
-| Lamp bracket | 1 rod | 1 | One store slot that takes only a lantern; a lantern in it lights the area around you. A bracket that conducts heat well leads the lantern's heat into the shell and lowers its durability. |
+| Lamp bracket | 1 rod | 1 | One store slot that takes only a lantern; a lantern in it lights the area around the pack. A bracket that conducts heat well leads the lantern's heat into the shell and lowers its durability. |
 | Battery fitting | 2 plates | 1 | One store slot that takes only a [battery](Battery.md). An [electric gun](Electric_Gun.md) with a tether lead draws from it. A plate that conducts heat well sheds the cell's heat and raises the shell's durability. |
-| Crafting pad | 2 planks | 2 | Press **N** on firm ground to open a 3x3 crafting grid. Heavy. A stronger pad metal spreads the load and raises the carry rating. |
+| Crafting pad | 2 planks | 2 | Press **N** to open a 3x3 crafting grid; a worn pack needs you on firm ground. Heavy. A stronger pad metal spreads the load and raises the carry rating. |
 | Hard liner | 2 plates | 1 | The strap wears half as fast under an overload. A tougher liner raises the shell's durability. |
 | Fire patch | 1 plate | 1 | A burning wearer's cloth shell scorches and wears without one. With one, the fire gets through only in proportion to how well the patch's metal conducts heat: a poor conductor stops it, a good one barely does. |
 | Oiled coat | 1 hide | 1 | A cloth shell without one soaks in water or rain and weighs half as much again. |
@@ -61,4 +73,4 @@ A pack with a holster, loops, lashing, bandolier, lamp bracket or battery fittin
 
 ## Hazards
 
-An unsealed vessel of toxic fluid, such as a Copper Bucket, leaks a fume cloud around the wearer when it is carried in the pack; see [Leaking vessels](Hazards.md#leaking-vessels).
+An unsealed vessel of toxic fluid, such as a Copper Bucket, leaks a fume cloud around the wearer when it is carried in the pack; a set-down pack leaks around itself. See [Leaking vessels](Hazards.md#leaking-vessels).

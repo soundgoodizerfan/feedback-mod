@@ -43,7 +43,7 @@ public record StrikeStyle(String id, Delivery delivery, Blow blow, String effect
         NONE, CHARGE, THROW
     }
 
-    /** The style code adds to a build that can be thrown: no delivery of its own, never picked by Auto. */
+    /** The style code adds to a build that can be thrown: holding use throws it. No delivery of its own, never picked by Auto. */
     public static final StrikeStyle THROW = new StrikeStyle("throw", Delivery.NONE, Blow.PIERCE, "", "", "", "", "", Use.THROW, false, Map.of());
 
     /** The baked fit of style {@code id}: absent when the build does not offer it. */

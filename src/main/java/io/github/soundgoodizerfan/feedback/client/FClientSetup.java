@@ -89,6 +89,8 @@ public class FClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FModular.PLACED_PACK_ENTITY.get(),
+                io.github.soundgoodizerfan.feedback.client.render.PlacedPackRenderer::new);
         // Fittable holders with no renderer of their own draw their fittings through the shared one; a shaft, a vessel and a crucible
         // call FittingRenderer.draw from theirs.
         event.registerBlockEntityRenderer(FBlockEntities.CABLE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);

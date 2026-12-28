@@ -24,7 +24,7 @@ The tool does what its faces do, together:
 | Hoe head | crops and soil | tills |
 | Hammer head | wood, and stone at half speed | [staggers, smashes, slams and pierces](Tools_and_Weapons.md#hammers); a small one lands the hand's blow on a piece in your other hand; a loose one is a machine's head |
 | Sickle head | plants | reaps its neighbors too |
-| Blade | cobweb | sweeps, [stabs or swings, charges and may be thrown](Tools_and_Weapons.md#how-each-one-fights); a short one is the knife the benches ask for |
+| Blade | cobweb | sweeps, [stabs or swings and charges](Tools_and_Weapons.md#how-each-one-fights); a short one is the knife the benches ask for |
 | Drill tip | | drills a plate held in your other hand ([Hand Tools](Hand_Tools.md#hand-drill)) |
 | File head, screwdriver bit | | the file and the driver the benches ask for; a file head is cut bastard, second or smooth, a screwdriver bit flat, cross or hex ([Hand Tools](Hand_Tools.md#file)) |
 | Pry head | | pries ([Pry Bar](Pry_Bar.md)) |
@@ -36,6 +36,8 @@ Each face **wears on its own**. Mining wears the face that dug the block, a blow
 Each part is drawn in its own material: head, haft, binding, guard and the rest each take their own color. In the hand, hammer heads (the mace, war hammer, broad-face, narrow-face and small shapes) and a scythe head are solid 3D shapes; the inventory icon stays flat.
 
 ## Names
+
+Any whole hafted tool can be [thrown](Tools_and_Weapons.md#throw).
 
 A hafted tool is named after its head, that head's size and shape, and the haft: a hatchet, a felling axe, a claymore, a javelin, a scythe. Two heads on one haft are named as a pair: a **mattock** is a pick with a hoe face, a **halberd** an axe with a blade. Every name and what gives it is on [Designations](Designations.md#swords-axes-and-other-hafted-tools). You can rename a tool on a blueprint.
 

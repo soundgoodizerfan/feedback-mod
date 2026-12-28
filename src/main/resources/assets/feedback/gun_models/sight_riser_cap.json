@@ -1,0 +1,9 @@
+{
+  "__comment": "The plate across a sight riser's cheeks, which an optic stands on (origin: the cheeks' top at the sight's front).",
+  "elements": [
+    {"name": "plate|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-1, 0, 0], "to": [1, 0.5, 2]}
+  ],
+  "groups": [
+    {"name": "stretch:+z:length@2", "origin": [0, 0, 0], "children": [0]}
+  ]
+}

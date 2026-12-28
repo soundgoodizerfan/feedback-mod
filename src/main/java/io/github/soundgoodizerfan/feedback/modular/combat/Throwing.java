@@ -30,7 +30,7 @@ import net.minecraft.world.level.Level;
  *
  * <p>Nothing here is a per-weapon table. How fast it leaves is one arm's throw over the baked mass
  * (a heavy weapon is slower), how hard it hits is the baked damage scaled by how long the wind-up was
- * held, and how quickly it comes back is lighter-is-quicker. What a variant chooses, in its own
+ * held and by how well the build is balanced for flight, and how quickly it comes back is lighter-is-quicker. What a variant chooses, in its own
  * {@code params}, is only what it is: {@code tumble} (end over end, rather than point first),
  * {@code return} (a loyalty-style return rate), and {@code rope}, {@code pull} and
  * {@code water_mult} (a line and a reel).
@@ -59,6 +59,11 @@ public final class Throwing {
     public static float speedShare(float speed) {
         float ref = ModularTuning.THROW_SPEED_K;
         return Mth.clamp(speed * speed / (ref * ref), ModularTuning.THROW_SHARE_MIN, ModularTuning.THROW_SHARE_MAX);
+    }
+
+    /** The share of its blow a build of {@code balance} keeps in flight: whole up to {@link ModularTuning#THROW_BALANCE}, less the more of it is in the head. */
+    public static float steadiness(float balance) {
+        return Mth.clampedLerp(1f, ModularTuning.THROW_HEAD_HEAVY_SHARE, (balance - ModularTuning.THROW_BALANCE) / (1f - ModularTuning.THROW_BALANCE));
     }
 
     /**
@@ -109,7 +114,12 @@ public final class Throwing {
         returns = Math.max(returns, RecallKinds.returns(weapon, player));
         returns *= Mth.clamp(1f / (float) Math.sqrt(mass), ModularTuning.RETURN_MASS_MIN, ModularTuning.RETURN_MASS_MAX);
 
-        ThrownWeapon.Flight flight = new ThrownWeapon.Flight(figures.get(Fig.DAMAGE) * effort,
+        // A face made to be thrown, or a spring behind the head, makes up for a poor balance.
+        float steady = spring != null || ModularTraits.find(weapon, io.github.soundgoodizerfan.feedback.modular.trait.Throw.class).isPresent()
+                ? 1f : steadiness(figures.get(Fig.BALANCE));
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("[throw] {} held {} effort {} mass {} speed {} balance {} steady {}",
+                player.getScoreboardName(), held, effort, mass, speed, figures.get(Fig.BALANCE), steady);
+        ThrownWeapon.Flight flight = new ThrownWeapon.Flight(figures.get(Fig.DAMAGE) * effort * steady,
                 returns,
                 Math.max(params.get("rope", 0f), lanyard == null ? 0f : lanyard.params().get("rope", 10f)),
                 Math.max(params.get("pull", 0f), lanyard == null ? 0f : lanyard.params().get("pull", 0.3f)),

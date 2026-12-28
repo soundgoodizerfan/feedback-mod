@@ -1238,6 +1238,19 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         return out;
     }
 
+    /** The forms a material is pictured as, best first; a material with none of them shows its first item. */
+    private static final List<String> PLAIN_FORMS = List.of("dust", "gem_dust", "ingot");
+
+    /** The one stack that stands for this material as a stuff, not as a finished piece: a plain form of its own, else the first of {@link #shownStacks}. */
+    public net.minecraft.world.item.ItemStack plainStack(ResourceLocation id) {
+        Map<String, Item> own = items(id);
+        for (String form : PLAIN_FORMS)
+            if (own.containsKey(form))
+                return new net.minecraft.world.item.ItemStack(own.get(form));
+        List<net.minecraft.world.item.ItemStack> all = shownStacks(id);
+        return all.isEmpty() ? net.minecraft.world.item.ItemStack.EMPTY : all.get(0);
+    }
+
     /** Rebuilt only when the table instance changes (a reload or sync). */
     private static final Map<Map<ResourceLocation, Material>, Index> INDEXES = new java.util.IdentityHashMap<>();
 

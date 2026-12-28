@@ -149,7 +149,7 @@ A molten fluid is as toxic and flammable as the material it is made of: molten l
 
 ### Leaking vessels
 
-A toxic fluid carried in a vessel that is not sealed, such as a Copper Bucket of it, leaks when the vessel is inside another container: in a worn [Backpack](Backpack.md), in a shulker box or bundle you carry, or in a chest, barrel or other block inventory near you. The container lets go a fume cloud, strong as the fluid is toxic. Respirator cylinders, [Fluid Caster](Fluid_Caster.md) tanks and potion bottles are sealed. A vessel loose in your inventory does not leak.
+A toxic fluid carried in a vessel that is not sealed, such as a Copper Bucket of it, leaks when the vessel is inside another container: in a worn [Backpack](Backpack.md), in a shulker box or bundle you carry, or in a [set-down backpack](Backpack.md#setting-it-down), chest, barrel or other block inventory near you. The container lets go a fume cloud, strong as the fluid is toxic. Respirator cylinders, [Fluid Caster](Fluid_Caster.md) tanks and potion bottles are sealed. A vessel loose in your inventory does not leak.
 
 ## Thin air
 

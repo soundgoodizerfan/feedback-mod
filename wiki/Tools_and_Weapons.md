@@ -134,7 +134,7 @@ Some variants are not laid out in cells but **forged**, at the [Anvil](Anvil.md#
 
 The stock cools as you play. Notes struck while it is too cold (or still too hot) are dead and count against you. A sloppy run still yields the part, with **flaws**: each one takes a share of the edge's toughness and durability (a ruined part starts at half), and the part reads "rough", "flawed" or "ruined" on its tooltip. A clean run leaves none.
 
-**What you can forge:** a blade is forged **curved**, **tapered**, **serrated**, **fullered**, **leaf**-shaped, **skinning**, **utility**, **tanto** or **bowie**; the plain blade is straight. A hammer head is forged as a **war hammer**, an axe head as a **butcher** cleaver, and a pickaxe head as a **prospector**, **miner** or **war pick**. A blade, a head or a limb also has **axes**: length (10 to 130 cm), width and thickness of a blade, head size and edge length of a head, face size of a shield, limb length of a bow. Aim them at the bench before you make the part (see [Armor](Armor.md#axes-aiming-and-names) for how aiming works). More length reaches further, a wider blade hits harder, a thicker one resists chipping and a thinner one bites, and all of it is more stock and more weight. The range an axis sits in is a **band**, and a band can carry a signature: a **long** blade (over 105 cm) hits overhead, a **small** axe head is thrown, a **large** one fells trees, a large pickaxe head quarries.
+**What you can forge:** a blade is forged **curved**, **tapered**, **serrated**, **fullered**, **leaf**-shaped, **skinning**, **utility**, **tanto** or **bowie**; the plain blade is straight. A hammer head is forged as a **war hammer**, an axe head as a **butcher** cleaver, and a pickaxe head as a **prospector**, **miner** or **war pick**. A blade, a head or a limb also has **axes**: length (10 to 130 cm), width and thickness of a blade, head size and edge length of a head, face size of a shield, limb length of a bow. Aim them at the bench before you make the part (see [Armor](Armor.md#axes-aiming-and-names) for how aiming works). More length reaches further, a wider blade hits harder, a thicker one resists chipping and a thinner one bites, and all of it is more stock and more weight. The range an axis sits in is a **band**, and a band can carry a signature: a **long** blade (over 105 cm) hits overhead, a **small** axe head is a hatchet made for throwing, a **large** one fells trees, a large pickaxe head quarries.
 
 ### Names
 
@@ -171,11 +171,21 @@ Slash, chop and hook are edge blows; thrust and pierce are point blows; smash, s
 
 ### Charge
 
-Hold use with any blade offering thrust, without sneaking, to level its point and run at things; you keep sprinting while it is held out. While you and a target close at 4.6 blocks a second or faster, each thing in front of you at 2 to 4.5 blocks is struck once, for damage that grows with your closing speed, the weapon's weight and how well it stabs. From 5.1 blocks a second it knocks them back, and early in the charge it pulls riders off their mounts. The charge tires in three stages (full, then no dismount, then damage only) and then ends; a loosely bound weapon tires sooner. A fast hit wears the weapon more. A charge cannot crit, and Strength and Weakness do not change it. A blocking guard or a fitted spring takes the use key, so such a weapon does not charge, and a weapon in the off hand that strikes on right click takes it too.
+With the Thrust style, picked or chosen by Auto, hold use without sneaking to level its point and run at things; you keep sprinting while it is held out. While you and a target close at 4.6 blocks a second or faster, each thing in front of you at 2 to 4.5 blocks is struck once, for damage that grows with your closing speed, the weapon's weight and how well it stabs. From 5.1 blocks a second it knocks them back, and early in the charge it pulls riders off their mounts. The charge tires in three stages (full, then no dismount, then damage only) and then ends; a loosely bound weapon tires sooner. A fast hit wears the weapon more. A charge cannot crit, and Strength and Weakness do not change it. A blocking guard or a fitted spring takes the use key, so such a weapon does not charge, and a weapon in the off hand that strikes on right click takes it too.
 
 ### Throw
 
-**Sneak and hold use**, then release, to throw a blade that is balanced toward the middle of its haft, a blade with a spring fitted, or a **small** axe head. Hold for about half a second at least; a full second throws hardest. A sprung blade leaves almost at once. A thrown weapon hits by the speed it arrives with: distance adds no damage, and air takes some speed away over a long flight. A small axe head costs 2 durability a throw. A thrown weapon lands as an item to pick up. A head-heavy blade suits charging.
+Pick **Throw** on the [stance wheel](Combat.md#stance-wheel), then hold use to wind up and release to throw. Every whole [hafted tool](Hafted_Tool.md) can be thrown; a broken one cannot. Hold for about half a second at least; a full second throws hardest. A sprung weapon leaves almost at once. With Throw chosen, holding use throws: it does not charge, block or cock a spring. The attack key strikes with the best melee style.
+
+The build decides how well it flies:
+
+- A heavier weapon leaves the hand slower.
+- The blow goes by the speed it arrives with: distance adds no damage, and air takes some speed away over a long flight.
+- A head-heavy build loses part of its blow, up to half with all its weight in the head. A **small** axe head or a fitted spring prevents this loss.
+- A blade that offers thrust flies point first and costs 1 durability a throw.
+- Everything else, axes included, tumbles end over end, lands its full blow only head first and costs 2 durability a throw. A small axe head tumbles and costs 2 even with a point on the tool.
+
+A thrown weapon lands as an item to pick up.
 
 ### Tines and barb
 
@@ -211,7 +221,7 @@ A smash and a slam cost [stamina](Combat.md#casts-and-stamina), more for a heavi
 - **Miner's pick.** Mine one ore and the connected ore of the same kind comes with it, up to 8 more, at a small extra wear each. It stops short of spending the pick's last point. Sneak to mine a single block.
 - **War pick.** It hits hard and digs nothing. Use it on the side of a sturdy block to drive it in and leave it: a [planted pick](Piton.md#planted-pick) to stand on and tie a line to.
 - **Large axe head (a felling axe).** Break a log and the whole connected tree comes down, up to 96 logs within 24 blocks of the first log. Every two logs cost one extra durability, and sneaking breaks one log only.
-- **Small axe head (a hatchet).** Sneak, hold use and release to [throw](#throw) it.
+- **Small axe head (a hatchet).** It [throws](#throw) end over end without the loss a head-heavy build takes.
 - **Bearded axe.** In the air, hold use against a wall to catch it with the beard and slide slowly down; where the wall ends at head height it hauls you over the ledge. The edge wears by the weight hanging on it.
 - **Butcher axe (a cleaver).** Animals take 50% more and drop a second helping half the time; monsters take 15% less.
 - **Bardiche.** The blow cuts through into the next living thing behind the target, within 3 blocks, for 70% damage; the main blow does 90%.

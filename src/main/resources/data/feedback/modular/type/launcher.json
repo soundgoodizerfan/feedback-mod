@@ -114,7 +114,7 @@
         ["let", "r", "max(vr, 0.625) + 0.125"],
         ["part", "B"],
         ["let", "_m0", "max(0.125, vbore)"],
-        ["model", "launcher_launcher_body_0", 0, 0, 0, "-", ["_m0", "_m0", "r", "r", "vlen", "vlen", "y", "y"]],
+        ["model", "launcher_launcher_body_0", 0, 0, 0, "-", ["_m0", "_m0", "r", "r", "vlen", "vlen", "y", "y", "line", "line"]],
         ["part", "S"],
         ["model", "launcher_launcher_body_1", 0, 0, 0, "-", ["y", "y"]],
         ["toolGrip", -0.75],

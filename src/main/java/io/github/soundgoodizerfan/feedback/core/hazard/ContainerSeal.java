@@ -130,5 +130,7 @@ public final class ContainerSeal {
         for (BlockEntity be : chunk.getBlockEntities().values())
             if (be instanceof Container container)
                 FumeCloud.release(level, Vec3.atCenterOf(be.getBlockPos()), inside(container));
+            else if (be instanceof io.github.soundgoodizerfan.feedback.modular.part.PlacedPackBlockEntity placed)
+                FumeCloud.release(level, Vec3.atCenterOf(be.getBlockPos()), inside(placed.pack()));
     }
 }

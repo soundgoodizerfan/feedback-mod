@@ -479,15 +479,36 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         return optic.tubeMm() / GunTuning.GUN_SCOPE_TUBE_REF_MM;
     }
 
-    /** The height of a scope's axis: its eyepiece clears the receiver by an eighth of a pixel. */
+    /** The height of a scope's axis: its eyepiece clears the mount, on a grid line so the snapped bells sit evenly about it. */
     float scopeAxis() {
-        return top() + 0.125f + 0.875f * scopeSize();
+        return (float) Math.ceil((mount() + 0.125f + 0.875f * scopeSize()) / GunModelFile.GRID) * GunModelFile.GRID;
     }
 
-    /** The scope lens's plane: inside the eyepiece, a half pixel from its front. */
+    /** The scope lens's plane: a hair behind the rear bell's end face as drawn (the bell is a solid box, so a lens inside it is hidden). */
     float lensZ() {
-        return opticZ() - 0.5f + scopeLength() + 0.5f;
+        return snap(opticZ() - 0.5f + scopeLength() + 1f, GunModelFile.GRID) + 0.03125f;
     }
+
+    /** Whether it aims by its iron sights: nothing on top takes their place (a laser hangs under the barrel). */
+    boolean ironSights() {
+        return !tool() && (!has("S") || variant("S").equals("laser"));
+    }
+
+    /** Whether the seat stands proud of the receiver on the center line (a flywheel's disc), so sights are carried over it. */
+    boolean raisedSights() {
+        return electric && variant("s").equals("flywheel");
+    }
+
+    /** What a sight stands on: the receiver's top, or a riser's over a flywheel. */
+    float mount() {
+        if (!raisedSights())
+            return top();
+        float disc = (float) Math.ceil(GunDraw.flywheelTop(this) / GunModelFile.GRID) * GunModelFile.GRID;
+        return ironSights() ? disc : disc + RISER_CAP;
+    }
+
+    /** Thickness of the plate an optic stands on over a flywheel. */
+    static final float RISER_CAP = 0.5f;
 
     /** Half the width of the lens window, pixels. */
     float lensHalf() {
@@ -512,22 +533,48 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
      */
     float[] eye() {
         float z;
-        if (has("S"))
+        if (!ironSights())
             z = variant("S").equals("scope") ? lensZ() + 2f * optic.reliefMm() / GunTuning.GUN_SCOPE_RELIEF_REF_MM : opticZ() + 3.5f;
         else if (type == GunLayout.Type.HANDGUN)
-            z = openFrame() ? 3.5f : 3.5f;
+            z = 3.5f;
         else
             z = rearSight() + 3.5f;
         return new float[]{0f, sightLine(), z};
     }
 
-    /** The height of the line of sight above the bore: what aiming lines up with the middle of the screen. */
+    /**
+     * The height of the line of sight above the bore: what aiming lines up with the middle of the screen. It is measured on the sights as
+     * drawn, after the half-pixel grid ({@link GunModelFile#snap}) has moved them: level with the top of the rear notch and of the front
+     * post on iron sights, the middle of a reflex's window, and clear of whatever stands on the center line. {@link GunModelCheck} fails
+     * on a gun whose own parts cross it.
+     */
     float sightLine() {
-        if (has("S"))
-            return variant("S").equals("scope") ? scopeAxis() : top() + 0.75f;
-        if (type == GunLayout.Type.HANDGUN)
-            return openFrame() ? top() + 0.0625f : top() + 0.1875f;
-        return top() + 0.25f;
+        if (action.equals("launcher"))
+            return switch (variant("W")) { // over the steam seat's chimney, the solenoid's terminal, or the seat's bands
+                case "steam_seat" -> 5.75f;
+                case "solenoid_seat" -> 4.25f;
+                default -> 3.75f;
+            };
+        if (action.equals("caster"))
+            return switch (variant("S")) { // over the wand, the valve wheel, or the tank's bands
+                case "backpack_frame" -> 2.25f;
+                case "lance_frame" -> 3.75f;
+                default -> snap(1.875f + 2f * r2, GunModelFile.GRID) + 0.25f;
+            };
+        if (!ironSights())
+            return switch (variant("S")) {
+                case "scope" -> scopeAxis();
+                case "rangefinder" -> snap(mount() + 1.125f, GunModelFile.GRID) + 0.25f; // over its housing
+                default -> snap(mount() + 0.25f, GunModelFile.GRID) + 0.5f;
+            };
+        if (openFrame())
+            return Math.max(1.5f, mount()) + 0.25f; // no rear sight: over the hammer or the top rail
+        return snap(mount(), GunModelFile.GRID) + 1f;
+    }
+
+    /** Top of the drawing, for fitting it in a box. */
+    float height() {
+        return Math.max(top() + (has("S") ? 1.75f : 0.5f), sightLine() + 0.25f);
     }
 
     /** How far forward of the muzzle the furthest muzzle device reaches. */

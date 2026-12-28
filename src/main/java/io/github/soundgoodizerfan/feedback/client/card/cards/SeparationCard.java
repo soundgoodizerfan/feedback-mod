@@ -110,12 +110,12 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        builder.addInputSlot(width() - 19, 1).setStandardSlotBackground().addItemStacks(material.shownStacks(id));
+        builder.addInputSlot(width() - 19, 1).setStandardSlotBackground().addMaterial(id, material);
         if (ore()) {
             ResourceLocation host = material.separation().gangue().orElse(OreLadder.DEFAULT_GANGUE);
             var hostMaterial = MaterialIngredient.materialsNow().get(host);
             if (hostMaterial != null && !hostMaterial.shownStacks(host).isEmpty())
-                builder.addSlot(CardSlot.Role.CATALYST, 1, HOST_Y).setStandardSlotBackground().addItemStacks(hostMaterial.shownStacks(host))
+                builder.addSlot(CardSlot.Role.CATALYST, 1, HOST_Y).setStandardSlotBackground().addMaterial(host, hostMaterial)
                         .addTooltip(Component.translatable("feedback.jei.separation.gangue"));
             OreLadder.Mode[] modes = OreLadder.Mode.values();
             for (int i = 0; i < modes.length; i++)

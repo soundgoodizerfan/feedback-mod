@@ -65,7 +65,7 @@ The **reload key works exactly one fitting** per gun: a pump charge, a hold-char
 - **Zoom Charge:** a solenoid, a winding of wire round an iron core. Zoom builds while you aim and tightens the shot and lengthens its reach; it starts over after each shot. The higher the core's [magnetism](Materials.md#magnetism), the stronger the field. A winding of a better conductor builds more of both; a poor one builds half.
 - **Heat Gauge:** a thermistor on the barrel feeding a moving-coil meter: a dial on the gun whose needle swings with the barrel's heat, and a finer heat bar with a scale on the HUD. The gauge coil's material sets how finely the HUD reading steps. A fitted heat governor sits on the gun's right flank, clear of the gauge.
 
-The gun is drawn from its parts like a powder gun: the frame by receiver type, a **cell bay** on the left with a glass window and four lamps that fill with the battery's charge, and the seat on the right with its dials and lamps. The drum turns a place a shot with a lamp for each charged chamber, the flywheel spins, a bank shows its charge. An empty bay is a dark slot.
+The gun is drawn from its parts like a powder gun: the frame by receiver type, a **cell bay** on the left with a glass window and four lamps that fill with the battery's charge, and the seat on the right with its dials and lamps. The drum turns a place a shot with a lamp for each charged chamber, the flywheel spins, a bank shows its charge. An empty bay is a dark slot. With a flywheel, the sights stand on a riser over the wheel.
 
 ### Naming
 

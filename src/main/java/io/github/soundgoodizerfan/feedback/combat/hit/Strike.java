@@ -128,6 +128,11 @@ public final class Strike {
         return preferred(all, strain(who, stack));
     }
 
+    /** Whether holding use throws {@code stack}: {@code who}'s stance is the throw and the stack can be thrown. */
+    public static boolean throwing(LivingEntity who, ItemStack stack) {
+        return who instanceof Player p && StrikeStyle.THROW.id().equals(Stances.of(p).style()) && ModularHafted.canThrow(stack);
+    }
+
     public static boolean stabs(LivingEntity who, ItemStack stack) {
         Offered chosen = of(who, stack);
         return chosen != null && chosen.style().delivery() == StrikeStyle.Delivery.LINE;

@@ -370,7 +370,7 @@ public final class GearInvariantAudit {
         for (Material.Located l : ToolDesigns.materials(type, "head", shape, mats)) {
             bake(base.get().with("head", List.of(ToolDesigns.part("head", head, l, shape, 1))), data, mats).ifPresent(f -> {
                 float mass = f.get(Fig.MASS), launch = io.github.soundgoodizerfan.feedback.modular.combat.Throwing.launchSpeed(mass);
-                float dmg = f.get(Fig.DAMAGE);
+                float dmg = f.get(Fig.DAMAGE) * io.github.soundgoodizerfan.feedback.modular.combat.Throwing.steadiness(f.get(Fig.BALANCE));
                 out.add("THROWN " + l.id().getPath() + " mass=" + mass + " launch=" + launch
                         + " damage0=" + dmg * io.github.soundgoodizerfan.feedback.modular.combat.Throwing.speedShare(launch)
                         + " damage32=" + dmg * io.github.soundgoodizerfan.feedback.modular.combat.Throwing.speedShare(

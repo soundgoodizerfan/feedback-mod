@@ -163,7 +163,7 @@ public record WeaponCard(ResourceLocation id, Material material, ItemStack sword
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        builder.addInputSlot(WIDTH - 41, 1).setStandardSlotBackground().addItemStacks(material.shownStacks(id));
+        builder.addInputSlot(WIDTH - 41, 1).setStandardSlotBackground().addMaterial(id, material);
         builder.addOutputSlot(WIDTH - 19, 1).setOutputSlotBackground().addItemStack(sword);
         return builder.slots();
     }

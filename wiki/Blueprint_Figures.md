@@ -11,7 +11,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 | Hammer | Share of a hand-forging blow it carries, head mass, size of the striking face. |
 | Blade, hammer or staff | [Parry](Combat.md#parry) window, recovery, cone and rating. |
 | Blade | How well it stabs and swings. |
-| Blade or axe | Thrown speed in blocks a tick. |
+| Blade or any hafted head | [Thrown](Tools_and_Weapons.md#throw) speed in blocks a tick. |
 | Hafted head | Its own figures, and **Cuts clean to**: the hardest block the edge cuts without chipping. A brittle edge cuts clean only to softer blocks. |
 | Digging tool | What it harvests: soft blocks only, or stone, iron or diamond class. |
 | Drill tip | **Drill bite**: the hand drill's strength times the tip's bite, in St. |

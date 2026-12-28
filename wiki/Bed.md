@@ -57,4 +57,4 @@ The mattress and the frame take [attunements](Enchanting_Table.md#on-a-bed). A n
 
 ## On a pack
 
-Only a bed built with no frame goes on a pack's [bedroll lashing](Backpack.md#fittings). You can use it without taking it out: press the **Bed Down in Pack Bedroll** key (comma unless you set another).
+Only a bed built with no frame goes on a pack's [bedroll lashing](Backpack.md#fittings). You can use it without taking it out: with the pack worn, or [set down](Backpack.md#setting-it-down) and in your view, press the **Bed Down in Pack Bedroll** key (comma unless you set another).

@@ -332,6 +332,16 @@ public final class FModular {
                             .sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().ignitedByLava()
                             .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
 
+    /** A backpack set down in the world, keeping the stack it was placed from. */
+    public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.part.PlacedPackBlock> PLACED_PACK =
+            BLOCKS.register("placed_pack", () -> new io.github.soundgoodizerfan.feedback.modular.part.PlacedPackBlock(
+                    net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                            .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN).strength(0.2f)
+                            .sound(net.minecraft.world.level.block.SoundType.WOOL).noOcclusion()
+                            .lightLevel(s -> s.getValue(io.github.soundgoodizerfan.feedback.modular.part.PlacedPackBlock.LIT)
+                                    ? io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PACK_LAMP_LEVEL : 0)
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+
     /** Where a modular item is drawn and its figures read before it is made (spec 6). */
     public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintTableBlock> BLUEPRINT_TABLE =
             BLOCKS.register("blueprint_table", () -> new io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintTableBlock(
@@ -436,6 +446,10 @@ public final class FModular {
             net.minecraft.world.level.block.entity.BlockEntityType<io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlockEntity>> BED_ENTITY =
             BLOCK_ENTITIES.register("placed_bed", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlockEntity::new, PLACED_BED.get()).build(null));
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,
+            net.minecraft.world.level.block.entity.BlockEntityType<io.github.soundgoodizerfan.feedback.modular.part.PlacedPackBlockEntity>> PLACED_PACK_ENTITY =
+            BLOCK_ENTITIES.register("placed_pack", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.modular.part.PlacedPackBlockEntity::new, PLACED_PACK.get()).build(null));
     public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,
             net.minecraft.world.level.block.entity.BlockEntityType<io.github.soundgoodizerfan.feedback.modular.treatise.TreatiseShelfBlockEntity>> TREATISE_SHELF_ENTITY =
             BLOCK_ENTITIES.register("treatise_shelf", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder

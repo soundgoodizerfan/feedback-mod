@@ -108,7 +108,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
     // What the client draws, quantised: filled from the update tag, and from the real state on the server.
     private float shownWater, shownCook, shownCharred, shownScum, shownMixed, shownTemp;
     private int shownItems;
-    private boolean shownStir;
+    private boolean shownStir, shownFood;
     private @Nullable ResourceLocation shownMaterial;
 
     public StockpotBlockEntity(BlockPos pos, BlockState state) {
@@ -637,6 +637,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         shownMixed = Math.round(mixed * 10f) / 10f;
         shownTemp = Math.round(temperature / 5f) * 5f;
         shownStir = stirring();
+        shownFood = solid > 0f;
         shownMaterial = material;
     }
 
@@ -649,7 +650,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         key = key * 31 + Float.floatToIntBits(shownCharred);
         key = key * 31 + Float.floatToIntBits(shownScum);
         key = key * 31 + Float.floatToIntBits(shownMixed);
-        key = key * 31 + Float.floatToIntBits(shownTemp) + (shownStir ? 1 : 0);
+        key = key * 31 + Float.floatToIntBits(shownTemp) + (shownStir ? 1 : 0) + (shownFood ? 2 : 0);
         long now = level.getGameTime();
         if (key != syncKey && (force || now - syncTick >= 10L)) {
             syncKey = key;
@@ -664,6 +665,11 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
 
     public int shownItems() {
         return shownItems;
+    }
+
+    /** Whether there is any food in the water, however little: {@link #shownItems} rounds a thin pot down to none. */
+    public boolean shownFood() {
+        return shownFood;
     }
 
     public float shownCook() {
@@ -707,6 +713,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
         show.putFloat("Mixed", shownMixed);
         show.putFloat("Temp", shownTemp);
         show.putBoolean("Stir", shownStir);
+        show.putBoolean("Food", shownFood);
         if (shownMaterial != null)
             show.putString("Mat", shownMaterial.toString());
         tag.put("Show", show);
@@ -794,6 +801,7 @@ public class StockpotBlockEntity extends BlockEntity implements io.github.soundg
             shownMixed = show.getFloat("Mixed");
             shownTemp = show.getFloat("Temp");
             shownStir = show.getBoolean("Stir");
+            shownFood = show.getBoolean("Food");
             shownMaterial = show.contains("Mat") ? ResourceLocation.parse(show.getString("Mat")) : null;
             return;
         }

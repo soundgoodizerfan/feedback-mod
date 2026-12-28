@@ -140,7 +140,7 @@ public final class SwingClips {
                 continue;
             CombatPhase phase = player.hasData(FCombat.STATE) ? CombatState.of(player).phase() : CombatPhase.IDLE;
             Seen was = SEEN.getOrDefault(player.getUUID(), new Seen(CombatPhase.IDLE, false));
-            boolean using = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND && isSpear(player.getMainHandItem());
+            boolean using = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND && throwing(player);
 
             if (phase == CombatPhase.KICK && was.phase() != CombatPhase.KICK)
                 kick(player);
@@ -180,11 +180,11 @@ public final class SwingClips {
         }
     }
 
-    private static boolean isSpear(ItemStack stack) {
-        var design = ModularStacks.build(stack);
-        if (design == null || ModularStacks.broken(stack))
-            return false;
-        return io.github.soundgoodizerfan.feedback.modular.item.ModularHafted.canThrow(stack);
+    /** Whether the use {@code player} holds is a throw's wind-up, not hand work with the tool. */
+    private static boolean throwing(Player player) {
+        ItemStack stack = player.getMainHandItem();
+        return io.github.soundgoodizerfan.feedback.combat.hit.Strike.throwing(player, stack)
+                && !io.github.soundgoodizerfan.feedback.item.HandWork.working(stack);
     }
 
     private static Paced layer(AbstractClientPlayer player) {

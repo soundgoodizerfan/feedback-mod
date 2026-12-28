@@ -412,7 +412,7 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
         // Other mods' items that are this material (their tagged brass ingot, an accepted cluster): right-clicking one lands here too.
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(material.shownStacks(id));
+        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addMaterial(id, material);
         return builder.slots();
     }
 

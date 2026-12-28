@@ -6,7 +6,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.process.Material;
+
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluid;
@@ -51,6 +54,7 @@ public final class CardLayout {
         private final CardSlot.Role role;
         private final int x, y;
         private final List<ItemStack> items = new ArrayList<>();
+        private final List<ItemStack> lookup = new ArrayList<>();
         private final List<FluidStack> fluids = new ArrayList<>();
         private final List<Component> tooltip = new ArrayList<>();
         private String name;
@@ -86,6 +90,25 @@ public final class CardLayout {
             return this;
         }
 
+        /** A material, not an item: one plain form on show, the material named on hover, and every other item of it found by a lookup only. */
+        public Slot addMaterial(ResourceLocation id, Material material) {
+            if (!addPlain(id, material))
+                return this;
+            return addTooltip(Component.translatable("feedback.jei.any_form", Material.name(id)));
+        }
+
+        /** As {@link #addMaterial}, unnamed: for a slot that cycles several materials. False when the material has no item. */
+        public boolean addPlain(ResourceLocation id, Material material) {
+            ItemStack plain = material.plainStack(id);
+            if (plain.isEmpty())
+                return false;
+            items.add(plain);
+            for (ItemStack stack : material.shownStacks(id))
+                if (!ItemStack.isSameItemSameComponents(stack, plain))
+                    lookup.add(stack);
+            return true;
+        }
+
         public Slot addIngredients(Ingredient ingredient) {
             for (ItemStack stack : ingredient.getItems())
                 items.add(stack);
@@ -108,7 +131,7 @@ public final class CardLayout {
         }
 
         private CardSlot build() {
-            return new CardSlot(x, y, role, List.copyOf(items), List.copyOf(fluids), List.copyOf(tooltip), fluidCapacity);
+            return new CardSlot(x, y, role, List.copyOf(items), List.copyOf(fluids), List.copyOf(tooltip), fluidCapacity, List.copyOf(lookup));
         }
     }
 }

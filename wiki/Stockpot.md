@@ -23,7 +23,7 @@ Set it on a lit [Firebox](Firebox.md) or an [Induction Stove](Induction.md#induc
 - **A [Spoon](Hand_Tools.md#spoon):** hold to stir, tap to skim and to lift fat (below).
 - **Empty hand:** read the pot (how many servings, how far along). Sneak with an empty hand to tip it out; a hot pot burns the hand.
 
-The pot shows its contents. The water surface rises and falls with the water and shifts in color from broth to burnt. Pale blobs of scum float on top, swirl marks show while it is stirred, and food lies on the floor of the pot tinted raw, cooked or burnt. Stirring, skimming and simmering each make a sound. Jade shows the pot's temperature.
+The pot shows its contents. The water surface rises and falls with the water. It is the color of the biome's water, turns broth brown as food cooks in it, and darkens as the pot scorches. Pale blobs of scum float on top, swirl marks show while it is stirred, and food lies on the floor of the pot tinted raw, cooked or burnt. Stirring, skimming and simmering each make a sound. Jade shows the pot's temperature.
 
 ## What happens
 

@@ -1,0 +1,10 @@
+{
+  "__comment": "Two cheeks that carry a sight over a flywheel, the disc turning between them (origin: the receiver's top at the sight's front).",
+  "elements": [
+    {"name": "left|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [-1, 0, 0], "to": [-0.5, 2, 2]},
+    {"name": "right|METAL|faces:side=PLATE_SIDE,top=PLATE_SIDE,bottom=PLATE_SIDE,ends=PLATE_SIDE", "from": [0.5, 0, 0], "to": [1, 2, 2]}
+  ],
+  "groups": [
+    {"name": "stretch:+y:height@2;stretch:+z:length@2", "origin": [0, 0, 0], "children": [0, 1]}
+  ]
+}

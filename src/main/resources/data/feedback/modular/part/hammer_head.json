@@ -205,6 +205,7 @@
           "edge_toughness",
           "hammer.blow",
           "head.wear",
+          "throw.speed",
           "styles"
         ],
         "roles": {

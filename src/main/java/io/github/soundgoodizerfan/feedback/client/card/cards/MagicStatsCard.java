@@ -71,7 +71,7 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        builder.addInputSlot(WIDTH_PX / 2 - 8, 2).setStandardSlotBackground().addItemStacks(material.shownStacks(id));
+        builder.addInputSlot(WIDTH_PX / 2 - 8, 2).setStandardSlotBackground().addMaterial(id, material);
         return builder.slots();
     }
 

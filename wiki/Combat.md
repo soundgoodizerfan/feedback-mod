@@ -168,13 +168,13 @@ Hold **B** to open the stance wheel. The inner ring picks your **grip**, the sec
 | Style | Auto | the style that fits the build best |
 | Style | a style the weapon offers | strikes that way |
 
-The style ring lists only the styles the weapon in your hand offers, plus Auto. A weapon with one style shows no style ring. A build that can be thrown also lists Throw: sneak and use still throws, and the attack key with Throw chosen strikes with the best melee style. A style the next weapon does not offer falls back to Auto for that weapon, the off hand included. Forcing a style the build fits poorly costs damage, down to half; Auto never costs. Mobs and guards always use Auto.
+The style ring lists only the styles the weapon in your hand offers, plus Auto. Every whole [hafted tool](Hafted_Tool.md) also offers **Throw**: with it chosen, hold use and release to [throw](Tools_and_Weapons.md#throw) the weapon, and the attack key strikes with the best melee style. A style the next weapon does not offer falls back to Auto for that weapon, the off hand included. Forcing a style the build fits poorly costs damage, down to half; Auto never costs. Mobs and guards always use Auto.
 
 The heads decide the styles; each is described under [Strike styles](Tools_and_Weapons.md#strike-styles). Each style has its own swing animation: chop is an overhead vertical swing in two hands, sweep a low swipe or a spin.
 
 ## Off-hand weapons
 
-You can **dual wield**. Right-click with a blade, hammer or hard-hitting digging head (damage 3 or more) in the off hand and the click is free (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. An off-hand chop knocks a blocking player's shield down and an off-hand hook pulls the target toward you. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
+You can **dual wield**. Right-click with a blade, hammer or hard-hitting digging head (damage 3 or more) in the off hand and the click is free (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. An off-hand chop knocks a blocking player's shield down and an off-hand hook pulls the target toward you. While the main-hand weapon's style is [Throw](Tools_and_Weapons.md#throw), right-click throws it and the off hand does not swing on the click. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
 
 ## Bare hands
 

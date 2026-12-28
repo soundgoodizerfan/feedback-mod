@@ -310,6 +310,11 @@ public final class CurioRenderers {
         }
     }
 
+    /** Draws {@code stack}'s pack standing on the floor at the origin, its pocket towards +z, in a pose turned over as an entity's is. */
+    public static void packOnGround(ItemStack stack, PoseStack pose, MultiBufferSource buffer, int light) {
+        Packs.draw(stack, Packs.STILL, pose, buffer, light, true);
+    }
+
     /** One cube of the worn pack: drawn in the colour of the material of {@code role}, scaled by {@code shade}. */
     private record Piece(ModelPart part, String role, float shade) {}
 
@@ -319,7 +324,9 @@ public final class CurioRenderers {
      * and a bedroll on top when one rides the lashing. Cubes are cached by shape and fittings; colours come from the materials.
      */
     private static final class Packs implements ICurioRenderer {
-        private final java.util.Map<Integer, java.util.List<Piece>> cache = new java.util.HashMap<>();
+        /** A limb with no pose of its own, for a pack nobody wears. */
+        private static final ModelPart STILL = new ModelPart(java.util.List.of(), java.util.Map.of());
+        private static final java.util.Map<Integer, java.util.List<Piece>> CACHE = new java.util.HashMap<>();
 
         private static final String ROLES = "FHBAWRPCQXK";
 
@@ -343,15 +350,21 @@ public final class CurioRenderers {
             };
         }
 
-        private static java.util.List<Piece> build(int slots, int mask, boolean roll) {
+        private static java.util.List<Piece> build(int slots, int mask, boolean roll, boolean ground) {
             float w = slots <= 9 ? 4 : slots >= 27 ? 8 : 6, h = slots <= 9 ? 4 : slots >= 27 ? 10 : 7, d = slots <= 9 ? 2 : slots >= 27 ? 4 : 3;
             float x = -w / 2, y = slots <= 9 ? 6 : slots >= 27 ? 0 : 3;
             java.util.List<Piece> out = new java.util.ArrayList<>();
             out.add(new Piece(fbox(0, x, y, 2f, w, h, d), "S", 1f));
             out.add(new Piece(fbox(0, x - 0.3f, y - 0.5f, 1.8f, w + 0.6f, 2f, d + 0.4f), "S", 0.75f));
             out.add(new Piece(fbox(0, x + 1f, y + h * 0.45f, 2f + d, w - 2f, h * 0.4f, 0.8f), "S", 0.85f));
-            out.add(new Piece(fbox(32, -3.2f, 0f, -2.4f, 1f, 7f, 0.6f), "T", 1f));
-            out.add(new Piece(fbox(32, 2.2f, 0f, -2.4f, 1f, 7f, 0.6f), "T", 1f));
+            if (ground) {
+                // Off the body the straps lie flat against the back of the shell.
+                out.add(new Piece(fbox(32, -w / 4 - 0.5f, y + 0.6f, 1.4f, 1f, h - 1f, 0.6f), "T", 1f));
+                out.add(new Piece(fbox(32, w / 4 - 0.5f, y + 0.6f, 1.4f, 1f, h - 1f, 0.6f), "T", 1f));
+            } else {
+                out.add(new Piece(fbox(32, -3.2f, 0f, -2.4f, 1f, 7f, 0.6f), "T", 1f));
+                out.add(new Piece(fbox(32, 2.2f, 0f, -2.4f, 1f, 7f, 0.6f), "T", 1f));
+            }
             for (int i = 0; i < ROLES.length(); i++) {
                 if ((mask & (1 << i)) == 0)
                     continue;
@@ -366,10 +379,13 @@ public final class CurioRenderers {
                         for (int k = 0; k < 3; k++)
                             out.add(new Piece(fbox(32, x - 1.4f, y + 0.5f + k * (h / 3.2f), 2.4f, 1.2f, Math.max(1.2f, h / 4f), 1.2f), r, 0.9f));
                     }
-                    case "A" -> out.add(new Piece(fbox(32, -4.2f, 3f, -2.7f, 8.4f, 1f, 0.5f), r, 0.9f));
-                    case "W" -> out.add(new Piece(fbox(32, -4.3f, 10f, -2.5f, 8.6f, 1.2f, 5f), r, 0.8f));
+                    case "A" -> out.add(new Piece(ground ? fbox(32, x - 0.2f, y + 1.7f, 1.9f + d, w + 0.4f, 1f, 0.5f)
+                            : fbox(32, -4.2f, 3f, -2.7f, 8.4f, 1f, 0.5f), r, 0.9f));
+                    case "W" -> out.add(new Piece(ground ? fbox(32, x - 0.4f, y + h - 1.6f, 1.55f, w + 0.8f, 1.2f, d + 0.9f)
+                            : fbox(32, -4.3f, 10f, -2.5f, 8.6f, 1.2f, 5f), r, 0.8f));
                     case "P" -> out.add(new Piece(fbox(32, x + 0.5f, y + 0.5f, 1.7f, w - 1f, h - 1f, 0.4f), r, 1f));
-                    case "Q" -> out.add(new Piece(fbox(32, -0.8f, 3.5f, -2.9f, 1.6f, 1.6f, 0.6f), r, 1.4f));
+                    case "Q" -> out.add(new Piece(ground ? fbox(32, -0.8f, y + h * 0.4f, 1.2f, 1.6f, 1.6f, 0.6f)
+                            : fbox(32, -0.8f, 3.5f, -2.9f, 1.6f, 1.6f, 0.6f), r, 1.4f));
                     case "X" -> out.add(new Piece(fbox(32, -x - 0.2f, y + h - 3f, 2.4f, 0.5f, 2.5f, 2.5f), r, 1.2f));
                     case "K" -> {
                         out.add(new Piece(fbox(32, x + 0.5f, y - 1.2f, 2f + d, 1.2f, 1.2f, 1.2f), r, 0.8f));
@@ -388,10 +404,13 @@ public final class CurioRenderers {
         public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
                 RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
                 float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (!(parent.getModel() instanceof HumanoidModel<?> m))
-                return;
+            if (parent.getModel() instanceof HumanoidModel<?> m)
+                draw(stack, m.body, pose, buffer, light, false);
+        }
+
+        private static void draw(ItemStack stack, ModelPart limb, PoseStack pose, MultiBufferSource buffer, int light, boolean ground) {
             var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(stack);
-            var figures = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(stack);
+            var figures =io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(stack);
             float slots = figures == null ? 18f : figures.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.SLOTS);
             int mask = 0;
             boolean roll = false;
@@ -404,10 +423,16 @@ public final class CurioRenderers {
                                 net.minecraft.world.item.component.ItemContainerContents.EMPTY).stream()
                                 .anyMatch(s -> s.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBed);
             }
-            int key = (slots <= 9 ? 0 : slots >= 27 ? 2 : 1) | mask << 2 | (roll ? 1 << 14 : 0);
+            int key = (slots <= 9 ? 0 : slots >= 27 ? 2 : 1) | mask << 2 | (roll ? 1 << 14 : 0) | (ground ? 1 << 15 : 0);
             final int fm = mask;
             final boolean fr = roll;
-            var pieces = cache.computeIfAbsent(key, k -> build((int) slots, fm, fr));
+            var pieces = CACHE.computeIfAbsent(key, k -> build((int) slots, fm, fr, ground));
+            pose.pushPose();
+            if (ground) {
+                // Every size of shell ends 10 down the body: stand that foot (or the pad folded under it) on the floor, centred front to back.
+                float depth = slots <= 9 ? 2f : slots >= 27 ? 4f : 3f;
+                pose.translate(0f, -(10f + (design != null && design.fill("pad") != null ? 0.8f : 0f)) / 16f, -(2f + depth / 2f) / 16f);
+            }
             for (Piece p : pieces) {
                 var part = design == null ? null : design.fill(socket(p.role()));
                 int rgb = part == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(part);
@@ -416,8 +441,9 @@ public final class CurioRenderers {
                 else if (p.role().equals("K") && p.shade() > 1.5f)
                     rgb = 0xFFD070;
                 PartTrace.part(socket(p.role()));
-                draw(p.part(), m.body, pose, buffer, light, shade(rgb, p.shade()), PACK_TEXTURE);
+                CurioRenderers.draw(p.part(), limb, pose, buffer, light, shade(rgb, p.shade()), PACK_TEXTURE);
             }
+            pose.popPose();
             PartTrace.part(null);
         }
 

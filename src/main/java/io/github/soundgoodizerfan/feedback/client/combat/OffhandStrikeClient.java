@@ -92,9 +92,8 @@ public final class OffhandStrikeClient {
         if (!fists && !OffhandStrike.strikes(player.getOffhandItem()))
             return false;
         ItemStack main = player.getMainHandItem();
-        // A strike weapon in the main hand yields the click, unless a sneak asks it to be thrown.
-        if (!fists && !main.isEmpty() && !(OffhandStrike.strikes(main) && !(player.isShiftKeyDown()
-                && io.github.soundgoodizerfan.feedback.modular.item.ModularHafted.canThrow(main))))
+        // A strike weapon in the main hand yields the click, unless the stance throws it.
+        if (!fists && !main.isEmpty() && !(OffhandStrike.strikes(main) && !io.github.soundgoodizerfan.feedback.combat.hit.Strike.throwing(player, main)))
             return false;
         return !(mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
                 && hasUse(mc.level.getBlockState(hit.getBlockPos()).getBlock().getClass()));

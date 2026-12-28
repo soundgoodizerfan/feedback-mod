@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -24,14 +25,14 @@ import org.joml.Matrix4f;
 
 /**
  * The pot's picture, drawn from the block entity's synced figures only: a body of its material, the water surface (height by
- * water, colour broth to burnt), pale scum blobs, swirl marks that turn while it is stirred, and food stubs on the floor tinted
+ * water, colour the biome's water to broth as food cooks in it, then to burnt), pale scum blobs, swirl marks that turn while it is stirred, and food stubs on the floor tinted
  * raw to cooked to burnt. Nothing is computed per frame beyond a lerp and the swirl's angle.
  */
 public class StockpotRenderer implements BlockEntityRenderer<StockpotBlockEntity> {
 
     private static final ResourceLocation BODY = ResourceLocation.parse("feedback:block/skillet_body");
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("block/white_concrete");
-    private static final int BROTH = 0x8A6A3E, BURNT_BROTH = 0x1A120C, SCUM = 0xE9E2C6, SWIRL = 0x5C4526;
+    private static final int BROTH = 0x8A6A3E, BURNT_BROTH = 0x1A120C, SCUM = 0xE9E2C6, SWIRL = 0x5C4526, PLAIN_WATER = 0x3F76E4;
     private static final int RAW = 0xE08A8A, COOKED = 0x9A5B2E, BURNT = 0x14100C;
     private static final float FLOOR = 1f / 16f, WALL = 10f / 16f, DEPTH = 8f / 16f;
     /** Fixed stub spots on the floor, in block units; the first {@code items} are drawn. */
@@ -71,8 +72,12 @@ public class StockpotRenderer implements BlockEntityRenderer<StockpotBlockEntity
         if (pot.shownWater() <= 0f)
             return;
         float top = FLOOR + DEPTH * Mth.clamp(0.15f + 0.85f * pot.shownWater(), 0f, 1f);
-        int water = SkilletRenderer.lerp(BROTH, BURNT_BROTH, pot.shownCharred());
-        SkilletRenderer.quad(quads, m, flat, 2f / 16f, 2f / 16f, 14f / 16f, 14f / 16f, top, water, 0.88f, light);
+        // The cook figure climbs in a hot pot of plain water too, so only a pot with food in it takes the broth's colour.
+        float broth = pot.shownFood() ? pot.shownCook() : 0f;
+        int plain = pot.getLevel() == null ? PLAIN_WATER : BiomeColors.getAverageWaterColor(pot.getLevel(), pot.getBlockPos());
+        int water = SkilletRenderer.lerp(SkilletRenderer.lerp(plain, BROTH, broth), BURNT_BROTH, pot.shownCharred());
+        int mark = SkilletRenderer.lerp(SkilletRenderer.shade(plain, 0.7f), SWIRL, Math.max(broth, pot.shownCharred()));
+        SkilletRenderer.quad(quads, m, flat, 2f / 16f, 2f / 16f, 14f / 16f, 14f / 16f, top, water, Mth.lerp(Math.max(broth, pot.shownCharred()), 0.7f, 0.88f), light);
 
         // Swirl: four marks that turn while stirred and linger faintly with how mixed the pot is.
         float swirl = pot.shownStir() ? 0.55f : 0.5f * pot.shownMixed();
@@ -82,7 +87,7 @@ public class StockpotRenderer implements BlockEntityRenderer<StockpotBlockEntity
             for (int i = 0; i < 4; i++) {
                 float a = angle + i * Mth.HALF_PI;
                 float cx = 0.5f + Mth.cos(a) * 0.24f, cz = 0.5f + Mth.sin(a) * 0.24f;
-                SkilletRenderer.quad(quads, m, flat, cx - 0.04f, cz - 0.04f, cx + 0.04f, cz + 0.04f, top + 0.003f, SWIRL, swirl, light);
+                SkilletRenderer.quad(quads, m, flat, cx - 0.04f, cz - 0.04f, cx + 0.04f, cz + 0.04f, top + 0.003f, mark, swirl, light);
             }
         }
         // Scum: pale blobs at fixed spots; skimming removes them.

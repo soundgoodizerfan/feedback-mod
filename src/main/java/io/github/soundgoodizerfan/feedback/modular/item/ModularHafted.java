@@ -15,11 +15,10 @@ import io.github.soundgoodizerfan.feedback.item.HandTool;
 import io.github.soundgoodizerfan.feedback.item.HandWork;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle;
-import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
 import io.github.soundgoodizerfan.feedback.modular.combat.Hammer;
 import io.github.soundgoodizerfan.feedback.modular.trait.Throw;
-import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
 import io.github.soundgoodizerfan.feedback.process.Operation;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
@@ -251,7 +250,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     @Override
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         GearFaces.use(stack, null);
-        var style = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(attacker, stack);
+        var style = Strike.of(attacker, stack);
         if (style != null)
             GearFaces.useHead(style.head());
         try {
@@ -278,16 +277,12 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
 
     // --- use: charge, throw, and the traits' own ------------------------------------------------
 
-    /** Players winding up a throw: a sneaking use, which the weapon's other uses (a guard) do not take. */
-    private static final Set<java.util.UUID> THROWING = java.util.concurrent.ConcurrentHashMap.newKeySet();
-
-    /** Whether a sneaking use of {@code stack} throws it: a face made to be thrown, or a point balanced for the hand or sprung. */
+    /** Whether {@code stack} can be thrown at all: any hafted build that is whole. How well it flies is {@link Throwing}'s. */
     public static boolean canThrow(ItemStack stack) {
-        return !ModularStacks.broken(stack) && (ModularTraits.find(stack, Throw.class).isPresent()
-                || pointed(stack) && BladeCharge.thrower(stack));
+        return stack.getItem() instanceof ModularHafted && ModularStacks.figures(stack) != null && !ModularStacks.broken(stack);
     }
 
-    /** Whether the build has a point to throw: it bakes a thrust (read from figures, since {@code Strike} asks this to offer the throw). */
+    /** Whether the build has a point to fly behind: it bakes a thrust. */
     private static boolean pointed(ItemStack stack) {
         var figures = ModularStacks.figures(stack);
         return figures != null && figures.get(StrikeStyle.key("thrust")) > 0f;
@@ -296,14 +291,12 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        THROWING.remove(player.getUUID());
         if (ModularHandTool.isHand(stack) && !ModularStacks.broken(stack)) {
             InteractionResultHolder<ItemStack> work = HandWork.begin(level, player, hand);
             if (work.getResult() != InteractionResult.PASS)
                 return work;
         }
-        if (player.isShiftKeyDown() && canThrow(stack)) {
-            THROWING.add(player.getUUID());
+        if (Strike.throwing(player, stack)) {
             player.startUsingItem(hand);
             Feedback.LOGGER.debug("[usekey] {} winds up a throw", player.getScoreboardName());
             return InteractionResultHolder.consume(stack);
@@ -348,13 +341,16 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
             HandWork.release(stack, user);
             return;
         }
-        if (user instanceof Player player && THROWING.remove(player.getUUID())) {
+        // Read from the stance, which each side holds for itself: a shared "winding up" mark would be cleared by the client first in single player.
+        if (user instanceof Player player && Strike.throwing(player, stack)) {
             int held = getUseDuration(stack, user) - remaining;
             var thrown = ModularTraits.find(stack, Throw.class);
             if (thrown.isPresent())
                 thrown.get().trait().releaseUsing(stack, level, user, Throw.WINDUP - held, thrown.get().params());
             else
-                Throwing.release(stack, level, player, held, new ModularTrait.Params(java.util.Map.of()), 1);
+                // a point flies true; anything else turns end over end and is harder on the build
+                Throwing.release(stack, level, player, held, new ModularTrait.Params(java.util.Map.of("tumble", pointed(stack) ? 0f : 1f)),
+                        pointed(stack) ? 1 : 2);
             return;
         }
         if (ModularTraits.useDuration(stack) > 0)

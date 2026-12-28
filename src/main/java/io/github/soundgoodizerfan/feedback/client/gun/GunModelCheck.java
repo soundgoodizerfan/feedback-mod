@@ -69,6 +69,7 @@ public final class GunModelCheck {
             walk(f, name, ms, values, 0, new java.util.HashMap<>(), problems);
         }
         realDraws(problems);
+        sightLines(problems);
         for (String p : problems.stream().distinct().limit(200).toList())
             System.out.println("FAIL " + p);
         if (!problems.isEmpty()) {
@@ -170,6 +171,80 @@ public final class GunModelCheck {
         code.forEach((k, n) -> seen.putIfAbsent(k.substring(0, k.indexOf(" e.g. ")), k));
         seen.values().forEach(k -> out.add("box placed by code (draw it from a model file): " + k));
         thin.keySet().stream().limit(40).forEach(k -> out.add("box side under a quarter texel (make it a plane): " + k));
+    }
+
+    /**
+     * Looks along the line of sight ({@link GunView#eye}) of every kind of gun and sight, at rest and with the hammer back: fails when a solid
+     * face of the gun lies across it, or when an iron-sighted gun has no front sight ending on it. The line is a figure of its own and the
+     * models move without it, so nothing else notices when aiming looks into the back of a sight.
+     */
+    private static void sightLines(List<String> out) {
+        List<String> specs = new ArrayList<>();
+        for (String sight : new String[]{"", "reflex", "scope", "rangefinder", "laser"}) {
+            String s = sight.isEmpty() ? "" : ",S,e var.S=" + sight;
+            for (String r : new String[]{"0.5", "0.875", "1.25"}) {
+                String barrel = " len=10 bore=0.25 r=" + r;
+                specs.add("type=handgun action=self_loading slide=1 mag=standard len=4 bore=0.25 r=0.625 parts=A,G,T,M,Z" + s);
+                specs.add("type=handgun" + barrel + " parts=F,G,T,Z" + s);
+                specs.add("type=handgun" + barrel + " parts=G,T,i" + s);
+                for (String action : new String[]{"bolt", "lever", "pump", "break", "self_loading", "automatic"})
+                    for (String type : new String[]{"long_gun", "machine_gun"})
+                        specs.add("type=" + type + " action=" + action + barrel + " mag=standard parts=K,G,i,T,M,Z" + s);
+                specs.add("type=long_gun action=self_loading slide=1" + barrel + " mag=standard parts=A,G,i,T" + s);
+                for (String type : new String[]{"handgun", "long_gun", "machine_gun"})
+                    for (String seat : new String[]{"cylinder", "flux_cycler", "capacitor_bank", "burst_bank", "core_breech", "flywheel", "recoil_dynamo", "thermopile", "backpack_tether"})
+                        specs.add("type=" + type + " electric=1" + barrel + " parts=G,T,i,s" + s + " var.s=" + seat);
+            }
+        }
+        for (String seat : new String[]{"spring_seat", "reservoir_seat", "solenoid_seat", "steam_seat"})
+            for (String r : new String[]{"0.5", "1.25"})
+                specs.add("type=long_gun action=launcher len=10 bore=0.25 r=" + r + " parts=S,B,W,P var.W=" + seat);
+        for (String frame : new String[]{"squirt_frame", "lance_frame", "backpack_frame"})
+            for (String r2 : new String[]{"1.0", "1.25", "1.625", "2.25"})
+                specs.add("type=long_gun action=caster len=10 r=0.5 bore=0.25 len2=8 r2=" + r2 + " parts=S,T,N,V var.N=jet var.S=" + frame);
+        for (String spec : specs)
+            for (float hammer : new float[]{0f, 1f}) {
+                GunView v = GunSheetDump.parse(spec);
+                float[] eye = v.eye();
+                GunMesh m = new GunMesh(new PoseStack(), image -> NOWHERE, 0xF000F0, 0, null);
+                m.sighted = true;
+                // A scope is looked at, not through: only what is in front of its lens window matters.
+                float behind = !v.ironSights() && v.variant("S").equals("scope") ? v.lensZ() : -Float.MAX_VALUE;
+                boolean[] front = {false};
+                String[] across = {null};
+                m.probe = (box, level, role, tile, n, c) -> {
+                    float x0 = Float.MAX_VALUE, x1 = -x0, y1 = -x0, z = -x0;
+                    for (float[] p : c) {
+                        x0 = Math.min(x0, p[0]);
+                        x1 = Math.max(x1, p[0]);
+                        y1 = Math.max(y1, p[1]);
+                        z = Math.max(z, p[2]);
+                    }
+                    if (x0 < 0 && x1 > 0 && x1 - x0 < 1f && z < v.opticZ() && Math.abs(y1 - eye[1]) < 1e-3f)
+                        front[0] = true;
+                    if (tile != GunMesh.Tile.LAMP && tile != GunMesh.Tile.GLASS && z > behind && z <= eye[2] && (crosses(c, eye[1]) || crosses(c, eye[1] + 0.05f)))
+                        across[0] = role + " " + tile + " at z " + z;
+                };
+                GunDraw.draw(m, v, new GunMotion.Parts(0, 0, 0, 0, 0, 0, 0, 0, 0, false, 0, hammer, -1, -1, 0, -1, 0, -1));
+                if (across[0] != null)
+                    out.add("line of sight blocked by " + across[0] + ": " + spec);
+                if (v.ironSights() && !front[0])
+                    out.add("no front sight ends on the line of sight (" + eye[1] + "): " + spec);
+            }
+    }
+
+    /** Whether the line x = 0, y = {@code y} along z passes through the inside of this face, seen from behind the gun. */
+    private static boolean crosses(float[][] c, float y) {
+        int sign = 0;
+        for (int i = 0; i < c.length; i++) {
+            float[] a = c[i], b = c[(i + 1) % c.length];
+            float side = (b[0] - a[0]) * (y - a[1]) + (b[1] - a[1]) * a[0];
+            int s = side > 1e-3f ? 1 : side < -1e-3f ? -1 : 0;
+            if (s == 0 || sign != 0 && s != sign)
+                return false;
+            sign = s;
+        }
+        return true;
     }
 
     private static final VertexConsumer NOWHERE = new VertexConsumer() {

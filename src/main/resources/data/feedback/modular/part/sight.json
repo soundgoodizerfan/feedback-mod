@@ -25,7 +25,7 @@
         "draw": [
           ["model", "reflex_sight", 0, "top", "z0", "-", []],
           ["model", "sight_reflex_0", 0, 0, 0, "-", ["top", "top", "z0", "z0"]],
-          ["if", "hasE", [["model", "sight_reflex_1", 0, 0, 0, "-", ["top", "top", "z0", "z0"]]]]
+          ["if", "hasE", [["model", "sight_reflex_1", 0, 0, 0, "-", ["line", "line", "z0", "z0"]]]]
         ]
       }
     },

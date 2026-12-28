@@ -19,13 +19,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.ItemStack;
 /**
  * The curves the Brewing Stand's plants walk (potions spec 15): one card per shape in the catalogue, with a dot tracing the path from its start to
  * its end and leaving a fading trail, and the net displacement marked. Drawn from {@link PotionShape#atArc}, the function the stand walks, so what the card
- * shows is what stirring does. Client only (JEI); the slot lists every item whose material carries that shape, so a plant's uses open its card.
+ * shows is what stirring does. Client only (JEI); the slot cycles the plants that carry that shape and takes a lookup on any item of them, so a plant's uses open its card.
  */
-public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) implements CardView {
+public record PotionShapeCard(PotionShape.Type type, Map<ResourceLocation, Material> plants) implements CardView {
 
 
 
@@ -39,10 +38,10 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
     public static List<PotionShapeCard> cards(Map<ResourceLocation, Material> materials) {
         List<PotionShapeCard> out = new ArrayList<>();
         for (PotionShape.Type type : PotionShape.Type.values()) {
-            List<ItemStack> plants = new ArrayList<>();
+            Map<ResourceLocation, Material> plants = new java.util.LinkedHashMap<>();
             materials.forEach((id, m) -> {
                 if (m.get(MaterialFacets.POTION).isPresent() && m.get(MaterialFacets.POTION).get().shape().type() == type)
-                    plants.addAll(m.shownStacks(id));
+                    plants.put(id, m);
             });
             out.add(new PotionShapeCard(type, plants));
         }
@@ -85,7 +84,8 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
         var card = this;
         CardLayout builder = new CardLayout();
 
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.plants());
+        var slot = builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground();
+        card.plants().forEach(slot::addPlain);
         return builder.slots();
     }
 

@@ -58,10 +58,12 @@ final class GunDraw {
         underBarrel(m, v);
         m.pop();
         // The rear notch sits on the receiver, so it stays put while the barrels tip.
-        if (v.longGun() && !v.has("S")) {
+        if (v.longGun() && v.ironSights()) {
             m.part(v, "R");
             float z = v.rearSight();
-            modelAt(m, "rear_notch", 0, v.top(), z, null);
+            if (v.raisedSights())
+                model(m, "sight_riser", v.top(), z, null, "height", v.mount() - v.top(), "length", 0.5f);
+            modelAt(m, "rear_notch", 0, v.mount(), z, null);
         }
         sides(m, v);
         sight(m, v); // last: its see-through panes and lens go through other buffers
@@ -90,7 +92,7 @@ final class GunDraw {
      * spring tube is), a trigger block and grip under, a shoulder stock behind, sights, the piston's cocking handle along the side.
      */
     private static void launcher(GunMesh m, GunView v) {
-        GunSpec.draw(m, v, "launcher_body", "launcher_body", java.util.Map.of("vlen", v.len(), "vr", v.r(), "vbore", v.bore()));
+        GunSpec.draw(m, v, "launcher_body", "launcher_body", java.util.Map.of("vlen", v.len(), "vr", v.r(), "vbore", v.bore(), "line", v.sightLine()));
     }
 
     /**
@@ -168,6 +170,13 @@ final class GunDraw {
             case LONG_GUN -> new float[]{0.25f, 3.25f};
             case MACHINE_GUN -> new float[]{1f, 5.5f};
         };
+    }
+
+    /** The top of a flywheel seat's disc: its radius and height as {@code pulse_seat.json} draws them. */
+    static float flywheelTop(GunView v) {
+        float[] z = seatZ(v);
+        float r = Math.min(1.75f, (z[1] - z[0]) / 2f - 0.125f);
+        return recvY(v)[1] + r * 1.4f;
     }
 
     /** Where the dials and fittings sit on the receiver's flank (z), behind the seat. */
@@ -377,10 +386,10 @@ final class GunDraw {
             m.part(v, "A");
             model(m, "pistol_slide", 0, 0, null, "slide", sf);
             model(m, "ejection_port", 0, -3.25f, null, "width", 0.875f, "down", 0.25f, "up", 0.5f, "length", 1.75f);
-            if (!v.has("S")) {
+            if (v.ironSights()) {
                 model(m, "pistol_sights", 0, 0, null, "slide", sf);
                 if (v.has("e"))
-                    modelAt(m.colour(0xFF40FF60), "sight_lamp", 0, 0, -sf + 0.1875f, null);
+                    modelAt(m.colour(0xFF40FF60), "sight_lamp", 0, v.sightLine(), -sf + 0.8125f, null);
             }
             m.pop();
             grip(m, v, p, -1.75f, 0.5f, 3.5f, -18f, 2f, true);
@@ -919,11 +928,11 @@ final class GunDraw {
             m.part(v, "D");
             model(m, "barrel", y, start, null, "length", len2, "outer", v.r2(), "bore", Math.max(0.125f, v.r2() - 0.25f));
         }
-        // Iron sights: a front post as tall as the rear notch's line, so the two line up when aimed.
-        if (v.longGun() && !v.has("S"))
-            model(m.part(v, "B"), "front_sight_post", 0, start, null, "length", len, "outer", r, "height", Math.max(0.5f, v.top() + 0.25f - r));
-        if (v.openFrame() && !v.has("S"))
-            model(m.part(v, "B"), "front_sight_blade", 0, start, null, "length", len, "outer", r, "height", Math.max(0.25f, v.top() + 0.0625f - r));
+        // Iron sights: a front sight that ends on the line of sight, so it stands level in the rear notch when aimed.
+        if (v.longGun() && v.ironSights())
+            model(m.part(v, "B"), "front_sight_post", 0, start, null, "length", len, "outer", r, "height", v.sightLine() - r);
+        if (v.openFrame() && v.ironSights())
+            model(m.part(v, "B"), "front_sight_blade", 0, start, null, "length", len, "outer", r, "height", v.sightLine() - r);
         if (v.has("H"))
             model(m.part(v, "H"), "sleeve", 0, start, Tile.JACKET_SIDE, "length", Math.max(1f, len * 0.7f), "outer", r + 0.25f);
         if (v.has("Z")) {
@@ -1011,14 +1020,21 @@ final class GunDraw {
     private static void sight(GunMesh m, GunView v) {
         if (!v.has("S"))
             return;
-        float top = v.top();
+        float top = v.mount();
         float z0 = v.opticZ();
+        if (v.raisedSights() && !v.ironSights()) {
+            float span = v.variant("S").equals("scope") ? v.scopeLength() : 2f;
+            m.part(v, "R");
+            model(m, "sight_riser", v.top(), z0, null, "height", top - GunView.RISER_CAP - v.top(), "length", span);
+            model(m, "sight_riser_cap", top - GunView.RISER_CAP, z0, null, "length", span);
+        }
         m.part(v, "S");
         java.util.Map<String, Float> env = new java.util.HashMap<>();
         env.put("top", top);
         env.put("z0", z0);
         env.put("slen", v.scopeLength());
         env.put("axis", v.scopeAxis());
+        env.put("line", v.sightLine());
         env.put("size", v.scopeSize());
         env.put("sighted", m.sighted ? 1f : 0f);
         env.put("zc", GunView.snap((breech(v) + front(v)) / 2, 0.25f));

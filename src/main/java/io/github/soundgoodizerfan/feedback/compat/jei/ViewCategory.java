@@ -114,6 +114,14 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
             if (!slot.tooltip().isEmpty())
                 b.addRichTooltipCallback((view, tooltip) -> slot.tooltip().forEach(tooltip::add));
         }
+        // After every drawn slot, so the slot order JEI hands back stays the card's.
+        for (CardSlot slot : shown(card).slots)
+            if (!slot.lookup().isEmpty())
+                builder.addInvisibleIngredients(switch (slot.role()) {
+                    case INPUT -> RecipeIngredientRole.INPUT;
+                    case OUTPUT -> RecipeIngredientRole.OUTPUT;
+                    case CATALYST -> RecipeIngredientRole.CATALYST;
+                }).addItemStacks(slot.lookup());
     }
 
     @Override

@@ -116,6 +116,11 @@ public final class ModularEvents {
     /** A shield stops a blow up to what its face can take, and only that much of a harder one. */
     public static void onShieldBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event) {
         ItemStack shield = event.getEntity().getUseItem();
+        // A guarded blade drawn back to be thrown is not held up to block.
+        if (io.github.soundgoodizerfan.feedback.combat.hit.Strike.throwing(event.getEntity(), shield)) {
+            event.setBlocked(false);
+            return;
+        }
         ModularFigures f = ModularStacks.figures(shield);
         if (!(shield.getItem() instanceof ModularShield))
             return;

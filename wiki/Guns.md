@@ -171,7 +171,9 @@ Gunpowder burns slowly and a short barrel wastes most of it, which is why a shor
 | Rangefinder | as a reflex | as a reflex | 1 plate |
 | Laser sight | as a reflex | as a reflex | 1 plate |
 
-A **rangefinder** or **laser sight** is a reflex sight that runs on a [Battery](Battery.md) loaded into the gun. Charge the battery at the [Charger](Charger.md), then right-click the gun in your inventory with the battery on the cursor; right-click it with an empty cursor to take the battery out. While the gun is held the sight draws the battery down steadily. A **scope with a thermal fitting** draws **3 Eu/s** from the same battery and shows its thermal view only while the battery has charge. With the battery empty, or none loaded, these sights go dark. Neither changes any figure of the shot.
+Aiming looks along the sights. On iron sights the shot goes to the tip of the front post, held level between the two ears of the rear notch; a revolver or an [electric](Electric_Gun.md) handgun has a front blade alone.
+
+A **rangefinder** is a reflex sight, and a **laser sight** hangs under the barrel with the iron sights left in place. Both run on a [Battery](Battery.md) loaded into the gun. Charge the battery at the [Charger](Charger.md), then right-click the gun in your inventory with the battery on the cursor; right-click it with an empty cursor to take the battery out. While the gun is held the sight draws the battery down steadily. A **scope with a thermal fitting** draws **3 Eu/s** from the same battery and shows its thermal view only while the battery has charge. With the battery empty, or none loaded, these sights go dark. Neither changes any figure of the shot.
 
 - The rangefinder prints the distance to what the muzzle points at under the crosshair in first person, in whole blocks, or *no return* past 300 blocks.
 - The laser sight throws a red beam from the muzzle to the point aimed at, with a red glowing mote where it lands. Other players see the beam.

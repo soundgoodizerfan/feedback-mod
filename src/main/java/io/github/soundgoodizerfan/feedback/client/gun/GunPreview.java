@@ -329,7 +329,7 @@ public final class GunPreview {
                         view.pulse().charge() < 0f ? -1f : (float) (t * 0.5 % 1.0), t % 4.0 < 2.0));
             }
             float front = -(view.muzzle() + view.muzzleReach()), back = view.rear();
-            float top = view.top() + (view.has("S") ? 1.75f : 0.5f), bottom = view.bottom();
+            float top = view.height(), bottom = view.bottom();
             // Fit the longest turn of the gun inside the box.
             float s = size * 0.9f / Math.max(back - front, top - bottom);
             pose.scale(s, -s, s);

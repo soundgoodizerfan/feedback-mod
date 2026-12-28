@@ -99,10 +99,21 @@ public final class ChargeClient {
                 s == 3 ? Mth.clamp(in / REMOTE_STAGE, 0f, 1f) : 0f};
     }
 
-    /** Whether the style {@code who} strikes {@code stack} with charges on use (the server's {@code BladeCharge.hold} gate). */
+    /** Whether the style {@code who} strikes {@code stack} with charges on use: the server's own gate. */
     static boolean charges(LivingEntity who, ItemStack stack) {
-        var chosen = io.github.soundgoodizerfan.feedback.combat.hit.Strike.of(who, stack);
-        return chosen != null && chosen.style().use() == io.github.soundgoodizerfan.feedback.combat.hit.StrikeStyle.Use.CHARGE;
+        return BladeCharge.charges(who, stack);
+    }
+
+    /** Vanilla's first-person wind-up of a trident, for a guarded blade whose own use animation is the block. */
+    private static void drawnBack(PoseStack pose, int side, float drawn, float equip) {
+        float back = Mth.clamp(drawn, 0f, 1f);
+        pose.translate(side * 0.06f, 0.18f - 0.6f * equip, -0.62f);
+        pose.mulPose(Axis.XP.rotationDegrees(-55f));
+        pose.mulPose(Axis.YP.rotationDegrees(side * 35.3f));
+        pose.mulPose(Axis.ZP.rotationDegrees(side * -9.785f));
+        pose.translate(0f, 0f, back * 0.2f);
+        pose.scale(1f, 1f, 1f + back * 0.2f);
+        pose.mulPose(Axis.YN.rotationDegrees(side * 45f));
     }
 
     /** The backport's stab, a thrust along the look and a short return, for a swing of progress {@code swing}. */
@@ -169,7 +180,8 @@ public final class ChargeClient {
         @Override
         public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
             if (entity.isUsingItem() && entity.getUsedItemHand() == hand && stack.getUseAnimation() == UseAnim.BLOCK)
-                return HumanoidModel.ArmPose.valueOf("FEEDBACK_BLADE_BLOCK");
+                return io.github.soundgoodizerfan.feedback.combat.hit.Strike.throwing(entity, stack) ? HumanoidModel.ArmPose.THROW_SPEAR
+                        : HumanoidModel.ArmPose.valueOf("FEEDBACK_BLADE_BLOCK");
             if (!charges(entity, stack) && stage(entity) == 0)
                 return null;
             return hand == InteractionHand.MAIN_HAND && stage(entity) > 0 ? HumanoidModel.ArmPose.valueOf("FEEDBACK_SPEAR") : null;
@@ -184,6 +196,10 @@ public final class ChargeClient {
             // item; the swing is layered on top so a blow can be struck while the blade is up.
             if (player.isUsingItem() && player.getUseItem() == stack && stack.getUseAnimation() == UseAnim.BLOCK) {
                 int d = arm == HumanoidArm.RIGHT ? 1 : -1;
+                if (io.github.soundgoodizerfan.feedback.combat.hit.Strike.throwing(player, stack)) {
+                    drawnBack(pose, d, (stack.getUseDuration(player) - player.getUseItemRemainingTicks() + partialTick) / 10f, equip);
+                    return true;
+                }
                 pose.translate(d * 0.56f, -0.52f, -0.72f);
                 if (swing > 0) {
                     float f = Mth.sin(swing * swing * Mth.PI);

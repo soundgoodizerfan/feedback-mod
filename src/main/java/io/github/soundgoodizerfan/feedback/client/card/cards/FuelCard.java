@@ -11,6 +11,7 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.client.card.CardAnchors;
 import io.github.soundgoodizerfan.feedback.client.card.CardChip;
+import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardScale;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
@@ -24,10 +25,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 /** How a material burns. One card per material with a flame temperature that has an item or a fluid. */
 public record FuelCard(ResourceLocation id, Material material) implements CardView {
@@ -77,10 +76,12 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
     @Override
     public List<CardSlot> slots() {
         // Another mod's tallow burns as tallow: its items fuel the card too.
-        List<ItemStack> items = material.shownStacks(id);
+        CardLayout builder = new CardLayout();
+        var slot = builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addMaterial(id, material);
         var fluid = liquid(id);
-        List<FluidStack> fluids = fluid == null ? List.of() : List.of(new FluidStack(fluid, FTuning.BUCKET_MB));
-        return List.of(new CardSlot(WIDTH - 19, 1, CardSlot.Role.INPUT, items, fluids, List.of()));
+        if (fluid != null)
+            slot.addFluidStack(fluid, FTuning.BUCKET_MB);
+        return builder.slots();
     }
 
     /** The flame temperature on a heat strip against a campfire and lava; its ends are the coolest and hottest fuel loaded. */

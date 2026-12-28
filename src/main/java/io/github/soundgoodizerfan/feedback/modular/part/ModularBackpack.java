@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.attunement.GearKinds;
@@ -15,19 +16,24 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.process.FormType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -40,6 +46,11 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -97,6 +108,43 @@ public class ModularBackpack extends ModularItem {
         super(properties);
     }
 
+    /** Used sneaking on a block, a held pack is set down there ({@link PlacedPackBlock}). */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null || !player.isSecondaryUseActive())
+            return super.useOn(context);
+        ItemStack stack = context.getItemInHand();
+        // An unbuilt pack has no slots to open.
+        if (slots(stack) < 9)
+            return InteractionResult.FAIL;
+        BlockPlaceContext place = new BlockPlaceContext(context);
+        Level level = context.getLevel();
+        BlockPos pos = place.getClickedPos();
+        BlockState state = place.canPlace() ? FModular.PLACED_PACK.get().getStateForPlacement(place) : null;
+        if (state == null || !level.isUnobstructed(state, pos, CollisionContext.of(player)) || !level.setBlock(pos, state, 11))
+            return InteractionResult.FAIL;
+        if (level.getBlockEntity(pos) instanceof PlacedPackBlockEntity be)
+            be.setPack(stack);
+        if (!level.isClientSide)
+            level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1f, 0.9f);
+        if (!player.getAbilities().instabuild)
+            stack.shrink(1);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Puts {@code bag} in {@code player}'s first empty back slot; false when there is none. */
+    static boolean putOn(Player player, ItemStack bag) {
+        return CuriosApi.getCuriosInventory(player).map(inv -> inv.getStacksHandler("back").map(back -> {
+            for (int i = 0; i < back.getSlots(); i++)
+                if (back.getStacks().getStackInSlot(i).isEmpty()) {
+                    inv.setEquippedCurio("back", i, bag);
+                    return true;
+                }
+            return false;
+        }).orElse(false)).orElse(false);
+    }
+
     /** The worn pack, or null. */
     private static SlotResult worn(Player player) {
         return CuriosApi.getCuriosInventory(player).flatMap(inv -> inv.findFirstCurio(s -> s.getItem() instanceof ModularBackpack)).orElse(null);
@@ -108,7 +156,7 @@ public class ModularBackpack extends ModularItem {
         return r == null ? ItemStack.EMPTY : r.stack();
     }
 
-    private static int slots(ItemStack bag) {
+    static int slots(ItemStack bag) {
         ModularFigures f = ModularStacks.figures(bag);
         return f == null ? 0 : Math.round(f.get(Fig.SLOTS));
     }
@@ -157,19 +205,69 @@ public class ModularBackpack extends ModularItem {
         if (r == null || ModularStacks.broken(r.stack()) || slots(r.stack()) < 9)
             return;
         ItemStack bag = r.stack();
+        openMenu(player, bag, contents(bag, () -> weigh(player), who -> {
+            SlotResult now = worn(player);
+            return who == player && now != null && now.stack() == bag;
+        }));
+    }
+
+    /** What each slot of {@code bag} takes ({@link #accepts}): the fixed rows, then the store row if it has one. */
+    private static int[] kinds(ItemStack bag) {
         int[] extra = extraRow(bag);
         int fixed = Math.min(3, slots(bag) / 9);
-        int rows = fixed + (extra.length > 0 ? 1 : 0);
-        int[] kinds = new int[rows * 9];
-        for (int i = 0; i < extra.length; i++)
-            kinds[fixed * 9 + i] = extra[i];
-        Container held = new Contents(bag, kinds, player);
+        int[] kinds = new int[(fixed + (extra.length > 0 ? 1 : 0)) * 9];
+        System.arraycopy(extra, 0, kinds, fixed * 9, extra.length);
+        return kinds;
+    }
+
+    /** {@code bag}'s slots as a container that writes every change back to it, then runs {@code changed}. */
+    static Container contents(ItemStack bag, Runnable changed, Predicate<Player> valid) {
+        return new Contents(bag, kinds(bag), changed, valid);
+    }
+
+    /** Shows {@code player} the pack screen over {@code held}, the {@link #contents} of {@code bag}. */
+    static void openMenu(ServerPlayer player, ItemStack bag, Container held) {
+        int[] kinds = kinds(bag);
+        int rows = kinds.length / 9;
+        if (rows == 0)
+            return;
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> new PackMenu(id, inv, held, rows, kinds), bag.getHoverName()),
                 buf -> PackMenu.write(buf, rows, kinds));
     }
 
-    /** Opens the 3x3 crafting grid from a fold-out pad, on firm ground. */
+    /** Whether there is anything in {@code bag}. */
+    static boolean holdsAnything(ItemStack bag) {
+        return bag.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItems().iterator().hasNext();
+    }
+
+    /** Whether {@code bag}'s lamp bracket holds a lantern. */
+    static boolean lamp(ItemStack bag) {
+        return fitted(bag, LAMP) && !stored(bag, LAMP).isEmpty();
+    }
+
+    /** {@code bag} as an onlooker sees it: nothing of its contents but the bedroll on the lashing. */
+    static ItemStack look(ItemStack bag) {
+        ItemStack seen = bag.copy();
+        ItemStack roll = fitted(bag, LASHING) ? stored(bag, LASHING) : ItemStack.EMPTY;
+        if (roll.isEmpty())
+            seen.remove(DataComponents.CONTAINER);
+        else
+            seen.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(roll)));
+        return seen;
+    }
+
+    /** Opens the 3x3 crafting grid from a fold-out pad: that of the placed pack looked at, else the worn pack's, on firm ground. */
     public static void openPad(ServerPlayer player) {
+        PlacedPackBlockEntity placed = PlacedPackBlock.lookedAt(player, PAD);
+        if (placed != null) {
+            player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CraftingMenu(id, inv, ContainerLevelAccess.create(player.level(), placed.getBlockPos())) {
+                @Override
+                public boolean stillValid(Player who) {
+                    return Container.stillValidBlockEntity(placed, who);
+                }
+            }, Component.translatable("container.crafting")));
+            return;
+        }
         SlotResult r = worn(player);
         if (r == null || ModularStacks.broken(r.stack()) || ModularStacks.build(r.stack()) == null
                 || ModularStacks.build(r.stack()).fill(PAD) == null)
@@ -190,21 +288,19 @@ public class ModularBackpack extends ModularItem {
     /** The pack's slots as a container: read off the stack on opening, written back on every change. Each slot has a kind ({@link #accepts}). */
     private static final class Contents extends SimpleContainer {
         private final int[] kinds;
-        private final ServerPlayer owner;
-        private final ItemStack bag;
+        private final Predicate<Player> valid;
 
-        Contents(ItemStack bag, int[] kinds, ServerPlayer owner) {
+        Contents(ItemStack bag, int[] kinds, Runnable changed, Predicate<Player> valid) {
             super(kinds.length);
-            this.bag = bag;
             this.kinds = kinds;
-            this.owner = owner;
+            this.valid = valid;
             List<ItemStack> held = bag.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stream().toList();
             for (int i = 0; i < Math.min(kinds.length, held.size()); i++)
                 setItem(i, held.get(i).copy());
             addListener(c -> {
                 bag.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(
                         java.util.stream.IntStream.range(0, getContainerSize()).mapToObj(this::getItem).toList()));
-                weigh(owner);
+                changed.run();
             });
         }
 
@@ -215,8 +311,7 @@ public class ModularBackpack extends ModularItem {
 
         @Override
         public boolean stillValid(Player player) {
-            SlotResult r = worn(owner);
-            return player == owner && r != null && r.stack() == bag;
+            return valid.test(player);
         }
     }
 
@@ -342,7 +437,7 @@ public class ModularBackpack extends ModularItem {
                 io.github.soundgoodizerfan.feedback.core.Awards.give(player, "progress/survival/heavy_load");
             if (over)
                 speed.addTransientModifier(new AttributeModifier(LOAD_ID, -ModularTuning.PACK_OVERLOAD_SLOW, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-            lit = fitted(bag, LAMP) && !stored(bag, LAMP).isEmpty();
+            lit = lamp(bag);
         }
         player.getPersistentData().putBoolean(OVER, over);
         player.getPersistentData().putBoolean(LIT, lit);
@@ -457,8 +552,16 @@ public class ModularBackpack extends ModularItem {
         player.drop(bag, false);
     }
 
-    /** Beds down in the bedroll on the lashing, without taking it out. */
+    /** Beds down in the bedroll on the lashing, without taking it out: that of the placed pack looked at, else the worn pack's. */
     public static void sleep(ServerPlayer player) {
+        PlacedPackBlockEntity placed = PlacedPackBlock.lookedAt(player, LASHING);
+        if (placed != null) {
+            ItemStack roll = stored(placed.pack(), LASHING).copy();
+            // Through the shared container, so a player who has the pack open cannot write the unworn bedroll back.
+            if (roll.getItem() instanceof ModularBed && ModularBed.rest(player, roll))
+                placed.contents().setItem(storeIndex(placed.pack(), LASHING), roll);
+            return;
+        }
         SlotResult r = worn(player);
         if (r == null || !fitted(r.stack(), LASHING))
             return;

@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Throwing a held weapon (spec 5.4): a sneaking use winds up, release throws (the hafted tool holds it). The flight is
+ * Throwing a held weapon (spec 5.4): under the throw style a use winds up, release throws (the hafted tool holds it). The flight is
  * {@link Throwing}'s and {@link io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon}'s; this
  * trait only says that the item is held out and thrown on release, and what that costs. Params:
  * {@code min_charge_ticks}, {@code full_charge_ticks}, and {@code wear}

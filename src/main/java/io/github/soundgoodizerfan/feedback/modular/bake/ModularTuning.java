@@ -739,8 +739,10 @@ public final class ModularTuning {
     public static final float BARB_PULL_PER_BARB = 0.25f;
     /** Placeholder. Ticks the weapon is held up working a barb out of the target, per point of barb. */
     public static final int BARB_WITHDRAW_TICKS = 8;
-    /** Placeholder. A spear build whose baked {@code BALANCE} (share of swing moment in the head) is below this is balanced for the hand and thrown on release; at or above it is head-heavy and charges. */
+    /** Placeholder. A build whose baked {@code BALANCE} (share of swing moment in the head) is up to this is balanced for the hand and flies steady; above it a throw loses blow. */
     public static final float THROW_BALANCE = 0.45f;
+    /** Placeholder. The share of its blow a throw keeps when all the swing moment is in the head. */
+    public static final float THROW_HEAD_HEAVY_SHARE = 0.5f;
     /** Placeholder. Blocks a spear's pick grows a target's hitbox by each way: a long thin weapon forgives a little aim. Vanilla's own reach check allows a block's margin, so the server takes the blow. */
     public static final double SPEAR_PICK_MARGIN = 0.15;
     /** Placeholder. Each tine past the first costs this share of the thrust: every target takes {@code 1 / (1 + drag x (tines - 1))} of the blow. */
