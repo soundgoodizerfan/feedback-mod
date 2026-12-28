@@ -4,6 +4,10 @@
     "feedback:chicken_block",
     "feedback:cod_block",
     {
+      "id": "feedback:cursed_sap_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:dog_food_block",
       "required": false
     },
@@ -17,6 +21,10 @@
     "feedback:rabbit_block",
     "feedback:redstone_loose_rock",
     "feedback:rotten_flesh_block",
+    {
+      "id": "feedback:runic_sap_pipe",
+      "required": false
+    },
     "feedback:salmon_block",
     "feedback:tropical_fish_block"
   ]

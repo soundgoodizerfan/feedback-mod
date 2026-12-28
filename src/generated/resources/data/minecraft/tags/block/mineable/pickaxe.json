@@ -181,10 +181,6 @@
       "required": false
     },
     {
-      "id": "feedback:cursed_sap_pipe",
-      "required": false
-    },
-    {
       "id": "feedback:cursium_machine_casing",
       "required": false
     },
@@ -476,10 +472,6 @@
     "feedback:ruby_deepslate_ore",
     "feedback:ruby_loose_rock",
     "feedback:ruby_ore",
-    {
-      "id": "feedback:runic_sap_pipe",
-      "required": false
-    },
     "feedback:saltpetre_loose_rock",
     "feedback:shakudo_block",
     "feedback:shakudo_machine_casing",

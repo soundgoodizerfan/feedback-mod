@@ -18950,6 +18950,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_bullet": [
@@ -18960,6 +18968,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_flat_nose_bullet": [
@@ -18970,6 +18986,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_flechette": [
@@ -18980,6 +19004,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_grip": [
@@ -18988,8 +19020,16 @@
         "aspect": "thaumaturge:fabrico"
       },
       {
-        "amount": 2,
+        "amount": 10,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_hollow_point_bullet": [
@@ -19000,6 +19040,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_insulation": [
@@ -19008,8 +19056,16 @@
         "aspect": "thaumaturge:fabrico"
       },
       {
-        "amount": 2,
+        "amount": 10,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_large_shot": [
@@ -19020,6 +19076,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_pipe": [
@@ -19028,8 +19092,16 @@
         "aspect": "thaumaturge:fabrico"
       },
       {
-        "amount": 2,
+        "amount": 10,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_pointed_bullet": [
@@ -19040,6 +19112,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_round_ball": [
@@ -19050,6 +19130,14 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_string": [
@@ -19058,8 +19146,16 @@
         "aspect": "thaumaturge:fabrico"
       },
       {
-        "amount": 1,
+        "amount": 3,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursed_sap_substrate": [
@@ -19068,8 +19164,16 @@
         "aspect": "thaumaturge:fabrico"
       },
       {
-        "amount": 1,
+        "amount": 3,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
       }
     ],
     "feedback:cursium_birdshot": [
@@ -50536,6 +50640,10 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_bullet": [
@@ -50546,6 +50654,10 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_flat_nose_bullet": [
@@ -50556,6 +50668,10 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_flechette": [
@@ -50566,16 +50682,24 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_grip": [
       {
-        "amount": 3,
+        "amount": 8,
         "aspect": "thaumaturge:fabrico"
       },
       {
         "amount": 2,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_hollow_point_bullet": [
@@ -50586,16 +50710,24 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_insulation": [
       {
-        "amount": 3,
+        "amount": 8,
         "aspect": "thaumaturge:fabrico"
       },
       {
         "amount": 2,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_large_shot": [
@@ -50606,16 +50738,24 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_pipe": [
       {
-        "amount": 3,
+        "amount": 8,
         "aspect": "thaumaturge:fabrico"
       },
       {
         "amount": 2,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_pointed_bullet": [
@@ -50626,6 +50766,10 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_round_ball": [
@@ -50636,26 +50780,38 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_string": [
       {
-        "amount": 1,
+        "amount": 2,
         "aspect": "thaumaturge:fabrico"
       },
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:runic_sap_substrate": [
       {
-        "amount": 1,
+        "amount": 2,
         "aspect": "thaumaturge:fabrico"
       },
       {
         "amount": 1,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
       }
     ],
     "feedback:rusty_soil": [
@@ -84080,27 +84236,7 @@
         "aspect": "thaumaturge:motus"
       }
     ],
-    "feedback:treatise_aerospace_1": [
-      {
-        "amount": 8,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_aerospace_2": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_aerospace_3": [
+    "feedback:treatise_chemistry_1": [
       {
         "amount": 4,
         "aspect": "thaumaturge:cognitio"
@@ -84110,7 +84246,7 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_aerospace_4": [
+    "feedback:treatise_chemistry_2": [
       {
         "amount": 7,
         "aspect": "thaumaturge:cognitio"
@@ -84120,37 +84256,17 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_chemical_1": [
+    "feedback:treatise_electricity_1": [
       {
-        "amount": 7,
+        "amount": 4,
         "aspect": "thaumaturge:cognitio"
       },
       {
-        "amount": 2,
+        "amount": 4,
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_chemical_2": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_chemical_3": [
-      {
-        "amount": 8,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_electrical_1": [
+    "feedback:treatise_electricity_2": [
       {
         "amount": 7,
         "aspect": "thaumaturge:cognitio"
@@ -84160,7 +84276,7 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_electrical_2": [
+    "feedback:treatise_electricity_3": [
       {
         "amount": 5,
         "aspect": "thaumaturge:cognitio"
@@ -84170,13 +84286,43 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_electrical_3": [
+    "feedback:treatise_electricity_4": [
       {
-        "amount": 7,
+        "amount": 8,
         "aspect": "thaumaturge:cognitio"
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_engines_1": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_engines_2": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_exosuits_1": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:desiderium"
       }
     ],
@@ -84200,39 +84346,19 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_experience_3": [
-      {
-        "amount": 8,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_materials_1": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_materials_2": [
-      {
-        "amount": 7,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_materials_3": [
+    "feedback:treatise_explosives_1": [
       {
         "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_guns_1": [
+      {
+        "amount": 4,
         "aspect": "thaumaturge:cognitio"
       },
       {
@@ -84240,9 +84366,19 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_mechanical_1": [
+    "feedback:treatise_guns_2": [
       {
-        "amount": 6,
+        "amount": 7,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_machine_shop_1": [
+      {
+        "amount": 8,
         "aspect": "thaumaturge:cognitio"
       },
       {
@@ -84250,9 +84386,9 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_mechanical_2": [
+    "feedback:treatise_machine_shop_2": [
       {
-        "amount": 4,
+        "amount": 6,
         "aspect": "thaumaturge:cognitio"
       },
       {
@@ -84270,9 +84406,49 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_robotics_1": [
+    "feedback:treatise_nuclear_2": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_propellers_1": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_robots_1": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:cognitio"
+      },
       {
         "amount": 4,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_rockets_1": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_rockets_2": [
+      {
+        "amount": 7,
         "aspect": "thaumaturge:cognitio"
       },
       {
@@ -84280,43 +84456,13 @@
         "aspect": "thaumaturge:desiderium"
       }
     ],
-    "feedback:treatise_robotics_2": [
+    "feedback:treatise_wandering_lights_1": [
       {
         "amount": 7,
         "aspect": "thaumaturge:cognitio"
       },
       {
         "amount": 3,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_weapons_1": [
-      {
-        "amount": 7,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_weapons_2": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "feedback:treatise_weapons_3": [
-      {
-        "amount": 8,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 1,
         "aspect": "thaumaturge:desiderium"
       }
     ],
