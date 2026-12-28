@@ -266,14 +266,14 @@ public final class Attunements extends io.github.soundgoodizerfan.feedback.core.
     }
 
     /**
-     * Flaws the attunements acting on part {@code nth} (from 0) of {@code design}'s socket {@code socket}, of class {@code cls}, add to it:
+     * Flaws the attunements acting on part {@code nth} (from 0) of {@code design}'s socket {@code socket}, acting as {@code role} ({@link GearType#roleOf}) and of class {@code cls}, add to it:
      * overload and each behaviour's own, from what the part holds and what leaks into it ({@link AttunementField}). Read at bake.
      */
-    public static int flawShift(GearBuild design, String socket, int nth, String cls) {
+    public static int flawShift(GearBuild design, String socket, String role, int nth, String cls) {
         int index = nth;
         for (Map.Entry<String, java.util.List<GearBuild.Fill>> e : design.sockets().entrySet()) {
             if (e.getKey().equals(socket))
-                return AttunementField.of(design).part(index).flaw(socket, cls);
+                return AttunementField.of(design).part(index).flaw(role, cls);
             index += e.getValue().size();
         }
         return 0;

@@ -424,10 +424,10 @@ public final class Rites {
                 Material m = materials.get(GearBake.main(p, data));
                 if (part == null || m == null || p.attuned().containsKey(effect.key()))
                     continue;
-                String cls = Attunements.classOf(part);
-                int suits = phrase.suits(socket, cls, "working_face".equals(cls) || socket.equals(type.wearing()));
+                String role = type.roleOf(socket, part), cls = Attunements.classOf(part);
+                int suits = phrase.suits(role, cls, "working_face".equals(cls) || socket.equals(type.wearing()));
                 int fit = suits == Integer.MIN_VALUE ? 0
-                        : AttunementField.fit(Twist.write(phrase.on(socket, cls), p.attuned(), effect.key()), effect, signed, m, materials,
+                        : AttunementField.fit(Twist.write(phrase.on(role, cls), p.attuned(), effect.key()), effect, signed, m, materials,
                                 socket.equals(type.primary()) ? 0 : ModularTuning.ATTUNE_WRITE_OVER);
                 // A named part with no room for the whole level gives way to the next one named; an unnamed one is chosen by what the word does there.
                 long score = suits + (phrase.book().parts().isEmpty() ? 0L : 100L * Math.abs(fit));
@@ -443,7 +443,8 @@ public final class Rites {
             return null;
         List<GearBuild.Fill> in = new ArrayList<>(build.sockets().get(best));
         GearBuild.Fill p = in.get(bestIndex);
-        in.set(bestIndex, p.withAttuned(Twist.write(phrase.on(best, Attunements.classOf(data.parts().get(p.part()))), p.attuned(), effect.key()))
+        GearPart on = data.parts().get(p.part());
+        in.set(bestIndex, p.withAttuned(Twist.write(phrase.on(type.roleOf(best, on), Attunements.classOf(on)), p.attuned(), effect.key()))
                 .withAttuned(effect.key(), bestFit));
         return build.with(best, in);
     }

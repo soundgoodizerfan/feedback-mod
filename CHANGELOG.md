@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-28
 
+- Either end of a staff takes a focus or a butt, so a staff can have two foci, two butts, or be built upside down from a blueprint (see Staff).
 - Converted mage armor from Iron's Spells 'n Spellbooks and Ars Nouveau keeps its original look, worn and as an inventory icon (see Iron's Spells 'n Spellbooks Integration, Linings, casters and gear, and Ars Nouveau Integration, Mage armor and other items).
 
 ## 2026-12-27

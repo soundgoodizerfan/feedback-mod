@@ -93,7 +93,7 @@ final class MagicUses {
         for (var socket : d.sockets().entrySet())
           for (GearBuild.Fill p : socket.getValue()) {
             Material m = mats.get(GearBake.main(p, GearData.known()));
-            if (m == null || !ModularMeasures.attunable(t, socket.getKey()))
+            if (m == null || !ModularMeasures.attunable(t, t.roleOf(socket.getKey(), GearData.known().parts().get(p.part()))))
                 continue;
             for (AttunementElement e : AttunementElement.values())
                 if (!AttunementField.isNull(m, e, mats)) {

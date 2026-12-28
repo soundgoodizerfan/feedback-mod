@@ -78,14 +78,15 @@ public final class ApothicVirtual {
             // shortcut: the new sockets carry no attunement class; the wearing socket stands in for working_face, fix when sockets name one.
             boolean face = socket.getKey().equals(type.wearing());
             String cls = face ? "working_face" : "";
-            int score = phrase.suits(socket.getKey(), cls, face);
             for (GearBuild.Fill p : socket.getValue()) {
+                String role = type.roleOf(socket.getKey(), data.parts().get(p.part()));
+                int score = phrase.suits(role, cls, face);
                 Material m = MaterialIngredient.materialsNow().get(GearBake.main(p, data));
                 if (m == null || score <= bestScore)
                     continue;
                 bestScore = score;
-                Attunements.Behaviour b = phrase.effect().on(socket.getKey(), cls, phrase.mirrored()), other = phrase.effect().on(socket.getKey(), cls, !phrase.mirrored());
-                best = new MaterialPerks.Attunement(b.kind(), level, m, phrase.on(socket.getKey(), cls), b.reach(), other == null ? "" : other.kind());
+                Attunements.Behaviour b = phrase.effect().on(role, cls, phrase.mirrored()), other = phrase.effect().on(role, cls, !phrase.mirrored());
+                best = new MaterialPerks.Attunement(b.kind(), level, m, phrase.on(role, cls), b.reach(), other == null ? "" : other.kind());
             }
         }
         return best;

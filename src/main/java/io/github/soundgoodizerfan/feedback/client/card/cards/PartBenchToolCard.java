@@ -88,17 +88,19 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     public static List<ItemStack> stacks(GearType type, String socket, int count, Map<ResourceLocation, Material> materials) {
         List<ItemStack> out = new ArrayList<>();
         GearData data = GearData.known();
-        String word = type.sockets().get(socket).wants().word();
+        GearType.Want wants = type.sockets().get(socket).wants();
         for (var e : data.parts().entrySet()) {
             GearPart part = e.getValue();
-            if (part.item().isEmpty() || !part.answers().contains(word) || part.materials().isEmpty())
+            if (part.item().isEmpty() || !wants.answeredBy(part) || part.materials().isEmpty())
                 continue;
             ResourceLocation item = ResourceLocation.tryParse(part.item());
             if (item == null || !BuiltInRegistries.ITEM.containsKey(item))
                 continue;
             String variant = part.variants().isEmpty() ? "" : part.variants().getFirst().name();
             String first = part.materials().keySet().iterator().next();
-            for (Material.Located l : ToolDesigns.materials(type, socket, data, materials)) {
+            // A part standing in for the socket's own is cut from its own stock.
+            var standIn = wants.names(part) ? null : ToolDesigns.shapes(type.sockets().get(socket), data).stream().filter(o -> o.partId().equals(e.getKey())).findFirst().orElse(null);
+            for (Material.Located l : standIn == null ? ToolDesigns.materials(type, socket, data, materials) : ToolDesigns.materials(type, socket, standIn, materials)) {
                 ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(item));
                 stack.set(FModular.FILL.get(), new GearBuild.Fill(e.getKey(), variant, Map.of(first, l.id()), l.form(), 1, Map.of(), 1f, 0));
                 out.add(stack);

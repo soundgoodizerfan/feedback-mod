@@ -18,6 +18,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
@@ -146,18 +147,23 @@ public final class ModularRework {
         }
         // Swap: a different material, in as many cells as the part has (or one shaped part), replaces that part.
         // A held modular item is never a swap (its slot is taken out and refilled whole); it only goes into an empty socket, below.
-        for (Map.Entry<String, GearType.Socket> r : type.sockets().entrySet()) {
+        for (String name : ModularAssembly.order(type, data, lot, design)) {
+            GearType.Socket socket = type.sockets().get(name);
             if (!mode.swap || ModularNest.holdable(stock.get(0)))
                 break;
-            GearBuild.Fill part = design.fill(r.getKey());
+            GearBuild.Fill part = design.fill(name);
             if (part == null)
                 continue;
             int[] cost = new int[1];
-            GearBuild.Fill fresh = ModularAssembly.fillFor(r.getValue(), data, lot, what, false, false, cost);
+            GearBuild.Fill fresh = ModularAssembly.fillFor(socket, data, lot, what, false, false, cost);
             if (fresh == null || cost[0] != stock.size()
                     || (fresh.material().equals(part.material()) && fresh.part().equals(part.part()) && fresh.variant().equals(part.variant())))
                 continue;
-            if (r.getKey().equals(wearSocket)) {
+            // A part swaps for its own kind, or into the socket made for it; it never pushes out what another socket is made for.
+            GearPart kind = data.parts().get(fresh.part());
+            if (!fresh.part().equals(part.part()) && kind != null && !socket.wants().names(kind))
+                continue;
+            if (name.equals(wearSocket)) {
                 out.setDamageValue(0);
                 if (type.behaviour().equals("ranged"))
                     io.github.soundgoodizerfan.feedback.weapon.GunHazard.takeFrom(out, stock.get(0));
@@ -167,18 +173,18 @@ public final class ModularRework {
                 else
                     out.remove(FDataComponents.PLATING.get());
             }
-            List<GearBuild.Fill> now = new ArrayList<>(design.sockets().get(r.getKey()));
+            List<GearBuild.Fill> now = new ArrayList<>(design.sockets().get(name));
             now.set(0, fresh);
-            return ModularStacks.assemble(out, design.with(r.getKey(), now), materials) ? Optional.of(out) : Optional.empty();
+            return ModularStacks.assemble(out, design.with(name, now), materials) ? Optional.of(out) : Optional.empty();
         }
         // Add: an optional part (a tip, a binding, a gun's fitting or sight, an armour piece's lining or studs), as many pieces as
         // its socket asks, on a tool made without one; a build the bake refuses (a second muzzle device on a gun) is refused here too.
         // A finished module is held whole by a socket that wants its nest form (never laid at assembly, so marked after).
         if (!mode.add)
             return Optional.empty();
-        for (Map.Entry<String, GearType.Socket> r : type.sockets().entrySet()) {
-            GearType.Socket socket = r.getValue();
-            if (!ModularNest.holdable(stock.get(0)) && !socket.optional() || design.fill(r.getKey()) != null)
+        for (String name : ModularAssembly.order(type, data, lot, null)) {
+            GearType.Socket socket = type.sockets().get(name);
+            if (!ModularNest.holdable(stock.get(0)) && !socket.optional() || design.fill(name) != null)
                 continue;
             // An addon sits on a mount some part of the item offers (a suppressor on a muzzle, a sight on a rail), else there is nowhere to fit it.
             if (!socket.on().isEmpty() && design.fill(socket.on()) == null)
@@ -187,7 +193,7 @@ public final class ModularRework {
             GearBuild.Fill fresh = ModularAssembly.fillFor(socket, data, lot, what, false, false, cost);
             if (fresh == null || cost[0] != stock.size())
                 continue;
-            return ModularStacks.assemble(out, design.with(r.getKey(), List.of(fresh)), materials) ? Optional.of(out) : Optional.empty();
+            return ModularStacks.assemble(out, design.with(name, List.of(fresh)), materials) ? Optional.of(out) : Optional.empty();
         }
         return Optional.empty();
     }

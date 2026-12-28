@@ -124,23 +124,46 @@ public record GearType(String behaviour, String equip, String school, Map<String
     }
 
     /**
-     * What a socket asks for: a word parts answer to, or a held finished item.
+     * The socket whose work {@code part} does in {@code socket}: the socket itself, or for a part standing in there ({@link Want#also})
+     * the socket made for it, so a word written on a part does the same wherever the part sits.
+     */
+    public String roleOf(String socket, GearPart part) {
+        Socket s = sockets.get(socket);
+        if (s == null || part == null || s.wants().names(part) || !s.wants().answeredBy(part))
+            return socket;
+        return sockets.entrySet().stream().filter(e -> e.getValue().wants().names(part)).map(Map.Entry::getKey).findFirst().orElse(socket);
+    }
+
+    /**
+     * What a socket asks for: a word parts answer to, or a held finished item. Written as the word, {@code {"item": ...}}, or
+     * {@code {"word": ..., "also": [...]}} for a socket that takes other parts too.
      *
      * @param word a word ({@link GearPart#answers}); empty when an item is wanted.
+     * @param also words of other parts it takes as well (a staff's bottom end takes a second focus). The part {@code word} names is the
+     *             socket's own: it is drawn there first and laid there first.
      * @param item the held item: a nest form ({@code circuit}, {@code suit_module}) or an item tag ({@code #ns:path}); empty for a word.
      */
-    public record Want(String word, String item) {
-        /** Whether a part is what the socket asks for: it answers the word (its own id is among its answers). */
+    public record Want(String word, List<String> also, String item) {
+        /** Whether a part fills the socket: it answers the word (its own id is among its answers) or one of the others the socket takes. */
         public boolean answeredBy(GearPart part) {
+            return names(part) || also.stream().anyMatch(part.answers()::contains);
+        }
+
+        /** Whether the socket is the one made for {@code part}: it answers the socket's own word. */
+        public boolean names(GearPart part) {
             return !word.isEmpty() && part.answers().contains(word);
         }
 
         private static final Codec<String> ITEM = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("item").forGetter(s -> s)).apply(i, s -> s));
 
-        public static final Codec<Want> CODEC = Codec.either(Codec.STRING, ITEM).xmap(
-                e -> e.map(w -> new Want(w, ""), it -> new Want("", it)),
-                w -> w.item.isEmpty() ? Either.left(w.word) : Either.right(w.item));
+        private static final Codec<Want> WORDS = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("word").forGetter(Want::word),
+                Codec.STRING.listOf().fieldOf("also").forGetter(Want::also)).apply(i, (word, also) -> new Want(word, also, "")));
+
+        public static final Codec<Want> CODEC = Codec.either(Codec.STRING, Codec.either(ITEM, WORDS)).xmap(
+                e -> e.map(w -> new Want(w, List.of(), ""), o -> o.map(it -> new Want("", List.of(), it), w -> w)),
+                w -> !w.item.isEmpty() ? Either.right(Either.left(w.item)) : w.also.isEmpty() ? Either.left(w.word) : Either.right(Either.right(w)));
 
         public boolean held() {
             return !item.isEmpty();

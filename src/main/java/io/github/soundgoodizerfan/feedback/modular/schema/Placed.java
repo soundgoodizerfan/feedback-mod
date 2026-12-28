@@ -28,7 +28,7 @@ public record Placed(String name, GearType.Socket socket, GearBake.View view, in
                 GearBake.View v = GearBake.View.of(build.sockets().get(s.getKey()).get(i), data);
                 if (v == null || v.body(table) == null)
                     return null;
-                placed.add(new Placed(s.getKey(), s.getValue(), v, Attunements.flawShift(build, s.getKey(), i, Attunements.classOf(v.part()))));
+                placed.add(new Placed(s.getKey(), s.getValue(), v, Attunements.flawShift(build, s.getKey(), type.roleOf(s.getKey(), v.part()), i, Attunements.classOf(v.part()))));
             }
         return placed;
     }

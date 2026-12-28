@@ -102,7 +102,7 @@ public class ModularPartItem extends Item {
         if (gp != null)
             for (var type : GearData.known().types().values())
                 for (var socket : type.sockets().entrySet())
-                    if (socket.getValue().wants().answeredBy(gp))
+                    if (socket.getValue().wants().names(gp))
                         return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flawed() + part.flaw(socket.getKey(), socket.getValue().wants().word())));
         return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flawed() + part.overload()));
     }

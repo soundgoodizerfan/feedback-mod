@@ -9,7 +9,12 @@
       }
     },
     "focus": {
-      "wants": "staff_focus",
+      "wants": {
+        "word": "staff_focus",
+        "also": [
+          "staff_butt"
+        ]
+      },
       "on": "rod",
       "optional": true,
       "carry": {
@@ -24,7 +29,12 @@
       }
     },
     "butt": {
-      "wants": "staff_butt",
+      "wants": {
+        "word": "staff_butt",
+        "also": [
+          "staff_focus"
+        ]
+      },
       "on": "rod",
       "optional": true,
       "carry": {
@@ -89,6 +99,7 @@
           "magic.regen",
           "magic.cast",
           "magic.damage",
+          "magic.swing",
           "magic.fire",
           "magic.ice",
           "magic.lightning",
@@ -106,8 +117,21 @@
         ],
         "butt": [
           "mass",
+          "magic.mana",
+          "magic.regen",
+          "magic.cast",
           "magic.damage",
-          "magic.swing"
+          "magic.swing",
+          "magic.fire",
+          "magic.ice",
+          "magic.lightning",
+          "magic.holy",
+          "magic.ender",
+          "magic.blood",
+          "magic.evocation",
+          "magic.nature",
+          "magic.eldritch",
+          "magic.nuclear"
         ]
       },
       "addons": {

@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.bake;
 
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -60,6 +61,13 @@ public final class MagicGear {
 
     private static final double COOLDOWN_PER_FLOW = 0.005, COOLDOWN_MAX = 0.3, ROD_SCHOOL_SHARE = 0.5;
     private static final double DAMAGE_BASE = 2, DAMAGE_PER_MU = 0.35, DAMAGE_MAX = 8, SWING = -3.0;
+
+    /** The sockets at a staff's two ends, top first: each takes a focus or a butt. */
+    public static final List<String> STAFF_ENDS = List.of("focus", "butt");
+    /** The word a focus answers to. */
+    private static final String FOCUS_WORD = "staff_focus";
+    /** What each of two foci gives of what it would give alone: the staff's casting is split between them. */
+    private static final float FOCUS_PAIR_SHARE = 2f / 3;
 
     /** The rod length, cm, that neither gains nor loses; and what a cm past it is worth in school power, casting time and blocks of reach. */
     private static final double LENGTH_NOMINAL = 120, POWER_PER_CM = 0.0025, CAST_PER_CM = 0.002, REACH_PER_CM = 0.006;
@@ -151,13 +159,29 @@ public final class MagicGear {
 
     /** The params every written or shaped piece may state, each an Iron's share by the same name. */
     private static double trades(Held h, Map<String, Double> shares) {
-        add(shares, MANA_REGEN, h.param("mana_regen", 0));
-        add(shares, COOLDOWN, h.param("cooldown", 0));
-        add(shares, CAST_TIME, h.param("cast_time", 0));
-        add(shares, MOVESPEED, h.param("movespeed", 0));
-        add(shares, RESIST, h.param("resist", 0));
-        add(shares, SUMMON, h.param("summon", 0));
-        return h.param("mana", 0);
+        return trades(h, shares, 1);
+    }
+
+    /** As above, each at {@code part} of what the piece states. */
+    private static double trades(Held h, Map<String, Double> shares, double part) {
+        add(shares, MANA_REGEN, part * h.param("mana_regen", 0));
+        add(shares, COOLDOWN, part * h.param("cooldown", 0));
+        add(shares, CAST_TIME, part * h.param("cast_time", 0));
+        add(shares, MOVESPEED, part * h.param("movespeed", 0));
+        add(shares, RESIST, part * h.param("resist", 0));
+        add(shares, SUMMON, part * h.param("summon", 0));
+        return part * h.param("mana", 0);
+    }
+
+    /** Whether {@code fill} is a staff's focus (at either end), not a butt; false for none. */
+    public static boolean isFocus(@Nullable GearBuild.Fill fill, GearData data) {
+        GearPart part = fill == null ? null : data.parts().get(fill.part());
+        return part != null && part.answers().contains(FOCUS_WORD);
+    }
+
+    /** Whether a staff has a focus at either end. */
+    public static boolean focused(GearBuild staff, GearData data) {
+        return STAFF_ENDS.stream().anyMatch(end -> isFocus(staff.fill(end), data));
     }
 
     /**
@@ -201,7 +225,7 @@ public final class MagicGear {
         return new Stats(shares, mana, 0, 0, 0, slots, most, focus);
     }
 
-    /** A casting staff: rod, focus, grip and butt. {@code mass} is the whole staff's, which is its blow. */
+    /** A casting staff: rod, grip, and a focus or a butt at each end. Two butts both count whole; two foci share. {@code mass} is the whole staff's, which is its blow. */
     public static Stats staff(GearBuild design, GearData data, Map<ResourceLocation, Material> materials, double mass) {
         Map<String, Double> shares = new LinkedHashMap<>();
         double mana = 0, damage = Math.min(DAMAGE_MAX, DAMAGE_BASE + DAMAGE_PER_MU * mass), swing = SWING, reach = 0, length = LENGTH_NOMINAL;
@@ -216,21 +240,23 @@ public final class MagicGear {
             add(shares, CAST_TIME, -over * CAST_PER_CM);
             reach = over * REACH_PER_CM;
         }
-        Held focus = held(design, data, "focus", materials);
-        if (focus != null) {
-            // The core is what the school goes through; the frame only holds it.
-            Material core = ModularBake.slotMaterial(focus.socket(), focus.part(), "core", materials);
-            schools(core != null ? core : focus.material(), focus.param("school_scale", 1), lent, materials);
-            mana += trades(focus, shares);
-            damage += focus.param("damage", 0);
+        double each = STAFF_ENDS.stream().allMatch(end -> isFocus(design.fill(end), data)) ? FOCUS_PAIR_SHARE : 1;
+        for (String socket : STAFF_ENDS) {
+            Held end = held(design, data, socket, materials);
+            if (end == null)
+                continue;
+            boolean focus = isFocus(end.part(), data);
+            double part = focus ? each : 1;
+            if (focus) {
+                // The core is what the school goes through; the frame only holds it.
+                Material core = ModularBake.slotMaterial(end.socket(), end.part(), "core", materials);
+                schools(core != null ? core : end.material(), part * end.param("school_scale", 1), lent, materials);
+            }
+            mana += trades(end, shares, part);
+            damage += part * end.param("damage", 0);
+            swing += part * end.param("swing", 0);
         }
         lent.forEach((school, amount) -> add(shares, school, amount * (1 + over * POWER_PER_CM)));
-        Held butt = held(design, data, "butt", materials);
-        if (butt != null) {
-            mana += trades(butt, shares);
-            damage += butt.param("damage", 0);
-            swing += butt.param("swing", 0);
-        }
         return new Stats(shares, mana, damage, swing, reach, 0, 0, null);
     }
 }

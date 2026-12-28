@@ -221,7 +221,7 @@ public final class MaterialPerks {
                 GearPart gp = data.parts().get(part.part());
                 Material m = MaterialIngredient.materialsNow().get(GearBake.main(part, data));
                 if (gp != null && m != null)
-                    add(out, field.part(i), e.getKey(), Attunements.classOf(gp), m);
+                    add(out, field.part(i), type.roleOf(e.getKey(), gp), Attunements.classOf(gp), m);
             }
         return out;
     }

@@ -92,10 +92,10 @@ public final class ModularTooltip {
             GearPart gp = data.parts().get(part.part());
             if (gp == null)
                 continue;
-            String socket = sockets.get(i), cls = Attunements.classOf(gp);
+            String role = type.roleOf(sockets.get(i), gp), cls = Attunements.classOf(gp);
             AttunementField.Resolved resolved = field.part(i);
             resolved.acting().forEach((effect, level) -> {
-                Attunements.Behaviour b = effect.on(socket, cls, level < 0);
+                Attunements.Behaviour b = effect.on(role, cls, level < 0);
                 if (part.attuned().containsKey(effect.key()) && b != null && !b.kind().isEmpty()) {
                     MutableComponent line = Component.translatable("tooltip.feedback.attuned." + b.kind(), Math.abs(level)).withStyle(ChatFormatting.LIGHT_PURPLE);
                     int way = resolved.grain().getOrDefault(effect, 0);

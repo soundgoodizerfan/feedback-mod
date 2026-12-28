@@ -14,6 +14,7 @@ import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.item.StaffSurface.Tile;
+import io.github.soundgoodizerfan.feedback.modular.bake.MagicGear;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
@@ -158,40 +159,60 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     private static void whole(Brush b, ItemDisplayContext context, GearType type, @Nullable GearBuild design) {
-        Piece rod = piece(type, design, "rod"), focus = piece(type, design, "focus"), grip = piece(type, design, "grip"),
-                butt = piece(type, design, "butt");
+        Piece rod = piece(type, design, "rod"), grip = piece(type, design, "grip"), top = piece(type, design, "focus"), foot = piece(type, design, "butt");
         if (rod == null)
             return;
         float shaft = SHAFT_BASE + rod.length() * SHAFT_PER_CM, low = MIDDLE - shaft / 2, high = MIDDLE + shaft / 2;
-        float bottom = low - buttDepth(butt), top = focus == null ? high : high + headHeight(focus.variant());
-        if (SEEN.add("staff " + context + " " + rod + focus + grip + butt))
-            Feedback.LOGGER.info("[staff] draw in {}: shaft {} px, y {} to {}, rod {}, focus {}, grip {}, butt {}", context, shaft, bottom, top,
-                    rod, focus, grip, butt);
+        // Either end takes either piece: a focus stands off its end, a butt caps it.
+        boolean topFocus = top != null && MagicGear.isFocus(design.fill("focus"), GearData.known()),
+                footFocus = foot != null && MagicGear.isFocus(design.fill("butt"), GearData.known());
+        float lowest = low - (footFocus ? headHeight(foot.variant()) : buttDepth(foot)),
+                highest = top == null ? high : high + (topFocus ? headHeight(top.variant()) : buttDepth(top));
+        if (SEEN.add("staff " + context + " " + rod + top + topFocus + grip + foot + footFocus))
+            Feedback.LOGGER.info("[staff] draw in {}: shaft {} px, y {} to {}, rod {}, top {} (focus {}), grip {}, bottom {} (focus {})", context, shaft,
+                    lowest, highest, rod, top, topFocus, grip, foot, footFocus);
         b.pose().pushPose();
         if (context == ItemDisplayContext.GUI)
-            fit(b.pose(), bottom, top, SLOT_LENGTH, 1f);
+            fit(b.pose(), lowest, highest, SLOT_LENGTH, 1f);
         PartTrace.part("rod");
         shaft(b, rod, low, high);
         if (grip != null) {
             PartTrace.part("grip");
             float from = Math.max(low + 1, -1), to = Math.min(high - 2, 9);
             box(b, surface(grip, Tile.GRIP), 7.2f, from, 7.2f, 8.8f, to, 8.8f);
-            // Bands at both ends of the grip and under the head, in the butt's metal, else the focus frame's.
-            Piece fitting = butt != null ? butt : focus != null ? focus : rod;
+            // Bands at both ends of the grip and under the head, in a butt's metal, else a focus frame's.
+            Piece fitting = foot != null && !footFocus ? foot : top != null ? top : foot != null ? foot : rod;
             for (float y : new float[]{from - 0.6f, to, high - 1.2f})
                 box(b, surface(fitting, Tile.FITTING), 7.1f, y, 7.1f, 8.9f, y + 0.6f, 8.9f);
-            cord(b, grip, focus != null ? focus : grip, to);
+            cord(b, grip, topFocus ? top : footFocus ? foot : grip, to);
         }
         PartTrace.part("focus");
-        if (focus != null)
-            head(b, focus, high);
-        PartTrace.part(butt != null ? "butt" : "rod");
-        if (butt != null)
-            butt(b, butt, low);
+        if (topFocus)
+            head(b, top, high);
+        else if (top != null) {
+            turned(b, high);
+            butt(b, top, high);
+            b.pose().popPose();
+        }
+        PartTrace.part(foot != null ? "butt" : "rod");
+        if (footFocus) {
+            turned(b, low);
+            head(b, foot, low);
+            b.pose().popPose();
+        } else if (foot != null)
+            butt(b, foot, low);
         else
             box(b, surface(rod, Tile.ROD), 7, low - 1, 7, 9, low, 9);
         PartTrace.part(null);
         b.pose().popPose();
+    }
+
+    /** Pushes a frame turned end over end about the shaft's axis at height {@code y}: what is made for one end, drawn on the other. The caller pops it. */
+    private static void turned(Brush b, float y) {
+        b.pose().pushPose();
+        b.pose().translate(8 * PX, y * PX, 8 * PX);
+        b.pose().mulPose(Axis.XP.rotationDegrees(180));
+        b.pose().translate(-8 * PX, -y * PX, -8 * PX);
     }
 
     /** A cord hanging from the grip's top band at height {@code y}, with a charm of the focus's core on it: two flat cut-outs. */

@@ -218,6 +218,8 @@ public class GearData extends SimpleJsonResourceReloadListener {
                     wears++;
                 if (!s.wants().held() && !words.contains(s.wants().word()))
                     out.add("type " + id + " socket '" + name + "' wants '" + s.wants().word() + "', which no part answers to");
+                s.wants().also().stream().filter(w -> !words.contains(w))
+                        .forEach(w -> out.add("type " + id + " socket '" + name + "' also takes '" + w + "', which no part answers to"));
                 if (!s.when().isEmpty() && !words.contains(s.when()))
                     out.add("type " + id + " socket '" + name + "' exists when '" + s.when() + "', which no part answers to");
                 if (!s.when().isEmpty() && s.on().isEmpty())

@@ -132,7 +132,7 @@ public final class AttunementField {
         }));
         int n = parts.size();
         Material[] stuff = new Material[n];
-        // The socket name and the class (a word the part answers to) a part is read under; null where the part is not part-built.
+        // The role (its socket's name, or that of the socket made for it) and the class (a word the part answers to) a part is read under; null where the part is not part-built.
         String[] roles = new String[n], classes = new String[n];
         List<Map<Attunements.Effect, Integer>> written = new ArrayList<>(n), incoming = new ArrayList<>(n);
         List<Map<Attunements.Effect, Set<Twist>>> twists = new ArrayList<>(n), carried = new ArrayList<>(n);
@@ -142,7 +142,7 @@ public final class AttunementField {
             // A held sub-item is its own build: nothing leaks into or out of it.
             if (p.held().isEmpty() && part != null) {
                 stuff[i] = materials.get(GearBake.main(p, data));
-                roles[i] = sockets.get(i);
+                roles[i] = type.roleOf(sockets.get(i), part);
                 classes[i] = Attunements.classOf(part);
             }
             written.add(stuff[i] == null || roles[i] == null ? Map.of() : written(p.attuned()));

@@ -166,9 +166,9 @@ public final class ModularAssembly {
             // as a fine build, placed only in finespace. Tried first; full counts still build the normal item.
             boolean fine = sheets.stream().anyMatch(d -> d.fine() && d.type().equals(e.getKey())) && io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(e.getKey());
             if (fine)
-                best = place(e.getKey(), type, data, merged, used, what, spare, true);
+                best = placeTo(sheets, e.getKey(), type, data, merged, used, what, spare, true, materials);
             if (best == null)
-                best = place(e.getKey(), type, data, merged, used, what, spare, false);
+                best = placeTo(sheets, e.getKey(), type, data, merged, used, what, spare, false, materials);
             if (best == null)
                 continue;
             GearBuild design = best.design;
@@ -301,15 +301,51 @@ public final class ModularAssembly {
         int[] spent;
     }
 
-    /** The first assignment of the used stacks (in order) to {@code type}'s sockets that fills every required socket, or null. */
+    /**
+     * The assignment a sheet in {@code sheets} draws, when the parts are made to one: two sockets that take the same parts are told apart
+     * by the drawing. Else the plain one ({@link #place}).
+     */
+    private static Best placeTo(List<GearBuild> sheets, ResourceLocation id, GearType type, GearData data, List<ItemStack> merged, List<Integer> used,
+                                List<Material.Located> what, boolean spare, boolean fine, Map<ResourceLocation, Material> materials) {
+        for (GearBuild drawn : sheets) {
+            Best best = drawn.type().equals(id) ? place(id, type, data, merged, used, what, spare, fine, drawn) : null;
+            if (best != null && ModularFit.drawnTo(drawn, best.design, type, materials))
+                return best;
+        }
+        return place(id, type, data, merged, used, what, spare, fine, null);
+    }
+
+    /**
+     * The sockets of {@code type} in the order {@code stack} tries them. A shaped part goes first where {@code like} (a drawing, or the item it
+     * is fitted to; null for none) has the part most like it, then to the socket made for it, then to one that also takes it. Stock keeps the type's order.
+     */
+    public static List<String> order(GearType type, GearData data, ItemStack stack, GearBuild like) {
+        List<String> names = new ArrayList<>(type.sockets().keySet());
+        GearBuild.Fill made = stack.getItem() instanceof ModularPartItem ? stack.get(FModular.FILL.get()) : null;
+        GearPart part = made == null ? null : data.parts().get(made.part());
+        if (part != null)
+            names.sort(java.util.Comparator.comparingInt((String n) -> like == null ? 0 : -likeness(like.fill(n), made))
+                    .thenComparing(n -> !type.sockets().get(n).wants().names(part)));
+        return names;
+    }
+
+    private static int likeness(GearBuild.Fill a, GearBuild.Fill b) {
+        return a == null || !a.part().equals(b.part()) ? 0 : 1 + (a.variant().equals(b.variant()) ? 1 : 0) + (a.materials().equals(b.materials()) ? 1 : 0);
+    }
+
+    /**
+     * The first assignment of the used stacks (in order) to {@code type}'s sockets that fills every required socket, or null. Each stack tries
+     * the sockets in its {@link #order} by {@code drawn}.
+     */
     private static Best place(ResourceLocation id, GearType type, GearData data, List<ItemStack> merged, List<Integer> used,
-                              List<Material.Located> what, boolean spare, boolean fine) {
+                              List<Material.Located> what, boolean spare, boolean fine, GearBuild drawn) {
         Best best = new Best();
         best.sockets = new String[used.size()];
         best.spent = new int[used.size()];
         GearBuild.Fill[] fills = new GearBuild.Fill[used.size()];
         List<String> names = new ArrayList<>(type.sockets().keySet());
-        if (!assign(type, data, merged, used, what, 0, names, new HashMap<>(), best.sockets, best.spent, fills, spare, fine))
+        List<List<String>> orders = used.stream().map(u -> order(type, data, merged.get(u), drawn)).toList();
+        if (!assign(type, data, merged, used, what, 0, orders, new HashMap<>(), best.sockets, best.spent, fills, spare, fine))
             return null;
         Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
         for (String name : names)
@@ -331,13 +367,13 @@ public final class ModularAssembly {
     }
 
     private static boolean assign(GearType type, GearData data, List<ItemStack> merged, List<Integer> used, List<Material.Located> what, int i,
-                                  List<String> names, Map<String, Integer> filled, String[] chosen, int[] spent, GearBuild.Fill[] fills,
+                                  List<List<String>> orders, Map<String, Integer> filled, String[] chosen, int[] spent, GearBuild.Fill[] fills,
                                   boolean spare, boolean fine) {
         if (i == used.size())
             return complete(type, data, filled, chosen, fills);
         ItemStack stack = merged.get(used.get(i));
         Material.Located l = what.get(used.get(i));
-        for (String name : names) {
+        for (String name : orders.get(i)) {
             GearType.Socket socket = type.sockets().get(name);
             if (filled.getOrDefault(name, 0) >= socket.max())
                 continue;
@@ -351,7 +387,7 @@ public final class ModularAssembly {
             chosen[i] = name;
             fills[i] = fill;
             spent[i] = cost[0];
-            if (assign(type, data, merged, used, what, i + 1, names, filled, chosen, spent, fills, spare, fine))
+            if (assign(type, data, merged, used, what, i + 1, orders, filled, chosen, spent, fills, spare, fine))
                 return true;
             filled.merge(name, -added, Integer::sum);
             chosen[i] = null;

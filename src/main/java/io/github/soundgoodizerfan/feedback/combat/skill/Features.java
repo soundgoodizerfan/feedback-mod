@@ -45,11 +45,11 @@ public final class Features {
         return type != null && type.behaviour().equals("staff") && !ModularStacks.broken(stack);
     }
 
-    /** A staff with a focus head on it. */
+    /** A staff with a focus at either end. */
     public static boolean focused(ItemStack stack) {
         if (!staff(stack))
             return false;
-        return ModularStacks.build(stack).fill("focus") != null;
+        return io.github.soundgoodizerfan.feedback.modular.bake.MagicGear.focused(ModularStacks.build(stack), GearData.known());
     }
 
     /** A hammer and a cylinder: what can be fanned. */

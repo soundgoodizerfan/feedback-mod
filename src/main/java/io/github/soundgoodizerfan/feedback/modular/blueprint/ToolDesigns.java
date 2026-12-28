@@ -111,7 +111,8 @@ public final class ToolDesigns {
     }
 
     /**
-     * Every shape a socket's part can be made in, in the order of the Engineering Table's own list: each part that answers the socket, every variant.
+     * Every shape a socket's part can be made in, in the order of the Engineering Table's own list: each part that answers the socket, every variant,
+     * those of the part the socket is made for first.
      * Empty for raw stock.
      */
     public static List<PartBenchShaping.Option> shapes(GearType.Socket socket, Map<ResourceLocation, GearType> types) {
@@ -120,6 +121,7 @@ public final class ToolDesigns {
         List<PartBenchShaping.Option> out = new ArrayList<>();
         PartBenchShaping.options(types).stream().filter(o -> socket.wants().answeredBy(o.part())
                 && (socket.variants().isEmpty() || socket.variants().contains(o.variant().name()))).forEach(out::add);
+        out.sort(java.util.Comparator.comparing(o -> !socket.wants().names(o.part())));
         return out;
     }
 

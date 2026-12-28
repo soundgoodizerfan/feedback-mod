@@ -307,12 +307,12 @@ public final class PartBenchShaping {
         return check(station, option, contents, materials, level, false, scale);
     }
 
-    /** The socket of {@code option}'s type whose part is the one this option makes, if it has one. */
+    /** The socket of {@code option}'s type made for the part this option makes, if it has one. */
     public static Optional<String> socketOf(Option option) {
         GearType type = GearData.known().any(option.type());
         if (type == null)
             return Optional.empty();
-        return type.sockets().entrySet().stream().filter(e -> e.getValue().wants().answeredBy(option.part())).map(Map.Entry::getKey).findFirst();
+        return type.sockets().entrySet().stream().filter(e -> e.getValue().wants().names(option.part())).map(Map.Entry::getKey).findFirst();
     }
 
     /** The axes the bench lets the player aim for {@code option}'s part, in the order the menu indexes them; empty for a part that declares none. */
