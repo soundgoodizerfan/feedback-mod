@@ -379,7 +379,10 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         } else {
             plan = EngineeringAssembly.plan(level, input(), blueprint());
         }
-        var offer = plan.status() == EngineeringAssembly.SCHOOL ? Prototypes.offer(level, input(), blueprint()) : null;
+        // a prototype in the grid matches no recipe but another prototype's, so then the refusal says NOTHING, not SCHOOL
+        boolean ask = plan.status() == EngineeringAssembly.SCHOOL
+                || plan.status() == EngineeringAssembly.NOTHING && tabs.get() == TAB_CRAFT && range(EngineeringTableBlockEntity.GRID, 9).stream().anyMatch(Prototypes::is);
+        var offer = ask ? Prototypes.offer(level, input(), blueprint()) : null;
         if (offer != null)
             plan = offer.plan();
         prototype.set(offer == null ? 0 : code(offer.lacking()));

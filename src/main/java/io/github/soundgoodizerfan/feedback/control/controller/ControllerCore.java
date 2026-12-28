@@ -1022,6 +1022,16 @@ public class ControllerCore implements Container, Fittable {
         }
     }
 
+    /** The stacks a saved core holds: its card, its circuit and its library's cards. */
+    public static java.util.List<ItemStack> stored(CompoundTag tag, HolderLookup.Provider registries) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        out.add(ItemStack.parseOptional(registries, tag.getCompound(CARD)));
+        out.add(ItemStack.parseOptional(registries, tag.getCompound(CIRCUIT)));
+        for (net.minecraft.nbt.Tag t : tag.getList(LIBRARY, net.minecraft.nbt.Tag.TAG_COMPOUND))
+            out.add(ItemStack.parseOptional(registries, (CompoundTag) t));
+        return out;
+    }
+
     public void load(CompoundTag tag, HolderLookup.Provider registries) {
         card = tag.contains(CARD)
                 ? ItemStack.parse(registries, tag.getCompound(CARD)).orElse(ItemStack.EMPTY)

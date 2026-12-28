@@ -5703,7 +5703,7 @@
   "message.feedback.prototype.unknown": "Prototype: nothing about it can be read",
   "message.feedback.prototype.gave_out": "The prototype gave out: it was built without %s",
   "message.feedback.prototype.proven": "The prototype did its job: write up %s at an Engineering Table with a Blank Treatise",
-  "message.feedback.prototype.die_proven": "Your first die is cut: write up %s from it at an Engineering Table with a Blank Treatise",
+  "message.feedback.prototype.die_proven": "The die is cut and proven: write up %s from it at an Engineering Table with a Blank Treatise",
   "feedback.jei.info.prototype.design": "As a prototype it has one design, in any material each part takes:",
   "feedback.jei.info.prototype.any": "any",
   "feedback.jei.info.prototype": "Without %s it can be built as a prototype: a loose fit at half strength that wears out in use. Once it has done its job it is proven: put it on an Engineering Table's Treatise tab with a Blank Treatise to write the volume. That uses it up; a modular one gives its parts back.",

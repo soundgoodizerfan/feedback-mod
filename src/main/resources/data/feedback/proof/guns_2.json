@@ -11,7 +11,12 @@
       },
       "barrel": {
         "part": "feedback:gun_barrel",
-        "variant": "smoothbore"
+        "variant": "smoothbore",
+        "axes": {
+          "bore": 9,
+          "outer": 14,
+          "length": 0.2
+        }
       },
       "trigger": {
         "part": "feedback:trigger_group"

@@ -38,7 +38,7 @@ Types outside every volume (tools, weapons, the crossbow, armor, water wheel, th
 
 ## Prototypes
 
-The [Engineering Table](Engineering_Table.md) builds some things from a volume you do not hold, as a **prototype**. Getting a prototype to do its job writes the volume.
+The [Engineering Table](Engineering_Table.md) builds some things from a volume you do not hold, as a **prototype**. A prototype that does its job is **proven**, and a proven one can be [written up](#writing-up-a-proven-prototype) as the volume.
 
 The things that can be built this way are those in the second column of [Proving a volume](#proving-a-volume). Two conditions apply:
 
@@ -52,15 +52,42 @@ The things that can be built this way are those in the second column of [Proving
 | Robots | Engines II and Electricity II |
 | Nuclear I | Chemistry II and Electricity II |
 
-The table's status line reads *Prototype: half, breaks*. A prototype:
+The table's status line reads *Prototype: half, breaks*. A modular prototype has [one design](#prototype-designs). A prototype:
 
 - delivers **half** its figures, and a modular one has the loosest fit;
-- has about **10 minutes** of real work in it. Then a block breaks with nothing dropped, an item is used up, and a message says which volume it was built without. A prototype boiler or pressure vessel bursts, a reactor breaches and a fusion chamber explodes. A robot drops its battery, disk and cargo, and a suit returns its battery;
-- shows only its name and *Prototype* on its tooltip, and no instrument reads it;
-- is no ingredient: no recipe takes one;
-- cannot be recorded on a [Recipe Data Stick](Data_Stick.md), taken apart at the Treatise tab, or run by a card program a [Gun Mount](Gun_Mount.md) or a suit mount. A data cable links only to a prototype controller.
+- has about **10 minutes** of real work in it. Then a block breaks with nothing dropped, an item is used up, and a message says which volume it was built without. A prototype boiler or pressure vessel bursts, a reactor breaches and a fusion chamber explodes. A robot drops its battery, disk and cargo, and a suit returns its battery. This applies to proven prototypes too;
+- shows its name, *Prototype* and whether it is proven on its tooltip, with its figures unknown, and no instrument reads it;
+- is an ingredient only in another prototype of the same volume: the Memory Board in an Electric Controller, the Ore Pickup in an Ore Tap and the Sculk Charge Cell in a Catalyst Tap;
+- cannot be recorded on a [Recipe Data Stick](Data_Stick.md), drawn onto blank paper at the Treatise tab, or run by a card program a [Gun Mount](Gun_Mount.md) or a suit mount. A data cable links only to a prototype controller.
 
-When it does its job, every player within 24 blocks who lacks the volume gets the treatise in their inventory, once per prototype. Its **notes** are better the more life the prototype has left.
+When it does its job it is marked **Proven**, and players within 24 blocks get a message. Its tooltip and [Jade](Mod_Jade.md) show the state. The mark stays when a proven block is placed or broken.
+
+### Prototype designs
+
+Without its volume, a modular type is built to one design. Every part, shape, count and size below is fixed; each part takes any of its materials, and *any* means any item that fits the role. The Engineering Table refuses another build with *Not the prototype design*. The [Blueprint Table](Blueprint_Table.md) fixes the sheet to the same design, and a repair or swap on the prototype has to stay within it. With the volume held, any design can be built.
+
+| Volume | Type | Design |
+| --- | --- | --- |
+| Engines I | Engine | Inline Block, Piston Set (bore 80 mm, 1 cylinder), Crankshaft (stroke 80 mm), Cylinder Head (compression 1), Spark Plug |
+| Engines II | Transmission | Gear Set (4 gears: 3.5, 2, 1.25, 0.8), Dog Clutch Synchro Ring, Dry Case Gearbox Case |
+| Guns I | Gun | Handgun Receiver, Smoothbore Barrel (bore 9 mm, outer diameter 14 mm, length 0.2 m), Break Action Bolt, Trigger Group, grip |
+| Guns I | Launcher | Spring Gun Receiver, Medium-Bore Barrel (bore 8 mm, length 0.3 m), Piston, one Spring Seat |
+| Guns II | Electric Gun | Handgun Receiver, Smoothbore Barrel (bore 9 mm, outer diameter 14 mm, length 0.2 m), Trigger Group, grip, Cylinder Seat (power tier 1, 6 chambers) |
+| Propellers | Propeller | Prop Hub (2 blades), Prop Blade Set (diameter 300 cm, pitch 1) |
+| Rockets I | Thruster | Bell Nozzle (bore 20 mm) |
+| Rockets II | Jet | Three-stage Compressor (diameter 60 cm), combustor liner, turbine blades, Converging Nozzle |
+| Chemistry I | Boiler | Flat Shell (wall 5 cm) |
+| Chemistry I | Pressure Vessel | Box Tank (wall 5 cm) |
+| Chemistry II | Heat Exchanger | Plain Tubes (tube area 50%) |
+| Chemistry II | Gas Compressor | Single Rotor (diameter 40 cm) |
+| Explosives | Demolition Charge | plain casing (Scoring 50%), 4 filler, wick fuse (3 seconds) |
+| Electricity I | Galvanic Cell | Rod Anode (anode 50%) |
+| Electricity I | Battery | Battery Plates (cell size 2, 1 cell), case |
+| Electricity II | Dynamotor | Machine Frame (size 2), Right-wound Machine Winding (1 turn), core, Machine Housing |
+| Electricity II | Heating Coil | Coil Element (gauge 50%, 2 turns) |
+| Exosuits | Exo Chest | Rig Frame, underlayer, battery bay, *any* upgrade |
+| Exosuits | Suit Module | Module Casing, Module Wiring (1 turn), Module Actuator (bore 16 mm, stroke 8 cm), *any* motor |
+| Robots | Robot | Robot Chassis, Wheeled Robot Drive, Robot Tool Head, *any* controller |
 
 ### Proving a volume
 
@@ -88,12 +115,28 @@ When it does its job, every player within 24 blocks who lacks the volume gets th
 | Experience I | Ore Tap or Crystal Holder | take in experience |
 | Experience II | Catalyst Tap or Sculk Relay | take in experience, or move it between joined relays |
 
-Machine Shop Treatise II has its own route: [hand-cut the first die](Shaping_Dies.md#cutting-the-first-die) while you hold Machine Shop Treatise I, and II is written for everyone near.
+Machine Shop Treatise II is proven with a die: [hand-cut one](Shaping_Dies.md#cutting-the-first-die) in the vice.
+
+### Writing up a proven prototype
+
+Pick a proven block up, then put it in the specimen slot of the Engineering Table's [Treatise tab](Engineering_Table.md#treatise-tab) with a [Blank Treatise](#blank-treatise) and a hammer in the tool row, and press **Take apart**. An unproven prototype is refused. Volumes that need another held need it here too. The prototype is used up: a modular one gives back its parts and anything loaded in it, such as a battery, rounds or cargo, and a machine gives back what it was crafted from, without the fasteners.
+
+The prototype opens as a drawing of its parts, some of them bodged: taped, patched, riveted crooked or wired together. Three to five parts are bodged, or every part when there are fewer than three.
+
+1. Click a bodged part to open it. Clicking a sound part costs a little score.
+2. Hold the mouse button and drag up or down to draw the replacement's thickness, then let go.
+3. A part that is too thin snaps. One that is too thick jams against its neighbors.
+
+A weak material needs a thick part. A strong one holds thin, with less room to spare. A bigger load on the part needs more thickness. A tough material sags clearly while it is too thin; a brittle one hardly shows it. Each bodge is drawn once. The score sets the quality of the treatise's **notes**, and the volume is written at any score. Esc before the last bodge is drawn keeps the prototype and the Blank Treatise.
+
+### Prototype Wreck
+
+A demolition charge or grenade prototype is destroyed by its own blast. A blast that breaks a block leaves a **Prototype Wreck**. It writes up the volume the same way, with three unknown parts on the drawing, and gives nothing back.
 
 ## Obtaining
 
 - **Write one.** Craft a **Blank Treatise**, put it in the blank slot on the Treatise tab of the Engineering Table, put an item of that volume's types, or a machine that names it first, in the specimen slot and press **Take apart**, which opens the learning game: calipers measure each part of the specimen (hold to open the jaws, let go when they just touch the part; too tight crushes the reading, too loose is a guess). The size the jaws have to find is the part's own: its largest measured dimension, or the size of its stock if it has none, with your own reading error on top of it and the readings are inked onto a notebook page. Beside the readings the notebook sketches the whole specimen in pencil, exploded: each part measured so far is a bar on its own row, placed along the item where the part's role sits, longer for roles that run longer and tinted with the part's material. How well you read it is the quality of the **notes** the treatise keeps (guessed, rough, fair, clean, exact); you always get the volume. The item is taken apart and the Blank Treatise becomes that volume. See [Specimens](#specimens) for where to get one.
-- **Prove one.** Build a [prototype](#prototypes) and get it to do its job.
+- **Prove one.** Build a [prototype](#prototypes), get it to do its job and [write it up](#writing-up-a-proven-prototype).
 - **Find one.** A treatise of a random school and volume turns up, rarely, in dungeon, mineshaft, desert temple, stronghold and bastion chests.
 - **Sight a planet.** The Wandering Lights comes with your first resolved [telescope sighting](Telescope.md#sighting-a-planet), together with a [Sky Notebook](Telescope.md#sky-notebook).
 - **Buy one.** Weaponsmiths, toolsmiths, cartographers, librarians, clerics and masons sell treatises at a high trade level, and the [wandering trader](Villagers.md#wandering-trader) may offer the Engines volumes. See [Villagers](Villagers.md#blueprints).

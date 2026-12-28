@@ -95,6 +95,7 @@ Put a modular item in the **Item** slot and stock in the **Part stock** slots. A
 
 - **Repair** mends the wearing part with stock of its own material, as many pieces as it takes. A worn hafted head takes fewer ingots than a whole head, of the head's own material; each ingot puts its share of the life back. On a gun, stock of the barrel's own material takes bore wear off by the stock's cells over the barrel's cells; overpressure damage stays on the barrel and clears when an undamaged barrel is fitted (**Swap part**).
 - **Swap part** replaces a part with stock of a different material or shape. The old part comes back to you, the wearing part short by its wear. The replacement wearing part is fresh.
+- On a [prototype](Treatise.md#prototype-designs), a repair, swap or addition that leaves its one design is refused.
 - **Take apart** returns every part. A worn wearing part comes back short by its wear; a held item comes back whole.
 - **Take apart** on a machine built with a circuit (the [Auto Engineer](Auto_Engineer.md), [Power Cutter](Power_Cutter.md), [Electric Controller](Electric_Controller.md), [Computer](Computer.md), [Converter](Converter.md), [Ripeness Probe and Fill Gauge](Sensors.md#crafting), [Catalog Desk](Catalog_Desk.md)) returns its circuit and consumes the machine; it needs the hammer like the other acts.
 - **Repair** on a machine built with a circuit whose circuit has gone dead (scorched or fused) refits it: put the machine in the **Item** slot and a live [circuit](Electronic_Circuit.md) in the **Part stock** slots. The live circuit is built in, the dead one comes back to you and the machine is kept. A machine whose circuit still lives is left alone. It needs the hammer like the other acts.
@@ -109,10 +110,11 @@ Repairing and a like-for-like swap need no treatise. The Repair and Fit tabs ref
 
 ## Treatise tab
 
-Put a **Blank Treatise** or blank blueprint paper in the blank slot and a **specimen** in the specimen slot, then press **Take apart**; it costs the hammer in the tool row a point. The specimen is taken apart and you get its parts.
+Put a **Blank Treatise** or blank blueprint paper in the blank slot and a **specimen** in the specimen slot, then press **Take apart**; it costs the hammer in the tool row a point. A modular specimen is taken apart and you get its parts.
 
 - A Blank Treatise becomes the volume the specimen's type belongs to. See [Treatise](Treatise.md#obtaining) for the specimens.
-- Blank paper becomes a blueprint of the design the specimen's parts make. This works on any complex type and needs no treatise. A [prototype](Treatise.md#prototypes) cannot be taken apart here.
+- Blank paper becomes a blueprint of the design the specimen's parts make. This works on any complex type and needs no treatise.
+- A Blank Treatise with a proven [prototype](Treatise.md#prototypes), a Prototype Wreck or a proven die writes the volume it proved. See [Writing up a proven prototype](Treatise.md#writing-up-a-proven-prototype). Blank paper refuses all of these.
 
 ## Recording for the Auto Engineer
 

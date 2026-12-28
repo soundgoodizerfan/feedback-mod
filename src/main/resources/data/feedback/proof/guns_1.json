@@ -15,7 +15,9 @@
         "part": "feedback:gun_barrel",
         "variant": "smoothbore",
         "axes": {
-          "bore": 9
+          "bore": 9,
+          "outer": 14,
+          "length": 0.2
         }
       },
       "action": {
@@ -35,7 +37,11 @@
       },
       "barrel": {
         "part": "feedback:spring_gun_barrel",
-        "variant": "air_standard"
+        "variant": "air_standard",
+        "axes": {
+          "bore": 8,
+          "length": 0.3
+        }
       },
       "piston": {
         "part": "feedback:piston"

@@ -4,6 +4,8 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-28
 
+- A prototype that does its job is marked Proven. Write it up with a Blank Treatise on the Engineering Table's Treatise tab, in a game of redrawing its bodged parts; an explosive that breaks a block leaves a Prototype Wreck to write up (see Treatise, Writing up a proven prototype).
+- Each modular prototype has one design, in any material its parts take (see Treatise, Prototype designs).
 - Either end of a staff takes a focus or a butt, so a staff can have two foci, two butts, or be built upside down from a blueprint (see Staff).
 - A backpack can be set down on a block: sneak and use it. It opens where it stands, and its lamp bracket, crafting pad and bedroll work there (see Backpack, Setting it down).
 - Every whole hafted tool and weapon can be thrown: pick Throw on the stance wheel, hold use and release. The build sets how fast it flies, how hard it hits and what a throw costs in durability (see Tools and Weapons, Throw, and Combat, Stance wheel).

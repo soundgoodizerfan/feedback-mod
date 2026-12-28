@@ -28,7 +28,7 @@ public record PrototypeDesign(Map<String, Slot> sockets) {
 
     /**
      * What one socket holds: any finished item ({@code held}), or {@code count} of {@code part} in {@code variant} (empty for the part's
-     * first) at {@code axes}; an axis left out is the part's default.
+     * first) at {@code axes}; an axis left out is not checked.
      */
     public record Slot(boolean held, Optional<ResourceLocation> part, String variant, int count, Map<String, Float> axes) {
 

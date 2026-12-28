@@ -208,6 +208,16 @@ public final class EngineeringRework {
         return Outcome.of(NOTHING);
     }
 
+    /** Hands over what {@code item} carries besides its parts before it is taken apart: a gun's rounds, a stored battery or cargo, a robot's load. */
+    private static void unload(ServerPlayer server, ItemStack item) {
+        io.github.soundgoodizerfan.feedback.weapon.GunAmmo.eject(server, item);
+        var held = item.remove(net.minecraft.core.component.DataComponents.CONTAINER);
+        if (held != null)
+            held.nonEmptyItemsCopy().forEach(s -> server.getInventory().placeItemBackInInventory(s));
+        io.github.soundgoodizerfan.feedback.robot.RobotEntity.unload(item, server.registryAccess())
+                .forEach(s -> server.getInventory().placeItemBackInInventory(s));
+    }
+
     /** Takes the Repair slot's item apart: its parts go to the player (a worn wearing part short by its wear, a held item whole). */
     public static Outcome takeApart(Container table, ServerPlayer server) {
         Level level = server.level();
@@ -232,6 +242,7 @@ public final class EngineeringRework {
         if (tool != 0)
             return Outcome.of(tool);
         List<ItemStack> parts = ModularRework.dismantle(item, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
+        unload(server, item);
         table.setItem(EngineeringTableBlockEntity.REPAIR_ITEM, ItemStack.EMPTY);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));
         wear(table);
@@ -455,6 +466,7 @@ public final class EngineeringRework {
         List<ItemStack> parts = type == null ? mark == null ? List.of() : mark.spent().stream().map(ItemStack::copy).toList()
                 : ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
         table.setItem(EngineeringTableBlockEntity.BLANK, TreatiseGame.onLearn(server, school, volume, specimen, quality));
+        unload(server, specimen);
         specimen.shrink(1);
         table.setItem(EngineeringTableBlockEntity.SPECIMEN, specimen.isEmpty() ? ItemStack.EMPTY : specimen);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));
@@ -481,6 +493,7 @@ public final class EngineeringRework {
             pinned = pinned.with(e.getKey(), e.getValue().stream().filter(f -> f.held().isEmpty()).toList());
         var figures = ToolDesigns.predict(pinned, EngineeringAssembly.types(level), ClientMaterials.on(level));
         List<ItemStack> parts = ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
+        unload(server, specimen);
         table.setItem(EngineeringTableBlockEntity.BLANK, ModularBlueprints.sheet(pinned, figures.orElse(null)));
         table.setItem(EngineeringTableBlockEntity.SPECIMEN, ItemStack.EMPTY);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));

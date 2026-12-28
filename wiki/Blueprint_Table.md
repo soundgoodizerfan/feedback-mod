@@ -150,6 +150,8 @@ A drawing of a machine that [finespace](Finespace.md#machines-in-finespace) can 
 
 Some types, shapes and parts (such as the servos of powered armor and the [Exosuit frames](Exosuit.md#exosuit-frames)) belong to a [treatise](Treatise.md#volumes) volume. They are offered only while you [hold that volume](Treatise.md#using-it); a treatise on a shelf touching the table counts. Pressing **Print** without it names the volume needed. The treatise is kept.
 
+A type that can be built as a [prototype](Treatise.md#prototypes) can be drawn without its volume, to its [one design](Treatise.md#prototype-designs). The sheet's shapes, counts and sizes are fixed, and you choose the materials.
+
 ## Blueprint Book
 
 Carries up to sixteen blueprints, the way a bundle carries items.

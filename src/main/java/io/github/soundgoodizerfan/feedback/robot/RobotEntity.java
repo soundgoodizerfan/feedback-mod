@@ -688,6 +688,22 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
         return out;
     }
 
+    /** Takes the battery, cargo and cards out of a packed robot; empty for any other item. */
+    public static java.util.List<ItemStack> unload(ItemStack robot, HolderLookup.Provider provider) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        var custom = robot.get(DataComponents.CUSTOM_DATA);
+        if (custom == null || !custom.contains(STATE))
+            return out;
+        CompoundTag state = custom.copyTag().getCompound(STATE);
+        out.add(ItemStack.parseOptional(provider, state.getCompound("Battery")));
+        for (Tag t : state.getList("Cargo", Tag.TAG_COMPOUND))
+            out.add(ItemStack.parseOptional(provider, (CompoundTag) t));
+        out.addAll(ControllerCore.stored(state.getCompound("Core"), provider));
+        out.removeIf(ItemStack::isEmpty);
+        robot.remove(DataComponents.CUSTOM_DATA);
+        return out;
+    }
+
     private void pack() {
         ItemStack out = asItem();
         spawnAtLocation(out);
