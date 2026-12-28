@@ -15,7 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 
-/** A prototype's tooltip is its name, the word Prototype and nothing it could be judged by. */
+/** A prototype's tooltip is its name, the word Prototype, its state and nothing it could be judged by. A first die adds only its state. */
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
 public final class PrototypeTooltip {
 
@@ -25,10 +25,16 @@ public final class PrototypeTooltip {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onGather(RenderTooltipEvent.GatherComponents event) {
         var lines = event.getTooltipElements();
-        if (!Prototypes.is(event.getItemStack()) || lines.isEmpty())
+        var stack = event.getItemStack();
+        if (!Prototypes.isProvable(stack) || lines.isEmpty())
             return;
-        lines.subList(1, lines.size()).clear();
-        lines.add(Either.left(Component.translatable("feedback.prototype").withStyle(ChatFormatting.GOLD)));
-        lines.add(Either.left(Component.translatable("feedback.prototype.figures").withStyle(ChatFormatting.GRAY)));
+        if (Prototypes.is(stack)) {
+            lines.subList(1, lines.size()).clear();
+            lines.add(Either.left(Component.translatable("feedback.prototype").withStyle(ChatFormatting.GOLD)));
+            lines.add(Either.left(Component.translatable("feedback.prototype.figures").withStyle(ChatFormatting.GRAY)));
+        }
+        boolean proven = Prototypes.provenVolume(stack) != null;
+        lines.add(Either.left(Component.translatable(proven ? "feedback.prototype.proven" : "feedback.prototype.unproven")
+                .withStyle(proven ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
     }
 }

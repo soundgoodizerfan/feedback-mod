@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
@@ -44,7 +45,7 @@ public final class EngineeringRework {
     /** The notes an action leaves for the screen ({@code gui.feedback.engineering.note.*}). */
     public static final int NONE = 0, NO_TOOL = 1, BROKEN_TOOL = 2, NOT_MODULAR = 3, NOTHING = 4, REPAIRED = 5, SWAPPED = 6, TAKEN_APART = 7,
             FITTED = 8, DOES_NOT_FIT = 9, SCHOOL = 10, NO_SCHOOL = 11, NO_BLANK = 12, NO_SPECIMEN = 13, WRITTEN = 14, DISH = 15,
-            PROTOTYPE = 16;
+            PROTOTYPE = 16, UNPROVEN = 17;
 
     /** The most stock pieces one action will try. */
     private static final int MAX_PIECES = 64;
@@ -295,12 +296,42 @@ public final class EngineeringRework {
     }
 
     /**
-     * Takes the specimen apart onto the blank slot's paper. A blank treatise becomes the specimen's school volume ({@link TreatiseGame#onLearn});
-     * blank blueprint paper becomes a sheet of a complex specimen's design ({@link #measure}); either way the specimen's parts go to the
-     * player. A volume needs the specimen's type to have a school; a copy of a drawing needs no treatise.
+     * Takes the specimen apart onto the blank slot's paper. A blank treatise becomes the volume of a proven prototype or first die, else of the
+     * specimen's school ({@link TreatiseGame#onLearn}); blank blueprint paper becomes a sheet of a complex specimen's design ({@link #measure}),
+     * never of a prototype. A modular specimen's parts go to the player; a copy of a drawing needs no treatise.
      */
     public static Outcome learn(Container table, ServerPlayer server) {
         return learn(table, server, 0.5f, false);
+    }
+
+    /** The learning game a specimen is written up with, and its rounds. */
+    public record LearnGame(ResourceLocation id, int rounds) {
+    }
+
+    /** The one place the learning game is chosen. A specimen with no design of its own is measured whole. */
+    public static LearnGame learnGame(ItemStack specimen) {
+        GearBuild design = ModularStacks.build(specimen);
+        int rounds = design == null ? ModularTuning.NOTES_WHOLE_ROUNDS : Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, design.fills().size()));
+        return new LearnGame(EngineeringMinigames.NOTES, rounds);
+    }
+
+    /**
+     * The volume field a specimen teaches, or the refusal ({@code -note}) why it teaches none: a proven prototype or first die teaches the
+     * volume it proved, any other specimen its type's school.
+     */
+    private record Lesson(String field, int refusal) {
+    }
+
+    private static Lesson lesson(ItemStack specimen, Level level) {
+        // a rack with stock or fittings still on it is not worked on
+        if (specimen.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.RACK_STOCK.get()))
+            return new Lesson(null, NO_SPECIMEN);
+        if (Prototypes.isProvable(specimen)) {
+            String proven = Prototypes.provenVolume(specimen);
+            return new Lesson(proven, proven == null ? UNPROVEN : NONE);
+        }
+        GearType type = typeOf(specimen, level);
+        return type == null ? new Lesson(null, NO_SPECIMEN) : new Lesson(type.school(), NONE);
     }
 
     /**
@@ -313,20 +344,18 @@ public final class EngineeringRework {
         ItemStack specimen = table.getItem(EngineeringTableBlockEntity.SPECIMEN);
         if (!blank.is(FModular.BLANK_TREATISE.get()))
             return -NO_BLANK;
-        GearType type = typeOf(specimen, level);
-        if (type == null)
-            return -NO_SPECIMEN;
-        if (Prototypes.is(specimen))
-            return -PROTOTYPE;
-        School taught = School.of(type.school());
+        Lesson lesson = lesson(specimen, level);
+        if (lesson.refusal() != NONE)
+            return -lesson.refusal();
+        School taught = School.of(lesson.field());
         if (taught == null)
             return -NO_SCHOOL;
-        if (unmetPrerequisite(server, taught, School.volumeOf(type.school())) != null)
+        if (unmetPrerequisite(server, taught, School.volumeOf(lesson.field())) != null)
             return -SCHOOL;
         int tool = hammer(table);
         if (tool != 0)
             return -tool;
-        return Math.min(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.NOTES_MAX_PARTS, Math.max(1, ModularStacks.build(specimen).fills().size()));
+        return learnGame(specimen).rounds();
     }
 
     /** The first volume of another school that volume {@code volume} of {@code school} is built on ({@code requires} in its research plan) and the player lacks, or null. */
@@ -344,25 +373,31 @@ public final class EngineeringRework {
         if (!blank.is(FModular.BLANK_TREATISE.get()) && !paper)
             return Outcome.of(NO_BLANK);
         GearType type = typeOf(specimen, level);
-        if (type == null)
-            return Outcome.of(NO_SPECIMEN);
-        if (Prototypes.is(specimen))
-            return Outcome.of(PROTOTYPE);
-        if (paper)
-            return measure(table, server, specimen, type);
-        School school = School.of(type.school());
+        if (paper) {
+            if (Prototypes.isProvable(specimen))
+                return Outcome.of(PROTOTYPE);
+            return type == null ? Outcome.of(NO_SPECIMEN) : measure(table, server, specimen, type);
+        }
+        Lesson lesson = lesson(specimen, level);
+        if (lesson.refusal() != NONE)
+            return Outcome.of(lesson.refusal());
+        School school = School.of(lesson.field());
         if (school == null)
             return Outcome.of(NO_SCHOOL);
-        int volume = School.volumeOf(type.school());
+        int volume = School.volumeOf(lesson.field());
         School.Need unmet = unmetPrerequisite(server, school, volume);
         if (unmet != null)
             return new Outcome(SCHOOL, (unmet.school().ordinal() + 1) * 8 + unmet.volume());
         int tool = hammer(table);
         if (tool != 0)
             return Outcome.of(tool);
-        List<ItemStack> parts = ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
+        // one specimen is used up: a modular one gives its parts back, a machine what it was built of
+        var mark = Prototypes.of(specimen);
+        List<ItemStack> parts = type == null ? mark == null ? List.of() : mark.spent().stream().map(ItemStack::copy).toList()
+                : ModularRework.dismantle(specimen, ClientMaterials.on(level), EngineeringAssembly.types(level), 0f);
         table.setItem(EngineeringTableBlockEntity.BLANK, TreatiseGame.onLearn(server, school, volume, specimen, quality));
-        table.setItem(EngineeringTableBlockEntity.SPECIMEN, ItemStack.EMPTY);
+        specimen.shrink(1);
+        table.setItem(EngineeringTableBlockEntity.SPECIMEN, specimen.isEmpty() ? ItemStack.EMPTY : specimen);
         parts.forEach(p -> server.getInventory().placeItemBackInInventory(p));
         wear(table);
         HudReadoutPayload.send(server, Component.translatable("message.feedback.treatise.written", Component.translatable(school.itemKey(volume))), 60);

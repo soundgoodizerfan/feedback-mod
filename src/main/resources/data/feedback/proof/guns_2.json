@@ -1,4 +1,32 @@
 {
   "volume": "guns:2",
-  "parts": ["feedback:electric_gun"]
+  "parts": [
+    "feedback:electric_gun"
+  ],
+  "designs": {
+    "feedback:electric_gun": {
+      "receiver": {
+        "part": "feedback:receiver",
+        "variant": "handgun"
+      },
+      "barrel": {
+        "part": "feedback:gun_barrel",
+        "variant": "smoothbore"
+      },
+      "trigger": {
+        "part": "feedback:trigger_group"
+      },
+      "grip": {
+        "part": "feedback:grip"
+      },
+      "seat": {
+        "part": "feedback:pulse_seat",
+        "variant": "cylinder",
+        "axes": {
+          "tier": 1,
+          "chambers": 6
+        }
+      }
+    }
+  }
 }

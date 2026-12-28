@@ -61,6 +61,8 @@ public final class EngineeringAssembly {
     public static final int HAMMER_TOO_WEAK = 5;
     /** Fewer fasteners than the work spends. */
     public static final int NO_FASTENERS = 6;
+    /** Without its volume the thing has one allowed design ({@code PrototypeDesign}), and this is another. */
+    public static final int DESIGN = 7;
 
     /**
      * What a craft does. {@code status} is one of the constants above, {@code result} is empty unless {@link #OK}, and {@code take}

@@ -1,4 +1,27 @@
 {
   "volume": "chemistry:1",
-  "parts": ["feedback:boiler", "feedback:pressure_vessel"]
+  "parts": [
+    "feedback:boiler",
+    "feedback:pressure_vessel"
+  ],
+  "designs": {
+    "feedback:boiler": {
+      "boiler_shell": {
+        "part": "feedback:boiler_shell",
+        "variant": "shell_flat",
+        "axes": {
+          "wall": 5
+        }
+      }
+    },
+    "feedback:pressure_vessel": {
+      "vessel_shell": {
+        "part": "feedback:vessel_shell",
+        "variant": "tank_box",
+        "axes": {
+          "wall": 5
+        }
+      }
+    }
+  }
 }

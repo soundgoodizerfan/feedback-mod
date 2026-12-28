@@ -253,7 +253,7 @@ public final class HandWork {
                 vice.wearDie();
                 if (!io.github.soundgoodizerfan.feedback.process.DieCutting.marked(piece).isEmpty()
                         && level instanceof net.minecraft.server.level.ServerLevel server)
-                    io.github.soundgoodizerfan.feedback.process.DieCutting.proven(server, vicePos);
+                    io.github.soundgoodizerfan.feedback.process.DieCutting.proven(server, player, vicePos, next);
             }
             vice.setWorkpiece(next);
         }

@@ -247,11 +247,12 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
             } else
                 server.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, strength, fire, Level.ExplosionInteraction.TNT);
         });
-        if (prototype != null && (broke || bored[0]))
-            Prototypes.prove(server, at, prototype);
+        var wreck = prototype != null && (broke || bored[0]) ? Prototypes.prove(server, at, prototype) : null;
         if (shrapnel != null)
             Blast.scatter(server, null, lighter == null ? null : server.getServer().getPlayerList().getPlayer(lighter),
                     net.minecraft.world.phys.Vec3.atCenterOf(at), strength, shrapnel);
+        if (wreck != null)
+            Prototypes.wreck(server, net.minecraft.world.phys.Vec3.atCenterOf(at), wreck);
     }
 
     /** Breaks the blocks along {@link #bore} from the charge, as far as {@code power} carries, none harder than it can cut; stops at the first it cannot. */

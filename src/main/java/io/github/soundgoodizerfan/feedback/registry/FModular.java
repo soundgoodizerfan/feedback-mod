@@ -65,14 +65,19 @@ public final class FModular {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.type.ModularFit.Fit.STREAM_CODEC)
                     .build());
 
-    /** The quality of a treatise's notes, 0 to 1, from how well its specimen was read; it adds start levels to what is assembled with the volume held. */
     /** A thing built without its volume ({@code modular/treatise/Prototypes}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.treatise.Prototype>> PROTOTYPE =
             COMPONENTS.register("prototype", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.treatise.Prototype>builder()
                     .persistent(io.github.soundgoodizerfan.feedback.modular.treatise.Prototype.CODEC)
-                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.fromCodec(io.github.soundgoodizerfan.feedback.modular.treatise.Prototype.CODEC))
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.fromCodecWithRegistries(io.github.soundgoodizerfan.feedback.modular.treatise.Prototype.CODEC))
                     .build());
 
+    /** A die cut first by hand by a maker without its volume ({@code process/DieCutting}): the volume the Engineering Table writes up from it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> DIE_PROOF = COMPONENTS.register("die_proof",
+            () -> DataComponentType.<String>builder().persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8).build());
+
+    /** The quality of a treatise's notes, 0 to 1, from how well its specimen was read; it adds start levels to what is assembled with the volume held. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> NOTES =
             COMPONENTS.register("treatise_notes", () -> DataComponentType.<Float>builder()
                     .persistent(com.mojang.serialization.Codec.floatRange(0f, 1f)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.FLOAT).build());
@@ -506,6 +511,8 @@ public final class FModular {
 
     /** Paper that becomes a school's treatise when a specimen of that school is taken apart onto it. */
     public static final DeferredItem<Item> BLANK_TREATISE = ITEMS.registerSimpleItem("blank_treatise", new Item.Properties().stacksTo(1));
+    /** What is left of a proven explosive prototype: carries its mark, and is written up on the Engineering Table like any proven one. */
+    public static final DeferredItem<Item> SPENT_PROTOTYPE = ITEMS.registerSimpleItem("spent_prototype", new Item.Properties().fireResistant());
     /** Paper that becomes a rite when an attunement is researched onto it at the Research Table. */
     public static final DeferredItem<Item> BLANK_RITE = ITEMS.registerSimpleItem("blank_rite", new Item.Properties().stacksTo(16));
     /** A rite: one attunement and the quality of its notes. Shelved in a chiseled bookshelf by an Enchanting Table; kept, never used up. */

@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -23,17 +24,19 @@ public final class PrototypeMarks {
         final Block block;
         final String volume;
         int life;
-        float proven;
+        boolean proven;
+        final List<ItemStack> spent;
 
         Placed(Block block, Prototype mark) {
             this.block = block;
             this.volume = mark.volume();
             this.life = mark.life();
             this.proven = mark.proven();
+            this.spent = mark.spent();
         }
 
         Prototype mark() {
-            return new Prototype(volume, life, proven);
+            return new Prototype(volume, life, proven, spent);
         }
     }
 

@@ -1,4 +1,45 @@
 {
   "volume": "exosuits:1",
-  "parts": ["feedback:exo_chest", "feedback:suit_module"]
+  "parts": [
+    "feedback:exo_chest",
+    "feedback:suit_module"
+  ],
+  "designs": {
+    "feedback:exo_chest": {
+      "frame": {
+        "part": "feedback:exo_chest_frame",
+        "variant": "exo_chest_rig"
+      },
+      "underlayer": {
+        "part": "feedback:lining"
+      },
+      "battery_bay": {
+        "part": "feedback:battery_bay"
+      },
+      "upgrade": {
+        "held": true
+      }
+    },
+    "feedback:suit_module": {
+      "module_casing": {
+        "part": "feedback:module_casing"
+      },
+      "wiring": {
+        "part": "feedback:module_wiring",
+        "axes": {
+          "turns": 1
+        }
+      },
+      "mechanism": {
+        "part": "feedback:module_actuator",
+        "axes": {
+          "bore": 16,
+          "stroke": 8
+        }
+      },
+      "motor": {
+        "held": true
+      }
+    }
+  }
 }

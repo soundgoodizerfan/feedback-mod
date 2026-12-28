@@ -1,4 +1,7 @@
 {
   "volume": "electricity:3",
-  "parts": ["feedback:electric_controller", "feedback:memory_board"]
+  "parts": [
+    "feedback:electric_controller",
+    "feedback:memory_board"
+  ]
 }

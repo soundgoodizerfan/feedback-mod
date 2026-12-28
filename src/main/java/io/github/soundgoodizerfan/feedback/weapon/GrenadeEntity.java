@@ -90,9 +90,12 @@ public class GrenadeEntity extends ThrowableItemProjectile {
         }
         var p = packed.get();
         float strength = p.power() * Prototypes.output(getItem());
-        if (Prototypes.breaks(() -> server.explode(this, getX(), getY(), getZ(), strength, p.fire(), Level.ExplosionInteraction.TNT)))
+        boolean broke = Prototypes.breaks(() -> server.explode(this, getX(), getY(), getZ(), strength, p.fire(), Level.ExplosionInteraction.TNT));
+        if (broke)
             Prototypes.prove(server, blockPosition(), getItem());
         Blast.scatter(server, this, getOwner(), position(), strength, p);
+        if (broke && Prototypes.is(getItem()))
+            Prototypes.wreck(server, position(), Prototypes.of(getItem()));
     }
 
     @Override

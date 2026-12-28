@@ -333,6 +333,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                     net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(part).ifPresent(item -> registration.addIngredientInfo(item,
                             net.minecraft.network.chat.Component.translatable("feedback.jei.info.prototype",
                                     net.minecraft.network.chat.Component.translatable(need.school().itemKey(need.volume())))));
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.SPENT_PROTOTYPE.get(), "spent_prototype");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.RESEARCH_TABLE_ITEM.get(), "research_table");
         for (var form : io.github.soundgoodizerfan.feedback.registry.FormItems.all()) {
             var made = io.github.soundgoodizerfan.feedback.registry.FormItems.materials().get(form.material());

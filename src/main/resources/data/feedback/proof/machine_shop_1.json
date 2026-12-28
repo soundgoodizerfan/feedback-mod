@@ -1,4 +1,6 @@
 {
   "volume": "machine_shop:1",
-  "parts": ["feedback:mechanical_hammer"]
+  "parts": [
+    "feedback:mechanical_hammer"
+  ]
 }

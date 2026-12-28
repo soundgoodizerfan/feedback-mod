@@ -1,4 +1,28 @@
 {
   "volume": "engines:2",
-  "parts": ["feedback:transmission"]
+  "parts": [
+    "feedback:transmission"
+  ],
+  "designs": {
+    "feedback:transmission": {
+      "gear_set": {
+        "part": "feedback:gear_set",
+        "axes": {
+          "gears": 4,
+          "g1": 3.5,
+          "g2": 2.0,
+          "g3": 1.25,
+          "g4": 0.8
+        }
+      },
+      "synchro": {
+        "part": "feedback:synchro_ring",
+        "variant": "dog_clutch"
+      },
+      "gearbox_case": {
+        "part": "feedback:gearbox_case",
+        "variant": "dry_case"
+      }
+    }
+  }
 }

@@ -1,4 +1,17 @@
 {
   "volume": "rockets:1",
-  "parts": ["feedback:thruster"]
+  "parts": [
+    "feedback:thruster"
+  ],
+  "designs": {
+    "feedback:thruster": {
+      "thruster_nozzle": {
+        "part": "feedback:thruster_nozzle",
+        "variant": "nozzle_bell",
+        "axes": {
+          "bore": 20
+        }
+      }
+    }
+  }
 }

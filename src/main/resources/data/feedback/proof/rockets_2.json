@@ -1,4 +1,27 @@
 {
   "volume": "rockets:2",
-  "parts": ["feedback:jet"]
+  "parts": [
+    "feedback:jet"
+  ],
+  "designs": {
+    "feedback:jet": {
+      "jet_compressor": {
+        "part": "feedback:jet_compressor",
+        "variant": "compressor_3",
+        "axes": {
+          "diameter": 60
+        }
+      },
+      "combustor_liner": {
+        "part": "feedback:combustor_liner"
+      },
+      "turbine_blades": {
+        "part": "feedback:turbine_blades"
+      },
+      "jet_nozzle": {
+        "part": "feedback:jet_nozzle",
+        "variant": "nozzle_converging"
+      }
+    }
+  }
 }

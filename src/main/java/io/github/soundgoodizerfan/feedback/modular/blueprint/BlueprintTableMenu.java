@@ -233,6 +233,11 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
                 return;
             }
         }
+        var only = drawn == null ? null : io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.design(player.level(), held, design.type());
+        if (only != null && !only.matches(design, data, true)) {
+            send(player, Component.translatable("message.feedback.blueprint_table.prototype_design"));
+            return;
+        }
         if (write(paper, design, variants, title, player))
             broadcastChanges();
     }

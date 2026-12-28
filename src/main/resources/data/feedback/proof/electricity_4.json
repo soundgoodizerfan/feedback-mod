@@ -1,4 +1,6 @@
 {
   "volume": "electricity:4",
-  "parts": ["feedback:laser"]
+  "parts": [
+    "feedback:laser"
+  ]
 }

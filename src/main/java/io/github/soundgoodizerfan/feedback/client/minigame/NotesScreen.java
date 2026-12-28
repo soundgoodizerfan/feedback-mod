@@ -75,9 +75,12 @@ final class NotesScreen extends Screen {
         this.containerId = session.container();
         ItemStack specimen = menu.getSlot(EngineeringTableMenu.slot(EngineeringTableBlockEntity.SPECIMEN)).getItem();
         var level = Minecraft.getInstance().level;
-        if (level != null && ModularStacks.build(specimen) != null)
-            parts.addAll(ModularRework.dismantle(specimen, ClientMaterials.on(level), GearData.on(level), 0f));
         var design = ModularStacks.build(specimen);
+        if (design == null) {
+            if (!specimen.isEmpty())
+                parts.add(specimen.copyWithCount(1)); // no parts of its own: the thing itself is measured
+        } else if (level != null)
+            parts.addAll(ModularRework.dismantle(specimen, ClientMaterials.on(level), GearData.on(level), 0f));
         GearData data = GearData.known();
         GearType type = design == null ? null : data.types().get(design.type());
         if (type != null)
@@ -93,7 +96,8 @@ final class NotesScreen extends Screen {
                             0xFF000000 | MaterialColors.of(part)));
                 }
             }
-        this.rounds = Math.max(1, Math.min(Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, parts.size())), session.rounds()));
+        int most = design == null ? ModularTuning.NOTES_WHOLE_ROUNDS : Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, parts.size()));
+        this.rounds = Math.max(1, Math.min(most, session.rounds()));
         this.scores = new float[rounds];
         this.spans = new float[rounds];
         this.readings = new float[rounds];
@@ -101,7 +105,7 @@ final class NotesScreen extends Screen {
             results[i] = Component.translatable("gui.feedback.notes.result." + i);
         int seed = containerId * 31 + (parts.isEmpty() ? 7 : parts.get(0).getDescriptionId().hashCode());
         for (int i = 0; i < rounds; i++)
-            spans[i] = parts.isEmpty() ? 44f + Math.floorMod(seed * (i + 3) * 2654435761L, 71L) : spanOf(parts.get(i % parts.size()));
+            spans[i] = parts.isEmpty() || design == null ? 44f + Math.floorMod(seed * (i + 3) * 2654435761L, 71L) : spanOf(parts.get(i % parts.size()));
     }
 
     /**

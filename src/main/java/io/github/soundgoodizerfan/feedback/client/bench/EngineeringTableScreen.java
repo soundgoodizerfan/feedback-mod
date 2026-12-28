@@ -331,7 +331,8 @@ public class EngineeringTableScreen extends SkinnedScreen<EngineeringTableMenu> 
 
     private Component noteText() {
         String[] names = {"", "no_tool", "broken_tool", "not_modular", "nothing", "repaired", "swapped", "taken_apart", "fitted", "does_not_fit",
-                "school", "no_school", "no_blank", "no_specimen", "written", "dish", "prototype"};
+                "school", "no_school", "no_blank", "no_specimen", "written", "dish", "prototype",
+                "unproven"};
         int n = menu.note();
         if (n <= 0 || n >= names.length)
             return Component.empty();
@@ -370,6 +371,7 @@ public class EngineeringTableScreen extends SkinnedScreen<EngineeringTableMenu> 
             case EngineeringAssembly.NO_TOOL -> Component.translatable("gui.feedback.engineering.status.no_tool");
             case EngineeringAssembly.BROKEN_TOOL -> Component.translatable("gui.feedback.engineering.status.broken_tool");
             case EngineeringAssembly.HAMMER_TOO_WEAK -> Component.translatable("gui.feedback.engineering.status.hammer_weak");
+            case EngineeringAssembly.DESIGN -> Component.translatable("gui.feedback.engineering.status.design");
             case EngineeringAssembly.NO_FASTENERS -> Component.translatable("gui.feedback.engineering.status.no_fasteners");
             default -> Component.empty();
         };

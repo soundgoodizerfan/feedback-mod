@@ -1,4 +1,27 @@
 {
   "volume": "chemistry:2",
-  "parts": ["feedback:heat_exchanger", "feedback:compressor"]
+  "parts": [
+    "feedback:heat_exchanger",
+    "feedback:compressor"
+  ],
+  "designs": {
+    "feedback:heat_exchanger": {
+      "exchanger_core": {
+        "part": "feedback:exchanger_core",
+        "variant": "tubes_plain",
+        "axes": {
+          "area": 50
+        }
+      }
+    },
+    "feedback:compressor": {
+      "compressor_rotor": {
+        "part": "feedback:compressor_rotor",
+        "variant": "rotor_single",
+        "axes": {
+          "diameter": 40
+        }
+      }
+    }
+  }
 }

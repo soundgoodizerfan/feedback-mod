@@ -1,4 +1,23 @@
 {
   "volume": "propellers:1",
-  "parts": ["feedback:propeller"]
+  "parts": [
+    "feedback:propeller"
+  ],
+  "designs": {
+    "feedback:propeller": {
+      "prop_hub": {
+        "part": "feedback:prop_hub",
+        "axes": {
+          "blades": 2
+        }
+      },
+      "prop_blades": {
+        "part": "feedback:prop_blades",
+        "axes": {
+          "diameter": 300,
+          "pitch": 1
+        }
+      }
+    }
+  }
 }

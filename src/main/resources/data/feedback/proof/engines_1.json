@@ -1,4 +1,36 @@
 {
   "volume": "engines:1",
-  "parts": ["feedback:engine"]
+  "parts": [
+    "feedback:engine"
+  ],
+  "designs": {
+    "feedback:engine": {
+      "engine_block": {
+        "part": "feedback:engine_block",
+        "variant": "inline_block"
+      },
+      "pistons": {
+        "part": "feedback:piston_set",
+        "axes": {
+          "bore": 80,
+          "cylinders": 1
+        }
+      },
+      "crankshaft": {
+        "part": "feedback:crankshaft",
+        "axes": {
+          "stroke": 80
+        }
+      },
+      "cylinder_head": {
+        "part": "feedback:cylinder_head",
+        "axes": {
+          "compression": 1
+        }
+      },
+      "spark_plug": {
+        "part": "feedback:spark_plug"
+      }
+    }
+  }
 }

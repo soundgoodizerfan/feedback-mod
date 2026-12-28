@@ -398,6 +398,8 @@ public final class ModularTuning {
     /** The learning game: parts read per specimen at most, the fewest ticks an honest reading takes, and the start levels perfect notes give. */
     public static final int NOTES_MAX_PARTS = 6;
     public static final int NOTES_MIN_READ_TICKS = 16;
+    /** Readings taken of a specimen with no parts of its own (a proven machine or die): it is measured this many ways. */
+    public static final int NOTES_WHOLE_ROUNDS = 3;
     /** Research: experience points a trial run spends, the fewest ticks an honest play takes, and the ink a run starts with. */
     public static final int RESEARCH_XP = 40, RESEARCH_MIN_TICKS = 60, RESEARCH_BASE_INK = 7, RESEARCH_OFFER_INK = 4, RESEARCH_REAGENT_INK = 3;
     /** The rite game: how much of a grid's murk the best offering takes away. */

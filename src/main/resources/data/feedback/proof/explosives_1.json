@@ -1,4 +1,28 @@
 {
   "volume": "explosives:1",
-  "parts": ["feedback:charge"]
+  "parts": [
+    "feedback:charge"
+  ],
+  "designs": {
+    "feedback:charge": {
+      "casing": {
+        "part": "feedback:charge_casing",
+        "variant": "standard",
+        "axes": {
+          "scoring": 50
+        }
+      },
+      "filler": {
+        "part": "feedback:filler",
+        "count": 4
+      },
+      "fuse": {
+        "part": "feedback:charge_fuse",
+        "variant": "standard",
+        "axes": {
+          "ticks": 60
+        }
+      }
+    }
+  }
 }

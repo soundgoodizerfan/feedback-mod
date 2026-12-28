@@ -1,4 +1,30 @@
 {
   "volume": "electricity:1",
-  "parts": ["feedback:galvanic_cell", "feedback:battery"]
+  "parts": [
+    "feedback:galvanic_cell",
+    "feedback:battery"
+  ],
+  "designs": {
+    "feedback:galvanic_cell": {
+      "cell_anode": {
+        "part": "feedback:cell_anode",
+        "variant": "anode_rod",
+        "axes": {
+          "anode": 50
+        }
+      }
+    },
+    "feedback:battery": {
+      "plates": {
+        "part": "feedback:battery_plates",
+        "axes": {
+          "cell_size": 2,
+          "cell_count": 1
+        }
+      },
+      "case": {
+        "part": "feedback:case"
+      }
+    }
+  }
 }

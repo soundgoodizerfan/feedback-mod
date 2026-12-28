@@ -1,4 +1,23 @@
 {
   "volume": "robots:1",
-  "parts": ["feedback:robot"]
+  "parts": [
+    "feedback:robot"
+  ],
+  "designs": {
+    "feedback:robot": {
+      "robot_chassis": {
+        "part": "feedback:robot_chassis"
+      },
+      "robot_drive": {
+        "part": "feedback:robot_drive",
+        "variant": "wheels"
+      },
+      "robot_head": {
+        "part": "feedback:robot_head"
+      },
+      "controller": {
+        "held": true
+      }
+    }
+  }
 }

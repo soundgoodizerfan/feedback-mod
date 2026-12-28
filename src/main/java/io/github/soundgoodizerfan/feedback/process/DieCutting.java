@@ -5,11 +5,11 @@ package io.github.soundgoodizerfan.feedback.process;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.modular.treatise.Prototype;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 import net.minecraft.core.BlockPos;
@@ -83,9 +83,16 @@ public final class DieCutting {
         return Treatises.has(player, access, SCHOOL, VOLUME) || Treatises.has(player, access, SCHOOL, VOLUME - 1);
     }
 
-    /** A first die has been cut by hand at {@code pos}: writes Machine Shop II for those near who lack it. */
-    public static void proven(ServerLevel level, BlockPos pos) {
-        Prototypes.prove(level, pos, new Prototype(SCHOOL.id() + ":" + VOLUME, Prototypes.LIFE, 0f));
+    /**
+     * {@code die} has just been cut by hand at {@code pos}. When the cutter lacks Machine Shop II it is marked as their proof of it
+     * ({@link FModular#DIE_PROOF}), which the Engineering Table writes up; the die stays a working die.
+     */
+    public static void proven(ServerLevel level, Player player, BlockPos pos, ItemStack die) {
+        if (Treatises.has(player, ContainerLevelAccess.create(level, pos), SCHOOL, VOLUME))
+            return;
+        String volume = SCHOOL.id() + ":" + VOLUME;
+        die.set(FModular.DIE_PROOF.get(), volume);
+        Prototypes.announce(level, pos, "message.feedback.prototype.die_proven", volume);
     }
 
     /** The ingot of {@code stack}'s metal as the die of {@code family} it would be cut into, or empty. */

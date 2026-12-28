@@ -37,6 +37,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -48,9 +49,9 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.level.PistonEvent;
 
 /**
- * Research by prototype: a gated thing built without its volume ({@link ProofTable}) works badly, wears out, and writes the volume for
- * everyone near when it does its job. A machine asks {@link #output}, calls {@link #work} while it really works and {@link #prove} when it
- * has done the thing. Items carry the mark as a component, placed blocks in their chunk ({@link PrototypeMarks}).
+ * Research by prototype: a gated thing built without its volume ({@link ProofTable}) works badly and wears out, and once it has done its job
+ * it is marked proven, which the Engineering Table writes up as the volume. A machine asks {@link #output}, calls {@link #work} while it
+ * really works and {@link #prove} when it has done the thing. Items carry the mark as a component, placed blocks in their chunk ({@link PrototypeMarks}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Prototypes {
@@ -108,11 +109,63 @@ public final class Prototypes {
             int bit = 1 << need.school().bit(need.volume());
             if ((mask & bit) != 0 || !open(mask, need))
                 continue;
-            EngineeringAssembly.Plan made = EngineeringAssembly.plan(level, knowing(input, bit), blueprint, -1f, true);
+            EngineeringAssembly.Plan made = building(proof.volume(), () -> EngineeringAssembly.plan(level, knowing(input, bit), blueprint, -1f, true));
             if (!made.ok() || !proof.parts().contains(id(made.result())))
                 continue;
-            ItemStack out = stamp(made.result().copy(), proof.volume());
-            return new Offer(new EngineeringAssembly.Plan(EngineeringAssembly.OK, out, (in, player) -> made.take().accept(knowing(in, bit), player)), need);
+            GearBuild build = ModularStacks.build(made.result());
+            PrototypeDesign design = build == null ? null : proof.designs().get(build.type());
+            if (design != null && !design.matches(build, GearData.on(level)))
+                return new Offer(new EngineeringAssembly.Plan(EngineeringAssembly.DESIGN, ItemStack.EMPTY, EngineeringAssembly.Plan.NONE.take()), need);
+            List<ItemStack> spent = build != null ? List.of()
+                    : input.grid().stream().filter(s -> !s.isEmpty()).map(s -> s.copyWithCount(1)).toList();
+            ItemStack out = stamp(made.result().copy(), proof.volume(), spent);
+            return new Offer(new EngineeringAssembly.Plan(EngineeringAssembly.OK, out, (in, player) -> building(proof.volume(), () -> {
+                made.take().accept(knowing(in, bit), player);
+                return null;
+            })), need);
+        }
+        return null;
+    }
+
+    /** The volume of the prototype being planned or taken on this thread, else null. */
+    private static final ThreadLocal<String> BUILDING = new ThreadLocal<>();
+
+    private static <T> T building(String volume, java.util.function.Supplier<T> work) {
+        BUILDING.set(volume);
+        try {
+            return work.get();
+        } finally {
+            BUILDING.remove();
+        }
+    }
+
+    /**
+     * Whether a recipe may take {@code stack} as an ingredient: never a prototype, but in another prototype of the same volume (an electric
+     * controller's memory board), since that comes out a prototype too.
+     */
+    public static boolean ingredient(ItemStack stack) {
+        Prototype p = of(stack);
+        return p == null || !stack.is(FModular.SPENT_PROTOTYPE.get()) && p.volume().equals(BUILDING.get());
+    }
+
+    /** Whether {@code stack} is no modular prototype, or one still built to its design. */
+    public static boolean toDesign(ItemStack stack) {
+        Prototype p = of(stack);
+        GearBuild build = p == null ? null : ModularStacks.build(stack);
+        if (build == null)
+            return true;
+        for (ProofTable.Proof proof : ProofTable.get().entries())
+            if (proof.volume().equals(p.volume()) && proof.designs().containsKey(build.type()))
+                return proof.designs().get(build.type()).matches(build, GearData.known());
+        return true;
+    }
+
+    /** The one design of {@code type} a maker holding {@code mask} may build or draw it to, or null when they hold its volume (any design). */
+    public static PrototypeDesign design(Level level, int mask, ResourceLocation type) {
+        for (ProofTable.Proof proof : ProofTable.get().entries(level)) {
+            PrototypeDesign design = proof.designs().get(type);
+            if (design != null && (mask & School.need(proof.volume())) == 0)
+                return design;
         }
         return null;
     }
@@ -127,8 +180,8 @@ public final class Prototypes {
     }
 
     /** Marks a fresh build; a modular one starts at the worst fit. */
-    private static ItemStack stamp(ItemStack out, String volume) {
-        out.set(FModular.PROTOTYPE.get(), new Prototype(volume, LIFE, 0f));
+    private static ItemStack stamp(ItemStack out, String volume, List<ItemStack> spent) {
+        out.set(FModular.PROTOTYPE.get(), new Prototype(volume, LIFE, false, spent));
         GearBuild build = ModularStacks.build(out);
         if (build != null) {
             ModularFit.Fit fit = new ModularFit.Fit(ModularTuning.FIT_MIN, ModularTuning.HEAD_MIN, false);
@@ -150,6 +203,19 @@ public final class Prototypes {
 
     public static boolean is(ItemStack stack) {
         return stack.has(FModular.PROTOTYPE.get());
+    }
+
+    /** Whether the Engineering Table's Treatise tab treats {@code stack} as something to write up once proven: a prototype or a first die. */
+    public static boolean isProvable(ItemStack stack) {
+        return is(stack) || stack.has(FModular.DIE_PROOF.get());
+    }
+
+    /** The volume {@code stack} has proven and can be written up as: a proven prototype's or a first die's, else null. */
+    public static String provenVolume(ItemStack stack) {
+        Prototype p = of(stack);
+        if (p != null)
+            return p.proven() ? p.volume() : null;
+        return stack.get(FModular.DIE_PROOF.get());
     }
 
     private static PrototypeMarks.Placed placed(Level level, BlockPos pos) {
@@ -252,10 +318,10 @@ public final class Prototypes {
         if (p == null)
             return false;
         if (p.life() > ticks) {
-            stack.set(FModular.PROTOTYPE.get(), new Prototype(p.volume(), p.life() - ticks, p.proven()));
+            stack.set(FModular.PROTOTYPE.get(), p.withLife(p.life() - ticks));
             return false;
         }
-        stack.set(FModular.PROTOTYPE.get(), new Prototype(p.volume(), LIFE, p.proven())); // the rest of a stack is unused
+        stack.set(FModular.PROTOTYPE.get(), p.withLife(LIFE)); // the rest of a stack is unused
         stack.shrink(1);
         gaveOut(level, near, p.volume());
         return true;
@@ -274,10 +340,12 @@ public final class Prototypes {
     /** The placed prototype at {@code pos} has done its job. */
     public static void prove(ServerLevel level, BlockPos pos) {
         PrototypeMarks.Placed p = placed(level, pos);
-        if (p == null)
+        if (p == null || p.proven)
             return;
-        p.proven = Math.max(p.proven, prove(level, pos, p.mark()));
-        level.getChunkAt(pos).setUnsaved(true);
+        p.proven = prove(level, pos, p.mark()).proven();
+        LevelChunk chunk = level.getChunkAt(pos);
+        chunk.setUnsaved(true);
+        chunk.syncData(FCombat.PROTOTYPES);
     }
 
     /**
@@ -294,36 +362,32 @@ public final class Prototypes {
     /** The item has done its job at {@code pos}. */
     public static void prove(ServerLevel level, BlockPos pos, ItemStack stack) {
         Prototype p = of(stack);
-        if (p == null)
-            return;
-        float quality = prove(level, pos, p);
-        if (quality > p.proven())
-            stack.set(FModular.PROTOTYPE.get(), new Prototype(p.volume(), p.life(), quality));
+        if (p != null && !p.proven())
+            stack.set(FModular.PROTOTYPE.get(), prove(level, pos, p));
     }
 
     /**
-     * Writes the mark's volume into the inventory of every player near {@code pos} who does not hold it, with notes as good as the life the
-     * prototype has left. A mark gives once: a treatise put away does not bring another. For a caller whose block or item is already gone;
+     * The proven form of {@code mark}, telling the players near {@code pos} the first time. For a caller whose block or item is already gone;
      * others use the two above.
-     *
-     * @return the notes quality the mark has proven at, 0 while nobody has been given one.
      */
-    public static float prove(ServerLevel level, BlockPos pos, Prototype mark) {
-        if (mark.proven() > 0f)
-            return mark.proven();
-        boolean given = false;
-        float quality = Math.max(0f, Math.min(1f, mark.life() / (float) LIFE));
-        for (School.Need need : School.needs(mark.volume()))
-            for (ServerPlayer player : Awards.playersNear(level, pos)) {
-                if ((Treatises.mask(player) & 1 << need.school().bit(need.volume())) != 0)
-                    continue;
-                ItemStack treatise = Treatises.of(need.school(), need.volume());
-                treatise.set(FModular.NOTES.get(), quality);
-                player.getInventory().placeItemBackInInventory(treatise);
-                given = true;
-                player.displayClientMessage(Component.translatable("message.feedback.prototype.proven", title(mark.volume())), false);
-            }
-        return given ? quality : 0f;
+    public static Prototype prove(ServerLevel level, BlockPos pos, Prototype mark) {
+        if (mark.proven())
+            return mark;
+        announce(level, pos, "message.feedback.prototype.proven", mark.volume());
+        return mark.asProven();
+    }
+
+    /** Tells the players near {@code pos} that something there is ready to be written up as {@code volume}. */
+    public static void announce(ServerLevel level, BlockPos pos, String key, String volume) {
+        for (ServerPlayer player : Awards.playersNear(level, pos))
+            player.displayClientMessage(Component.translatable(key, title(volume)), false);
+    }
+
+    /** Leaves the wreck of a proven explosive prototype at {@code at}. Call after its blast, which would otherwise destroy it. */
+    public static void wreck(ServerLevel level, Vec3 at, Prototype mark) {
+        ItemStack stack = new ItemStack(FModular.SPENT_PROTOTYPE.get());
+        stack.set(FModular.PROTOTYPE.get(), mark);
+        level.addFreshEntity(new ItemEntity(level, at.x, at.y, at.z, stack));
     }
 
     /** Whether the blast now running broke a block, while {@link #breaks} is listening. */

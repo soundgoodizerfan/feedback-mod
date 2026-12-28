@@ -100,7 +100,7 @@ public class FCreativeTabs {
             FModular.BOOTS, FModular.EXO_HELM, FModular.EXO_CHEST, FModular.EXO_LEGS, FModular.EXO_BOOTS, FModular.EXO_GLOVES, FModular.RESPIRATOR, FModular.SUIT_MODULE, FModular.BACKPACK, FModular.BED);
 
     /** Knowledge: blank, then written, then what holds it. */
-    private static final List<DeferredItem<?>> KNOWLEDGE = of(FModular.BLANK_TREATISE, FModular.BLANK_RITE, FModular.BLUEPRINT, FModular.DISH_CARD,
+    private static final List<DeferredItem<?>> KNOWLEDGE = of(FModular.BLANK_TREATISE, FModular.SPENT_PROTOTYPE, FModular.BLANK_RITE, FModular.BLUEPRINT, FModular.DISH_CARD,
             FModular.BLUEPRINT_BOOK, FModular.TREATISE_BINDER, FItems.UNLEARNING_TOKEN, FItems.UNIFIED_THEORY);
 
     // ---- Weapons & Combat ----

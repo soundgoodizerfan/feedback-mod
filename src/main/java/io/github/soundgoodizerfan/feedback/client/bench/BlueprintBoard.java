@@ -376,7 +376,8 @@ public final class BlueprintBoard {
     /** The drawable types the player may draw: those with no school, and those of a school whose treatise is held. */
     private void cutTypes() {
         schoolsSeen = host.schools();
-        shapeLists.clear();
+        clearLists();
+        derivedFor = null;
         types = ToolDesigns.drawable(GearData.known()).stream()
                 .filter(id -> io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.allows(net.minecraft.client.Minecraft.getInstance().level, schoolsSeen, id,
                         GearData.known().types().get(id).school())).toList();
@@ -462,6 +463,21 @@ public final class BlueprintBoard {
         return types.isEmpty() ? null : GearData.known().any(types.get(type));
     }
 
+    private io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeDesign lock;
+    private ResourceLocation lockType;
+    private int lockSchools;
+
+    /** The one design the type on the sheet may be drawn to while its volume is not held, or null: only the materials are then the player's. */
+    private io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeDesign locked() {
+        ResourceLocation id = types.isEmpty() ? null : types.get(type);
+        if (id != lockType || schoolsSeen != lockSchools) {
+            lockType = id;
+            lockSchools = schoolsSeen;
+            lock = id == null ? null : io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.design(net.minecraft.client.Minecraft.getInstance().level, schoolsSeen, id);
+        }
+        return lock;
+    }
+
     private boolean edged() {
         GearType t = current();
         return t != null && t.edged();
@@ -475,7 +491,14 @@ public final class BlueprintBoard {
         Map<String, Integer> out = new java.util.LinkedHashMap<>();
         if (t == null)
             return out;
+        var lock = locked();
         t.sockets().forEach((name, s) -> {
+            if (lock != null) {
+                var slot = lock.sockets().get(name);
+                if (slot != null && !slot.held())
+                    out.put(name, slot.count());
+                return;
+            }
             if (s.wants().held() || s.optional() && !extras.contains(name))
                 return;
             out.put(name, ranged(s) ? Math.max(s.min(), Math.min(s.max(), sizes.getOrDefault(name, Math.max(1, s.min())))) : Math.max(1, s.min()));
@@ -570,7 +593,7 @@ public final class BlueprintBoard {
         // shortcut: a type has one form now (sockets are required, optional or ranged); the alternate-form swaps are gone, restore if a type needs them.
         forms = t == null ? List.of() : List.of(Map.of());
         varied = new ArrayList<>(List.of(new LinkedHashSet<String>()));
-        keys = t == null ? List.of() : t.sockets().entrySet().stream().filter(e -> e.getValue().optional()).map(Map.Entry::getKey).toList();
+        keys = t == null || locked() != null ? List.of() : t.sockets().entrySet().stream().filter(e -> e.getValue().optional()).map(Map.Entry::getKey).toList();
     }
 
     private Set<String> varying(int i) {
@@ -762,7 +785,7 @@ public final class BlueprintBoard {
     private List<PartBenchShaping.Option> shapes(String role) {
         GearType t = current();
         return t == null ? List.of() : shapeLists.computeIfAbsent(baseOf(role), r -> ToolDesigns.shapes(t.sockets().get(r), GearData.known()).stream()
-                .filter(o -> schoolHeld(o.variant().school())).toList());
+                .filter(o -> locked() != null ? locked().shape(r, o.part(), o.partId(), o.variant().name()) : schoolHeld(o.variant().school())).toList());
     }
 
     private int shapeIndex(String role) {
@@ -1079,6 +1102,11 @@ public final class BlueprintBoard {
 
     /** What the drawing has {@code name} of {@code role} at: the sheet's own setting, else the shape's nominal, else the role's default. */
     private float axisValue(String role, String name, GearBuild.Fill made) {
+        var lock = locked();
+        if (lock != null && lock.sockets().get(baseOf(role)) != null) {
+            Float only = lock.sockets().get(baseOf(role)).axes().get(name);
+            return only != null ? only : GearBake.View.of(made, GearData.known()).axis(name);
+        }
         Float set = axisVals.get(role + ":" + name);
         if (set != null)
             return set;
@@ -2085,6 +2113,8 @@ public final class BlueprintBoard {
         if (!rowOpen(role, shapeIndex(role)) && !(shapes(role).isEmpty() && !shapeShut))
             return;
         int y2 = 0, w = rowW();
+        if (locked() != null)
+            return;
         if (ranged(t.sockets().get(role))) {
             int lo = Math.max(1, t.sockets().get(role).min()), hi = t.sockets().get(role).max();
             rowSteppers.add(widgetAdd(GuiStyle.stepper(skin, x, y2, w, 14, "<", ">",
@@ -3066,7 +3096,7 @@ public final class BlueprintBoard {
             }
         }
         // the type's name as the drawing's title block, and the qualities as stamped chips
-        Component title = titleBlock(type);
+        Component title = locked() == null ? titleBlock(type) : Component.translatable("gui.feedback.blueprint_table.prototype", titleBlock(type));
         g.drawString(font, title, x0 + 5, y0 + 4, skin.ink(), false);
         if (!designation.getString().isEmpty())
             g.drawString(font, designation, x0 + 5 + font.width(title) + 6, y0 + 4, skin.accent(), false);
@@ -3217,7 +3247,7 @@ public final class BlueprintBoard {
             return;
         }
         Optional<Material.Located> mat = choice(role);
-        dims.update(g, t, plan, role, mat.isEmpty() ? List.of() : axesOf(role), this::designWithAxis, mat.map(Material.Located::id).orElse(null),
+        dims.update(g, t, plan, role, mat.isEmpty() || locked() != null ? List.of() : axesOf(role), this::designWithAxis, mat.map(Material.Located::id).orElse(null),
                 (name, dim) -> axisValue(role, name, partOf(role, mat.get(), shapeOf(role), 1)), cx, cy, side, viewYaw, viewPitch, false);
         for (DimLines.Line l : dims.lines()) {
             String unit = l.dim.unit().isEmpty() ? "" : " " + (I18n.exists("modular.feedback.unit." + l.dim.unit()) ? I18n.get("modular.feedback.unit." + l.dim.unit()) : l.dim.unit());

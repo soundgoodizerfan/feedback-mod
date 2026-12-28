@@ -170,7 +170,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
             add(EngineeringTableBlockEntity.REPAIR_STOCK + i, STOCK_X + (i % 3) * 18, STOCK_Y + (i / 3) * 18, 1 << TAB_REPAIR, 64, this::isStock);
         add(EngineeringTableBlockEntity.BLANK, BLANK_X, TREATISE_Y, 1 << TAB_TREATISE, 1,
                 s -> s.is(FModular.BLANK_TREATISE.get()) || EngineeringRework.isBlankPaper(s));
-        add(EngineeringTableBlockEntity.SPECIMEN, SPECIMEN_X, TREATISE_Y, 1 << TAB_TREATISE, 1, EngineeringTableMenu::isModular);
+        add(EngineeringTableBlockEntity.SPECIMEN, SPECIMEN_X, TREATISE_Y, 1 << TAB_TREATISE, 1, EngineeringTableMenu::isSpecimen);
         add(EngineeringTableBlockEntity.BINDER, BINDER_TREATISE_X, TREATISE_Y, 1 << TAB_TREATISE, 1, EngineeringTableMenu::isBinder);
         for (int row = 0; row < 3; row++)
             for (int column = 0; column < 9; column++)
@@ -244,6 +244,11 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     /** A modular item (the Fit, Repair and specimen slots): one with a design. */
     public static boolean isModular(ItemStack stack) {
         return ModularStacks.build(stack) != null;
+    }
+
+    /** What the Treatise tab's specimen slot takes: a modular item, a prototype or a first die. */
+    public static boolean isSpecimen(ItemStack stack) {
+        return isModular(stack) || Prototypes.isProvable(stack);
     }
 
     private boolean isStock(ItemStack stack) {
@@ -469,9 +474,9 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         long elapsed = server.level().getGameTime() - gameStart;
         gameId = "";
         float score = elapsed < EngineeringMinigames.minTicks(id, gameRounds) || graded < 0f ? 0f : graded;
-        if (EngineeringMinigames.NOTES.toString().equals(id)) {
+        if (tabs.get() == TAB_TREATISE) {
             // The learning game: the volume is written with notes as good as the reading, whatever the score (never a gate).
-            if (tabs.get() == TAB_TREATISE && EngineeringRework.learnRounds(table, server) == rounds) {
+            if (EngineeringRework.learnRounds(table, server) == rounds) {
                 EngineeringRework.Outcome out = EngineeringRework.learn(table, server, score, true);
                 note.set(out.note());
                 noteVolume.set(out.volume());
@@ -558,7 +563,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         long now = server.level().getGameTime();
         if (!gameId.isEmpty() && now - gameStart < 20)
             return EngineeringRework.Outcome.of(0);
-        gameId = EngineeringMinigames.NOTES.toString();
+        gameId = EngineeringRework.learnGame(table.getItem(EngineeringTableBlockEntity.SPECIMEN)).id().toString();
         gameRounds = rounds;
         gameStart = now;
         game = session(gameId, gameRounds, 1, "");

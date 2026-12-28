@@ -79,6 +79,12 @@ public final class ModularRework {
     /** As {@link #rework(ItemStack, List, Map, GearData)}, doing only what {@code mode} allows (mend, swap and add never overlap). */
     public static Optional<ItemStack> rework(ItemStack tool, List<ItemStack> stock, Map<ResourceLocation, Material> materials,
                                              Map<ResourceLocation, GearType> types, Mode mode) {
+        // a prototype keeps its one design: its parts may change material, never shape or number
+        return reworked(tool, stock, materials, types, mode).filter(io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes::toDesign);
+    }
+
+    private static Optional<ItemStack> reworked(ItemStack tool, List<ItemStack> stock, Map<ResourceLocation, Material> materials,
+                                                Map<ResourceLocation, GearType> types, Mode mode) {
         GearBuild design = ModularStacks.build(tool);
         GearType type = design == null ? null : types.get(design.type());
         if (type == null || stock.isEmpty())

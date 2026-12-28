@@ -1,4 +1,8 @@
 {
   "volume": "nuclear:1",
-  "parts": ["feedback:reactor_core", "feedback:fuel_rod", "feedback:coolant_port"]
+  "parts": [
+    "feedback:reactor_core",
+    "feedback:fuel_rod",
+    "feedback:coolant_port"
+  ]
 }

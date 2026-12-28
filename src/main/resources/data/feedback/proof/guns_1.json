@@ -1,4 +1,50 @@
 {
   "volume": "guns:1",
-  "parts": ["feedback:gun", "feedback:launcher", "feedback:reloading_press"]
+  "parts": [
+    "feedback:gun",
+    "feedback:launcher",
+    "feedback:reloading_press"
+  ],
+  "designs": {
+    "feedback:gun": {
+      "receiver": {
+        "part": "feedback:receiver",
+        "variant": "handgun"
+      },
+      "barrel": {
+        "part": "feedback:gun_barrel",
+        "variant": "smoothbore",
+        "axes": {
+          "bore": 9
+        }
+      },
+      "action": {
+        "part": "feedback:bolt",
+        "variant": "break"
+      },
+      "trigger": {
+        "part": "feedback:trigger_group"
+      },
+      "grip": {
+        "part": "feedback:grip"
+      }
+    },
+    "feedback:launcher": {
+      "receiver": {
+        "part": "feedback:spring_gun_receiver"
+      },
+      "barrel": {
+        "part": "feedback:spring_gun_barrel",
+        "variant": "air_standard"
+      },
+      "piston": {
+        "part": "feedback:piston"
+      },
+      "launcher_seat": {
+        "part": "feedback:launcher_seat",
+        "variant": "spring_seat",
+        "count": 1
+      }
+    }
+  }
 }

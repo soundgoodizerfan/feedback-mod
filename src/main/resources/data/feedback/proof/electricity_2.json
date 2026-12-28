@@ -1,4 +1,39 @@
 {
   "volume": "electricity:2",
-  "parts": ["feedback:dynamotor", "feedback:heating_coil"]
+  "parts": [
+    "feedback:dynamotor",
+    "feedback:heating_coil"
+  ],
+  "designs": {
+    "feedback:dynamotor": {
+      "frame": {
+        "part": "feedback:machine_frame",
+        "axes": {
+          "size": 2
+        }
+      },
+      "machine_winding": {
+        "part": "feedback:machine_winding",
+        "variant": "right_wound",
+        "axes": {
+          "turns": 1
+        }
+      },
+      "core": {
+        "part": "feedback:core"
+      },
+      "housing": {
+        "part": "feedback:machine_housing"
+      }
+    },
+    "feedback:heating_coil": {
+      "coil_element": {
+        "part": "feedback:coil_element",
+        "axes": {
+          "gauge": 50,
+          "turns": 2
+        }
+      }
+    }
+  }
 }
