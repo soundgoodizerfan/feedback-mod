@@ -405,6 +405,19 @@ public final class ModularTuning {
     /** The rite game: how much of a grid's murk the best offering takes away. */
     public static final float RITE_OFFER_THIN = 0.7f;
     public static final float NOTES_MAX_LEVELS = 2f;
+    /**
+     * The fix-the-design game ({@code DesignFix}): parts on the sheet at most, bodges among them, wrong picks that count, and the fewest ticks
+     * an honest bodge takes (a click to open it and a drag).
+     */
+    public static final int DESIGN_MAX_PARTS = 8, DESIGN_MIN_BODGES = 3, DESIGN_MAX_BODGES = 5, DESIGN_MAX_WRONG = 8, DESIGN_MIN_BODGE_TICKS = 12;
+    /** Its thickness scale: the thickness a load of 1 needs of the weakest and the strongest stock, and the room above that, as a share of the need. */
+    public static final float DESIGN_NEED_WEAK = 0.66f, DESIGN_NEED_STRONG = 0.28f, DESIGN_ROOM_WEAK = 0.30f, DESIGN_ROOM_STRONG = 0.14f;
+    /** The load varies this far each side of 1; a part this much under its need still holds; the most thickness that can be drawn. */
+    public static final float DESIGN_LOAD_SPREAD = 0.35f, DESIGN_GRACE = 0.01f, DESIGN_MAX_THICK = 1.2f;
+    /** Pixels a part of no thickness sags, the most brittle and the toughest stock. */
+    public static final float DESIGN_SAG_BRITTLE = 3f, DESIGN_SAG_TOUGH = 24f;
+    /** A miss scores up to this share, falling to nothing this far off (as a share of the need); a wrong pick takes this off the whole play. */
+    public static final float DESIGN_NEAR_SHARE = 0.35f, DESIGN_NEAR_REACH = 0.3f, DESIGN_WRONG_COST = 0.07f;
     /** Filing: strokes a file takes before it wears one point (hand tools may always wear). */
     public static final int FILE_STROKES_PER_WEAR = 5;
     /** Invented. Shavings a log's worth of sawing sheds per unit of blade thickness (the default blade is 1): 2 for a plain saw. */

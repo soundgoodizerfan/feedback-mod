@@ -14,6 +14,8 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
  * <li>{@link EngineeringMinigames#FITTING}: the stroke buttons pressed, in order; the server replays them against the sequence.</li>
  * <li>{@link EngineeringMinigames#NOTES}: the score of the notes (a reading of the player's own, which the server cannot replay); it is never a gate, only the
  * quality a learning volume is written with.</li>
+ * <li>{@link EngineeringMinigames#DESIGN_FIX}: the parts picked in order, each bodge followed by the thickness drawn ({@code DesignFix}); the
+ * parts' figures are the session's data, read by the server from the specimen.</li>
  * </ul>
  * What a cheating client can still do is send the best inputs a game allows (a perfect release), not a score beyond it; the play is also refused
  * when it came faster than an honest one could ({@link EngineeringMinigames#minTicks}).
@@ -51,6 +53,8 @@ public final class EngineeringGames {
             return upset(s, samples);
         if (EngineeringMinigames.FITTING.toString().equals(id))
             return fitting(s, samples);
+        if (EngineeringMinigames.DESIGN_FIX.toString().equals(id))
+            return io.github.soundgoodizerfan.feedback.modular.treatise.DesignFix.grade(s.seed(), s.data(), samples);
         return -1f;
     }
 

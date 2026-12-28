@@ -6,11 +6,16 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.treatise.DesignFix;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
@@ -308,11 +313,65 @@ public final class EngineeringRework {
     public record LearnGame(ResourceLocation id, int rounds) {
     }
 
-    /** The one place the learning game is chosen. A specimen with no design of its own is measured whole. */
+    /**
+     * The one place the learning game is chosen: a prototype's drawing is fixed ({@link EngineeringMinigames#DESIGN_FIX}, a round per part),
+     * anything else is measured, and a specimen with no design of its own is measured whole.
+     */
     public static LearnGame learnGame(ItemStack specimen) {
+        if (Prototypes.is(specimen))
+            return new LearnGame(EngineeringMinigames.DESIGN_FIX, designParts(specimen).size());
         GearBuild design = ModularStacks.build(specimen);
         int rounds = design == null ? ModularTuning.NOTES_WHOLE_ROUNDS : Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, design.fills().size()));
         return new LearnGame(EngineeringMinigames.NOTES, rounds);
+    }
+
+    /** One part on the fix-the-design sheet: a modular specimen's fill, else a stack it was built of; neither for a wreck's unknown parts. */
+    public record DesignPart(GearBuild.Fill fill, ItemStack stack) {
+
+        /** The part's main material, or null when none is known (a finished item held whole, a wreck). */
+        public ResourceLocation material(Map<ResourceLocation, Material> materials, GearData data) {
+            if (fill != null)
+                return fill.held().isEmpty() ? GearBake.main(fill, data) : null;
+            return stack.isEmpty() ? null : Material.find(materials, stack).map(Material.Located::id).orElse(null);
+        }
+    }
+
+    /**
+     * The parts of a prototype as the fix-the-design game lays them out, the same list in the same order on both sides: a modular one's fills,
+     * alike ones once; else what it was built of, one of each item; else (a wreck) three unknown ones. At most
+     * {@link ModularTuning#DESIGN_MAX_PARTS}.
+     */
+    public static List<DesignPart> designParts(ItemStack specimen) {
+        List<DesignPart> out = new ArrayList<>();
+        Set<Object> seen = new HashSet<>();
+        GearBuild build = ModularStacks.build(specimen);
+        var mark = Prototypes.of(specimen);
+        if (build != null) {
+            for (GearBuild.Fill fill : build.fills())
+                if (seen.add(List.of(fill.part(), fill.materials())))
+                    out.add(new DesignPart(fill, ItemStack.EMPTY));
+        } else if (mark != null)
+            for (ItemStack stack : mark.spent())
+                if (!stack.isEmpty() && seen.add(stack.getItem()))
+                    out.add(new DesignPart(null, stack));
+        if (out.isEmpty())
+            for (int i = 0; i < ModularTuning.DESIGN_MIN_BODGES; i++)
+                out.add(new DesignPart(null, ItemStack.EMPTY));
+        return out.size() > ModularTuning.DESIGN_MAX_PARTS ? List.copyOf(out.subList(0, ModularTuning.DESIGN_MAX_PARTS)) : out;
+    }
+
+    /** The session data of the fix-the-design game: each part's strength and toughness, middling for a part of no known material. */
+    public static String designData(ItemStack specimen, Level level) {
+        Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
+        List<DesignPart> parts = designParts(specimen);
+        int[] strong = new int[parts.size()], tough = new int[parts.size()];
+        for (int i = 0; i < strong.length; i++) {
+            ResourceLocation id = parts.get(i).material(materials, GearData.on(level));
+            Material m = id == null ? null : materials.get(id);
+            strong[i] = m == null ? 50 : Math.round(ModularBake.strong(m) * 100f);
+            tough[i] = m == null ? 50 : Math.round(ModularBake.tough(m) * 100f);
+        }
+        return DesignFix.encode(strong, tough);
     }
 
     /**

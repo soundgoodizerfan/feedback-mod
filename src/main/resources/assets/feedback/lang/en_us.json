@@ -5148,7 +5148,7 @@
   "gui.feedback.notes.result.4": "Exact",
   "gui.feedback.design_fix.title": "Fixing the design",
   "gui.feedback.design_fix.hint.sheet": "Find the crude work on the drawing and click it. Sound parts are best left alone.",
-  "gui.feedback.design_fix.hint.part": "Hold and drag to draw the new part's thickness. Stop when it holds straight without crowding its neighbours.",
+  "gui.feedback.design_fix.hint.part": "Hold and drag to draw its thickness. Stop when it holds straight without crowding its neighbors.",
   "gui.feedback.design_fix.result.0": "Botched",
   "gui.feedback.design_fix.result.1": "Rough",
   "gui.feedback.design_fix.result.2": "Workable",

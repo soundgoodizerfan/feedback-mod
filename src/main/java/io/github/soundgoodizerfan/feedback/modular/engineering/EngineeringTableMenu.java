@@ -419,6 +419,8 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     private EngineeringGames.Session session(String id, int rounds, int quality, String data) {
         float hardness = 0f, toughness = 0f;
         long seed = containerId * 31L + rounds;
+        if (EngineeringMinigames.DESIGN_FIX.toString().equals(id))
+            seed = gameStart * 31L + containerId; // another try lays out other bodges
         if (EngineeringMinigames.UPSET.toString().equals(id)) {
             hardness = 4.5f;
             for (int i = 0; i < 3; i++) {
@@ -551,7 +553,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     }
 
     /**
-     * Learn: blank paper copies a blueprint at once; a Blank Treatise opens the learning game ({@link EngineeringMinigames#NOTES}) and the
+     * Learn: blank paper copies a blueprint at once; a Blank Treatise opens the learning game ({@link EngineeringRework#learnGame}) and the
      * volume is written when its result arrives ({@link #finishMinigame}), with notes as good as the play.
      */
     private EngineeringRework.Outcome learnClicked(ServerPlayer server) {
@@ -566,8 +568,10 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         gameId = EngineeringRework.learnGame(table.getItem(EngineeringTableBlockEntity.SPECIMEN)).id().toString();
         gameRounds = rounds;
         gameStart = now;
-        game = session(gameId, gameRounds, 1, "");
-        PacketDistributor.sendToPlayer(server, new MinigameOpenPayload(containerId, gameId, gameRounds, 1, "", game.seed(), 0f, 0f));
+        String data = EngineeringMinigames.DESIGN_FIX.toString().equals(gameId)
+                ? EngineeringRework.designData(table.getItem(EngineeringTableBlockEntity.SPECIMEN), server.level()) : "";
+        game = session(gameId, gameRounds, 1, data);
+        PacketDistributor.sendToPlayer(server, new MinigameOpenPayload(containerId, gameId, gameRounds, 1, data, game.seed(), 0f, 0f));
         return EngineeringRework.Outcome.of(0);
     }
 

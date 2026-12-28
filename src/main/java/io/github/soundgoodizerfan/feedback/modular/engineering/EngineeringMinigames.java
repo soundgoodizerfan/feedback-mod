@@ -28,6 +28,9 @@ public final class EngineeringMinigames {
     /** Read a specimen's parts with calipers onto a notebook page; its score is the quality of the notes. */
     public static final ResourceLocation NOTES = Feedback.id("notes");
 
+    /** Draw the proper part over each bodge of a proven prototype's drawing; its score is the quality of the notes ({@code DesignFix}). */
+    public static final ResourceLocation DESIGN_FIX = Feedback.id("design_fix");
+
     /** Put samples in a row by a volume's own property, a few comparisons at a time; its score is the quality of the notes of a researched treatise. */
     public static final ResourceLocation RESEARCH = Feedback.id("research");
 
@@ -36,7 +39,8 @@ public final class EngineeringMinigames {
 
     /** Whether {@code id} names a game the table can play. */
     public static boolean known(String id) {
-        return TORQUE.toString().equals(id) || UPSET.toString().equals(id) || FITTING.toString().equals(id) || NOTES.toString().equals(id) || RESEARCH.toString().equals(id);
+        return TORQUE.toString().equals(id) || UPSET.toString().equals(id) || FITTING.toString().equals(id) || NOTES.toString().equals(id) || RESEARCH.toString().equals(id)
+                || DESIGN_FIX.toString().equals(id);
     }
 
     /**
@@ -62,6 +66,8 @@ public final class EngineeringMinigames {
             return 1;
         if (NOTES.toString().equals(id))
             return Math.max(0, Math.min(pieces, ModularTuning.NOTES_MAX_PARTS));
+        if (DESIGN_FIX.toString().equals(id))
+            return Math.max(0, Math.min(pieces, ModularTuning.DESIGN_MAX_PARTS));
         if (FITTING.toString().equals(id))
             return pieces >= 2 ? Math.min(pieces, ModularTuning.FIT_MAX_PIECES) : 0;
         if (UPSET.toString().equals(id))
@@ -77,6 +83,8 @@ public final class EngineeringMinigames {
             return ModularTuning.RESEARCH_MIN_TICKS;
         if (NOTES.toString().equals(id))
             return (long) rounds * ModularTuning.NOTES_MIN_READ_TICKS;
+        if (DESIGN_FIX.toString().equals(id))
+            return (long) Math.min(rounds, ModularTuning.DESIGN_MIN_BODGES) * ModularTuning.DESIGN_MIN_BODGE_TICKS;
         if (FITTING.toString().equals(id))
             return (long) rounds * ModularTuning.FIT_MIN_SEAT_TICKS;
         if (UPSET.toString().equals(id))
