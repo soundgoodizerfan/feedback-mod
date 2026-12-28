@@ -21,12 +21,12 @@ public class CatalystTapBlock extends Block implements EntityBlock {
 
     public CatalystTapBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(XpTapBlock.OPEN, true).setValue(XpTapBlock.FACING, net.minecraft.core.Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false).setValue(XpTapBlock.OPEN, true).setValue(XpTapBlock.FACING, net.minecraft.core.Direction.NORTH));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(XpTapBlock.OPEN, XpTapBlock.FACING);
+        builder.add(XpTapBlock.OPEN, XpTapBlock.FACING, io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     @Override

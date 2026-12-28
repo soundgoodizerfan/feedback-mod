@@ -28,12 +28,12 @@ public class CompressorBlock extends Block implements EntityBlock, Rotatable {
 
     public CompressorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+        registerDefaultState(defaultBlockState().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false).setValue(FACING, Direction.NORTH));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     @Override

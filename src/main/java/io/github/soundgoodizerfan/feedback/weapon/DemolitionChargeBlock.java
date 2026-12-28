@@ -35,6 +35,12 @@ public class DemolitionChargeBlock extends BaseEntityBlock {
 
     public DemolitionChargeBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+        builder.add(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     @Override

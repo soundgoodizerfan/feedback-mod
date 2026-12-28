@@ -66,12 +66,12 @@ public class DynamotorBlock extends Block implements EntityBlock {
 
     public DynamotorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(MODE, Mode.GENERATOR));
+        registerDefaultState(defaultBlockState().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false).setValue(FACING, Direction.NORTH).setValue(MODE, Mode.GENERATOR));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, MODE);
+        builder.add(FACING, MODE, io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     @Override

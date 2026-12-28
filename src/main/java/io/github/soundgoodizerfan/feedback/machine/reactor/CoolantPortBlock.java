@@ -22,6 +22,12 @@ public class CoolantPortBlock extends Block implements EntityBlock {
 
     public CoolantPortBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     @Nullable

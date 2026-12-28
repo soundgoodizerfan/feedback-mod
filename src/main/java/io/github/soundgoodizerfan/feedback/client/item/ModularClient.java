@@ -265,6 +265,9 @@ public final class ModularClient {
     @SubscribeEvent
     public static void registerProperties(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            // 1 for a prototype, on any item: its model names the patched-up look it has then.
+            net.minecraft.client.renderer.item.ItemProperties.registerGeneric(Feedback.id("prototype"),
+                    (stack, level, entity, seed) -> io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(stack) ? 1f : 0f);
             FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
                     item, Feedback.id("variant"), (stack, level, entity, seed) -> variant(stack)));
             // The same for the second layer's part (a spellbook's pages).

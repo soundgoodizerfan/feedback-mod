@@ -258,7 +258,16 @@ public final class Prototypes {
         set(level, pos, level.getBlockState(pos).getBlock(), mark);
     }
 
+    /** Sets the mark and shows it on the block standing there. */
     private static void set(Level level, BlockPos pos, Block block, Prototype mark) {
+        note(level, pos, block, mark);
+        BlockState state = level.getBlockState(pos);
+        if (state.hasProperty(PrototypeLook.PROTOTYPE) && state.getValue(PrototypeLook.PROTOTYPE) != (mark != null))
+            level.setBlock(pos, state.setValue(PrototypeLook.PROTOTYPE, mark != null), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    /** Sets the mark alone: for blocks about to move, whose state goes with them. */
+    private static void note(Level level, BlockPos pos, Block block, Prototype mark) {
         LevelChunk chunk = level.getChunkAt(pos);
         if (mark != null)
             chunk.getData(FCombat.PROTOTYPES).at.put(pos.asLong(), new PrototypeMarks.Placed(block, mark));
@@ -477,9 +486,9 @@ public final class Prototypes {
                 marks.add(p);
             }
         }
-        from.forEach(pos -> clear(level, pos));
+        from.forEach(pos -> note(level, pos, null, null));
         for (int i = 0; i < from.size(); i++)
-            set(level, from.get(i).relative(way), marks.get(i).block, marks.get(i).mark());
+            note(level, from.get(i).relative(way), marks.get(i).block, marks.get(i).mark());
     }
 
     /** No instrument reads a prototype: its figures are not known to anyone. */

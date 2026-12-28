@@ -44,7 +44,7 @@ public class JetBlock extends BaseEntityBlock implements Rotatable {
 
     public JetBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
+        registerDefaultState(defaultBlockState().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false).setValue(FACING, Direction.UP));
     }
 
     @Override
@@ -54,7 +54,7 @@ public class JetBlock extends BaseEntityBlock implements Rotatable {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     /** Thrust is along the way the player looks, so placing it against a face pushes the body away from that face. */

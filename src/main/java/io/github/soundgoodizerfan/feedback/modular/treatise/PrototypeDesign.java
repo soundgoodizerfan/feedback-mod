@@ -16,6 +16,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -44,6 +46,29 @@ public record PrototypeDesign(Map<String, Slot> sockets) {
     public boolean shape(String socket, GearPart part, ResourceLocation id, String variant) {
         Slot want = sockets.get(socket);
         return want != null && want.part().filter(id::equals).isPresent() && shape(part, want.variant()).equals(shape(part, variant));
+    }
+
+    /** The design in words, a line a socket: what goes in it, its shape, how many and at what sizes. */
+    public Component describe(GearData data) {
+        MutableComponent out = Component.translatable("feedback.jei.info.prototype.design");
+        sockets.forEach((socket, slot) -> {
+            MutableComponent line = Component.translatable("modular.feedback.role." + socket);
+            if (slot.held())
+                line.append(": ").append(Component.translatable("feedback.jei.info.prototype.any"));
+            else if (!slot.variant().isEmpty() && !slot.variant().equals("standard"))
+                line.append(": ").append(Component.translatable("modular.feedback.variant." + slot.variant()));
+            if (slot.count() > 1)
+                line.append(" x" + slot.count());
+            GearPart part = slot.part().map(data.parts()::get).orElse(null);
+            slot.axes().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
+                GearAxis axis = part == null ? null : part.axes().get(e.getKey());
+                String unit = axis == null || axis.unit().isEmpty() ? "" : " " + axis.unit();
+                String value = e.getValue() == Math.rint(e.getValue()) ? String.valueOf(Math.round(e.getValue())) : String.valueOf(e.getValue());
+                line.append(", ").append(Component.translatable("modular.feedback.axis." + e.getKey())).append(" " + value + unit);
+            });
+            out.append("\n- ").append(line);
+        });
+        return out;
     }
 
     /** Whether {@code build} is this design, whatever it is made of. */

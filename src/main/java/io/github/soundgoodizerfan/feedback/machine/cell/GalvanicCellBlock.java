@@ -46,12 +46,12 @@ public class GalvanicCellBlock extends Block implements EntityBlock {
         super(properties);
         this.anode = anode;
         this.cathode = cathode;
-        registerDefaultState(stateDefinition.any().setValue(REVERSED, false));
+        registerDefaultState(stateDefinition.any().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false).setValue(REVERSED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(REVERSED);
+        builder.add(REVERSED, io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     @Nullable

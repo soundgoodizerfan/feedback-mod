@@ -124,12 +124,12 @@ public class ThrusterBlock extends Block implements EntityBlock {
 
     public ThrusterBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP).setValue(NOZZLE, Nozzle.BELL));
+        registerDefaultState(defaultBlockState().setValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE, false).setValue(FACING, Direction.UP).setValue(NOZZLE, Nozzle.BELL));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, NOZZLE);
+        builder.add(FACING, NOZZLE, io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
     }
 
     /** Thrust is along the way the player looks the block, so placing it against a face pushes the body away from it; the nozzle is the one the item was built with. */

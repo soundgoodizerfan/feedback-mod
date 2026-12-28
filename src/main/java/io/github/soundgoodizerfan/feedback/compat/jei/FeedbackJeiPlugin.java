@@ -330,9 +330,15 @@ public class FeedbackJeiPlugin implements IModPlugin {
         for (var proof : io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get().clientEntries())
             for (var need : io.github.soundgoodizerfan.feedback.modular.treatise.School.needs(proof.volume()))
                 for (var part : proof.parts())
-                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(part).ifPresent(item -> registration.addIngredientInfo(item,
-                            net.minecraft.network.chat.Component.translatable("feedback.jei.info.prototype",
-                                    net.minecraft.network.chat.Component.translatable(need.school().itemKey(need.volume())))));
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(part).ifPresent(item -> {
+                        var about = net.minecraft.network.chat.Component.translatable("feedback.jei.info.prototype",
+                                net.minecraft.network.chat.Component.translatable(need.school().itemKey(need.volume())));
+                        var design = proof.designs().get(part);
+                        if (design == null)
+                            registration.addIngredientInfo(item, about);
+                        else
+                            registration.addIngredientInfo(item, about, design.describe(io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
+                    });
         info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.SPENT_PROTOTYPE.get(), "spent_prototype");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.RESEARCH_TABLE_ITEM.get(), "research_table");
         for (var form : io.github.soundgoodizerfan.feedback.registry.FormItems.all()) {
