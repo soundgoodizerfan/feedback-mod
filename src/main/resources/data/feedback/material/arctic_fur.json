@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#dfe6ec",
+  "kind": "organic",
+  "traits": [
+    "flammable",
+    "fibrous",
+    "cloth"
+  ],
+  "hardness": 0.5,
+  "density": 0.3,
+  "thermal": {
+    "expansion": 5e-05,
+    "melting_point": 250,
+    "boiling_point": 500,
+    "cooling_rate": 0.3,
+    "conductivity": 4.2e-06,
+    "oxidation_temperature": 570,
+    "service_temperature": 150,
+    "specific_heat": 1.36,
+    "latent_heat_fusion": 100,
+    "latent_heat_vaporisation": 800
+  },
+  "mechanical": {
+    "toughness": 6,
+    "yield_strength": 1.5,
+    "friction": 0.5
+  },
+  "separation": {
+    "reflectivity": 0.7
+  },
+  "combustion": {
+    "flame_temperature": 650,
+    "burn_ticks": 150,
+    "spread": 0.15
+  },
+  "exclude": [
+    "grip",
+    "paper_case"
+  ],
+  "electrical": {
+    "insulation": "lv"
+  },
+  "corrosion_resistance": 0.4,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 0.27
+  },
+  "attuning_elements": {
+    "ember": -50,
+    "anima": 25
+  },
+  "dyeable": true,
+  "forms": {
+    "fur": "twilightforest:arctic_fur",
+    "block": "twilightforest:arctic_fur_block"
+  },
+  "accepts": {
+    "helmet": [
+      "twilightforest:arctic_helmet"
+    ],
+    "chestplate": [
+      "twilightforest:arctic_chestplate"
+    ],
+    "leggings": [
+      "twilightforest:arctic_leggings"
+    ],
+    "boots": [
+      "twilightforest:arctic_boots"
+    ]
+  },
+  "perks": {
+    "snow_tread": 1
+  }
+}

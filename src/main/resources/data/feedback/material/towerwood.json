@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#8a4b32",
+  "hardness": 6.5,
+  "density": 1.0,
+  "thermal": {
+    "cooling_rate": 1.17,
+    "conductivity": 6.2e-05
+  },
+  "mechanical": {
+    "toughness": 5.5,
+    "yield_strength": 4
+  },
+  "combustion": {
+    "burn_ticks": 1000
+  },
+  "corrosion_resistance": 0.6,
+  "molten": {
+    "density": 0.9
+  },
+  "forms": {
+    "towerwood_planks": "twilightforest:towerwood"
+  },
+  "accepts": {
+    "towerwood_planks": [
+      "twilightforest:mossy_towerwood",
+      "twilightforest:cracked_towerwood",
+      "twilightforest:infested_towerwood"
+    ]
+  }
+}

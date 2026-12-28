@@ -8,6 +8,7 @@
     { "id": "cataclysm:coral_golem", "required": false },
     { "id": "cataclysm:coralssus", "required": false },
     { "id": "occultism:possessed_shulker", "required": false },
-    { "id": "occultism:possessed_weak_shulker", "required": false }
+    { "id": "occultism:possessed_weak_shulker", "required": false },
+    { "id": "twilightforest:carminite_golem", "required": false }
   ]
 }

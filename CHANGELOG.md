@@ -7,6 +7,8 @@ Newest first. Player-facing changes only.
 - Either end of a staff takes a focus or a butt, so a staff can have two foci, two butts, or be built upside down from a blueprint (see Staff).
 - A backpack can be set down on a block: sneak and use it. It opens where it stands, and its lamp bracket, crafting pad and bedroll work there (see Backpack, Setting it down).
 - Every whole hafted tool and weapon can be thrown: pick Throw on the stance wheel, hold use and release. The build sets how fast it flies, how hard it hits and what a throw costs in durability (see Tools and Weapons, Throw, and Combat, Stance wheel).
+- The Twilight Forest is supported: its metals, furs, woods and foods are materials, its gear becomes modular gear and relics, and its heat and cold follow the thermal model (see The Twilight Forest Compatibility).
+- Eating a dish that was another mod's food counts for that mod's advancements.
 - Converted mage armor from Iron's Spells 'n Spellbooks and Ars Nouveau keeps its original look, worn and as an inventory icon (see Iron's Spells 'n Spellbooks Integration, Linings, casters and gear, and Ars Nouveau Integration, Mage armor and other items).
 - Water in a stockpot is the color of the biome's water and turns broth brown as food cooks in it (see Stockpot).
 

@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#7cc46a",
+  "kind": "confection",
+  "traits": [
+    "seasoning"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:gelatinous_slime_drop"
+  },
+  "food": {
+    "moisture": 0.2,
+    "shelf": 200,
+    "compounds": {
+      "sugar": 0.03,
+      "protein": 0.03
+    },
+    "perks": {
+      "lightfoot": 0.1
+    }
+  },
+  "parent": "_kind_confection"
+}

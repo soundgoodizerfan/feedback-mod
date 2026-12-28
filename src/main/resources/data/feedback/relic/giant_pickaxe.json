@@ -1,0 +1,119 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "relic": {
+    "form": "pickaxe_head",
+    "build": {
+      "type": "feedback:hafted_tool",
+      "sockets": {
+        "head": [
+          {
+            "form": "ingot",
+            "axes": {
+              "edge_length": 24.0,
+              "head_size": 24.0
+            },
+            "part": "feedback:pickaxe_head",
+            "variant": "standard",
+            "materials": {
+              "body": "feedback:giant_pickaxe",
+              "edge": "feedback:giant_pickaxe"
+            }
+          }
+        ],
+        "haft": [
+          {
+            "dye": 6967341,
+            "form": "stick",
+            "count": 2,
+            "part": "feedback:handle",
+            "materials": {
+              "main": "feedback:wood"
+            }
+          }
+        ],
+        "binding": [
+          {
+            "dye": 5914165,
+            "form": "strip",
+            "part": "feedback:tool_binding",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:leather"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "color": "#8a8a88",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 9,
+  "density": 2.7,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1450,
+    "boiling_point": 2700,
+    "cooling_rate": 1.4,
+    "conductivity": 0.012,
+    "oxidation_temperature": 900,
+    "anneal_temperature": 720,
+    "service_temperature": 900,
+    "specific_heat": 0.46,
+    "latent_heat_fusion": 240,
+    "latent_heat_vaporisation": 6000
+  },
+  "mechanical": {
+    "toughness": 30,
+    "ductility": 6,
+    "yield_strength": 7,
+    "friction": 0.5
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 6.6
+  },
+  "separation": {
+    "magnetic": false,
+    "reflectivity": 0.5
+  },
+  "electrical": {
+    "conductivity": 0.1,
+    "electrode_potential": 0.2
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.9,
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 100,
+    "zephyr": -60,
+    "fulgur": 0,
+    "anima": 0,
+    "moros": 0
+  },
+  "attuning": {
+    "temperature": 700,
+    "lock": 520,
+    "coercive": 0.3,
+    "loop_width": 0.2,
+    "lag": 8
+  },
+  "toxicity": 0,
+  "perks": {
+    "long_reach": 5,
+    "giant_dig": 1
+  },
+  "accepts": {
+    "pickaxe": [
+      "twilightforest:giant_pickaxe"
+    ]
+  }
+}

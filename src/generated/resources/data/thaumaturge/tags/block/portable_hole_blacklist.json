@@ -167,6 +167,10 @@
     "feedback:extraction_stage",
     "feedback:feast",
     "feedback:fence",
+    {
+      "id": "feedback:fiery_pipe",
+      "required": false
+    },
     "feedback:firebox",
     "feedback:fish_wheel",
     "feedback:flare",
@@ -237,6 +241,10 @@
     "feedback:jet",
     "feedback:kiln",
     "feedback:kiln_zone",
+    {
+      "id": "feedback:knightmetal_pipe",
+      "required": false
+    },
     "feedback:lamp",
     "feedback:large_cog",
     "feedback:large_pulley",

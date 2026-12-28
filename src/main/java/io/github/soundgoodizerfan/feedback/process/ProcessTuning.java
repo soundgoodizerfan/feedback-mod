@@ -54,6 +54,9 @@ public final class ProcessTuning {
     /** Invented. Moisture, as a share of the fresh food's, under which a food with a {@code dried} form has become it (dried past jerky). */
     public static final float FOOD_LEATHER_FRACTION = 0.3f;
 
+    /** Invented. Moisture another mod's jerky comes with, as a share of the fresh food's: dried, short of leather. */
+    public static final float JERKY_MOISTURE = 0.4f;
+
     /** Invented. What a fully dry food adds to the tolerance of its hazards, as salt does ({@link #SALT_TOLERANCE}); scaled by how much of its water is gone. */
     public static final float DRY_TOLERANCE = 6f;
 

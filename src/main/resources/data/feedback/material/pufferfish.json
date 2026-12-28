@@ -21,5 +21,10 @@
   "attuning_elements": {
     "brine": 75,
     "moros": 25
+  },
+  "accepts": {
+    "dried": [
+      "twilightforest:fugu_jerky"
+    ]
   }
 }

@@ -30,6 +30,8 @@
       "required": false
     },
     { "id": "aether:ice_crystal", "required": false },
-    { "id": "apothic_attributes:cold_damage", "required": false }
+    { "id": "apothic_attributes:cold_damage", "required": false },
+    { "id": "twilightforest:chilling_breath", "required": false },
+    { "id": "twilightforest:frozen", "required": false }
   ]
 }

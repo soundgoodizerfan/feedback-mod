@@ -24,6 +24,9 @@
     { "id": "irons_spellbooks:dragon_breath_pool", "required": false },
     { "id": "goety:death", "required": false },
     { "id": "malum:rot", "required": false },
-    { "id": "malum:void", "required": false }
+    { "id": "malum:void", "required": false },
+    { "id": "twilightforest:lifedrain", "required": false },
+    { "id": "twilightforest:haunt", "required": false },
+    { "id": "twilightforest:ominous_fire", "required": false }
   ]
 }

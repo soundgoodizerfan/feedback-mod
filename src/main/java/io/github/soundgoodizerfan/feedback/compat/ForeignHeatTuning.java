@@ -87,4 +87,17 @@ public final class ForeignHeatTuning {
     public static final Tu INCUBATOR_MIN_TU = new Tu(34f);
     public static final float INCUBATOR_RISE = 0.01f;
     public static final float INCUBATOR_FALL = 0.003f;
+
+    /** Placeholder (invented). The heat a Twilight Forest fiery pickaxe puts on what it digs, and the flame of its fire jet (lava thrown up). */
+    public static final Tu FIERY_TOOL_TU = new Tu(1100f);
+
+    public static final Tu FIRE_JET_TU = new Tu(1200f);
+
+    /** Placeholder (invented). What each cinder log beside a Twilight Forest cinder furnace adds to its fire, in Tu. */
+    public static final float CINDER_LOG_TU = 25f;
+
+    /** Placeholder (invented). A Twilight Forest ice bomb: the cold it chills towards, and the heat (in Work) each of its two bursts draws, shared by what it finds. */
+    public static final Tu ICE_BOMB_TU = new Tu(-20f);
+
+    public static final float ICE_BOMB_WORK = 1500f;
 }

@@ -72,5 +72,10 @@
     "lag": 12
   },
   "toxicity": 0,
-  "carbon_solubility": 1
+  "carbon_solubility": 1,
+  "accepts": {
+    "nugget": [
+      "twilightforest:iron_berry"
+    ]
+  }
 }

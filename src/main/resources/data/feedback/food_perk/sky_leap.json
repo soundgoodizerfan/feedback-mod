@@ -1,0 +1,15 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:jump_boost",
+      "ticks": 160
+    }
+  ],
+  "drawbacks": [
+    {
+      "effect": "minecraft:slowness",
+      "ticks": 45
+    }
+  ]
+}

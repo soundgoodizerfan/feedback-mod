@@ -202,6 +202,7 @@ public final class ModularTraits {
         register("death_slash", new GoetyPerks.DeathSlash());
         register("quake", new GoetyPerks.Quake(false));
         register("pull", new GoetyPerks.Quake(true));
+        io.github.soundgoodizerfan.feedback.compat.twilight.TwilightPerks.all().forEach(ModularTraits::register);
     }
 
     /**

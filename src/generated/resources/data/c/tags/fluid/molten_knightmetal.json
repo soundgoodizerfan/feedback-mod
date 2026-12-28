@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "feedback:molten_knightmetal",
+      "required": false
+    },
+    {
+      "id": "feedback:molten_knightmetal_flowing",
+      "required": false
+    }
+  ]
+}

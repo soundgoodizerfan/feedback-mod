@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "K": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:knightmetal"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "P": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "pattern": [
+    "KEK",
+    "KPK",
+    "KKK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:chestplate_plate",
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:chestplate_plate",
+        "variant": "breastplate",
+        "materials": {
+          "main": "feedback:phantom_chestplate"
+        },
+        "form": "ingot",
+        "count": 8,
+        "axes": {
+          "width": 44.0,
+          "torso_length": 58.0
+        }
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  }
+}

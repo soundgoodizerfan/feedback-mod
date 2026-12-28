@@ -20,6 +20,9 @@
       "malum:rotting_essence",
       "malum:living_flesh",
       "malum:blighted_gunk"
+    ],
+    "dried": [
+      "twilightforest:monster_jerky"
     ]
   },
   "attuning_elements": {

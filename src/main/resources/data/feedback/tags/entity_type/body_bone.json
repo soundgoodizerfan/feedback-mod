@@ -5,6 +5,7 @@
     "minecraft:stray",
     "minecraft:wither_skeleton",
     "minecraft:bogged",
-    { "id": "mca:grim_reaper", "required": false }
+    { "id": "mca:grim_reaper", "required": false },
+    { "id": "twilightforest:skeleton_druid", "required": false }
   ]
 }

@@ -63,6 +63,10 @@
       "required": false
     },
     {
+      "id": "feedback:fiery_machine_casing",
+      "required": false
+    },
+    {
       "id": "feedback:gaia_machine_casing",
       "required": false
     },
@@ -89,6 +93,10 @@
     "feedback:indium_machine_casing",
     "feedback:invar_machine_casing",
     "feedback:iron_machine_casing",
+    {
+      "id": "feedback:knightmetal_machine_casing",
+      "required": false
+    },
     "feedback:lead_machine_casing",
     "feedback:lithium_machine_casing",
     "feedback:magnesium_machine_casing",

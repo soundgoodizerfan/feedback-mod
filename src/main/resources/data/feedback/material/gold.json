@@ -5,7 +5,7 @@
   "hardness": 2.5,
   "density": 19.3,
   "thermal": {
-    "expansion": 1.42e-5,
+    "expansion": 1.42e-05,
     "melting_point": 1064,
     "boiling_point": 2856,
     "cooling_rate": 2.13,
@@ -40,7 +40,12 @@
   "ampacity": 0.76,
   "corrosion_resistance": 1.0,
   "accepts": {
-    "cluster": ["thaumaturge:cluster_gold"]
+    "cluster": [
+      "thaumaturge:cluster_gold"
+    ],
+    "nugget": [
+      "twilightforest:gold_berry"
+    ]
   },
   "forms": {
     "ingot": "minecraft:gold_ingot",

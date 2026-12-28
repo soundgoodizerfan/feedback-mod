@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#c89858",
+  "kind": "dough",
+  "traits": [
+    "starchy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:shika_senbei"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "disc",
+    "moisture": 0.06,
+    "fat": 0.05,
+    "fibre": 0.5,
+    "shelf": 40,
+    "compounds": {
+      "sugar": 0.005,
+      "mineral": 0.01
+    }
+  },
+  "parent": "_kind_dough"
+}

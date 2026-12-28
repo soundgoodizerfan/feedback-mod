@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#4a3560",
+  "kind": "fruit",
+  "traits": [
+    "vegetal",
+    "pulpy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:duskberry"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "berries",
+    "moisture": 0.85,
+    "fibre": 0.2,
+    "compounds": {
+      "sugar": 0.04,
+      "vitamin": 0.02
+    },
+    "perks": {
+      "dusk_sight": 0.1
+    }
+  },
+  "parent": "_kind_fruit"
+}

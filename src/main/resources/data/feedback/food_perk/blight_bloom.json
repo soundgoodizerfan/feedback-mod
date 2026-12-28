@@ -1,0 +1,15 @@
+{
+  "kind": "resist",
+  "grant": [
+    {
+      "effect": "minecraft:regeneration",
+      "ticks": 160
+    }
+  ],
+  "drawbacks": [
+    {
+      "effect": "minecraft:poison",
+      "ticks": 75
+    }
+  ]
+}

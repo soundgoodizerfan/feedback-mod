@@ -276,7 +276,7 @@ public final class PerkEffects {
         STIFLED.removeIf(m -> !active(m, now));
     }
 
-    static void sound(ServerLevel level, LivingEntity at, net.minecraft.sounds.SoundEvent event, float pitch) {
+    public static void sound(ServerLevel level, LivingEntity at, net.minecraft.sounds.SoundEvent event, float pitch) {
         level.playSound(null, at.blockPosition(), event, SoundSource.PLAYERS, 0.6f, pitch);
     }
 }

@@ -65,5 +65,11 @@
       "id": "thaumaturge:nitor_black",
       "required": false
     }
+  ],
+  "remove": [
+    {
+      "id": "twilightforest:ominous_fire",
+      "required": false
+    }
   ]
 }

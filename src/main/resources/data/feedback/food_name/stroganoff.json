@@ -1,0 +1,14 @@
+{
+  "name": "stroganoff",
+  "is": {
+    "type": "dish"
+  },
+  "has": [
+    "meat",
+    "fungal",
+    "kind:dairy"
+  ],
+  "args": [
+    0
+  ]
+}

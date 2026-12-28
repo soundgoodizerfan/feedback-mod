@@ -289,6 +289,17 @@
     { "id": "deeperdarker:shattered", "required": false },
     { "id": "cataclysm:maledictus", "required": false },
     { "id": "cataclysm:ancient_remnant", "required": false },
-    { "id": "cataclysm:wadjet", "required": false }
+    { "id": "cataclysm:wadjet", "required": false },
+    { "id": "twilightforest:maze_slime", "required": false },
+    { "id": "twilightforest:carminite_golem", "required": false },
+    { "id": "twilightforest:harbinger_cube", "required": false },
+    { "id": "twilightforest:roving_cube", "required": false },
+    { "id": "twilightforest:adherent", "required": false },
+    { "id": "twilightforest:stable_ice_core", "required": false },
+    { "id": "twilightforest:unstable_ice_core", "required": false },
+    { "id": "twilightforest:ice_crystal", "required": false },
+    { "id": "twilightforest:snow_guardian", "required": false },
+    { "id": "twilightforest:snow_queen", "required": false },
+    { "id": "twilightforest:death_tome", "required": false }
   ]
 }

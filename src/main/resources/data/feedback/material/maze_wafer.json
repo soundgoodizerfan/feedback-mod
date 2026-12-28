@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#d8b878",
+  "kind": "dough",
+  "traits": [
+    "starchy"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:maze_wafer"
+  },
+  "food": {
+    "scale": 0.75,
+    "shape": "disc",
+    "moisture": 0.05,
+    "fat": 0.05,
+    "fibre": 0.2,
+    "shelf": 40,
+    "compounds": {
+      "sugar": 0.04,
+      "mineral": 0.01
+    }
+  },
+  "parent": "_kind_dough"
+}

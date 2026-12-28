@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#a3121f",
+  "kind": "crystal",
+  "refractive_index": 1.7,
+  "traits": [
+    "luminous",
+    "gemstone"
+  ],
+  "hardness": 18,
+  "density": 3,
+  "thermal": {
+    "expansion": 1e-05,
+    "melting_point": 1000,
+    "boiling_point": 2800,
+    "cooling_rate": 1.5,
+    "conductivity": 0.0004,
+    "oxidation_temperature": 1000,
+    "service_temperature": 600,
+    "specific_heat": 0.8,
+    "latent_heat_fusion": 200,
+    "latent_heat_vaporisation": 5000
+  },
+  "mechanical": {
+    "toughness": 1.5,
+    "yield_strength": 2,
+    "friction": 0.4
+  },
+  "separation": {
+    "reflectivity": 0.3
+  },
+  "ampacity": 0.4,
+  "corrosion_resistance": 0.6,
+  "toxicity": 0.8,
+  "molten": {
+    "viscosity": 100,
+    "density": 2.7
+  },
+  "forms": {
+    "gem": "twilightforest:carminite",
+    "block": "twilightforest:carminite_block"
+  },
+  "attuning_elements": {
+    "fulgur": 75,
+    "anima": -50
+  }
+}

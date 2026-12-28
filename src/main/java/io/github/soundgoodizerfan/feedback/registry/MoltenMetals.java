@@ -40,7 +40,7 @@ public final class MoltenMetals {
             "magnesium", "lithium", "sodium", "bismuth", "beryllium", "platinum", "gallium", "molybdenum", "palladium", "cadmium",
             "duralumin", "nichrome", "woods_metal", "beryllium_copper", "invar", "electrum", "rose_gold", "amethyst_bronze", "borosilicate_glass", "uranium_glass",
             "antimony", "vanadium", "indium", "mercury", "galinstan", "constantan", "cupronickel", "alnico", "high_speed_steel", "titanium_6al_4v", "stellite", "pewter", "babbitt", "aluminium_lead", "bell_metal", "shakudo", "aluminium_foam", "lumen_glass",
-            "thaumium", "ruby", "jade", "garnet", "tourmaline"), essentiaIds()).flatMap(List::stream).toList();
+            "thaumium", "ruby", "jade", "garnet", "tourmaline", "knightmetal", "fiery"), essentiaIds()).flatMap(List::stream).toList();
 
     /** Each Thaumaturge aspect's essentia and the iron alloy it makes ({@code scripts/gen_essentia_materials.py} writes the files). */
     private static List<String> essentiaIds() {
@@ -70,6 +70,9 @@ public final class MoltenMetals {
         for (String id : IDS) {
             // Essentia and thaumium exist only with Thaumaturge (their material files carry the condition).
             if ((id.startsWith("thaumium") || id.startsWith("essentia_")) && !io.github.soundgoodizerfan.feedback.core.LoadConditions.DATAGEN && !net.neoforged.fml.ModList.get().isLoaded("thaumaturge"))
+                continue;
+            // The same for Twilight Forest's two metals.
+            if ((id.equals("knightmetal") || id.equals("fiery")) && !io.github.soundgoodizerfan.feedback.core.LoadConditions.DATAGEN && !net.neoforged.fml.ModList.get().isLoaded("twilightforest"))
                 continue;
             String name = "molten_" + id;
             boolean cool = LIQUID_AT_AMBIENT.contains(id);

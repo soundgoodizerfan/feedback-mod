@@ -289,6 +289,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH,
         /** What an animal gives without dying: milk and what is made of it (butter). Its fat is the useful part. */
         DAIRY,
+        /** Sugar set or thickened into a sweet: candy, jelly, syrup. */
+        CONFECTION,
         /** Plants that carry a path for the brewing stand (potions spec 15): a flower, and a herb or fern. */
         FLOWER, HERB,
         /** A solid made of one cation and one anion (copper sulfate, sodium carbonate): generated from the ion files ({@code SaltMaterials}). */
@@ -528,7 +530,33 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** A full blow smashes everything beside the struck creature. */
         QUAKE,
         /** A full blow drags everything near the struck creature in toward it. */
-        PULL;
+        PULL,
+        /** A blow is harder on a target in armour; an axe's is harder on one with none (Twilight Forest's knightmetal). */
+        KNIGHTSLAYER,
+        /** What it digs comes out at a smelting heat. */
+        SEARING,
+        /** A blow landed at a sprint is much harder. */
+        GORE,
+        /** Held: half a block more reach a level, for blocks and blows. */
+        LONG_REACH,
+        /** It digs a 4x4x4 volume of one block at a time (nothing without Twilight Forest). */
+        GIANT_DIG,
+        /** It digs mazestone and castle brick sixteen times as fast, unworn (Twilight Forest). */
+        MAZEBREAK,
+        /** The first blow is enormous and spends the blade. */
+        SHATTER,
+        /** Kept through a death (nothing without Twilight Forest). */
+        GRAVEBOUND,
+        /** Worn on the feet: powder snow bears the wearer. */
+        SNOW_TREAD,
+        /** Its arrows freeze what they hit. */
+        FROST_SHOT,
+        /** The archer and what the arrow hits trade places. */
+        SWAP_SHOT,
+        /** It looses three arrows at once. */
+        VOLLEY,
+        /** Its arrows bend toward a creature ahead of them. */
+        SEEKING;
 
         public static final Codec<Perk> CODEC = StringRepresentable.fromEnum(Perk::values);
 
@@ -550,7 +578,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      */
     public Optional<Tu> failureTemperature() {
         boolean burns = get(MaterialFacets.COMBUSTION).isPresent() || kind.map(k -> switch (k) {
-            case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH, DAIRY -> true;
+            case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH, DAIRY, CONFECTION -> true;
             default -> false;
         }).orElse(false);
         return burns ? thermal.oxidationTemperature().or(thermal::meltingPoint) : thermal.meltingPoint().or(thermal::oxidationTemperature);

@@ -1,0 +1,117 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "relic": {
+    "form": "axe_head",
+    "build": {
+      "type": "feedback:hafted_tool",
+      "sockets": {
+        "head": [
+          {
+            "form": "ingot",
+            "axes": {
+              "edge_length": 26.0,
+              "head_size": 22.0
+            },
+            "part": "feedback:axe_head",
+            "variant": "bearded",
+            "materials": {
+              "body": "feedback:gold_minotaur_axe",
+              "edge": "feedback:gold_minotaur_axe"
+            }
+          }
+        ],
+        "haft": [
+          {
+            "dye": 5914165,
+            "form": "stick",
+            "count": 2,
+            "part": "feedback:handle",
+            "materials": {
+              "main": "feedback:wood"
+            }
+          }
+        ],
+        "binding": [
+          {
+            "dye": 9127187,
+            "form": "strip",
+            "part": "feedback:tool_binding",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:leather"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "color": "#f2d24a",
+  "kind": "metal",
+  "abundance": 67,
+  "hardness": 9,
+  "density": 19.3,
+  "thermal": {
+    "expansion": 1.42e-05,
+    "melting_point": 1064,
+    "boiling_point": 2856,
+    "cooling_rate": 2.13,
+    "conductivity": 0.0791,
+    "anneal_temperature": 300,
+    "service_temperature": 200,
+    "specific_heat": 0.129,
+    "latent_heat_fusion": 64,
+    "latent_heat_vaporisation": 1650,
+    "oxidation_temperature": 1064
+  },
+  "mechanical": {
+    "toughness": 60,
+    "ductility": 20,
+    "yield_strength": 7,
+    "friction": 0.5
+  },
+  "molten": {
+    "viscosity": 5.4,
+    "density": 17.3
+  },
+  "separation": {
+    "reflectivity": 0.7,
+    "gangue": "feedback:quartz",
+    "diamagnetism": 0.2
+  },
+  "electrical": {
+    "conductivity": 0.7,
+    "electrode_potential": 1.5,
+    "seebeck": 6.5
+  },
+  "ampacity": 0.76,
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "ember": 25,
+    "loam": -100,
+    "zephyr": 25,
+    "fulgur": 50,
+    "anima": 50,
+    "moros": -25
+  },
+  "attuning": {
+    "temperature": 300,
+    "lock": 220,
+    "coercive": 0.12,
+    "loop_width": 0.15,
+    "lag": 4
+  },
+  "toxicity": 0,
+  "perks": {
+    "gore": 1
+  },
+  "accepts": {
+    "axe": [
+      "twilightforest:gold_minotaur_axe"
+    ]
+  }
+}

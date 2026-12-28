@@ -1,10 +1,10 @@
 # Relics Compatibility
 
-A relic is a part with fixed properties and no choice of material: a blade, a hammer head, a sickle head or an armor plate. This page covers what relics share, and the four blades that come with the [Aether](Mod_Aether.md) and the Enchanter's Sword blade that comes with [Ars Nouveau](Mod_Ars_Nouveau.md). Other mods' relics are on their own pages.
+A relic is a part with fixed properties and no choice of material: a blade, a tool head, bow limbs or an armor plate. This page covers what relics share, and the four blades that come with the [Aether](Mod_Aether.md) and the Enchanter's Sword blade that comes with [Ars Nouveau](Mod_Ars_Nouveau.md). Other mods' relics are on their own pages.
 
 ## Obtaining
 
-A relic part is made the way its source mod makes the item it comes from, with that mod's items, and needs no [blueprint](Blueprint_Table.md). Where the source mod has a crafting recipe, a smithing recipe, a ritual or an apparatus recipe for the item, the part uses that recipe. A part with no source recipe is made at the [Engineering Table](Engineering_Table.md) from the items of its own mod. The recipes are listed on the page of each mod: [Aether](Mod_Aether.md), [Ars Nouveau](Mod_Ars_Nouveau.md#enchanters-sword-blade), [Botania](Mod_Botania.md#relic-swords), [Goety](Mod_Goety.md#relic-parts), [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#relic-parts) and [Malum](Mod_Malum.md). A part shows its drawn sprite in recipe viewers and the creative inventory.
+A relic part is made the way its source mod makes the item it comes from, with that mod's items, and needs no [blueprint](Blueprint_Table.md). Where the source mod has a crafting recipe, a smithing recipe, a ritual or an apparatus recipe for the item, the part uses that recipe. A part with no source recipe is made at the [Engineering Table](Engineering_Table.md) from the items of its own mod. The recipes are listed on the page of each mod: [Aether](Mod_Aether.md), [Ars Nouveau](Mod_Ars_Nouveau.md#enchanters-sword-blade), [Botania](Mod_Botania.md#relic-swords), [Goety](Mod_Goety.md#relic-parts), [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#relic-parts) and [Malum](Mod_Malum.md) and [The Twilight Forest](Mod_Twilight_Forest.md#relic-parts). A part shows its drawn sprite in recipe viewers and the creative inventory.
 
 The four Aether blades are made at the Engineering Table. A hard plate below is any plate of hardness 10 or more.
 
@@ -48,4 +48,4 @@ Mending repairs a relic part. Scrapping one gives nothing back.
 ## See also
 
 - [Composed Parts](Composed_Parts.md): parts made of several materials
-- Relics of other mods: [Botania](Mod_Botania.md), [Goety](Mod_Goety.md), [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md), [Malum](Mod_Malum.md)
+- Relics of other mods: [Botania](Mod_Botania.md), [Goety](Mod_Goety.md), [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md), [Malum](Mod_Malum.md), [The Twilight Forest](Mod_Twilight_Forest.md)

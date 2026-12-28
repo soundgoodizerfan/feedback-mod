@@ -19,5 +19,10 @@
     }
   },
   "hardness": 1,
-  "parent": "_kind_animal"
+  "parent": "_kind_animal",
+  "accepts": {
+    "dried": [
+      "twilightforest:mutton_jerky"
+    ]
+  }
 }

@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "B": {
+      "item": "twilightforest:ice_bomb"
+    },
+    "R": {
+      "type": "feedback:material",
+      "form": "rod",
+      "material": "feedback:steel"
+    }
+  },
+  "pattern": [
+    " I ",
+    "IBI",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:blade",
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:blade",
+        "variant": "standard",
+        "materials": {
+          "body": "feedback:ice_sword"
+        },
+        "form": "ingot",
+        "count": 2,
+        "axes": {
+          "width": 5.0,
+          "length": 100.0,
+          "thickness": 6.0
+        }
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  }
+}

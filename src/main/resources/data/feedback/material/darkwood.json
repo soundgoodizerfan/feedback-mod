@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#4c3a28",
+  "hardness": 5,
+  "density": 0.95,
+  "thermal": {
+    "cooling_rate": 1.2,
+    "conductivity": 5.9e-05
+  },
+  "mechanical": {
+    "toughness": 4.8,
+    "yield_strength": 3.2
+  },
+  "combustion": {
+    "burn_ticks": 950
+  },
+  "corrosion_resistance": 0.5,
+  "molten": {
+    "density": 0.86
+  },
+  "forms": {
+    "darkwood_log": "twilightforest:dark_log",
+    "stripped_darkwood_log": "twilightforest:stripped_dark_log",
+    "darkwood_wood": "twilightforest:dark_wood",
+    "stripped_darkwood_wood": "twilightforest:stripped_dark_wood",
+    "darkwood_planks": "twilightforest:dark_planks"
+  }
+}

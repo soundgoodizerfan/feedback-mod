@@ -45,9 +45,17 @@ public final class Cooking {
     /**
      * Where an item sits: its material's food block, the item it cooks into, and the item it becomes once dried through
      * (the file's {@code dried} form: a rotten hide-flesh dries to leather; absent, it stays the same food, only drier).
+     *
+     * @param jerky the item is another mod's dried cut of the food ({@code accepts.dried}): it starts dry, its germs dead and its toxin
+     *              still in it, and its own hunger is already a dried food's.
      */
     public record Entry(Material.Food food, Tu charTemperature, Optional<Item> cooked, boolean kneadable, List<Material.Trait> traits, String material,
-                        Optional<Item> dried) {
+                        Optional<Item> dried, boolean jerky) {
+        public Entry(Material.Food food, Tu charTemperature, Optional<Item> cooked, boolean kneadable, List<Material.Trait> traits, String material,
+                     Optional<Item> dried) {
+            this(food, charTemperature, cooked, kneadable, traits, material, dried, false);
+        }
+
         public Entry(Material.Food food, Tu charTemperature, Optional<Item> cooked) {
             this(food, charTemperature, cooked, false, List.of(), "", Optional.empty());
         }
@@ -216,6 +224,11 @@ public final class Cooking {
                 if (form.equals("raw") || form.equals("cooked"))
                     BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> out.put(item, entry));
             });
+            Entry jerky = new Entry(food, burns, Optional.empty(), false, entry.traits(), entry.material(), Optional.empty(), true);
+            material.acceptedStacks("dried").forEach(stack -> {
+                if (stack.has(DataComponents.FOOD))
+                    out.putIfAbsent(stack.getItem(), jerky);
+            });
             // A block or cylinder generated for a foodstuff cooks, dries, chars and rots as its material does; it has no cooked item of its own,
             // so the cook is a state of the same item.
             Entry whole = new Entry(food, burns, Optional.empty(), entry.kneadable(), entry.traits(), entry.material(), entry.dried());
@@ -229,6 +242,8 @@ public final class Cooking {
     /** The stack's state, or the fresh raw state of its material. */
     public static FoodState state(ItemStack stack, Entry entry) {
         FoodState state = stack.get(FDataComponents.FOOD_STATE.get());
+        if (state == null && entry.jerky())
+            return new FoodState(0f, entry.food().moisture() * ProcessTuning.JERKY_MOISTURE, 0f, entry.food().toxin(), 0f, 0f, 0L, ThermalTuning.AMBIENT_TU.value(), 0f, 0f);
         return state != null ? state
                 : new FoodState(0f, entry.food().moisture(), entry.food().pathogen(), entry.food().toxin(), 0f, 0f, 0L, ThermalTuning.AMBIENT_TU.value(), 0f, 0f);
     }
@@ -458,7 +473,7 @@ public final class Cooking {
             base = io.github.soundgoodizerfan.feedback.registry.FormItems.cooked(FoodCut.food(stack)).orElse(base);
         float share = FoodCut.share(stack);
         float scale = switch (doneness(entry, state)) {
-            case DRIED -> FTuning.FOOD_DRIED_SCALE;
+            case DRIED -> entry.jerky() ? 1f : FTuning.FOOD_DRIED_SCALE;
             case CHARRED -> FTuning.FOOD_CHARRED_SCALE;
             default -> 1f;
         } * (1f - state.rot() * ProcessTuning.FOOD_ROT_NUTRITION_LOSS) * kneaded(stack, entry) * share;

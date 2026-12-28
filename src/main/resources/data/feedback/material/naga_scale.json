@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#4a6b2f",
+  "kind": "organic",
+  "traits": [
+    "fireproof"
+  ],
+  "hardness": 12,
+  "density": 1.9,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 900,
+    "boiling_point": 1200,
+    "cooling_rate": 1.32,
+    "conductivity": 9.98e-05,
+    "oxidation_temperature": 900,
+    "service_temperature": 500,
+    "specific_heat": 1.3,
+    "latent_heat_fusion": 200,
+    "latent_heat_vaporisation": 800
+  },
+  "mechanical": {
+    "toughness": 10,
+    "yield_strength": 6,
+    "friction": 0.4
+  },
+  "separation": {
+    "reflectivity": 0.4
+  },
+  "corrosion_resistance": 0.7,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 1.7
+  },
+  "exclude": [
+    "paper_case"
+  ],
+  "forms": {
+    "scale": "twilightforest:naga_scale"
+  },
+  "accepts": {
+    "chestplate": [
+      "twilightforest:naga_chestplate"
+    ],
+    "leggings": [
+      "twilightforest:naga_leggings"
+    ]
+  }
+}

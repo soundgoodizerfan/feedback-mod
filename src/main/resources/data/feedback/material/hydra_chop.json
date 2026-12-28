@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#a8542c",
+  "kind": "animal",
+  "traits": [
+    "protein"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "twilightforest:hydra_chop"
+  },
+  "food": {
+    "moisture": 0.55,
+    "mass": 2.5,
+    "fat": 0.3,
+    "shelf": 5,
+    "char_temperature": 900,
+    "compounds": {
+      "protein": 0.1
+    },
+    "perks": {
+      "regrowth": 0.1
+    }
+  },
+  "parent": "_kind_animal",
+  "exclude": [
+    "block",
+    "rod"
+  ]
+}

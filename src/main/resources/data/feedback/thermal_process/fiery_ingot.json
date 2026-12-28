@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "twilightforest:fiery_vial"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "min_temperature": 900,
+  "optimal_temperature": 1050,
+  "required_tpu": 600,
+  "result": {
+    "id": "twilightforest:fiery_ingot",
+    "count": 1
+  }
+}

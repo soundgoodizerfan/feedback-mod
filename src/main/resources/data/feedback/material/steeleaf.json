@@ -1,0 +1,87 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "color": "#527f36",
+  "kind": "composite",
+  "traits": [
+    "flammable"
+  ],
+  "hardness": 14,
+  "density": 3,
+  "thermal": {
+    "expansion": 1e-05,
+    "melting_point": 300,
+    "boiling_point": 2000,
+    "cooling_rate": 2.2,
+    "conductivity": 0.002,
+    "oxidation_temperature": 300,
+    "service_temperature": 200,
+    "specific_heat": 0.9,
+    "latent_heat_fusion": 150,
+    "latent_heat_vaporisation": 2500
+  },
+  "mechanical": {
+    "toughness": 8,
+    "yield_strength": 14,
+    "friction": 0.4
+  },
+  "separation": {
+    "magnetism": 0.2,
+    "reflectivity": 0.4
+  },
+  "corrosion_resistance": 0.6,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100000,
+    "density": 2.7
+  },
+  "combustion": {
+    "flame_temperature": 760,
+    "burn_ticks": 200,
+    "spread": 0.1
+  },
+  "attuning_elements": {
+    "zephyr": 50,
+    "anima": 75
+  },
+  "exclude": [
+    "fibre"
+  ],
+  "forms": {
+    "ingot": "twilightforest:steeleaf_ingot",
+    "block": "twilightforest:steeleaf_block"
+  },
+  "accepts": {
+    "helmet": [
+      "twilightforest:steeleaf_helmet"
+    ],
+    "chestplate": [
+      "twilightforest:steeleaf_chestplate"
+    ],
+    "leggings": [
+      "twilightforest:steeleaf_leggings"
+    ],
+    "boots": [
+      "twilightforest:steeleaf_boots"
+    ],
+    "sword": [
+      "twilightforest:steeleaf_sword"
+    ],
+    "pickaxe": [
+      "twilightforest:steeleaf_pickaxe"
+    ],
+    "axe": [
+      "twilightforest:steeleaf_axe"
+    ],
+    "shovel": [
+      "twilightforest:steeleaf_shovel"
+    ],
+    "hoe": [
+      "twilightforest:steeleaf_hoe"
+    ]
+  }
+}
