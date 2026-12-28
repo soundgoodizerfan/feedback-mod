@@ -71,7 +71,12 @@
     "aether.AetherFurnaceTickMixin",
     "aether.IncubatorWarmMixin",
     "aether.IcestoneColdMixin",
-    "aether.FreezingGateMixin"
+    "aether.FreezingGateMixin",
+    "twilightforest.FieryPickMixin",
+    "twilightforest.FireJetHeatMixin",
+    "twilightforest.DryingRackMixin",
+    "twilightforest.IceBombMixin",
+    "twilightforest.CinderFurnaceMixin"
   ],
   "client": [
     "AdapterRenderMixin",

@@ -161,6 +161,14 @@ versionRange = "[1.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Twilight Forest (optional). After it, so Feedback's data (the cold fiery ingot craft turned off) wins over its own file.
+[[dependencies.${mod_id}]]
+modId = "twilightforest"
+type = "optional"
+versionRange = "[4.8,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Townstead (optional, on top of MCA). After it, so Feedback's copies of its files (data/townstead) replace its own.
 [[dependencies.${mod_id}]]
 modId = "townstead"
