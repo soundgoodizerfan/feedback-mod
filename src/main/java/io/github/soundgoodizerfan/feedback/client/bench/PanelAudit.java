@@ -119,7 +119,7 @@ public final class PanelAudit {
                 Map<String, ResourceLocation> all = new LinkedHashMap<>(was.materials());
                 all.putAll(swapped);
                 GearBuild.Fill fill = new GearBuild.Fill(was.part(), was.variant(), all, was.form(), was.count(), was.axes(), was.aimed(), was.work(),
-                        was.flaw(), was.attuned(), was.state(), was.dye(), was.held());
+                        was.flaw(), was.attuned(), was.state(), was.dye(), was.held(), was.look());
                 String where = "PROMISE " + id.getPath() + " " + socket.getKey() + " " + property + " ";
                 try {
                     ClientMaterials.set(table);
@@ -319,12 +319,12 @@ public final class PanelAudit {
                 Map<String, Float> axes = new java.util.HashMap<>(was.axes());
                 axes.put(name, v);
                 others.add(base.with(key, List.of(new GearBuild.Fill(was.part(), was.variant(), was.materials(), was.form(), was.count(), axes,
-                        was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held()))));
+                        was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held(), was.look()))));
             }
         });
         // a part with a length (a handle) lengthens with its count: one more of it is a change the panel must show
         others.add(base.with(key, List.of(new GearBuild.Fill(was.part(), was.variant(), was.materials(), was.form(), was.count() + 1, was.axes(),
-                was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held()))));
+                was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held(), was.look()))));
         for (GearBuild other : others)
             compare(type, key, base, other, data, mats, listed, moved);
         ResourceLocation wasMaterial = GearBake.main(was, data);

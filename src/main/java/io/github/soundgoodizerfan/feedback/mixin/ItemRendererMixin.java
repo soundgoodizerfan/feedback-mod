@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import io.github.soundgoodizerfan.feedback.client.render.AttunedGlint;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunedTint;
+import io.github.soundgoodizerfan.feedback.modular.item.HostLook;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -30,10 +31,13 @@ public class ItemRendererMixin {
     @WrapMethod(method = "render")
     private void feedback$tint(ItemStack stack, ItemDisplayContext context, boolean leftHand, PoseStack pose, MultiBufferSource buffers, int light,
             int overlay, BakedModel model, Operation<Void> original) {
+        // A converted piece that keeps another mod's look is drawn as that mod's item, model and tint alike.
+        ItemStack look = HostLook.of(stack);
+        BakedModel drawn = look.isEmpty() ? model : ((ItemRenderer) (Object) this).getModel(look, null, null, 0);
         int before = AttunedGlint.tint;
         AttunedGlint.tint = stack.hasFoil() ? AttunedTint.of(stack) : 0;
         try {
-            original.call(stack, context, leftHand, pose, buffers, light, overlay, model);
+            original.call(look.isEmpty() ? stack : look, context, leftHand, pose, buffers, light, overlay, drawn);
         } finally {
             AttunedGlint.tint = before;
         }

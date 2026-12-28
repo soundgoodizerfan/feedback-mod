@@ -76,6 +76,9 @@
   "client": [
     "AdapterRenderMixin",
     "ItemRendererMixin",
+    "SkinLayerMixin",
+    "irons.ArmorCapeMixin",
+    "geckolib.MobArmorMixin",
     "thaumaturge.AspectOverlayMixin",
     "thaumaturge.EntryDetailIconMixin",
     "thaumaturge.InventoryScanMixin",

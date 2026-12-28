@@ -34,6 +34,8 @@ These plates take only soft, fibrous stock: cloth, wool, carpets and other mats,
 
 ## Plate shapes
 
+Some armor converted from [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md#linings-casters-and-gear) and [Ars Nouveau](Mod_Ars_Nouveau.md#mage-armor-and-other-items) keeps its original look on its plate.
+
 Each plate shape looks different when worn, in the color of the plate. Each shape also has its own inventory icon, in the plate's color with the lining's color on a second layer; a piece without a lining shows a dark suit there. A loose Shell part shows the same icon as the finished piece. The last column compares weight and plate thickness with the standard build of the same material; a thinner plate gives less. Stock costs are under [Making the piece](#making-the-piece), and the effects some shapes carry are under [Other tools, other shapes](Tools_and_Weapons.md#other-tools-other-shapes).
 
 ### Helmets

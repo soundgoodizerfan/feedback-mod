@@ -94,9 +94,10 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
      * @param state     live state of a food or workpiece part (doneness, shares, cut, a bloom's scale, a polish).
      * @param dye       the RGB the part was dyed or painted, any part, metal too; {@link #UNDYED} for its material's own colour.
      * @param held      a finished item the socket holds whole (a suit's upgrade module, a circuit, a cell); empty for a made part.
+     * @param look      the other mod's armour piece this plate was converted from and is still drawn as ({@code HostLook}); empty for a plate with a look of its own.
      */
     public record Fill(ResourceLocation part, String variant, Map<String, ResourceLocation> materials, String form, int count, Map<String, Float> axes,
-                       Map<String, Float> aimed, float work, int flaw, Map<String, Float> attuned, Map<String, Float> state, int dye, ItemStack held) {
+                       Map<String, Float> aimed, float work, int flaw, Map<String, Float> attuned, Map<String, Float> state, int dye, ItemStack held, ItemStack look) {
 
         public Fill {
             materials = Map.copyOf(materials);
@@ -105,12 +106,13 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
             attuned = Map.copyOf(attuned);
             state = Map.copyOf(state);
             held = held.copy();
+            look = look.copy();
         }
 
         /** A plain part: one, as drawn, nothing on it. */
         public Fill(ResourceLocation part, String variant, Map<String, ResourceLocation> materials, String form, int count, Map<String, Float> axes,
                     float work, int flaw) {
-            this(part, variant, materials, form, count, axes, Map.of(), work, flaw, Map.of(), Map.of(), UNDYED, ItemStack.EMPTY);
+            this(part, variant, materials, form, count, axes, Map.of(), work, flaw, Map.of(), Map.of(), UNDYED, ItemStack.EMPTY, ItemStack.EMPTY);
         }
 
         /** One material in a shape, no part data: a skillet's plate, a mold's ingot, part stock. The part id is {@code feedback:<stock>}, the material sits in {@code body}. */
@@ -152,11 +154,11 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
         }
 
         public Fill withCount(int n) {
-            return new Fill(part, variant, materials, form, n, axes, aimed, work, flaw, attuned, state, dye, held);
+            return new Fill(part, variant, materials, form, n, axes, aimed, work, flaw, attuned, state, dye, held, look);
         }
 
         public Fill withAxes(Map<String, Float> a) {
-            return new Fill(part, variant, materials, form, count, a, aimed, work, flaw, attuned, state, dye, held);
+            return new Fill(part, variant, materials, form, count, a, aimed, work, flaw, attuned, state, dye, held, look);
         }
 
         public Fill withAxis(String name, float value) {
@@ -164,19 +166,19 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
         }
 
         public Fill withAimed(Map<String, Float> a) {
-            return new Fill(part, variant, materials, form, count, axes, a, work, flaw, attuned, state, dye, held);
+            return new Fill(part, variant, materials, form, count, axes, a, work, flaw, attuned, state, dye, held, look);
         }
 
         public Fill withWork(float w) {
-            return new Fill(part, variant, materials, form, count, axes, aimed, w, flaw, attuned, state, dye, held);
+            return new Fill(part, variant, materials, form, count, axes, aimed, w, flaw, attuned, state, dye, held, look);
         }
 
         public Fill withFlaw(int f) {
-            return new Fill(part, variant, materials, form, count, axes, aimed, work, f, attuned, state, dye, held);
+            return new Fill(part, variant, materials, form, count, axes, aimed, work, f, attuned, state, dye, held, look);
         }
 
         public Fill withAttuned(Map<String, Float> a) {
-            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, a, state, dye, held);
+            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, a, state, dye, held, look);
         }
 
         public Fill withAttuned(String key, float level) {
@@ -184,7 +186,7 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
         }
 
         public Fill withState(Map<String, Float> s) {
-            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, s, dye, held);
+            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, s, dye, held, look);
         }
 
         public Fill withState(String key, float value) {
@@ -192,15 +194,19 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
         }
 
         public Fill withDye(int rgb) {
-            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, rgb, held);
+            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, rgb, held, look);
         }
 
         public Fill withMaterials(Map<String, ResourceLocation> m) {
-            return new Fill(part, variant, m, form, count, axes, aimed, work, flaw, attuned, state, dye, held);
+            return new Fill(part, variant, m, form, count, axes, aimed, work, flaw, attuned, state, dye, held, look);
         }
 
         public Fill withHeld(ItemStack h) {
-            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, dye, h);
+            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, dye, h, look);
+        }
+
+        public Fill withLook(ItemStack l) {
+            return new Fill(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, dye, held, l);
         }
 
         private static Map<String, Float> put(Map<String, Float> in, String key, float value) {
@@ -213,12 +219,14 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
         public boolean equals(Object o) {
             return o instanceof Fill f && part.equals(f.part) && variant.equals(f.variant) && materials.equals(f.materials) && form.equals(f.form)
                     && count == f.count && axes.equals(f.axes) && aimed.equals(f.aimed) && work == f.work && flaw == f.flaw
-                    && attuned.equals(f.attuned) && state.equals(f.state) && dye == f.dye && ItemStack.matches(held, f.held);
+                    && attuned.equals(f.attuned) && state.equals(f.state) && dye == f.dye && ItemStack.matches(held, f.held)
+                    && ItemStack.matches(look, f.look);
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, dye, ItemStack.hashItemAndComponents(held));
+            return Objects.hash(part, variant, materials, form, count, axes, aimed, work, flaw, attuned, state, dye, ItemStack.hashItemAndComponents(held),
+                    ItemStack.hashItemAndComponents(look));
         }
 
         private static final Codec<Map<String, Float>> FLOATS = Codec.unboundedMap(Codec.STRING, Codec.FLOAT);
@@ -236,13 +244,14 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
                 FLOATS.optionalFieldOf("attuned", Map.of()).forGetter(Fill::attuned),
                 FLOATS.optionalFieldOf("state", Map.of()).forGetter(Fill::state),
                 Codec.INT.optionalFieldOf("dye", UNDYED).forGetter(Fill::dye),
-                ItemStack.OPTIONAL_CODEC.optionalFieldOf("held", ItemStack.EMPTY).forGetter(Fill::held)
+                ItemStack.OPTIONAL_CODEC.optionalFieldOf("held", ItemStack.EMPTY).forGetter(Fill::held),
+                ItemStack.OPTIONAL_CODEC.optionalFieldOf("look", ItemStack.EMPTY).forGetter(Fill::look)
         ).apply(i, Fill::new));
 
         private static final StreamCodec<io.netty.buffer.ByteBuf, Map<String, Float>> FLOATS_STREAM =
                 ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.FLOAT);
 
-        /** Thirteen fields, more than {@code StreamCodec.composite} takes. */
+        /** Fourteen fields, more than {@code StreamCodec.composite} takes. */
         public static final StreamCodec<RegistryFriendlyByteBuf, Fill> STREAM_CODEC = StreamCodec.of(
                 (buf, f) -> {
                     ResourceLocation.STREAM_CODEC.encode(buf, f.part());
@@ -258,12 +267,13 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
                     FLOATS_STREAM.encode(buf, new HashMap<>(f.state()));
                     ByteBufCodecs.INT.encode(buf, f.dye());
                     ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, f.held());
+                    ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, f.look());
                 },
                 buf -> new Fill(ResourceLocation.STREAM_CODEC.decode(buf), ByteBufCodecs.STRING_UTF8.decode(buf),
                         ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ResourceLocation.STREAM_CODEC).decode(buf),
                         ByteBufCodecs.STRING_UTF8.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), FLOATS_STREAM.decode(buf), FLOATS_STREAM.decode(buf),
                         ByteBufCodecs.FLOAT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), FLOATS_STREAM.decode(buf), FLOATS_STREAM.decode(buf),
-                        ByteBufCodecs.INT.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf)));
+                        ByteBufCodecs.INT.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf)));
     }
 
     public static final Codec<GearBuild> CODEC = RecordCodecBuilder.create(i -> i.group(

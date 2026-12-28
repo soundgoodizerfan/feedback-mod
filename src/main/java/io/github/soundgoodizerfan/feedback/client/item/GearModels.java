@@ -17,6 +17,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
+import io.github.soundgoodizerfan.feedback.compat.geckolib.GeoWorn;
+import io.github.soundgoodizerfan.feedback.modular.item.HostLook;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
@@ -48,7 +50,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
  * the plate's colour and each role's in its own material's colour; the variant's extras in the variant's sheet; vanilla's cubes
  * again in the stud overlay on a piece with studs; and, on a piece with an accent, the shell's and then the variant sheet's
  * accent overlay in the accent's colour. A bare variant has no shell, only its extras. An extra may ride a part the slot does
- * not armour (a coat's skirt on the legs): that part is shown for its extra alone.
+ * not armour (a coat's skirt on the legs): that part is shown for its extra alone. A plate that keeps another mod's look ({@link HostLook})
+ * is drawn by that mod through {@link GeoWorn}, in the gear layer's pass, with the fitted roles' extras over it.
  */
 public final class GearModels {
 
@@ -71,6 +74,8 @@ public final class GearModels {
                 .orElse(false);
     }
     static final int DEFAULT_SUIT = 0xFF2A3040;
+    /** Whether GeckoLib, which draws the armour of the mods whose look a converted piece keeps, is here ({@link GeoWorn}). */
+    private static final boolean GECKOLIB = net.neoforged.fml.ModList.get().isLoaded("geckolib");
     /** The tint of see-through glass: pale blue at a little under half opacity. */
     private static final int GLASS_TINT = 0x66A8D8F0;
 
@@ -125,6 +130,12 @@ public final class GearModels {
         private int litToggles;
         private int rebuilds;
 
+        /** The other mod's piece this one is drawn as ({@link HostLook}), or empty; who wears it and how they move, for that mod's renderer. */
+        private ItemStack host = ItemStack.EMPTY;
+        private LivingEntity hostWearer;
+        private EquipmentSlot hostSlot;
+        GeoWorn.Motion motion = GeoWorn.Motion.STILL;
+
         private boolean bracer(LivingEntity wearer) {
             bracerRead = true;
             return bracerValue = bracerShown(wearer);
@@ -167,6 +178,9 @@ public final class GearModels {
 
         void set(ItemStack stack, EquipmentSlot slot, LivingEntity wearer) {
             GearBuild design = ModularStacks.build(stack);
+            hostWearer = wearer;
+            hostSlot = slot;
+            motion = GeoWorn.Motion.STILL;
             if (design != null && design == lastDesign && slot == lastSlot && lastData == GearData.generation() && wearerUnchanged(wearer)) {
                 pass = EVERY_CUBE;
                 return;
@@ -230,11 +244,23 @@ public final class GearModels {
             shell = plate == null ? null : GearGeo.shell(slotName, variant);
             glassSheet = sheet();
             bare = plate != null && GearGeo.bare(slotName, variant);
+            // A plate that keeps another mod's look has no cubes of its own: that mod draws it, and only what was fitted to it is drawn here.
+            host = GECKOLIB ? HostLook.of(stack) : ItemStack.EMPTY;
+            if (!host.isEmpty() && !GeoWorn.draws(wearer, host, slot, this))
+                host = ItemStack.EMPTY;
+            if (!host.isEmpty()) {
+                on = List.of();
+                shell = null;
+                glassSheet = null;
+                bare = true;
+            }
             if (plate == null || type == null)
                 return;
             int suitColour = DEFAULT_SUIT;
             fit(type, plate, slot);
             stretch(type, design, slotName);
+            if (!host.isEmpty())
+                scales.clear();
             for (var entry : design.sockets().entrySet()) for (GearBuild.Fill part : entry.getValue()) {
                 String name = entry.getKey();
                 int colour = 0xFF000000 | MaterialColors.of(part);
@@ -263,7 +289,7 @@ public final class GearModels {
             if (logged.size() < 200) {
                 String look = slotName + " variant=" + variant + " plate=" + on + " fitted=" + fitted.keySet()
                         + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
-                        + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
+                        + " host=" + (host.isEmpty() ? "none" : host.getItem()) + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
                 if (logged.add(look))
                     Feedback.LOGGER.info("Worn armour: {}", look);
             }
@@ -524,6 +550,9 @@ public final class GearModels {
                     draw(fitted.keySet().stream().filter(n -> fitted.get(n) == tint).toList(), true, pose, buffer, light, overlay, tint);
             if (pass == GEAR_LAYER && !looks.isEmpty())
                 drawLooks(pose, light, overlay);
+            // last in its pass: the host's renderer takes buffers of its own, which spends this one
+            if (pass == GEAR_LAYER && !host.isEmpty())
+                GeoWorn.draw(hostWearer, host, hostSlot, this, pose, light, motion);
             // The last layer: the passes after it cover everything.
             if (pass == ACCENT_SHEET_LAYER)
                 pass = EVERY_CUBE;
@@ -679,6 +708,14 @@ public final class GearModels {
             Gear gear = legs ? inner : outer;
             gear.set(stack, slot, entity);
             return gear;
+        }
+
+        /** Vanilla asks this once the model is set up and before any layer is drawn. */
+        @Override
+        public void setupModelAnimations(LivingEntity entity, ItemStack stack, EquipmentSlot slot, Model model, float limbSwing, float limbSwingAmount,
+                float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (model instanceof Gear gear)
+                gear.motion = new GeoWorn.Motion(limbSwing, limbSwingAmount, partialTick, netHeadYaw, headPitch);
         }
 
         /** The default copies the wearer's parts, scales included, over the model; the plate's own scales go on after. */

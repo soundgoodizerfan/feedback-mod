@@ -111,7 +111,7 @@ public final class FLogistics {
                 return;
             GearBuild build = starter.get().with("band", List.of(new GearBuild.Fill(band.part(), band.variant(),
                     java.util.stream.Stream.of(band.materials().keySet().toArray(String[]::new)).collect(java.util.stream.Collectors.toMap(k -> k, k -> id)),
-                    form, band.count(), band.axes(), band.aimed(), band.work(), band.flaw(), band.attuned(), band.state(), band.dye(), band.held())));
+                    form, band.count(), band.axes(), band.aimed(), band.work(), band.flaw(), band.attuned(), band.state(), band.dye(), band.held(), band.look())));
             ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(type));
             if (ModularStacks.assemble(stack, build, materials))
                 out.add(stack);

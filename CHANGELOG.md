@@ -2,6 +2,10 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-28
+
+- Converted mage armor from Iron's Spells 'n Spellbooks and Ars Nouveau keeps its original look, worn and as an inventory icon (see Iron's Spells 'n Spellbooks Integration, Linings, casters and gear, and Ars Nouveau Integration, Mage armor and other items).
+
 ## 2026-12-27
 
 - Goety's zombie, skeleton, Maverick and Vindicator servants take modular weapons, and the Sword Focus throws a Feedback sword (see Goety Integration, Weapon servants).

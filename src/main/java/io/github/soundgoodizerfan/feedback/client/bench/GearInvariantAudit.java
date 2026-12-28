@@ -107,7 +107,7 @@ public final class GearInvariantAudit {
                 GearBuild.Fill plain = ToolDesigns.part("head", head, sl0, shape, 1);
                 for (int flaw = 0; flaw <= 2; flaw++) {
                     GearBuild.Fill flawed = new GearBuild.Fill(plain.part(), plain.variant(), plain.materials(), plain.form(), plain.count(), plain.axes(),
-                            plain.aimed(), plain.work(), flaw, plain.attuned(), plain.state(), plain.dye(), plain.held());
+                            plain.aimed(), plain.work(), flaw, plain.attuned(), plain.state(), plain.dye(), plain.held(), plain.look());
                     int n = flaw;
                     bake(base.get().with("head", List.of(flawed)), data, mats).ifPresent(f -> out.add("FLAW " + face.getKey() + " steel " + n + " "
                             + figs(f, TOOL) + " tier=" + ModularTuning.harvestClass(f.get(Fig.HARDNESS), f.get(Fig.EDGE_TOUGHNESS))));
@@ -284,7 +284,7 @@ public final class GearInvariantAudit {
         GearBuild.Fill plate = ToolDesigns.part("plate", socket, steel, shape, 1);
         for (float work : new float[] {1.5f, 1f, 0.67f}) {
             GearBuild.Fill f = new GearBuild.Fill(plate.part(), plate.variant(), plate.materials(), plate.form(), plate.count(), plate.axes(), plate.aimed(), work,
-                    plate.flaw(), plate.attuned(), plate.state(), plate.dye(), plate.held());
+                    plate.flaw(), plate.attuned(), plate.state(), plate.dye(), plate.held(), plate.look());
             bake(base.get().with("plate", List.of(f)), data, mats).ifPresent(g -> out.add("ARMBUILT " + work + " " + figs(g, ARMPART)));
         }
         GearAxis width = shape == null ? null : shape.part().axes().get("width");
@@ -468,7 +468,7 @@ public final class GearInvariantAudit {
 
     private static GearBuild.Fill withAxes(GearBuild.Fill was, Map<String, Float> axes) {
         return new GearBuild.Fill(was.part(), was.variant(), was.materials(), was.form(), was.count(), axes,
-                was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held());
+                was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held(), was.look());
     }
 
     private static ResourceLocation id(String path) {

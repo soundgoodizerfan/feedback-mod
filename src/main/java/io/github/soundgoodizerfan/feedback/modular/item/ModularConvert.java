@@ -267,6 +267,9 @@ public final class ModularConvert {
             // The face's own wear is what the bar follows, so the vanilla wear goes on the face that carries it.
             if (hit.face() != null && primary)
                 made = made.withState("worn", Math.min(0.99f, carried));
+            // Another mod's robe goes on looking like itself: the plate remembers the piece it was.
+            if (primary && vanilla.is(HostLook.KEEPS_LOOK))
+                made = made.withLook(HostLook.remember(vanilla));
             parts.put(role, List.of(made));
         }
         return finish(vanilla, new GearBuild(hit.id(), parts), type, hit.id(), materials, carried);

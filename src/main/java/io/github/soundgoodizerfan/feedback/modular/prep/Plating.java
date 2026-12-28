@@ -118,7 +118,7 @@ public final class Plating {
 
     /** {@code f} in the shape {@code variant}. */
     private static Fill shaped(Fill f, String variant) {
-        return new Fill(f.part(), variant, f.materials(), f.form(), f.count(), f.axes(), f.aimed(), f.work(), f.flaw(), f.attuned(), f.state(), f.dye(), f.held());
+        return new Fill(f.part(), variant, f.materials(), f.form(), f.count(), f.axes(), f.aimed(), f.work(), f.flaw(), f.attuned(), f.state(), f.dye(), f.held(), f.look());
     }
 
     /** Whether a container is a sheet that rolls up over its filling. */

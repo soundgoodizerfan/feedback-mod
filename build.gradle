@@ -110,13 +110,15 @@ if (thaumaturgeApi.exists()) {
     logger.warn('\n!!! libs/thaumaturge-api.jar MISSING: this build has NO Thaumaturge integration (wand parts, aspects). Run scripts/build_thaumaturge_api.sh <Thaumaturge source>.\n')
 }
 
+// GeckoLib (MIT), compile-only: compat/geckolib draws the armour of the mods that use it, and Ars's block entities implement its interfaces.
+dependencies { compileOnly "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}" }
+
 // Ars Nouveau and Iron's Spells 'n Spellbooks, for compat/ars/api and compat/irons/api only. Both are All Rights Reserved with no published API artifact,
 // so a local copy of the release jar sits in libs/ (git-ignored, compileOnly: never committed, never in our jar). Without a jar its package is left out of
 // the build and the rest compiles as before; Feedback reaches those packages only by reflection, when the mod is loaded.
 def arsJar = file('libs/ars_nouveau.jar')
 if (arsJar.exists()) {
-    // Ars's block entities implement GeckoLib's interfaces, which extending one needs to compile.
-    dependencies { compileOnly files(arsJar); compileOnly "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}" }
+    dependencies { compileOnly files(arsJar) }
 } else {
     sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/ars/api/**'
     logger.warn('\n!!! libs/ars_nouveau.jar MISSING: this build has NO Ars Nouveau integration (spell receiver, gauge glyph, guide entries).\n')

@@ -1028,7 +1028,7 @@ public final class BlueprintBoard {
             for (String name : GearBake.View.of(made, GearData.known()).axes().keySet())
                 axes.put(name, axisValue(role, name, made));
             GearBuild.Fill full = axes.isEmpty() ? made : new GearBuild.Fill(made.part(), made.variant(), made.materials(), made.form(), made.count(), axes,
-                    made.aimed(), made.work(), made.flaw(), made.attuned(), made.state(), made.dye(), made.held());
+                    made.aimed(), made.work(), made.flaw(), made.attuned(), made.state(), made.dye(), made.held(), made.look());
             // A drawing pins every slot's material: the ones after the first that differ from the part's own ride on the part.
             Map<String, ResourceLocation> slots = new HashMap<>(full.materials());
             GearPart part = shapeAt(role, si) == null ? null : shapeAt(role, si).part();
