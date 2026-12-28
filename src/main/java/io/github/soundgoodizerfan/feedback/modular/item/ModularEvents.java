@@ -71,7 +71,8 @@ public final class ModularEvents {
 
     /** A mob's gear, as it enters the world: spawned with it, or loaded holding it. */
     public static void onEntityJoin(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide || !(event.getEntity() instanceof Mob mob))
+        if (event.getLevel().isClientSide || !(event.getEntity() instanceof Mob mob)
+                || mob.getType().is(io.github.soundgoodizerfan.feedback.registry.FTags.KEEPS_OWN_GEAR))
             return;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack held = mob.getItemBySlot(slot);

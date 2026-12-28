@@ -89,7 +89,12 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         ItemStack container = level.isClientSide ? ItemStack.EMPTY : Plating.leftBehind(stack, level); // read before the dish is consumed
+        io.github.soundgoodizerfan.feedback.process.HostDish host = stack.get(FDataComponents.HOST_DISH.get());
         ItemStack left = super.finishUsingItem(stack, level, entity);
+        // Another mod's advancement asks for its own item to be eaten (Twilight Forest opens its fire swamp on one), and this dish is that item.
+        if (host != null && entity instanceof net.minecraft.server.level.ServerPlayer eater)
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(host.item())
+                    .ifPresent(item -> net.minecraft.advancements.CriteriaTriggers.CONSUME_ITEM.trigger(eater, new ItemStack(item)));
         if (container.isEmpty() || entity instanceof Player p && p.getAbilities().instabuild)
             return left;
         if (left.isEmpty())

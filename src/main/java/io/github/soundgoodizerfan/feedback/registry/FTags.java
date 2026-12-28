@@ -107,6 +107,10 @@ public final class FTags {
 
     /** Blocks that give under a foot: a kick into one never hurts. */
     public static final TagKey<Block> SOFT_TO_KICK = TagKey.create(Registries.BLOCK, Feedback.id("soft_to_kick"));
+    /** Mobs whose own code asks which item they hold, to choose how they fight: what they spawn with is not converted, or they would stop fighting that way. */
+    public static final TagKey<net.minecraft.world.entity.EntityType<?>> KEEPS_OWN_GEAR =
+            TagKey.create(Registries.ENTITY_TYPE, Feedback.id("keeps_own_gear"));
+
     /** Creatures whose own body is hard to the foot (metal or stone), armor or none. */
     public static final TagKey<net.minecraft.world.entity.EntityType<?>> HARD_BODIED =
             TagKey.create(Registries.ENTITY_TYPE, Feedback.id("hard_bodied"));

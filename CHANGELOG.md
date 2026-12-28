@@ -4,6 +4,8 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-28
 
+- The Twilight Forest is supported: its metals, furs, woods and foods are materials, its gear becomes modular gear and relics, and its heat and cold follow the thermal model (see The Twilight Forest Compatibility).
+- Eating a dish that was another mod's food counts for that mod's advancements.
 - Converted mage armor from Iron's Spells 'n Spellbooks and Ars Nouveau keeps its original look, worn and as an inventory icon (see Iron's Spells 'n Spellbooks Integration, Linings, casters and gear, and Ars Nouveau Integration, Mage armor and other items).
 
 ## 2026-12-27

@@ -71,7 +71,7 @@ A worn plate also hits back at whoever strikes the wearer with Fire aspect, Chil
 
 ## Relic perks
 
-Some [relic](Relics.md) parts from other mods carry perks of their own, described on the pages for [Botania](Mod_Botania.md), [Goety](Mod_Goety.md#relic-parts) and [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#relic-parts).
+Some [relic](Relics.md) parts from other mods carry perks of their own, described on the pages for [Botania](Mod_Botania.md), [Goety](Mod_Goety.md#relic-parts), [The Twilight Forest](Mod_Twilight_Forest.md#relic-parts) and [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#relic-parts).
 
 ## Fire aspect burns
 

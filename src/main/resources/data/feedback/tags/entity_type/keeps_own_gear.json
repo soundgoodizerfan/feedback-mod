@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "twilightforest:knight_phantom",
+      "required": false
+    },
+    {
+      "id": "twilightforest:skeleton_druid",
+      "required": false
+    }
+  ]
+}

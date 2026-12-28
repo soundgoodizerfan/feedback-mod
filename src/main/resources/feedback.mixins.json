@@ -78,7 +78,8 @@
     "twilightforest.IceBombMixin",
     "twilightforest.CinderFurnaceMixin",
     "twilightforest.ToolEventsMixin",
-    "twilightforest.CharmEventsMixin"
+    "twilightforest.CharmEventsMixin",
+    "twilightforest.GoblinShieldMixin"
   ],
   "client": [
     "AdapterRenderMixin",
