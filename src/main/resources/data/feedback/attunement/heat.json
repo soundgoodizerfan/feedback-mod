@@ -359,6 +359,12 @@
       "parts": [
         "string"
       ]
+    },
+    {
+      "id": "twilightforest:fire_react",
+      "parts": [
+        "plate"
+      ]
     }
   ],
   "mirror_books": [
@@ -374,6 +380,12 @@
       "id": "opposing_force:freeze",
       "parts": [
         "string"
+      ]
+    },
+    {
+      "id": "twilightforest:chill_aura",
+      "parts": [
+        "plate"
       ]
     }
   ],

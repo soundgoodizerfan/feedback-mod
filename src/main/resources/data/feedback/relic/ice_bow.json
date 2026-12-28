@@ -1,0 +1,73 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "relic": {
+    "form": "bow_limbs",
+    "build": {
+      "type": "feedback:bow",
+      "sockets": {
+        "limbs": [
+          {
+            "form": "stick",
+            "axes": {
+              "limb_length": 120.0
+            },
+            "part": "feedback:bow_limbs",
+            "variant": "recurve",
+            "materials": {
+              "core": "feedback:ice_bow",
+              "back": "feedback:ice_bow"
+            },
+            "count": 3
+          }
+        ],
+        "string": [
+          {
+            "form": "string",
+            "count": 3,
+            "part": "feedback:string",
+            "materials": {
+              "main": "feedback:wool"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "color": "#9fd3ee",
+  "parent": "_kind_wood",
+  "hardness": 2.5,
+  "density": 0.75,
+  "thermal": {
+    "expansion": 5e-06,
+    "cooling_rate": 1.56,
+    "conductivity": 4.67e-05
+  },
+  "mechanical": {
+    "toughness": 14,
+    "yield_strength": 5
+  },
+  "combustion": {
+    "burn_ticks": 750
+  },
+  "corrosion_resistance": 0.45,
+  "molten": {
+    "density": 0.68
+  },
+  "attuning_elements": {
+    "loam": 50,
+    "fulgur": 25
+  },
+  "perks": {
+    "frost_shot": 1
+  },
+  "accepts": {
+    "bow": [
+      "twilightforest:ice_bow"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "relic": {
+    "form": "chestplate_plate",
+    "build": {
+      "type": "feedback:chestplate",
+      "sockets": {
+        "plate": [
+          {
+            "form": "ingot",
+            "axes": {
+              "width": 44.0,
+              "torso_length": 58.0
+            },
+            "part": "feedback:chestplate_plate",
+            "variant": "breastplate",
+            "materials": {
+              "main": "feedback:phantom_chestplate"
+            }
+          }
+        ],
+        "underlayer": [
+          {
+            "dye": 2829105,
+            "form": "strip",
+            "axes": {
+              "thickness": 5.0
+            },
+            "part": "feedback:armour_lining",
+            "materials": {
+              "main": "feedback:leather"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "color": "#6f7a8c",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 22,
+  "density": 8.2,
+  "thermal": {
+    "expansion": 1.1e-05,
+    "melting_point": 1450,
+    "boiling_point": 2900,
+    "cooling_rate": 1.55,
+    "conductivity": 0.0062,
+    "oxidation_temperature": 900,
+    "anneal_temperature": 800,
+    "service_temperature": 650,
+    "specific_heat": 0.46,
+    "latent_heat_fusion": 250,
+    "latent_heat_vaporisation": 6100
+  },
+  "mechanical": {
+    "toughness": 62,
+    "ductility": 5,
+    "yield_strength": 21,
+    "friction": 0.5
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 7.4
+  },
+  "separation": {
+    "magnetism": 0.7,
+    "curie_temperature": 700,
+    "reflectivity": 0.5
+  },
+  "electrical": {
+    "conductivity": 0.03,
+    "electrode_potential": -0.2
+  },
+  "ampacity": 0.2,
+  "corrosion_resistance": 0.95,
+  "toxicity": 0.05,
+  "carbon_solubility": 1,
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 25,
+    "zephyr": 0,
+    "fulgur": 0,
+    "anima": -60,
+    "moros": 100
+  },
+  "perks": {
+    "gravebound": 1
+  },
+  "accepts": {
+    "chestplate": [
+      "twilightforest:phantom_chestplate"
+    ]
+  }
+}

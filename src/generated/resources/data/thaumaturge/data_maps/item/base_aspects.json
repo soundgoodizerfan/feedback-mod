@@ -4318,20 +4318,6 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
-    "feedback:axe_head": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:babbitt_birdshot": [
       {
         "amount": 1,
@@ -8836,20 +8822,6 @@
       {
         "amount": 5,
         "aspect": "thaumaturge:perditio"
-      }
-    ],
-    "feedback:bow_limbs": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:aversio"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:box_feed": [
@@ -29482,16 +29454,6 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
-    "feedback:helmet_plate": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:praemunio"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:hematite_calcine": [
       {
         "amount": 7,
@@ -45528,20 +45490,6 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:ordo"
-      }
-    ],
-    "feedback:pickaxe_head": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:pie": [

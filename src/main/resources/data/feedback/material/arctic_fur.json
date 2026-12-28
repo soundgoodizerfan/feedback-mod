@@ -74,5 +74,8 @@
     "boots": [
       "twilightforest:arctic_boots"
     ]
+  },
+  "perks": {
+    "snow_tread": 1
   }
 }

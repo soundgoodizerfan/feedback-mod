@@ -816,6 +816,13 @@ public class FeedbackJeiPlugin implements IModPlugin {
         if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))
             net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("ars_nouveau:wixie_charm"))
                     .ifPresent(charm -> registration.addIngredientInfo(charm, Component.translatable("feedback.jei.info.wixie_charm")));
+        // what the heat model changes about Twilight Forest's own blocks and items; absent ids are skipped
+        for (String id : new String[]{"fire_jet", "encased_fire_jet", "cinder_furnace", "ice_bomb"})
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("twilightforest", id))
+                    .ifPresent(item -> registration.addIngredientInfo(item, Component.translatable("feedback.jei.info.twilight_" + (id.endsWith("fire_jet") ? "fire_jet" : id))));
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("twilightforest", "drying_racks")))
+                .forEach(rack -> registration.addIngredientInfo(rack.value(), Component.translatable("feedback.jei.info.twilight_drying_rack")));
         info(registration, io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.SOUL_GAUGE_ITEM.get(), "soul_gauge");
         info(registration, io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.SOUL_COIL_ITEM.get(), "soul_coil");
         info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SOUL_TRIGGER_ITEM.get(), "soul_trigger");

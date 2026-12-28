@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "D": {
+      "type": "feedback:material",
+      "form": "gem",
+      "material": "feedback:diamond"
+    },
+    "K": {
+      "type": "feedback:material",
+      "form": "ingot",
+      "material": "feedback:knightmetal"
+    },
+    "M": {
+      "item": "twilightforest:mazestone"
+    }
+  },
+  "pattern": [
+    "DKD",
+    " M "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:pickaxe_head",
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:pickaxe_head",
+        "variant": "miner",
+        "materials": {
+          "body": "feedback:mazebreaker_pickaxe"
+        },
+        "form": "ingot",
+        "count": 3,
+        "axes": {
+          "edge_length": 18.0,
+          "head_size": 20.0
+        }
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  }
+}

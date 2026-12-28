@@ -60,7 +60,7 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
     @Override
     public boolean canWalkOnPowderedSnow(ItemStack stack, LivingEntity wearer) {
         return io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.actives(stack).stream()
-                .anyMatch(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.SnowPlates);
+                .anyMatch(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.SnowPlates || a.id().equals("snow_tread"));
     }
 
     @Override

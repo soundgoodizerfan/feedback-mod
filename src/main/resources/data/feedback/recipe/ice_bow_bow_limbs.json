@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "S": {
+      "type": "feedback:material",
+      "form": "stick",
+      "material": "feedback:wood"
+    },
+    "X": {
+      "item": "twilightforest:ice_bomb"
+    },
+    "L": {
+      "item": "twilightforest:arctic_fur"
+    }
+  },
+  "pattern": [
+    "SXS",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:bow_limbs",
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:bow_limbs",
+        "variant": "recurve",
+        "materials": {
+          "core": "feedback:ice_bow"
+        },
+        "form": "stick",
+        "count": 3,
+        "axes": {
+          "limb_length": 120.0
+        }
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  }
+}

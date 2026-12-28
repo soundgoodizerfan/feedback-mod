@@ -43,7 +43,11 @@ public final class GrantPerks {
             Perk.MANA_FLOW, new Grant(ResourceLocation.parse("irons_spellbooks:mana_regen"), 0.05, Operation.ADD_MULTIPLIED_BASE),
             Perk.SPELL_FORCE, new Grant(ResourceLocation.parse("irons_spellbooks:spell_power"), 0.02, Operation.ADD_MULTIPLIED_BASE),
             Perk.GUARD, new Grant(ResourceLocation.parse("minecraft:generic.armor"), 1, Operation.ADD_VALUE),
-            Perk.FEEBLE, new Grant(ResourceLocation.parse("minecraft:generic.attack_damage"), -0.05, Operation.ADD_MULTIPLIED_BASE)));
+            Perk.FEEBLE, new Grant(ResourceLocation.parse("minecraft:generic.attack_damage"), -0.05, Operation.ADD_MULTIPLIED_BASE),
+            Perk.LONG_REACH, new Grant(ResourceLocation.parse("minecraft:player.block_interaction_range"), 0.5, Operation.ADD_VALUE)));
+
+    /** Long reach is two attributes: the hand's on a block (above) and the blow's on a creature. */
+    private static final Grant BLOW_REACH = new Grant(ResourceLocation.parse("minecraft:player.entity_interaction_range"), 0.5, Operation.ADD_VALUE);
 
     private GrantPerks() {
     }
@@ -97,5 +101,9 @@ public final class GrantPerks {
                         new AttributeModifier(Feedback.id("grant_" + perk.getSerializedName() + "_" + piece), level * grant.perLevel(),
                                 grant.operation()), slot));
         });
+        int reach = level(stack, Perk.LONG_REACH);
+        if (reach > 0 && !carried(stack, BLOW_REACH.attribute()))
+            BuiltInRegistries.ATTRIBUTE.getHolder(BLOW_REACH.attribute()).ifPresent(attribute -> event.addModifier(attribute,
+                    new AttributeModifier(Feedback.id("grant_long_reach_" + piece), reach * BLOW_REACH.perLevel(), BLOW_REACH.operation()), slot));
     }
 }

@@ -76,7 +76,9 @@
     "twilightforest.FireJetHeatMixin",
     "twilightforest.DryingRackMixin",
     "twilightforest.IceBombMixin",
-    "twilightforest.CinderFurnaceMixin"
+    "twilightforest.CinderFurnaceMixin",
+    "twilightforest.ToolEventsMixin",
+    "twilightforest.CharmEventsMixin"
   ],
   "client": [
     "AdapterRenderMixin",

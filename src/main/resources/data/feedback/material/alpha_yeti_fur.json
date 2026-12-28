@@ -72,5 +72,9 @@
     "boots": [
       "twilightforest:yeti_boots"
     ]
+  },
+  "perks": {
+    "chill": 1,
+    "snow_tread": 1
   }
 }

@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "M": {
+      "type": "feedback:material",
+      "form": "ingot",
+      "material": "feedback:gold"
+    },
+    "H": {
+      "item": "minecraft:goat_horn"
+    },
+    "R": {
+      "type": "feedback:material",
+      "form": "rod",
+      "material": "feedback:steel"
+    }
+  },
+  "pattern": [
+    "MHM",
+    "MRM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:axe_head",
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:axe_head",
+        "variant": "bearded",
+        "materials": {
+          "body": "feedback:gold_minotaur_axe"
+        },
+        "form": "ingot",
+        "count": 3,
+        "axes": {
+          "edge_length": 26.0,
+          "head_size": 22.0
+        }
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  }
+}

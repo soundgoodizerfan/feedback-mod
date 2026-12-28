@@ -3,6 +3,10 @@
     "#minecraft:oak_logs",
     "#minecraft:spruce_logs",
     "#minecraft:birch_logs",
-    "#minecraft:dark_oak_logs"
+    "#minecraft:dark_oak_logs",
+    {
+      "id": "twilightforest:tannin",
+      "required": false
+    }
   ]
 }

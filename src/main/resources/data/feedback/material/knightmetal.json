@@ -69,7 +69,22 @@
     ],
     "boots": [
       "twilightforest:knightmetal_boots"
+    ],
+    "sword": [
+      "twilightforest:knightmetal_sword"
+    ],
+    "pickaxe": [
+      "twilightforest:knightmetal_pickaxe"
+    ],
+    "axe": [
+      "twilightforest:knightmetal_axe"
+    ],
+    "shield": [
+      "twilightforest:knightmetal_shield"
     ]
   },
-  "carbon_solubility": 1
+  "carbon_solubility": 1,
+  "perks": {
+    "knightslayer": 1
+  }
 }

@@ -1,0 +1,119 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "relic": {
+    "form": "pickaxe_head",
+    "build": {
+      "type": "feedback:hafted_tool",
+      "sockets": {
+        "head": [
+          {
+            "form": "ingot",
+            "axes": {
+              "edge_length": 18.0,
+              "head_size": 20.0
+            },
+            "part": "feedback:pickaxe_head",
+            "variant": "miner",
+            "materials": {
+              "body": "feedback:mazebreaker_pickaxe",
+              "edge": "feedback:mazebreaker_pickaxe"
+            }
+          }
+        ],
+        "haft": [
+          {
+            "dye": 4732453,
+            "form": "stick",
+            "count": 2,
+            "part": "feedback:handle",
+            "materials": {
+              "main": "feedback:wood"
+            }
+          }
+        ],
+        "binding": [
+          {
+            "dye": 3355443,
+            "form": "strip",
+            "part": "feedback:tool_binding",
+            "materials": {
+              "wrap": "feedback:leather",
+              "metal": "feedback:leather"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "color": "#7d8f6a",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 45,
+  "density": 8.0,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1450,
+    "boiling_point": 2700,
+    "cooling_rate": 1.4,
+    "conductivity": 0.012,
+    "oxidation_temperature": 900,
+    "anneal_temperature": 720,
+    "service_temperature": 900,
+    "specific_heat": 0.46,
+    "latent_heat_fusion": 240,
+    "latent_heat_vaporisation": 6000
+  },
+  "mechanical": {
+    "toughness": 55,
+    "ductility": 6,
+    "yield_strength": 18,
+    "friction": 0.5
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 6.6
+  },
+  "separation": {
+    "magnetic": true,
+    "curie_temperature": 770,
+    "reflectivity": 0.5
+  },
+  "electrical": {
+    "conductivity": 0.1,
+    "electrode_potential": 0.2
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.9,
+  "attuning_elements": {
+    "ember": 100,
+    "brine": 0,
+    "loam": 40,
+    "zephyr": 0,
+    "fulgur": 0,
+    "anima": 0,
+    "moros": 0
+  },
+  "attuning": {
+    "temperature": 700,
+    "lock": 520,
+    "coercive": 0.3,
+    "loop_width": 0.2,
+    "lag": 8
+  },
+  "toxicity": 0,
+  "perks": {
+    "mazebreak": 1
+  },
+  "accepts": {
+    "pickaxe": [
+      "twilightforest:mazebreaker_pickaxe"
+    ]
+  }
+}

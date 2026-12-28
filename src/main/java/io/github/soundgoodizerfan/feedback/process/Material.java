@@ -530,7 +530,33 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** A full blow smashes everything beside the struck creature. */
         QUAKE,
         /** A full blow drags everything near the struck creature in toward it. */
-        PULL;
+        PULL,
+        /** A blow is harder on a target in armour; an axe's is harder on one with none (Twilight Forest's knightmetal). */
+        KNIGHTSLAYER,
+        /** What it digs comes out at a smelting heat. */
+        SEARING,
+        /** A blow landed at a sprint is much harder. */
+        GORE,
+        /** Held: half a block more reach a level, for blocks and blows. */
+        LONG_REACH,
+        /** It digs a 4x4x4 volume of one block at a time (nothing without Twilight Forest). */
+        GIANT_DIG,
+        /** It digs mazestone and castle brick sixteen times as fast, unworn (Twilight Forest). */
+        MAZEBREAK,
+        /** The first blow is enormous and spends the blade. */
+        SHATTER,
+        /** Kept through a death (nothing without Twilight Forest). */
+        GRAVEBOUND,
+        /** Worn on the feet: powder snow bears the wearer. */
+        SNOW_TREAD,
+        /** Its arrows freeze what they hit. */
+        FROST_SHOT,
+        /** The archer and what the arrow hits trade places. */
+        SWAP_SHOT,
+        /** It looses three arrows at once. */
+        VOLLEY,
+        /** Its arrows bend toward a creature ahead of them. */
+        SEEKING;
 
         public static final Codec<Perk> CODEC = StringRepresentable.fromEnum(Perk::values);
 

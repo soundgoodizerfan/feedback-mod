@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "K": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:knightmetal"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "P": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "pattern": [
+    "KEK",
+    "KPK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:helmet_plate",
+    "components": {
+      "feedback:gear_fill": {
+        "part": "feedback:helmet_plate",
+        "variant": "round",
+        "materials": {
+          "main": "feedback:phantom_helmet"
+        },
+        "form": "ingot",
+        "count": 5,
+        "axes": {
+          "face_opening": 4.0,
+          "crown": 14.0
+        }
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  }
+}

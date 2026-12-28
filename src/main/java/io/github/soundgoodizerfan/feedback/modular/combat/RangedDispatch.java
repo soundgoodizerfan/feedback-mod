@@ -50,6 +50,9 @@ public final class RangedDispatch {
     public static void split(ItemStack weapon, LivingEntity shooter, java.util.List<ItemStack> ammo, java.util.function.Consumer<java.util.List<ItemStack>> shoot) {
         // Rounded up: with its material's help a single level acts as two, and it is one pair of arrows still, as Multishot's is.
         int sides = (io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.level(weapon, "split_shot", shooter) + 1) / 2;
+        if (ModularTraits.has(weapon, "volley"))
+            sides = Math.max(1, sides);
+        int pairs = sides;
         java.util.List<ItemStack> extra = sides == 0 ? java.util.List.of() : ammo.stream().filter(a -> !a.isEmpty()).map(a -> {
             ItemStack copy = a.copy();
             copy.set(net.minecraft.core.component.DataComponents.INTANGIBLE_PROJECTILE, net.minecraft.util.Unit.INSTANCE);
@@ -57,7 +60,7 @@ public final class RangedDispatch {
         }).toList();
         shoot.accept(ammo);
         try {
-            for (int i = 1; i <= sides; i++)
+            for (int i = 1; i <= pairs; i++)
                 for (int side = -1; side <= 1 && !extra.isEmpty() && !weapon.isEmpty(); side += 2) {
                     splitAngle = side * i * SPLIT_DEGREES;
                     shoot.accept(extra);
