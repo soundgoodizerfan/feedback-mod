@@ -586,7 +586,7 @@ public final class ModularTuning {
     public static final float SPUR_GRIP = 0.02f, HOBNAIL_GRIP_PER_FRICTION = 0.03f;
     /**
      * Boots: knockback resistance a sound coat adds per unit its friction is over the plate's own (a grippier skin plants the foot, a slicker
-     * one gives it up), times how well the coat holds. <b>[OPEN]</b> the size; most metals sit at 0.4 to 0.6, so the spread is small.
+     * one gives it up), times how well the coat holds. Small on purpose: most metals sit at 0.4 to 0.6, and hobnails give more.
      */
     public static final float COAT_GRIP_PER_FRICTION = 0.1f;
     /** Chest and helmet: pierce resistance a hard collar adds; armour toughness a tough pauldron adds; durability share a sound poleyn (knee) adds. */
