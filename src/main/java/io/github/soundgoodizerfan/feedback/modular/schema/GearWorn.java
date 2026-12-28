@@ -146,6 +146,9 @@ public final class GearWorn {
         f.put("armour_toughness", Math.min(ModularTuning.TOUGHNESS_PIECE_MAX, ModularTuning.TOUGHNESS_MAX
                 * Math.max(0f, (share - ModularTuning.TOUGHNESS_FROM_SHARE) / (1 - ModularTuning.TOUGHNESS_FROM_SHARE))
                 * ModularBake.tough(edge) + toughAdd));
+        // boots meet the ground through their coat: a grippier skin plants the foot, a slicker one gives it up
+        if (type.equip().equals("feet"))
+            groundGrip += ModularTuning.COAT_GRIP_PER_FRICTION * ModularBake.coatGrip(edge, table);
         // planted weight: the piece's real mass (its material's density over its covered volume), saturating, so a heavy broad plate holds its ground and a thin gold one does not
         f.put("knockback_resistance", net.minecraft.util.Mth.clamp(ModularTuning.KNOCKBACK_MAX * total / (total + ModularTuning.KNOCKBACK_HALF_MU) + groundGrip, 0f, 1f));
         f.put("slow", GearTuning.LOAD_SLOW_PER_MU * total);

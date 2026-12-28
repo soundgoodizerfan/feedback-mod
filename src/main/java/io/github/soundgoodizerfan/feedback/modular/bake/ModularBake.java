@@ -278,6 +278,13 @@ public final class ModularBake {
         return mix(zone, body, skin, share, share);
     }
 
+    /** How much more the coat of the stack this thread is baking grips the ground than {@code body} does, by how well it holds; negative for a slicker one, 0 with none. */
+    public static float coatGrip(Material body, Map<ResourceLocation, Material> table) {
+        Plating coat = coat();
+        Material skin = coat == null ? null : table.get(coat.metal());
+        return skin == null ? 0f : coatHold(coat) * (friction(skin) - friction(body));
+    }
+
     /** How well {@code body} resists water and acid under the coat of the stack this thread is baking: what the coat lets past meets the body. */
     public static float corrosion(Material body, Map<ResourceLocation, Material> table) {
         float own = body.corrosionResistance().orElse(0f);
