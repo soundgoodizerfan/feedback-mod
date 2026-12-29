@@ -1227,6 +1227,11 @@ public abstract class GuiSkin {
                     pitch * (0.96f + 0.08f * ThreadLocalRandom.current().nextFloat()), volume));
     }
 
+    /** A sound that is a musical note: at exactly {@code pitch}, without the wobble {@link #play} gives a noise. */
+    public static void note(SoundEvent sound, float pitch, float volume) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+    }
+
     /** The RGB (0xRRGGBB) and strength 0..1 the MYSTIC panel's violet is pulled toward; a screen sets it before {@code panel} and clears it after. */
     public static int panelHue;
     public static float panelHueAmount;

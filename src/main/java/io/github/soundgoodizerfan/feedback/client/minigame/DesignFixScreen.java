@@ -52,6 +52,8 @@ final class DesignFixScreen extends Screen {
     private static final int REPEAT_AFTER = 5, REPEAT_EVERY = 2, SLIDES = 10;
     private static final int PAGE = 0xFFEDE3C4, GRID = 0xFFD8CFB0, INK = 0xFF2A2A30, BAD = 0xFFC2452F, GOOD = 0xFF4FBF5A, MID = 0xFFE0B040, VEIL = 0xF4EDE3C4, FADED = 0xFF6A6458;
     private static final int[] HUES = { 0xFFE3AD35, 0xFF4F9FD0, 0xFFCF5038, 0xFF6FBF5A };
+    /** The notes a chain climbs: D# major pentatonic, which fits every chord of a tune in D#, in semitones from the bell's own F#. */
+    private static final int[] CHIMES = { -3, -1, 1, 4, 6, 9, 11 };
     private static final int SPARK = 0xFFFFE08A;
     /** The slimeball fix is vanilla's own slimeball, on a cell of slime. */
     private static final ItemStack SLIMEBALL = new ItemStack(net.minecraft.world.item.Items.SLIME_BALL);
@@ -297,7 +299,8 @@ final class DesignFixScreen extends Screen {
                 }
         game.clear(lines);
         recount();
-        GuiSkin.play(SoundEvents.AMETHYST_BLOCK_CHIME, Juice.climb(1f, streak), 0.8f);
+        GuiSkin.note(SoundEvents.NOTE_BLOCK_BELL.value(), (float) Math.pow(2, CHIMES[Math.min(streak, CHIMES.length - 1)] / 12.0), 0.6f);
+        GuiSkin.play(SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 0.5f);
         if (bodges > 0)
             GuiSkin.play(SoundEvents.ANVIL_USE, Juice.climb(1.5f, streak), 0.25f);
         if (riveted > 0)
