@@ -1,0 +1,95 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.breast_tasset_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.6,
+        9.75,
+        -3.45
+       ],
+       "size": [
+        3.75,
+        2.5,
+        0.5
+       ],
+       "uv": [
+        14,
+        15
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_breast_tasset_r_0",
+       "pivot": [
+        -2.7,
+        12.5,
+        -3.2
+       ],
+       "rotation": [
+        -10,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        3,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.0,
+        7.65,
+        -3.8
+       ],
+       "size": [
+        2.5,
+        2.5,
+        0.5
+       ],
+       "uv": [
+        22,
+        15
+       ],
+       "tone": 0.92,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_breast_tasset_r_1",
+       "pivot": [
+        -2.7,
+        10,
+        -3.55
+       ],
+       "rotation": [
+        -13,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

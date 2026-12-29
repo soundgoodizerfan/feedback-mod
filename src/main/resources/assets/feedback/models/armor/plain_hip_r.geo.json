@@ -1,0 +1,147 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.plain_hip_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0979,
+        9.75,
+        -2.85
+       ],
+       "size": [
+        5.0479,
+        2.5,
+        0.15
+       ],
+       "uv": [
+        38,
+        0
+       ],
+       "tone": 0.92,
+       "surface": "plate",
+       "hand": "x_mitre_plate_4_2_1_92",
+       "taper": [
+        0.3479,
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        12.25,
+        -2.85
+       ],
+       "rotation": [
+        -8,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        4,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -5.0979,
+        9.75,
+        2.85
+       ],
+       "size": [
+        5.0479,
+        2.5,
+        0.15
+       ],
+       "uv": [
+        38,
+        0
+       ],
+       "tone": 0.8648,
+       "surface": "plate",
+       "hand": "x_mitre_plate_4_2_1_92",
+       "taper": [
+        0.3479,
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        12.25,
+        2.85
+       ],
+       "rotation": [
+        8,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        4,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.75,
+        9.75,
+        -3.1979
+       ],
+       "size": [
+        0.15,
+        2.5,
+        6.3958
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.8924,
+       "surface": "plate",
+       "hand": "x_mitre_plate_1_2_5_92",
+       "taper": [
+        0,
+        0,
+        0.3479,
+        0.3479
+       ],
+       "pivot": [
+        -4.75,
+        12.25,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        8
+       ],
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

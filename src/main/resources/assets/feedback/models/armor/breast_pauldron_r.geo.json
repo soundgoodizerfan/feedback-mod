@@ -1,0 +1,132 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.breast_pauldron_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.4,
+        24.9,
+        -3.75
+       ],
+       "size": [
+        6.25,
+        0.6,
+        7.5
+       ],
+       "uv": [
+        14,
+        0
+       ],
+       "tone": 1.12,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_breast_pauldron_r_0",
+       "pivot": [
+        -3.25,
+        25.25,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -13
+       ],
+       "grow": 0.0,
+       "texels": [
+        5,
+        1,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -9.57,
+        22.38,
+        -3.77
+       ],
+       "size": [
+        0.64,
+        2.54,
+        7.54
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 1.02,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_breast_pauldron_r_1",
+       "pivot": [
+        -9.25,
+        24.4,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        14
+       ],
+       "grow": 0.02,
+       "texels": [
+        1,
+        2,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -9.65,
+        20.55,
+        -3.125
+       ],
+       "size": [
+        0.6,
+        2.5,
+        6.25
+       ],
+       "uv": [
+        52,
+        0
+       ],
+       "tone": 0.92,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_breast_pauldron_r_2",
+       "pivot": [
+        -9.4,
+        22.5,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        8
+       ],
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

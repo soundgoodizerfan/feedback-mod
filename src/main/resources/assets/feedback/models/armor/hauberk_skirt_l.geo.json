@@ -18,14 +18,14 @@
      "cubes": [
       {
        "origin": [
-        0.01,
-        6.335,
-        -3.165
+        -0.27,
+        6.055,
+        -3.445
        ],
        "size": [
-        5.08,
-        6.33,
-        6.33
+        5.64,
+        6.89,
+        6.89
        ],
        "uv": [
         0,
@@ -36,11 +36,63 @@
        "surface": "mail",
        "hand": "x_hauberk_skirt_r_0",
        "mirror": true,
-       "grow": 0.04,
+       "grow": 0.32,
        "texels": [
         4,
         5,
         5
+       ]
+      },
+      {
+       "origin": [
+        -0.42,
+        3.99,
+        -3.62
+       ],
+       "size": [
+        5.64,
+        3.14,
+        0.79
+       ],
+       "uv": [
+        48,
+        0
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "hand": "x_hauberk_skirt_r_1",
+       "mirror": true,
+       "grow": 0.32,
+       "texels": [
+        4,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.42,
+        3.99,
+        2.83
+       ],
+       "size": [
+        5.64,
+        3.14,
+        0.79
+       ],
+       "uv": [
+        0,
+        10
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "hand": "x_hauberk_skirt_r_2",
+       "mirror": true,
+       "grow": 0.32,
+       "texels": [
+        4,
+        2,
+        1
        ]
       }
      ]

@@ -13,6 +13,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
@@ -53,7 +55,7 @@ public final class GearGeo {
      * One cube in its node's own pixel space (y down), its unwrap's offset and size in texels, and the shift on the thin
      * leggings shell. The unwrap is smaller than the cube where a texel covers more than a model unit, as on the shell.
      */
-    record Cube(float x, float y, float z, float w, float h, float d, int u, int v, float[] texels, float[] inner, boolean mirror) {
+    record Cube(float x, float y, float z, float w, float h, float d, int u, int v, float[] texels, float[] inner, boolean mirror, float[] taper) {
         /** Adds the cube: an unwrap-sized box grown about its centre to the drawn size. */
         void addTo(CubeListBuilder cubes, boolean innerShell, int textureWidth, int textureHeight) {
             float[] s = innerShell ? inner : new float[3];
@@ -72,6 +74,15 @@ public final class GearGeo {
             PartDefinition part = parent.addOrReplaceChild(as, built, pose);
             for (Node child : children)
                 child.addTo(part, child.name(), innerShell, extra);
+        }
+
+        /** Each tapered cube's taper, keyed by the path and index {@link ModelPart#visit} will report it under. */
+        void tapers(String path, Map<String, float[]> out) {
+            for (int i = 0; i < cubes.size(); i++)
+                if (!java.util.Arrays.equals(cubes.get(i).taper(), new float[4]))
+                    out.put(path + "#" + i, cubes.get(i).taper());
+            for (Node child : children)
+                child.tapers(path + "/" + child.name(), out);
         }
     }
 
@@ -276,10 +287,91 @@ public final class GearGeo {
             bare = Map.of();
             shells = Map.of();
         }
-        outerRoot = layer(false).bakeRoot();
-        innerRoot = layer(true).bakeRoot();
+        outerRoot = taper(layer(false).bakeRoot());
+        innerRoot = taper(layer(true).bakeRoot());
         found.values().forEach(e -> Feedback.LOGGER.debug("Armour model {}: unwraps on a {}x{} sheet", e.name(), e.textureWidth(), e.textureHeight()));
         generation++;
+    }
+
+    /**
+     * Pulls corners of each tapered cube in by its {@code taper} (model units at its low-x, high-x, low-z and high-z ends; positive
+     * trims the top corners, negative the bottom ones), so a plate becomes a trapezoid and leant plates meet on the diagonal.
+     * Standing tilted plates and cut-out layers are a design taken from Immersive Armors (GPL-3.0); its sets, ornaments, code and
+     * assets are not. A box is all the mesh builder makes, so the baked corners are moved.
+     */
+    private static ModelPart taper(ModelPart root) {
+        Map<String, float[]> tapers = new HashMap<>();
+        for (Extra e : extras.values())
+            e.hosts().forEach((host, node) -> node.tapers("/" + host + "/" + e.name(), tapers));
+        Map<ModelPart.Cube, ModelPart.Cube> moved = new java.util.IdentityHashMap<>();
+        root.visit(new PoseStack(), (pose, path, index, cube) -> {
+            float[] t = tapers.get(path + "#" + index);
+            if (t == null)
+                return;
+            moved.put(cube, new Tapered(cube));
+            float x = (cube.minX + cube.maxX) / 2, y = (cube.minY + cube.maxY) / 2, z = (cube.minZ + cube.maxZ) / 2;
+            // faces share their corner vectors, so each is moved once
+            var corners = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<org.joml.Vector3f, Boolean>());
+            for (var polygon : cube.polygons)
+                for (var vertex : polygon.vertices)
+                    corners.add(vertex.pos);
+            var shifts = new java.util.IdentityHashMap<org.joml.Vector3f, org.joml.Vector3f>();
+            for (var p : corners) {
+                boolean top = p.y < y; // the part's y runs down, so the lesser is the top
+                float tx = p.x < x ? t[0] : t[1], tz = p.z < z ? t[2] : t[3];
+                var shift = new org.joml.Vector3f(tx != 0 && tx > 0 == top ? -Math.signum(p.x - x) * Math.abs(tx) : 0, 0,
+                        tz != 0 && tz > 0 == top ? -Math.signum(p.z - z) * Math.abs(tz) : 0);
+                if (shift.x != 0 || shift.z != 0)
+                    shifts.put(p, shift);
+            }
+            // the sheet is cut along the slant, not squeezed: a moved corner's u moves with it
+            int axis = t[0] != 0 || t[1] != 0 ? 0 : 2;
+            for (var polygon : cube.polygons) {
+                var old = polygon.vertices.clone();
+                for (int i = 0; i < old.length; i++) {
+                    var shift = shifts.get(old[i].pos);
+                    if (shift == null)
+                        continue;
+                    for (var other : old) {
+                        float along = other.pos.get(axis) - old[i].pos.get(axis);
+                        if (along != 0 && other.pos.y == old[i].pos.y) {
+                            polygon.vertices[i] = old[i].remap(old[i].u + (other.u - old[i].u) / along * shift.get(axis), old[i].v);
+                            break;
+                        }
+                    }
+                }
+            }
+            shifts.forEach(org.joml.Vector3f::add);
+        });
+        root.getAllParts().forEach(part -> part.cubes = part.cubes.stream().map(c -> moved.getOrDefault(c, c)).toList());
+        return root;
+    }
+
+    /**
+     * Draws a box whose corners were moved. Sodium draws a plain {@link ModelPart.Cube} from a copy of the box it took when the box was
+     * built, never from its corners; a subclass that compiles itself is drawn from them.
+     */
+    private static final class Tapered extends ModelPart.Cube {
+        private final ModelPart.Cube of;
+
+        Tapered(ModelPart.Cube of) {
+            super(0, 0, of.minX, of.minY, of.minZ, of.maxX - of.minX, of.maxY - of.minY, of.maxZ - of.minZ, 0, 0, 0, false, 1, 1,
+                    java.util.EnumSet.noneOf(net.minecraft.core.Direction.class));
+            this.of = of;
+        }
+
+        @Override
+        public void compile(PoseStack.Pose pose, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
+            var at = new org.joml.Vector3f();
+            var normal = new org.joml.Vector3f();
+            for (var polygon : of.polygons) {
+                pose.transformNormal(polygon.normal, normal);
+                for (var vertex : polygon.vertices) {
+                    pose.pose().transformPosition(vertex.pos.x / 16, vertex.pos.y / 16, vertex.pos.z / 16, at);
+                    buffer.addVertex(at.x, at.y, at.z, color, vertex.u, vertex.v, packedOverlay, packedLight, normal.x, normal.y, normal.z);
+                }
+            }
+        }
     }
 
     /**
@@ -347,7 +439,7 @@ public final class GearGeo {
         float[] base = local(host, pivot);
         return new Cube(corner[0] - base[0], corner[1] - base[1], corner[2] - base[2], size[0], size[1], size[2],
                 (int) uv[0], (int) uv[1], floats(c, "texels", size), floats(c, "inner_offset", new float[3]),
-                c.has("mirror") && c.get("mirror").getAsBoolean());
+                c.has("mirror") && c.get("mirror").getAsBoolean(), floats(c, "taper", new float[4]));
     }
 
     private static float[] floats(JsonObject owner, String key, float[] otherwise) {

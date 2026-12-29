@@ -15,10 +15,13 @@
     "ridged_cheeks"
    ],
    "tailed": [
+    "tailed_crown",
     "tailed_neck",
+    "tailed_wings",
     "tailed_peak"
    ],
    "pointed_face": [
+    "bascinet_crown",
     "bascinet_face",
     "bascinet_snout"
    ],
@@ -49,16 +52,25 @@
   "chest": {
    "brigandine": [
     "brigandine_straps",
-    "brigandine_belt"
+    "brigandine_belt",
+    "brigandine_skirt_r",
+    "brigandine_skirt_l"
    ],
    "breastplate": [
     "breast_front",
-    "breast_fauld"
+    "breast_fauld",
+    "breast_tasset_r",
+    "breast_tasset_l",
+    "breast_pauldron_r",
+    "breast_pauldron_l",
+    "breast_couter_r",
+    "breast_couter_l"
    ],
    "hauberk": [
     "hauberk_skirt_r",
     "hauberk_skirt_l",
-    "hauberk_belt"
+    "hauberk_belt",
+    "hauberk_tail_r"
    ],
    "scale": [
     "scale_cap_r",
@@ -67,8 +79,11 @@
     "scale_skirt_l"
    ],
    "lamellar": [
+    "lamellar_munaita",
     "lamellar_board_r",
     "lamellar_board_l",
+    "lamellar_underboard_r",
+    "lamellar_underboard_l",
     "lamellar_tasset_r",
     "lamellar_tasset_l",
     "lamellar_belt"
@@ -76,7 +91,9 @@
    "segmented": [
     "lames_r",
     "lames_l",
-    "segmented_waist"
+    "segmented_waist",
+    "segmented_apron_r",
+    "segmented_apron_l"
    ],
    "robe": [
     "robe_skirt_r",
@@ -127,15 +144,25 @@
   },
   "legs": {
    "plain_leggings": [
+    "plain_hip_r",
+    "plain_hip_l",
     "plain_belt"
    ],
    "articulated": [
+    "cuisse_r",
+    "cuisse_l",
     "poleyn_cop_r",
-    "poleyn_cop_l"
+    "poleyn_cop_l",
+    "poleyn_wing_r",
+    "poleyn_wing_l"
    ],
    "mail_chausses": [
+    "chausse_hip_r",
+    "chausse_hip_l",
     "chausse_garter_r",
     "chausse_garter_l",
+    "chausse_tie_r",
+    "chausse_tie_l",
     "chausse_belt"
    ],
    "quilted": [
@@ -178,6 +205,8 @@
     "exo_suit_legs_slab_l"
    ],
    "default": [
+    "plain_hip_r",
+    "plain_hip_l",
     "plain_belt"
    ]
   },
@@ -270,8 +299,11 @@
   "conical_nasal": "modular_var_conical",
   "ridged_comb": "modular_var_ridged",
   "ridged_cheeks": "modular_var_ridged",
+  "tailed_crown": "modular_var_tailed",
   "tailed_neck": "modular_var_tailed",
+  "tailed_wings": "modular_var_tailed",
   "tailed_peak": "modular_var_tailed",
+  "bascinet_crown": "modular_var_pointed_face",
   "bascinet_face": "modular_var_pointed_face",
   "bascinet_snout": "modular_var_pointed_face",
   "hat": "modular_cloth_hat",
@@ -297,23 +329,37 @@
   "exo_view_trapezoid_goggles": "modular_var_exo_helm_trapezoid",
   "brigandine_straps": "modular_var_brigandine",
   "brigandine_belt": "modular_var_brigandine",
+  "brigandine_skirt_r": "modular_var_brigandine",
+  "brigandine_skirt_l": "modular_var_brigandine",
   "breast_front": "modular_var_breastplate",
   "breast_fauld": "modular_var_breastplate",
+  "breast_tasset_r": "modular_var_breastplate",
+  "breast_tasset_l": "modular_var_breastplate",
+  "breast_pauldron_r": "modular_var_breastplate",
+  "breast_pauldron_l": "modular_var_breastplate",
+  "breast_couter_r": "modular_var_breastplate",
+  "breast_couter_l": "modular_var_breastplate",
   "hauberk_skirt_r": "modular_var_hauberk",
   "hauberk_skirt_l": "modular_var_hauberk",
   "hauberk_belt": "modular_var_hauberk",
+  "hauberk_tail_r": "modular_var_hauberk",
   "scale_cap_r": "modular_var_scale",
   "scale_cap_l": "modular_var_scale",
   "scale_skirt_r": "modular_var_scale",
   "scale_skirt_l": "modular_var_scale",
+  "lamellar_munaita": "modular_var_lamellar",
   "lamellar_board_r": "modular_var_lamellar",
   "lamellar_board_l": "modular_var_lamellar",
+  "lamellar_underboard_r": "modular_var_lamellar",
+  "lamellar_underboard_l": "modular_var_lamellar",
   "lamellar_tasset_r": "modular_var_lamellar",
   "lamellar_tasset_l": "modular_var_lamellar",
   "lamellar_belt": "modular_var_lamellar",
   "lames_r": "modular_var_segmented",
   "lames_l": "modular_var_segmented",
   "segmented_waist": "modular_var_segmented",
+  "segmented_apron_r": "modular_var_segmented",
+  "segmented_apron_l": "modular_var_segmented",
   "robe_skirt_r": "modular_var_robe",
   "robe_skirt_l": "modular_var_robe",
   "robe_sleeve_r": "modular_var_robe",
@@ -345,11 +391,21 @@
   "exo_suit_chest_slab": "modular_var_exo_chest_slab",
   "exo_suit_chest_slab_arm_r": "modular_var_exo_chest_slab",
   "exo_suit_chest_slab_arm_l": "modular_var_exo_chest_slab",
+  "plain_hip_r": "modular_var_plain_leggings",
+  "plain_hip_l": "modular_var_plain_leggings",
   "plain_belt": "modular_var_plain_leggings",
+  "cuisse_r": "modular_var_articulated",
+  "cuisse_l": "modular_var_articulated",
   "poleyn_cop_r": "modular_var_articulated",
   "poleyn_cop_l": "modular_var_articulated",
+  "poleyn_wing_r": "modular_var_articulated",
+  "poleyn_wing_l": "modular_var_articulated",
+  "chausse_hip_r": "modular_var_mail_chausses",
+  "chausse_hip_l": "modular_var_mail_chausses",
   "chausse_garter_r": "modular_var_mail_chausses",
   "chausse_garter_l": "modular_var_mail_chausses",
+  "chausse_tie_r": "modular_var_mail_chausses",
+  "chausse_tie_l": "modular_var_mail_chausses",
   "chausse_belt": "modular_var_mail_chausses",
   "quilt_thigh_r": "modular_var_quilted",
   "quilt_thigh_l": "modular_var_quilted",
@@ -468,12 +524,6 @@
    "chin_guard": [
     "add_chin_guard"
    ],
-   "glare_brim": [
-    "add_crown_vents"
-   ],
-   "antenna": [
-    "add_ear_pods"
-   ],
    "crown_vents": [
     "add_crown_vents"
    ],
@@ -509,9 +559,6 @@
    ],
    "roll_cage": [
     "add_roll_cage"
-   ],
-   "camo_netting": [
-    "add_brow_band"
    ]
   },
   "chest": {
@@ -611,9 +658,6 @@
    ],
    "cylinder": [
     "add_cylinder"
-   ],
-   "camo_netting": [
-    "add_spine_plate"
    ]
   },
   "legs": {
@@ -663,9 +707,6 @@
    ],
    "exo_belt.buckled": [
     "add_legs_exo_belt_buckled"
-   ],
-   "camo_netting": [
-    "add_hip_skirt"
    ]
   },
   "feet": {
@@ -710,20 +751,8 @@
    "toe_studs": [
     "add_toe_studs"
    ],
-   "skate_blades": [
-    "add_sole_plate"
-   ],
-   "snow_plates": [
-    "add_sole_plate"
-   ],
-   "insulated_sole": [
-    "add_sole_plate"
-   ],
    "ankle_strap": [
     "add_ankle_strap"
-   ],
-   "camo_netting": [
-    "add_instep_plate"
    ]
   }
  },

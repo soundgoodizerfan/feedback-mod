@@ -79,6 +79,38 @@ public final class GearModels {
     private static final Map<String, Integer> LASHINGS = Map.of("prototype.wire", 0xFFD07A55, "prototype.tape", 0xFFCFC6A0, "prototype.plate", 0xFFC59C4A);
     /** Whether GeckoLib, which draws the armour of the mods whose look a converted piece keeps, is here ({@link GeoWorn}). */
     private static final boolean GECKOLIB = net.neoforged.fml.ModList.get().isLoaded("geckolib");
+    /** One owner per zone: a chest's waist pieces cover the leggings', a knee cop covers the boot's cuff. */
+    private static final Set<String> CHEST_WAIST = Set.of("breast_fauld", "brigandine_belt", "hauberk_belt", "lamellar_belt", "segmented_waist", "robe_sash");
+    private static final Set<String> LEG_WAIST = Set.of("plain_belt", "chausse_belt", "trouser_sash", "skirt_band",
+            "plain_hip_r", "plain_hip_l", "chausse_hip_r", "chausse_hip_l", "cuisse_r", "cuisse_l");
+    private static final Set<String> KNEES = Set.of("knee_r", "knee_l", "poleyn_cop_r", "poleyn_cop_l");
+    private static final Set<String> CUFFS = Set.of("cuff_r", "cuff_l");
+
+    /** The variant a worn piece's plate draws as, empty for a stack that is no modular plate. */
+    private static String variantOf(GearBuild.Fill plate) {
+        if (plate == null)
+            return "";
+        // a plate made in its type's first shape records no variant: it wears the base variant's look
+        return plate.variant().isEmpty() ? Gear.base(plate) : plate.variant();
+    }
+
+    /** The wearing socket's fill of a stack: "plate" on plain armour, "frame" on an exo piece. */
+    private static GearBuild.Fill plateOf(GearBuild design) {
+        var type = design == null ? null : GearData.known().types().get(design.type());
+        return type == null ? null : design.fill(type.wearing());
+    }
+
+    /** The extras another worn slot draws from its variant and fitted roles. */
+    private static Set<String> wornNames(LivingEntity wearer, EquipmentSlot slot) {
+        GearBuild design = ModularStacks.build(wearer.getItemBySlot(slot));
+        if (design == null)
+            return Set.of();
+        String slotName = Gear.slotName(slot);
+        Set<String> names = new HashSet<>(GearGeo.wears(slotName, variantOf(plateOf(design))));
+        for (String role : design.sockets().keySet())
+            names.addAll(GearGeo.fitted(slotName, role));
+        return names;
+    }
     /** The tint of see-through glass: pale blue at a little under half opacity. */
     private static final int GLASS_TINT = 0x66A8D8F0;
 
@@ -133,6 +165,16 @@ public final class GearModels {
         private boolean lastPrototype;
         private int litToggles;
         private int rebuilds;
+        /** The other slot's build the last set() read for the one-owner-per-zone rules and the leggings' waist. */
+        private GearBuild lastOther;
+
+        private static GearBuild other(EquipmentSlot slot, LivingEntity wearer) {
+            return switch (slot) {
+                case LEGS -> ModularStacks.build(wearer.getItemBySlot(EquipmentSlot.CHEST));
+                case FEET -> ModularStacks.build(wearer.getItemBySlot(EquipmentSlot.LEGS));
+                default -> null;
+            };
+        }
 
         /** The other mod's piece this one is drawn as ({@link HostLook}), or empty; who wears it and how they move, for that mod's renderer. */
         private ItemStack host = ItemStack.EMPTY;
@@ -185,7 +227,7 @@ public final class GearModels {
             hostWearer = wearer;
             hostSlot = slot;
             motion = GeoWorn.Motion.STILL;
-            if (design != null && design == lastDesign && Prototypes.is(stack) == lastPrototype && slot == lastSlot && lastData == GearData.generation() && wearerUnchanged(wearer)) {
+            if (design != null && design == lastDesign && Prototypes.is(stack) == lastPrototype && slot == lastSlot && lastData == GearData.generation() && other(slot, wearer) == lastOther && wearerUnchanged(wearer)) {
                 pass = EVERY_CUBE;
                 return;
             }
@@ -197,6 +239,7 @@ public final class GearModels {
             lastDesign = design;
             lastPrototype = Prototypes.is(stack);
             lastSlot = slot;
+            lastOther = other(slot, wearer);
             lastData = GearData.generation();
         }
 
@@ -205,12 +248,8 @@ public final class GearModels {
             var type = design == null ? null : GearData.known().types().get(design.type());
             socketOf.clear();
             wearing = type == null ? "plate" : type.wearing();
-            // the wearing socket: "plate" on plain armour, "frame" on an exo piece
-            GearBuild.Fill plate = design == null || type == null ? null : design.fill(type.wearing());
-            // a plate made in its type's first shape records no variant: it wears the base variant's look
-            String variant = plate == null ? "" : plate.variant();
-            if (variant.isEmpty() && plate != null)
-                variant = base(plate);
+            GearBuild.Fill plate = plateOf(design);
+            String variant = variantOf(plate);
             on = GearGeo.wears(slotName, variant);
             on.forEach(n -> socketOf.put(n, wearing));
             // a fitted view's glass rides the profile's own sheet: one look per profile and shape (eyes on a full helm, a visor on a trapezoid)
@@ -263,6 +302,7 @@ public final class GearModels {
                 return;
             int suitColour = DEFAULT_SUIT;
             fit(type, plate, slot);
+            snug(slot, wearer);
             stretch(type, design, slotName);
             if (!host.isEmpty())
                 scales.clear();
@@ -287,6 +327,10 @@ public final class GearModels {
                     socketOf.put(fit, name);
                 }
             }
+            if (slot == EquipmentSlot.LEGS && wornNames(wearer, EquipmentSlot.CHEST).stream().anyMatch(CHEST_WAIST::contains))
+                on = on.stream().filter(n -> !LEG_WAIST.contains(n)).toList();
+            if (slot == EquipmentSlot.FEET && wornNames(wearer, EquipmentSlot.LEGS).stream().anyMatch(KNEES::contains))
+                on = on.stream().filter(n -> !CUFFS.contains(n)).toList();
             if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
                 suit = suitColour;
             if (design.type().getPath().startsWith("exo_"))
@@ -400,8 +444,8 @@ public final class GearModels {
 
         /**
          * The plate's drawn axes shape the worn piece: a taller crown, a wider chest, a longer leg stretch the host part
-         * (its extras ride along), and a closed face opening or a high boot shaft adds the visor or the cuff. The lower
-         * bounds keep the shell outside the wearer's skin, the upper ones keep legs out of the floor.
+         * (its extras ride along), and a closed face opening or a high boot shaft adds the visor or the cuff. The bounds
+         * keep the shell outside the wearer's skin, hips covered, and leggings inside boots.
          */
         private void fit(GearType type, GearBuild.Fill fill, EquipmentSlot slot) {
             var role = GearBake.View.of(fill, GearData.known());
@@ -414,10 +458,9 @@ public final class GearModels {
                     scales.put(head, crown);
                     scales.put(hat, crown);
                 }
-                case CHEST -> scales.put(body, new float[]{scale(role, plate, "width", 0.92f, 1.15f),
-                        scale(role, plate, "torso_length", 0.85f, 1.25f), 1f});
+                case CHEST -> scales.put(body, torso(role));
                 case LEGS -> {
-                    float width = scale(role, plate, "width", 0.93f, 1.2f);
+                    float width = scale(role, plate, "width", 0.97f, 1.06f);
                     float[] leg = {width, scale(role, plate, "length", 0.85f, 1.04f), width};
                     scales.put(rightLeg, leg);
                     scales.put(leftLeg, leg);
@@ -439,6 +482,55 @@ public final class GearModels {
                         shown.add(n);
                 on = shown;
             }
+        }
+
+        /** The torso scale a chest plate's axes ask for. */
+        private static float[] torso(GearBake.View role) {
+            return new float[]{scale(role, role, "width", 0.96f, 1.15f), scale(role, role, "torso_length", 0.95f, 1.08f), 1f};
+        }
+
+        /**
+         * Draws the shell and its extras in toward the player's own shape instead of vanilla's armour padding (1 px, 0.5 on
+         * leggings): girth only, so no gap opens between parts. The factors keep every layer outside the skin's second
+         * layer and leggings &lt; chest and boots. Leggings' waist follows the worn chest's torso, the two sharing that body.
+         */
+        private void snug(EquipmentSlot slot, LivingEntity wearer) {
+            switch (slot) {
+                case HEAD -> {
+                    // inside the skin's hat layer, which HatLayer hides under a helmet
+                    girth(head, 0.88f, 0.88f);
+                    girth(hat, 0.88f, 0.88f);
+                }
+                case CHEST -> {
+                    girth(body, 0.90f, 0.82f);
+                    girth(rightArm, 0.82f, 0.82f);
+                    girth(leftArm, 0.82f, 0.82f);
+                    // only the chest's own skirts draw on the legs
+                    girth(rightLeg, 0.85f, 0.85f);
+                    girth(leftLeg, 0.85f, 0.85f);
+                }
+                case LEGS -> {
+                    girth(rightLeg, 0.95f, 0.95f);
+                    girth(leftLeg, 0.95f, 0.95f);
+                    var chest = plateOf(ModularStacks.build(wearer.getItemBySlot(EquipmentSlot.CHEST)));
+                    var role = chest == null ? null : GearBake.View.of(chest, GearData.known());
+                    if (role != null) {
+                        scales.put(body, torso(role));
+                        girth(body, 0.95f, 0.94f); // inside the chest's shell
+                    }
+                }
+                case FEET -> {
+                    girth(rightLeg, 0.87f, 0.87f);
+                    girth(leftLeg, 0.87f, 0.87f);
+                }
+                default -> {
+                }
+            }
+        }
+
+        private void girth(ModelPart part, float x, float z) {
+            float[] k = scales.getOrDefault(part, new float[]{1f, 1f, 1f});
+            scales.put(part, new float[]{k[0] * x, k[1], k[2] * z});
         }
 
         /** The plate's axes stretch the bones of the extras it wears (a thicker sole), each along its own dimension. */
@@ -669,6 +761,18 @@ public final class GearModels {
 
     private static Gear of(ItemStack stack) {
         return stack.getItem() instanceof ArmorItem armour && armour.getEquipmentSlot() == EquipmentSlot.LEGS ? inner : outer;
+    }
+
+    /** Our helmets sit closer than the skin's hat layer, so that layer is not drawn under one. */
+    @net.neoforged.fml.common.EventBusSubscriber(modid = io.github.soundgoodizerfan.feedback.Feedback.MOD_ID, value = net.neoforged.api.distmarker.Dist.CLIENT)
+    static final class HatLayer {
+        /** PlayerRenderer resets part visibility before this event, every frame, so nothing needs restoring. */
+        @net.neoforged.bus.api.SubscribeEvent
+        static void hide(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre event) {
+            if (ModularStacks.build(event.getEntity().getItemBySlot(EquipmentSlot.HEAD)) != null) {
+                event.getRenderer().getModel().hat.visible = false;
+            }
+        }
     }
 
     /** Lets a modular armour piece draw as vanilla armour plus its extras. */

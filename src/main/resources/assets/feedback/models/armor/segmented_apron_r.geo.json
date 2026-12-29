@@ -1,0 +1,59 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.segmented_apron_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.2,
+        7.5,
+        -3.4
+       ],
+       "size": [
+        3.75,
+        5.0,
+        0.15
+       ],
+       "uv": [
+        52,
+        20
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "hand": "x_segmented_apron_r_0",
+       "pivot": [
+        -1.3,
+        12.25,
+        -3.25
+       ],
+       "rotation": [
+        -6,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        3,
+        4,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

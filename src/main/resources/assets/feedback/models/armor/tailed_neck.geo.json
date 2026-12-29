@@ -19,52 +19,36 @@
       {
        "origin": [
         -5.645,
-        23.98,
-        3.73
+        23.23,
+        5.03
        ],
        "size": [
         11.29,
-        2.54,
-        2.54
+        3.79,
+        0.19
        ],
        "uv": [
+        40,
+        0
+       ],
+       "tone": 0.95,
+       "accent": "all",
+       "hand": "x_tailed_neck_0",
+       "pivot": [
+        0,
+        27,
+        5.05
+       ],
+       "rotation": [
+        40,
         0,
         0
        ],
-       "tone": 0.98,
-       "surface": "plate",
-       "hand": "x_tailed_neck_0",
        "grow": 0.02,
        "texels": [
         9,
-        2,
-        2
-       ]
-      },
-      {
-       "origin": [
-        -5.665,
-        22.085,
-        4.96
-       ],
-       "size": [
-        11.33,
-        2.58,
-        2.58
-       ],
-       "uv": [
-        22,
-        0
-       ],
-       "tone": 0.9,
-       "accent": "hem",
-       "surface": "plate",
-       "hand": "x_tailed_neck_1",
-       "grow": 0.04,
-       "texels": [
-        9,
-        2,
-        2
+        3,
+        1
        ]
       }
      ]
