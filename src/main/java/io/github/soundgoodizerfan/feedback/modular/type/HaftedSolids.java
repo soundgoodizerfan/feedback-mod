@@ -99,10 +99,47 @@ public final class HaftedSolids {
     private record Placed(float s0, float s1, float t0, float t1, float z0, float z1, float turn, float ps, float pt, float inflate) {
     }
 
-    private static Placed placed(Box b, int steps) {
+    /**
+     * What a head's height steps do to one box: the texels it moves up the haft, the texels its top and its bottom move out by, and how far
+     * down from its top the one texel lies that repeats (or goes) for it.
+     */
+    private record Rise(float up, int top, int bottom, float slice) {
+        static final Rise NONE = new Rise(0f, 0, 0, 0f);
+
+        int added() {
+            return top + bottom;
+        }
+    }
+
+    /**
+     * The {@link Rise} of {@code b}. A head of upright boxes grows at the texel half way up its first box (its body): a box that holds that
+     * texel grows by it and one above moves up. A head with turned boxes (a scythe) is a blade hung under a rib, so its blade boxes, which
+     * turn about their top edge, deepen downward and the rest stays.
+     */
+    private static Rise rise(Def def, Box b, int tall) {
+        if (tall == 0)
+            return Rise.NONE;
+        // A step is a texel's diagonal, in whole texels here so the texture repeats whole ones.
+        int n = Math.round(tall / ROOT_HALF);
+        float t0 = b.from()[1], t1 = b.to()[1];
+        if (def.boxes().stream().anyMatch(o -> o.turn() != 0f)) {
+            boolean hung = b.pivot()[0] != 0f && Math.abs(b.pivot()[1] - t1) < 1e-3f;
+            int fit = Math.max(n, 1 - (int) Math.floor(t1 - t0 + 1e-3f));
+            return hung && fit != 0 ? new Rise(0f, 0, fit, (float) Math.floor((t1 - t0 - 1f) / 2f)) : Rise.NONE;
+        }
+        Box body = def.boxes().get(0);
+        float waist = (float) Math.floor((body.from()[1] + body.to()[1]) / 2f);
+        if (t0 >= waist + 1f - 1e-3f)
+            return new Rise(n, 0, 0, 0f);
+        return t0 <= waist && t1 >= waist + 1f ? new Rise(0f, n, 0, t1 - waist - 1f) : Rise.NONE;
+    }
+
+    private static Placed placed(Def def, Box b, HaftedLayers.SolidHead head) {
+        int steps = head.edge();
+        Rise r = rise(def, b, head.tall());
         float add = stretch(b) * steps, move = b.shift() * steps;
-        return new Placed(b.from()[0] + move, b.to()[0] + move + add, b.from()[1], b.to()[1], b.from()[2], b.to()[2], b.turn(), b.pivot()[0] + move, b.pivot()[1],
-                b.inflate());
+        return new Placed(b.from()[0] + move, b.to()[0] + move + add, b.from()[1] + r.up() - r.bottom(), b.to()[1] + r.up() + r.top(), b.from()[2], b.to()[2],
+                b.turn(), b.pivot()[0] + move, b.pivot()[1], b.inflate());
     }
 
     /** A box's repeated slice, in texels: never wider than the box. */
@@ -117,7 +154,7 @@ public final class HaftedSolids {
         float cx = HaftedLayers.SOCKET_X + head.dx() + 0.5f, cy = 16f - (HaftedLayers.SOCKET_Y + head.dy() + 0.5f);
         for (Box b : def.boxes()) {
             String role = !b.tint() ? "" : b.tip() && head.tip() ? "T" : b.edge() && head.guard() ? "Z" : head.role();
-            box(out, def, b, placed(b, head.edge()), head.edge(), head, role, cx, cy);
+            box(out, def, b, placed(def, b, head), head.edge(), head, role, cx, cy);
         }
         return out;
     }
@@ -140,6 +177,23 @@ public final class HaftedSolids {
                 segs.add(new float[] {mid + (steps + 1) * stretch, f1 + add, mid + stretch, f1});
         }
         float e0 = f0, e1 = f1 + add;
+        // The spans down the faces that run along t, from the top: the high part, the repeated texel and the low part.
+        Rise rise = rise(def, b, head.tall());
+        int more = rise.added();
+        float cut = rise.slice();
+        List<float[]> downs = new ArrayList<>();
+        if (more == 0)
+            downs.add(new float[] {0, dy, 0, dy});
+        else {
+            if (cut > 0f)
+                downs.add(new float[] {0, cut, 0, cut});
+            for (int k = 0; k <= more; k++)
+                downs.add(new float[] {cut + k, cut + k + 1, cut, cut + 1});
+            // Shrunk by more than the one texel, the low part gives up its top rows too.
+            float low = cut + Math.max(1, -more);
+            if (low < dy)
+                downs.add(new float[] {low + more, dy + more, low, dy});
+        }
         // Each face: origin corner (s t z), A (right in the panel), B (down), panel size, panel origin in the texture, and whether A runs along s.
         // Axes are given as unit steps in (s, t, z).
         float[][] faces = {
@@ -180,17 +234,20 @@ public final class HaftedSolids {
                 }
             } else
                 parts.add(new float[] {0, w, 0, w});
-            for (float[] part : parts) {
-                float[][] c = new float[4][];
-                float[][] t = new float[4][];
-                // Corners: top-left, bottom-left, bottom-right, top-right of the panel as seen from outside (counter-clockwise).
-                float[][] ab = {{part[0], 0, part[2], 0}, {part[0], h, part[2], h}, {part[1], h, part[3], h}, {part[1], 0, part[3], 0}};
-                for (int i = 0; i < 4; i++) {
-                    c[i] = new float[] {f[0] + f[3] * ab[i][0] + f[6] * ab[i][1], f[1] + f[4] * ab[i][0] + f[7] * ab[i][1], f[2] + f[5] * ab[i][0] + f[8] * ab[i][1]};
-                    t[i] = new float[] {pu + ab[i][2], pv + ab[i][3]};
+            // Only the +t and -t faces run down along z, and those never repeat that way.
+            for (float[] down : f[7] != 0 ? downs : List.of(new float[] {0, h, 0, h}))
+                for (float[] part : parts) {
+                    float[][] c = new float[4][];
+                    float[][] t = new float[4][];
+                    // Corners: top-left, bottom-left, bottom-right, top-right of the panel as seen from outside (counter-clockwise).
+                    float[][] ab = {{part[0], down[0], part[2], down[2]}, {part[0], down[1], part[2], down[3]}, {part[1], down[1], part[3], down[3]},
+                            {part[1], down[0], part[3], down[2]}};
+                    for (int i = 0; i < 4; i++) {
+                        c[i] = new float[] {f[0] + f[3] * ab[i][0] + f[6] * ab[i][1], f[1] + f[4] * ab[i][0] + f[7] * ab[i][1], f[2] + f[5] * ab[i][0] + f[8] * ab[i][1]};
+                        t[i] = new float[] {pu + ab[i][2], pv + ab[i][3]};
+                    }
+                    emit(out, def, role, b.glow(), p, head, c, t, cx, cy);
                 }
-                emit(out, def, role, b.glow(), p, head, c, t, cx, cy);
-            }
         }
     }
 
@@ -280,7 +337,7 @@ public final class HaftedSolids {
             if (d == null)
                 continue;
             for (Box b : d.boxes()) {
-                boxes.add(placed(b, h.edge()));
+                boxes.add(placed(d, b, h));
                 origin.add(new float[] {HaftedLayers.SOCKET_X + h.dx() + 0.5f, 16f - (HaftedLayers.SOCKET_Y + h.dy() + 0.5f)});
                 flip.add(h);
             }

@@ -99,12 +99,13 @@ public final class ModularTuning {
     public static final float BENCH_HAMMER_FULL_MU = 3f, BENCH_HAMMER_NONE_MU = 12f;
     /** The hand a head's art reads as: a plain blade this short is a socketed point, a plain hammer head this small draws small (cm; with the axes' defaults). */
     public static final float BLADE_ART_POINT = 35f, BLADE_ART_LENGTH = 90f, HAMMER_ART_SMALL = 10.5f, HAMMER_ART_SIZE = 14f;
+    /** Cm of any head's length, edge or size to one texel step of its sprite, at the size a held tool is drawn: the one scale every head shows its measures at. */
+    public static final float ART_STEP_CM = 7.5f;
     /**
-     * How a blade's measures show: cm of blade to one texel step along it at the size a held tool is drawn, the length (cm) its cuts are drawn
-     * at, the rows of texels its face loses at the narrowest and gains at the widest, and how deep (texels) it is at the thinnest and thickest
-     * (1 at the default) in what grain.
+     * How a blade's measures show: the length (cm) its cuts are drawn at, the rows of texels its face loses at the narrowest and gains at the
+     * widest, and how deep (texels) it is at the thinnest and thickest (1 at the default) in what grain.
      */
-    public static final float BLADE_STEP_CM = 7.5f, BLADE_ART_DRAWN = 67.5f, BLADE_DEPTH_THIN = 0.5f, BLADE_DEPTH_THICK = 2f, BLADE_DEPTH_GRAIN = 0.25f;
+    public static final float BLADE_ART_DRAWN = 67.5f, BLADE_DEPTH_THIN = 0.5f, BLADE_DEPTH_THICK = 2f, BLADE_DEPTH_GRAIN = 0.25f;
     public static final int BLADE_ROWS_NARROW = 2, BLADE_ROWS_WIDE = 3;
     /** A plain sickle head longer than this (cm; the top of its "normal" edge_length band) draws as a scythe, and the scythe art's edge steps count from here. */
     public static final float SICKLE_ART_SCYTHE = 31.25f;
