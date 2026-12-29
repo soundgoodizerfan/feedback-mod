@@ -4237,6 +4237,10 @@
       "required": false
     },
     {
+      "id": "feedback:spent_prototype",
+      "required": false
+    },
+    {
       "id": "feedback:spirit_gauge",
       "required": false
     },
