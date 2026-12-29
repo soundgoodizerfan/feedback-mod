@@ -373,9 +373,10 @@ public final class HaftedLayers {
 
     /**
      * What a slot shows: the whole tool, none of it cut away, on a square canvas {@code size} texels wide that the slot squeezes in. The
-     * texels' positions are on that canvas. A tool within the 16x16 one is drawn texel for texel where it stands.
+     * texels' positions are on that canvas, whose upper left corner is at ({@code left}, {@code top}) of the tool's own frame, where the butt
+     * stays put as the tool grows. A tool within the 16x16 one is drawn texel for texel where it stands.
      */
-    public record Icon(int size, List<Texel> texels) {
+    public record Icon(int size, int left, int top, List<Texel> texels) {
         /** The sprite its particles come from: the haft's, else the first drawn. */
         public String particle() {
             return texels.stream().filter(t -> t.role().equals("S")).findFirst().orElse(texels.get(0)).file();
@@ -395,7 +396,7 @@ public final class HaftedLayers {
             y1 = Math.max(y1, t.y());
         }
         if (x0 >= 0 && y0 >= 0 && x1 < SIZE && y1 < SIZE)
-            return new Icon(SIZE, texels);
+            return new Icon(SIZE, 0, 0, texels);
         int size = SIZE;
         while (size < Math.max(x1 - x0, y1 - y0) + 1)
             size += ICON_STEP;
@@ -403,7 +404,7 @@ public final class HaftedLayers {
         List<Texel> out = new ArrayList<>(texels.size());
         for (Texel t : texels)
             out.add(new Texel(t.x() - ox, t.y() - oy, t.role(), t.file(), t.ux(), t.uy(), t.depth()));
-        return new Icon(size, List.copyOf(out));
+        return new Icon(size, ox, oy, List.copyOf(out));
     }
 
     /**

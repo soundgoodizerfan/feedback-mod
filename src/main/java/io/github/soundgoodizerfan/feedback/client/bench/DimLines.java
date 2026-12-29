@@ -265,7 +265,7 @@ final class DimLines {
 
     private static float[] toScreen(ExplodedPlan plan, Matrix4f frame, float x, float y, float z, float cx, float cy, float side) {
         if (plan.kind == ExplodedPlan.Kind.FLAT)
-            return new float[]{cx - side / 2 + x * side / 16f, cy - side / 2 + y * side / 16f};
+            return plan.flatToScreen(x, y, cx, cy, side);
         Vector3f p = frame.transformPosition(x, y, z, new Vector3f());
         return new float[]{p.x, p.y};
     }

@@ -3140,8 +3140,10 @@ public final class BlueprintBoard {
             for (String role : new String[]{picked, hot})
                 if (role != null)
                     for (int[] c : plan.cellsOf(role)) {
-                        int px = Math.round(cx - side / 2 + c[0] * side / 16f), py = Math.round(cy - side / 2 + c[1] * side / 16f);
-                        g.fill(px, py, Math.round(cx - side / 2 + (c[0] + 1) * side / 16f), Math.round(cy - side / 2 + (c[1] + 1) * side / 16f),
+                        // the sprite's own grid: a long tool has more than 16 texels across the picture
+                        float texel = side / plan.grid;
+                        int px = Math.round(cx - side / 2 + c[0] * texel), py = Math.round(cy - side / 2 + c[1] * texel);
+                        g.fill(px, py, Math.round(cx - side / 2 + (c[0] + 1) * texel), Math.round(cy - side / 2 + (c[1] + 1) * texel),
                                 alpha(role.equals(picked) ? skin.accent() : skin.ink(), role.equals(picked) ? 0x50 : 0x30));
                     }
             g.pose().popPose();

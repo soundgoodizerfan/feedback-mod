@@ -59,6 +59,8 @@ final class ExplodedPlan {
     /** FLAT: the socket owning each texel of the {@link #grid} x grid sprite (row by row), null where the sprite is clear. */
     private final String[] owner;
     final int grid;
+    /** FLAT: where the sprite's upper left corner is in the tool's own frame ({@code HaftedLayers.Icon}): a long tool's sprite is centred on it, so the corner moves as it grows. */
+    private int originX, originY;
     /** MODEL: the piece is shown worn on the mannequin (the entry's "worn"; a held item says false). */
     final boolean worn;
     /** MODEL: what the last {@link #draw} recorded: each part's geometry on screen, its mark and its bounds in the model's frame. */
@@ -94,7 +96,12 @@ final class ExplodedPlan {
         return owner[(int) (u * grid) + (int) (v * grid) * grid];
     }
 
-    /** The texels (x, y) a socket owns in a FLAT picture. */
+    /** FLAT: a point of the frame {@link #bounds} is in, as pixels in the picture's box centred on (cx, cy). */
+    float[] flatToScreen(float x, float y, float cx, float cy, float side) {
+        return new float[]{cx - side / 2 + (x - originX) * side / grid, cy - side / 2 + (y - originY) * side / grid};
+    }
+
+    /** The texels (x, y) a socket owns in a FLAT picture, on its {@link #grid}. */
     List<int[]> cellsOf(String role) {
         return cells.getOrDefault(role, List.of());
     }
@@ -139,7 +146,7 @@ final class ExplodedPlan {
 
     /**
      * Where a part is in the picture's own frame as {minX, minY, minZ, maxX, maxY, maxZ}, or null when it shows nothing: a model's bounds in
-     * the frame it was drawn in, a flat picture's texels (y down, z 0).
+     * the frame it was drawn in, a flat picture's texels in the tool's own frame (y down, z 0), so two sizes of one tool compare.
      */
     float[] bounds(String role) {
         if (kind == Kind.MODEL)
@@ -149,10 +156,10 @@ final class ExplodedPlan {
             return null;
         float[] b = {Float.MAX_VALUE, Float.MAX_VALUE, 0, -Float.MAX_VALUE, -Float.MAX_VALUE, 0};
         for (int[] c : own) {
-            b[0] = Math.min(b[0], c[0]);
-            b[1] = Math.min(b[1], c[1]);
-            b[3] = Math.max(b[3], c[0] + 1);
-            b[4] = Math.max(b[4], c[1] + 1);
+            b[0] = Math.min(b[0], originX + c[0]);
+            b[1] = Math.min(b[1], originY + c[1]);
+            b[3] = Math.max(b[3], originX + c[0] + 1);
+            b[4] = Math.max(b[4], originY + c[1] + 1);
         }
         return b;
     }
@@ -270,6 +277,10 @@ final class ExplodedPlan {
             return null;
         Map<String, float[]> spots = new LinkedHashMap<>();
         ExplodedPlan plan = new ExplodedPlan(Kind.FLAT, stack, spots, owner, grid, false);
+        if (icon != null) {
+            plan.originX = icon.left();
+            plan.originY = icon.top();
+        }
         for (String role : seen) {
             List<int[]> mine = plan.cellsOf(role);
             double mx = 0, my = 0;
