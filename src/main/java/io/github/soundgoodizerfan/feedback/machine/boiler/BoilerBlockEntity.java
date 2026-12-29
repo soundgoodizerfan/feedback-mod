@@ -483,7 +483,7 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
         heldTicks = pressure.value() >= 0.9f * FTuning.BOILER_RELIEF_PU.value() * shellScale() ? heldTicks + 1 : 0;
         if (level.getGameTime() % 20 == 0 && pressure.value() > 0f && level instanceof net.minecraft.server.level.ServerLevel server) {
             if (heldTicks >= 200)
-                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 PressureBurst.burst(level, worldPosition, MachineTuning.BOILER_BURST_POWER);
         }

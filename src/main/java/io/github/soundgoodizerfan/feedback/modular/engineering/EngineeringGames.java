@@ -14,7 +14,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
  * <li>{@link EngineeringMinigames#FITTING}: the stroke buttons pressed, in order; the server replays them against the sequence.</li>
  * <li>{@link EngineeringMinigames#NOTES}: the score of the notes (a reading of the player's own, which the server cannot replay); it is never a gate, only the
  * quality a learning volume is written with.</li>
- * <li>{@link EngineeringMinigames#DESIGN_FIX}: where each falling pair came to rest, in order ({@code DesignFix}); the server plays them again on the
+ * <li>{@link EngineeringMinigames#DESIGN_FIX}: where each falling pair came to rest and when a test run was used, in order ({@code DesignFix}); the server plays them again on the
  * same sheet. The prototype's figures are the session's data, read by the server from the specimen.</li>
  * </ul>
  * What a cheating client can still do is send the best inputs a game allows (a perfect release), not a score beyond it; the play is also refused

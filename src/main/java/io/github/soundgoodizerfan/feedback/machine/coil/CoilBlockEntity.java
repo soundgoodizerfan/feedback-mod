@@ -156,7 +156,7 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
         Heat.tick(this, ambient, ambient, false);
         if (powered && above != null && temperature > above.getTemperature().value()
                 && level instanceof net.minecraft.server.level.ServerLevel server && server.getGameTime() % 20 == 0) {
-            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 return;
         }

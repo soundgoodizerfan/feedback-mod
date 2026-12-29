@@ -82,6 +82,17 @@ public class ElectricControllerBlockEntity extends ElectricNode implements Contr
         return core.endernetPair() != null && !isRemoved() && powered();
     }
 
+    /** When its program last switched something, 0 for never; transient. A prototype is on the job while that is not long ago, however fast it switches. */
+    private long switchedAt;
+
+    /** Its program has switched a device, which is what proves a prototype. */
+    void switched(net.minecraft.server.level.ServerLevel server) {
+        switchedAt = server.getGameTime();
+        var mark = io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.at(server, worldPosition);
+        if (mark != null && !mark.proven())
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+    }
+
     @Override
     public void tickServer() {
         io.github.soundgoodizerfan.feedback.control.endernet.Endernet.sync(this);
@@ -89,9 +100,12 @@ public class ElectricControllerBlockEntity extends ElectricNode implements Contr
                 && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(server, worldPosition)) {
             if (server.getGameTime() % 2 != 0)
                 return; // a prototype thinks at half speed
-            if (server.getGameTime() % 20 == 0 && powered() && core().running() && !core().succeeded()
-                    && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
-                return;
+            if (server.getGameTime() % 20 == 0 && powered() && core().running() && !core().succeeded()) {
+                if (switchedAt != 0 && server.getGameTime() - switchedAt <= io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PROTOTYPE_JOB_TICKS)
+                    io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
+                if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
+                    return;
+            }
         }
         ControllerHost.super.tickServer();
     }

@@ -23,20 +23,27 @@ public final class PrototypeMarks {
     static final class Placed {
         final Block block;
         final String volume;
-        int life;
+        int life, jobs, ran;
         boolean proven;
         final List<ItemStack> spent;
 
         Placed(Block block, Prototype mark) {
             this.block = block;
             this.volume = mark.volume();
-            this.life = mark.life();
-            this.proven = mark.proven();
+            take(mark);
             this.spent = mark.spent();
         }
 
+        /** Takes on what a changed mark of the same prototype says. */
+        void take(Prototype mark) {
+            life = mark.life();
+            proven = mark.proven();
+            jobs = mark.jobs();
+            ran = mark.ran();
+        }
+
         Prototype mark() {
-            return new Prototype(volume, life, proven, spent);
+            return new Prototype(volume, life, proven, jobs, ran, spent);
         }
     }
 

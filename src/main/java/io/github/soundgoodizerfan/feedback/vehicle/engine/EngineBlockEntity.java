@@ -393,7 +393,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     static void serverTick(Level level, BlockPos pos, BlockState state, EngineBlockEntity be) {
         if (be.running && be.power > 0f && level instanceof net.minecraft.server.level.ServerLevel server && io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(level, pos)) {
             if (level.getGameTime() % 20 == 0 && be.drivesWork(level))
-                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, pos);
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, pos, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, pos, 1))
                 return;
         }

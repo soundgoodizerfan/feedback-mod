@@ -84,6 +84,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
                 var mark = io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.at(block.getLevel(), block.getPosition());
                 box.getTooltip().add(net.minecraft.network.chat.Component.translatable(mark.proven() ? "feedback.prototype.jade.proven"
                         : "feedback.prototype.jade.unproven").withStyle(net.minecraft.ChatFormatting.GOLD));
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.lines(mark, false).forEach(box.getTooltip()::add);
             }
         });
         registration.addItemModNameCallback(stack -> io.github.soundgoodizerfan.feedback.compat.Interop.brand(stack.getItem()));

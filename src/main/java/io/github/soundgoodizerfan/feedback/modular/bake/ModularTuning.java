@@ -422,12 +422,15 @@ public final class ModularTuning {
     public static final float DESIGN_RIVETED_SHARE = 0.35f;
     /** The pairs of fixes there are to use: so many and so many a bodge, within the most one play sends; and the fewest ticks an honest play takes a bodge. */
     public static final int DESIGN_BASE_PAIRS = 26, DESIGN_PAIRS_PER_BODGE = 3, DESIGN_MAX_PAIRS = 60, DESIGN_MIN_BODGE_TICKS = 8;
+    /** A prototype's test notes: the ticks of a running job that count as one job, and the share of its life a blast costs. */
+    public static final int PROTOTYPE_JOB_TICKS = 400;
+    public static final float PROTOTYPE_BLAST_WEAR = 0.1f;
     /** Ticks a pair takes to fall a row in the lightest and heaviest stock, the least it quickens to, and the pairs that take a tick off. */
-    public static final float DESIGN_FALL_LIGHT = 16f, DESIGN_FALL_HEAVY = 9f;
-    public static final int DESIGN_FALL_LEAST = 5, DESIGN_QUICKEN_PAIRS = 12;
+    public static final float DESIGN_FALL_LIGHT = 22f, DESIGN_FALL_HEAVY = 13f;
+    public static final int DESIGN_FALL_LEAST = 8, DESIGN_QUICKEN_PAIRS = 20;
     /** Ticks a landed pair can still be slid, the most brittle and the toughest stock; the density (kg/L) that is half way from light to heavy. */
-    public static final float DESIGN_SLIDE_BRITTLE = 8f, DESIGN_SLIDE_TOUGH = 20f, DESIGN_HEAVY_HALF = 6f;
-    /** The share of the score that is for extra lines, and what each one is worth. */
+    public static final float DESIGN_SLIDE_BRITTLE = 14f, DESIGN_SLIDE_TOUGH = 28f, DESIGN_HEAVY_HALF = 6f;
+    /** The share of the score that is for extra groups, and what each one is worth. */
     public static final float DESIGN_CHAIN_SHARE = 0.1f, DESIGN_CHAIN_SCORE = 0.04f;
     /** Filing: strokes a file takes before it wears one point (hand tools may always wear). */
     public static final int FILE_STROKES_PER_WEAR = 5;

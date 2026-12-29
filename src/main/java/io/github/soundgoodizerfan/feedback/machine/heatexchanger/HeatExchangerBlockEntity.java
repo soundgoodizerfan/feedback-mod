@@ -192,7 +192,7 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
         Heat.exchange(a.host(), b.host(), new Conductance(figures.get("Conductance", FTuning.HEAT_EXCHANGER_CONDUCTANCE.workPerTickPerTu()) * condition * length
                 * io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.output(level, worldPosition)));
         if (gap > 1f && level.getGameTime() % 20 == 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
-            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20);
         }
     }

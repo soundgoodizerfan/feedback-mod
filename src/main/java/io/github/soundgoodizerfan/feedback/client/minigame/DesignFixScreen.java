@@ -10,9 +10,13 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.Opening;
 import io.github.soundgoodizerfan.feedback.client.gui.Specks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
+import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringRework;
 import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringTableBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringTableMenu;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.treatise.DesignFix;
+import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.net.MinigameOpenPayload;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
@@ -31,21 +35,26 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The write-up of a proven prototype: pairs of fixes fall onto a drawing sheet full of bodges, and four alike in a line clear ({@link DesignFix}
- * holds the rules). The movement keys and the arrows both play it: sideways moves, up turns, down hurries, jump drops. The screen keeps the falling
- * pair and the pace; it sends only where each pair came to rest, once, when the play ends or the player stops it ({@link MinigameScreens#report}).
- * Esc before that sends nothing and the specimen stays. The sheet is the subject of the screen, so its colours are local.
+ * The write-up of a proven prototype: pairs of fixes fall onto its drawing, which is full of bodges, and four alike that touch clear ({@link DesignFix}
+ * holds the rules). The drawing is cut into the prototype's own parts, each in its material's colour, and a part with no bodge left is inked in. The
+ * movement keys and the arrows both play it: sideways moves, up turns, down hurries, jump drops; T is the test run. The screen keeps the falling pair
+ * and the pace; it sends only where each pair came to rest and when a test run was used, once, when the play ends or the player stops it
+ * ({@link MinigameScreens#report}). Esc before that sends nothing and the specimen stays. The sheet is the subject of the screen, so its colours are
+ * local.
  */
 final class DesignFixScreen extends Screen {
 
     private static final GuiSkin SKIN = GuiSkin.ENAMEL;
-    private static final int PW = 240, PH = 206, CELL = 12, BX = 14, BY = 25, RX = 124, RW = 102;
+    private static final int PW = 240, PH = 222, CELL = 12, BX = 14, BY = 25, RX = 124, RW = 102;
     private static final int FALLING = 0, FLASH = 1, DROPPING = 2, DONE = 3;
     private static final int FLASH_TICKS = 7, DONE_TICKS = 90;
     /** Ticks a held sideways key waits before it repeats, and between repeats; and how often a move may keep a landed pair loose. */
     private static final int REPEAT_AFTER = 5, REPEAT_EVERY = 2, SLIDES = 10;
     private static final int PAGE = 0xFFEDE3C4, GRID = 0xFFD8CFB0, INK = 0xFF2A2A30, BAD = 0xFFC2452F, GOOD = 0xFF4FBF5A, MID = 0xFFE0B040, VEIL = 0xF4EDE3C4, FADED = 0xFF6A6458;
-    private static final int[] HUES = { 0xFFE3AD35, 0xFF4F9FD0, 0xFFCF5038 };
+    private static final int[] HUES = { 0xFFE3AD35, 0xFF4F9FD0, 0xFFCF5038, 0xFF6FBF5A };
+    private static final int SPARK = 0xFFFFE08A;
+    /** The slimeball fix is vanilla's own slimeball, on a cell of slime. */
+    private static final ItemStack SLIMEBALL = new ItemStack(net.minecraft.world.item.Items.SLIME_BALL);
     /** The tiles: columns by kind, rows by what the cell holds ({@code DesignFix.BODGE} first). */
     private static final ResourceLocation TILES = ResourceLocation.fromNamespaceAndPath("feedback", "textures/gui/design_fix.png");
     private static final int TW = CELL * DesignFix.KINDS, TH = CELL * 7;
@@ -55,15 +64,20 @@ final class DesignFixScreen extends Screen {
     private final int containerId;
     private final ItemStack specimen;
     private final DesignFix game;
-    private final float[] samples = new float[ModularTuning.DESIGN_MAX_PAIRS];
+    private final float[] samples = new float[ModularTuning.DESIGN_MAX_PAIRS + 2];
     private final Specks specks = new Specks(160);
     private final Juice juice = new Juice();
     private final Tutorial tutorial = new Tutorial("design_fix", "gui.feedback.design_fix.tutorial", 10);
     private final Component[] results = new Component[5], keys = new Component[4];
     private final String[] counts = new String[DesignFix.KINDS];
     private List<FormattedCharSequence> name = List.of(), ending = List.of();
-    private Component pairs = Component.empty();
-    private Button stop;
+    private Component pairs = Component.empty(), inked = Component.empty();
+    private Button stop, test;
+    private final int[] rest = new int[2], tints;
+    private final Component[] partNames;
+    private final boolean[] done;
+    private int sent, restOf = -1, rattling;
+    private boolean fresh;
     private int px, py, phase = FALLING, x, y, turn, gravity, landed, slides, wait, lines, streak, hold;
     /** The sideways key held (-1, 0 or 1) with the ticks it has been, and whether the pair is being hurried. */
     private int held, heldTicks;
@@ -81,7 +95,19 @@ final class DesignFixScreen extends Screen {
         this.specimen = specimen;
         // the figures and the seed are the server's own, so the sheet and the grade cannot differ
         DesignFix.Params params = DesignFix.Params.decode(session.data());
-        this.game = new DesignFix(params == null ? new DesignFix.Params(1, 50, 50, 50) : params, session.seed());
+        this.game = new DesignFix(params == null ? new DesignFix.Params(List.of(50), 50, 50, 0) : params, session.seed());
+        List<EngineeringRework.DesignPart> parts = EngineeringRework.designParts(specimen);
+        int n = game.params.parts();
+        tints = new int[n];
+        partNames = new Component[n];
+        done = new boolean[n];
+        var materials = ClientMaterials.on(Minecraft.getInstance().level);
+        for (int i = 0; i < n; i++) {
+            EngineeringRework.DesignPart part = i < parts.size() ? parts.get(i) : new EngineeringRework.DesignPart("", null, ItemStack.EMPTY);
+            ResourceLocation material = part.material(materials, GearData.known());
+            tints[i] = part.fill() != null && part.fill().held().isEmpty() ? MaterialColors.of(part.fill()) : material == null ? 0x9A9488 : MaterialColors.of(material);
+            partNames[i] = part.name();
+        }
         for (int i = 0; i < results.length; i++)
             results[i] = Component.translatable("gui.feedback.design_fix.result." + i);
         recount();
@@ -99,8 +125,10 @@ final class DesignFixScreen extends Screen {
         keys[1] = Component.translatable("gui.feedback.design_fix.key.turn", options.keyUp.getTranslatedKeyMessage());
         keys[2] = Component.translatable("gui.feedback.design_fix.key.hurry", options.keyDown.getTranslatedKeyMessage());
         keys[3] = Component.translatable("gui.feedback.design_fix.key.drop", options.keyJump.getTranslatedKeyMessage());
-        stop = addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.feedback.design_fix.stop"), b -> finish(), px + RX, py + 172, RW, 18));
+        stop = addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.feedback.design_fix.stop"), b -> finish(), px + RX, py + 194, RW, 18));
         stop.active = phase != DONE;
+        test = addRenderableWidget(GuiStyle.button(SKIN, Component.empty(), b -> test(), px + RX, py + 172, RW, 18));
+        recount();
         addRenderableWidget(tutorial.button(SKIN, px + PW - 40, py + 6));
         tutorial.init(font, PW - 52);
     }
@@ -118,6 +146,18 @@ final class DesignFixScreen extends Screen {
         for (int k = 0; k < counts.length; k++)
             counts[k] = Integer.toString(game.left[k]);
         pairs = Component.translatable("gui.feedback.design_fix.pairs", game.pairsLeft());
+        if (test != null) {
+            test.setMessage(Component.translatable("gui.feedback.design_fix.test", game.rattlesLeft()));
+            test.active = phase != DONE && game.rattlesLeft() > 0;
+        }
+        for (int i = 0; i < done.length; i++)
+            if (!done[i] && game.inked(i)) {
+                done[i] = true;
+                inked = Component.translatable("gui.feedback.design_fix.inked.part", partNames[i]);
+                GuiSkin.play(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1.1f, 1f);
+            }
+        if (inked.getString().isEmpty())
+            inked = Component.translatable("gui.feedback.design_fix.inked", game.inkedParts(), done.length);
     }
 
     /** Brings the next pair in at the top. */
@@ -168,15 +208,64 @@ final class DesignFixScreen extends Screen {
 
     private void set() {
         int place = DesignFix.place(x, y, turn);
-        samples[game.used()] = place;
+        samples[sent++] = place;
+        int used = game.used();
         game.set(place);
         streak = 0;
+        restOf = -1;
+        fresh = true;
         GuiSkin.play(SoundEvents.METAL_PLACE, 1.3f, 0.5f);
-        resolve();
+        for (int half = 0; half < 2; half++)
+            switch (game.half(used, half)) {
+                case DesignFix.SOLDER -> GuiSkin.play(SoundEvents.LAVA_POP, 1.5f, 0.6f);
+                case DesignFix.SLIME -> GuiSkin.play(SoundEvents.SLIME_BLOCK_PLACE, 1.2f, 0.7f);
+                default -> {
+                }
+            }
+        phase = DROPPING;
+        wait = 1;
     }
 
-    /** Looks for lines; none, and the pair is done with. */
+    /** The test run: the prototype is fired up and everything loose on the sheet runs into the gaps. The pair in the air stays in the air. */
+    private void test() {
+        if (phase != FALLING || paused() || !game.rattle())
+            return;
+        samples[sent++] = DesignFix.RATTLE;
+        streak = 0;
+        restOf = -1;
+        rattling = 16;
+        GuiSkin.play(SoundEvents.PISTON_EXTEND, 0.7f, 0.8f);
+        GuiSkin.play(SoundEvents.IRON_GOLEM_DAMAGE, 0.8f, 0.6f);
+        inked = Component.translatable("gui.feedback.design_fix.testing");
+        phase = DROPPING;
+        wait = 6;
+        recount();
+    }
+
+    /** Sparks where a weld that has just landed takes hold of what is beside it. */
+    private void sparks() {
+        fresh = false;
+        for (int half = 0; half < 2; half++) {
+            int at = game.pairAt(half), cx = at % DesignFix.W, cy = at / DesignFix.W;
+            if (game.kind(cx, cy) != DesignFix.WELD || game.what(cx, cy) != DesignFix.LOOSE)
+                continue;
+            boolean took = false;
+            for (int side = 0; side < 4; side++) {
+                int sx = side == 0 ? -1 : side == 1 ? 1 : 0, sy = side == 2 ? -1 : side == 3 ? 1 : 0;
+                if (cx + sx < 0 || cx + sx >= DesignFix.W || cy + sy < 0 || cy + sy >= DesignFix.H || game.what(cx + sx, cy + sy) == 0)
+                    continue;
+                took = true;
+                specks.burst(px + BX + cx * CELL + 6f + sx * 6f, py + BY + cy * CELL + 6f + sy * 6f, 5, 1.2f, 1f, SPARK, 14, 1);
+            }
+            if (took)
+                GuiSkin.play(SoundEvents.FIRECHARGE_USE, 1.9f, 0.25f);
+        }
+    }
+
+    /** Nothing moves: looks for groups; none, and the pair is done with. */
     private void resolve() {
+        if (fresh)
+            sparks();
         lines = game.mark();
         if (lines > 0) {
             phase = FLASH;
@@ -184,9 +273,14 @@ final class DesignFixScreen extends Screen {
             return;
         }
         recount();
-        if (game.settle() == DesignFix.PLAYING)
-            next();
-        else
+        if (game.settle() == DesignFix.PLAYING) {
+            // after a test run the pair that was in the air falls on, if the sheet left it room
+            if (sent > 0 && samples[sent - 1] == DesignFix.RATTLE && game.fits(x, y, turn)) {
+                phase = FALLING;
+                landed = 0;
+            } else
+                next();
+        } else
             finish();
     }
 
@@ -223,10 +317,10 @@ final class DesignFixScreen extends Screen {
         phase = DONE;
         hold = DONE_TICKS;
         doneAt = Util.getMillis();
-        stop.active = false;
+        stop.active = test.active = false;
         ending = font.split(Component.translatable("gui.feedback.design_fix.end." + game.state()), RW);
         if (containerId != MinigameScreens.PRACTICE)
-            MinigameScreens.report(containerId, java.util.Arrays.copyOf(samples, game.used()));
+            MinigameScreens.report(containerId, java.util.Arrays.copyOf(samples, sent));
         int star = star();
         if (star >= 3) {
             GuiSkin.play(FSounds.FORGE_FANFARE.get(), 1f);
@@ -248,6 +342,8 @@ final class DesignFixScreen extends Screen {
     public void tick() {
         specks.tick(0.14f);
         juice.tick();
+        if (rattling > 0 && --rattling % 3 == 0)
+            juice.shake(3);
         if (phase == DONE) {
             if (--hold <= 0 && !opening.closing())
                 opening.close();
@@ -328,6 +424,8 @@ final class DesignFixScreen extends Screen {
             turn(1);
         else if (key == InputConstants.KEY_Z)
             turn(3);
+        else if (key == InputConstants.KEY_T)
+            test();
         else if (options.keyJump.matches(key, scan)) {
             y = restingY();
             juice.shake(1);
@@ -386,6 +484,7 @@ final class DesignFixScreen extends Screen {
             sheet(g, px + BX, py + BY);
             g.pose().popPose();
             side(g, px + RX, py + BY);
+            g.drawString(font, inked, px + BX, py + BY + DesignFix.H * CELL + 8, SKIN.ink(), false);
             super.render(g, mx, my, partial);
             specks.draw(g, partial);
             if (phase == DONE)
@@ -402,10 +501,17 @@ final class DesignFixScreen extends Screen {
         int w = DesignFix.W * CELL, h = DesignFix.H * CELL;
         g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + h + 2, INK);
         g.fill(x0, y0, x0 + w, y0 + h, PAGE);
+        for (int cy = 0; cy < DesignFix.H; cy++)
+            for (int cx = 0; cx < DesignFix.W; cx++) {
+                int part = game.part(cx, cy);
+                if (part >= 0)
+                    g.fill(x0 + cx * CELL, y0 + cy * CELL, x0 + (cx + 1) * CELL, y0 + (cy + 1) * CELL, (done[part] ? 0xA0000000 : 0x58000000) | tints[part]);
+            }
         for (int i = 1; i < DesignFix.W; i++)
             g.fill(x0 + i * CELL, y0, x0 + i * CELL + 1, y0 + h, GRID);
         for (int i = 1; i < DesignFix.H; i++)
             g.fill(x0, y0 + i * CELL, x0 + w, y0 + i * CELL + 1, GRID);
+        outlines(g, x0, y0);
         boolean flash = phase == FLASH && (ClientSettings.reduceMotion() || wait / 2 % 2 == 1);
         for (int cy = 0; cy < DesignFix.H; cy++)
             for (int cx = 0; cx < DesignFix.W; cx++) {
@@ -414,18 +520,55 @@ final class DesignFixScreen extends Screen {
                     continue;
                 int tx = x0 + cx * CELL, ty = y0 + cy * CELL;
                 tile(g, game.kind(cx, cy), what, tx, ty);
+                if (what == DesignFix.LOOSE && game.hangs(cx, cy))
+                    grip(g, cx, cy, tx, ty);
                 if (flash && game.marked(cx, cy))
                     g.fill(tx, ty, tx + CELL, ty + CELL, 0xB0FFFFFF);
             }
         if (phase != FALLING)
             return;
-        int rest = restingY();
-        for (int half = 0; half < 2; half++) {
-            int tx = x0 + DesignFix.halfX(x, turn, half) * CELL, kind = game.half(game.used(), half);
-            if (rest != y) // where it would land
-                g.renderOutline(tx + 1, y0 + DesignFix.halfY(rest, turn, half) * CELL + 1, CELL - 2, CELL - 2, HUES[kind]);
-            tile(g, kind, half(turn, half), tx, y0 + DesignFix.halfY(y, turn, half) * CELL);
+        int down = restingY(), place = DesignFix.place(x, down, turn);
+        if (place != restOf) {
+            game.preview(place, rest);
+            restOf = place;
         }
+        for (int half = 0; half < 2; half++) {
+            int kind = game.half(game.used(), half), cx = DesignFix.halfX(x, turn, half), cy = DesignFix.halfY(y, turn, half);
+            if (rest[half] != cy * DesignFix.W + cx) // where it ends up, solder run and all
+                g.renderOutline(x0 + rest[half] % DesignFix.W * CELL + 1, y0 + rest[half] / DesignFix.W * CELL + 1, CELL - 2, CELL - 2, HUES[kind]);
+        }
+        for (int half = 0; half < 2; half++)
+            tile(g, game.half(game.used(), half), half(turn, half), x0 + DesignFix.halfX(x, turn, half) * CELL, y0 + DesignFix.halfY(y, turn, half) * CELL);
+    }
+
+    /** The parts' outlines: thin until the part is fixed, then inked in. */
+    private void outlines(GuiGraphics g, int x0, int y0) {
+        for (int cy = 0; cy < DesignFix.H; cy++)
+            for (int cx = 0; cx < DesignFix.W; cx++) {
+                int part = game.part(cx, cy);
+                if (part < 0)
+                    continue;
+                int tx = x0 + cx * CELL, ty = y0 + cy * CELL, thick = done[part] ? 2 : 1, ink = done[part] ? INK : 0x90403A30;
+                if (cx == 0 || game.part(cx - 1, cy) != part)
+                    g.fill(tx, ty, tx + thick, ty + CELL, ink);
+                if (cx == DesignFix.W - 1 || game.part(cx + 1, cy) != part)
+                    g.fill(tx + CELL - thick, ty, tx + CELL, ty + CELL, ink);
+                if (cy == 0 || game.part(cx, cy - 1) != part)
+                    g.fill(tx, ty, tx + CELL, ty + thick, ink);
+                if (cy == DesignFix.H - 1 || game.part(cx, cy + 1) != part)
+                    g.fill(tx, ty + CELL - thick, tx + CELL, ty + CELL, ink);
+            }
+    }
+
+    /** Bright beads where a hanging weld or slimeball holds on. */
+    private void grip(GuiGraphics g, int cx, int cy, int tx, int ty) {
+        int bead = game.kind(cx, cy) == DesignFix.SLIME ? 0xFFB8F0A0 : SPARK;
+        if (cx > 0 && game.what(cx - 1, cy) != 0)
+            g.fill(tx - 1, ty + 3, tx + 1, ty + 9, bead);
+        if (cx < DesignFix.W - 1 && game.what(cx + 1, cy) != 0)
+            g.fill(tx + CELL - 1, ty + 3, tx + CELL + 1, ty + 9, bead);
+        if (cy > 0 && game.what(cx, cy - 1) != 0)
+            g.fill(tx + 3, ty - 1, tx + 9, ty + 1, bead);
     }
 
     /** What half {@code half} of a pair at a turn is drawn as. */
@@ -440,6 +583,16 @@ final class DesignFixScreen extends Screen {
     }
 
     private static void tile(GuiGraphics g, int kind, int what, int x, int y) {
+        if (kind == DesignFix.SLIME) {
+            g.fill(x, y, x + CELL, y + CELL, 0xFF2F5A2A);
+            g.fill(x + 1, y + 1, x + CELL - 1, y + CELL - 1, 0xFF9ADB84);
+            g.pose().pushPose();
+            g.pose().translate(x + 1, y + 1, -100);
+            g.pose().scale(0.625f, 0.625f, 1f);
+            g.renderItem(SLIMEBALL, 0, 0);
+            g.pose().popPose();
+            return;
+        }
         g.blit(TILES, x, y, kind * CELL, (what - 1) * CELL, CELL, CELL, TW, TH);
     }
 
@@ -450,10 +603,10 @@ final class DesignFixScreen extends Screen {
         for (int i = 0; i < Math.min(2, name.size()); i++)
             g.drawString(font, name.get(i), x0 + 23, y0 + (name.size() > 1 ? 0 : 5) + i * 10, SKIN.ink(), false);
         g.drawString(font, Component.translatable("gui.feedback.design_fix.next"), x0, y0 + 28, SKIN.ink(), false);
-        if (game.used() + 1 < game.params.pairs() && phase != DONE) {
-            int at = game.used() + (phase == FALLING ? 1 : 0);
-            tile(g, game.half(at, 0), DesignFix.TO_RIGHT, x0 + 40, y0 + 26);
-            tile(g, game.half(at, 1), DesignFix.TO_LEFT, x0 + 40 + CELL, y0 + 26);
+        int from = game.used() + (phase == DONE || phase == DROPPING || phase == FLASH ? 0 : 1);
+        for (int i = 0; i < game.params.ahead() && phase != DONE && from + i < game.params.pairs(); i++) {
+            tile(g, game.half(from + i, 0), DesignFix.TO_RIGHT, x0 + 27 + i * 26, y0 + 26);
+            tile(g, game.half(from + i, 1), DesignFix.TO_LEFT, x0 + 27 + i * 26 + CELL, y0 + 26);
         }
         g.fill(x0, y0 + 43, x0 + RW, y0 + 89, INK);
         g.fill(x0 + 1, y0 + 44, x0 + RW - 1, y0 + 88, PAGE);

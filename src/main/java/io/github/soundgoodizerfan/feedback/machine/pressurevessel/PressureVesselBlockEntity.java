@@ -273,7 +273,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements io.github.
         heldTicks = getPressure().value() >= 0.9f * danger() * PetrochemTuning.RELIEF_OPENS_AT ? heldTicks + 1 : 0;
         if (level.getGameTime() % 20 == 0 && amount > 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
             if (heldTicks >= 200)
-                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20)) {
                 level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 2.0f, Level.ExplosionInteraction.BLOCK);
                 return;

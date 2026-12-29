@@ -188,7 +188,7 @@ public class FusionChamberBlockEntity extends ElectricNode implements HeatSource
             setChanged();
         // a prototype: lighting proves it, and one worn out goes up
         if (burning && level.getGameTime() % 20 == 0 && level instanceof net.minecraft.server.level.ServerLevel server) {
-            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
                         MachineTuning.FUSION_BURST_POWER, Level.ExplosionInteraction.BLOCK);

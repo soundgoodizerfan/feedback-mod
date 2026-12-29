@@ -227,7 +227,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         if (shaft == null || shaft.getNetwork() == null)
             return;
         if (getAmps() > 0 && shaftRpm > 0 && level instanceof net.minecraft.server.level.ServerLevel server && server.getGameTime() % 20 == 0) {
-            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 return;
         }

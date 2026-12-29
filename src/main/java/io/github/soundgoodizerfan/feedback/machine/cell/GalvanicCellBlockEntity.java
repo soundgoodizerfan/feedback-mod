@@ -250,7 +250,7 @@ public class GalvanicCellBlockEntity extends ElectricNode implements Joinable, i
             boolean drives = drivesMachine(getRun()), gone = false;
             for (GalvanicCellBlockEntity c : cells()) {
                 if (drives)
-                    io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, c.worldPosition);
+                    io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, c.worldPosition, 20);
                 gone |= io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, c.worldPosition, 20);
             }
             if (gone)

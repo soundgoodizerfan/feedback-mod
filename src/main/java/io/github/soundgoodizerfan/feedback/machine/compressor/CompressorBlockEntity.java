@@ -183,7 +183,7 @@ public class CompressorBlockEntity extends RotationNode implements Fittable, io.
             setChanged();
         } else if (++pumped >= 20 && level instanceof net.minecraft.server.level.ServerLevel server) {
             pumped = 0;
-            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20);
         }
     }

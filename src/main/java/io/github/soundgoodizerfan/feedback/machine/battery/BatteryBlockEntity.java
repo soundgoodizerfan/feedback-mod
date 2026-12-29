@@ -351,7 +351,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         long now = level.getGameTime();
         if (now % 20 == 0 && getAmps() != 0f && level instanceof net.minecraft.server.level.ServerLevel server) {
             if (supplying && io.github.soundgoodizerfan.feedback.machine.cell.GalvanicCellBlockEntity.drivesMachine(getRun()))
-                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 return;
         }

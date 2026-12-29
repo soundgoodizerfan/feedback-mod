@@ -36,5 +36,8 @@ public final class PrototypeTooltip {
         boolean proven = Prototypes.provenVolume(stack) != null;
         lines.add(Either.left(Component.translatable(proven ? "feedback.prototype.proven" : "feedback.prototype.unproven")
                 .withStyle(proven ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
+        if (Prototypes.is(stack))
+            for (Component line : Prototypes.lines(Prototypes.of(stack), stack.is(io.github.soundgoodizerfan.feedback.registry.FModular.SPENT_PROTOTYPE.get())))
+                lines.add(Either.left(line.copy().withStyle(ChatFormatting.GRAY)));
     }
 }

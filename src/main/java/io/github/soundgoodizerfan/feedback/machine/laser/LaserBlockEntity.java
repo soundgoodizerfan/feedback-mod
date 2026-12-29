@@ -203,7 +203,7 @@ public class LaserBlockEntity extends ElectricNode implements Switchable, Channe
         // a beam resting on something is measuring it
         if (server.getGameTime() % 20 == 0) {
             if (reach > 0)
-                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 return;
         }

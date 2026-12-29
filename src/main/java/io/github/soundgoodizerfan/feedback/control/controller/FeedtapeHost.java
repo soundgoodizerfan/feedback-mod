@@ -228,7 +228,7 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
     private void switched(boolean on, String device) {
         core.events.accept(on ? "switch_on" : "switch_off", device);
         if (core.host instanceof ElectricControllerBlockEntity c && c.getLevel() instanceof net.minecraft.server.level.ServerLevel server)
-            io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, c.getBlockPos());
+            c.switched(server);
     }
 
     // --- Host ---------------------------------------------------------------------------------

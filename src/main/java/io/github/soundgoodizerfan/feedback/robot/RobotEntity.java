@@ -483,8 +483,10 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
         }
         // a prototype: finishing a program it did something in proves it, and it wears while it works
         if (stepTick && powered() && Prototypes.is(design()) && level() instanceof net.minecraft.server.level.ServerLevel server) {
-            if (acted && core.succeeded())
+            if (acted && core.succeeded()) {
+                acted = false; // once for each finished program
                 Prototypes.prove(server, blockPosition(), design());
+            }
             if ((core.running() && !core.succeeded() || doing != null)&& Prototypes.work(server, blockPosition(), design(), RobotTuning.STEP_TICKS)) {
                 spawnAtLocation(battery);
                 spawnAtLocation(core.getItem(0));
@@ -561,7 +563,7 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
         move(MoverType.SELF, getDeltaMovement().scale(Prototypes.output(design())));
     }
 
-    /** Whether it has done anything in the world since it was set down; transient. */
+    /** Whether it has done anything in the world since it was set down or, a prototype, since it last counted a program; transient. */
     private boolean acted;
 
     /** Starts the first action the program holds on and the robot can afford. */

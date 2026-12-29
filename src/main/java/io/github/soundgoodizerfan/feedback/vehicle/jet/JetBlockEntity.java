@@ -237,7 +237,7 @@ public class JetBlockEntity extends RotationNode implements BlockEntitySubLevelA
                 if (Prototypes.work(server, worldPosition, 1))
                     return;
                 if (airspeed >= VehicleTuning.PROTOTYPE_MOVE_SPEED && server.getGameTime() % 20 == 0)
-                    Prototypes.prove(server, worldPosition);
+                    Prototypes.running(server, worldPosition, 20);
             }
             if (server.getGameTime() % 2 == 0) {
                 Direction out = getBlockState().getValue(JetBlock.FACING).getOpposite();

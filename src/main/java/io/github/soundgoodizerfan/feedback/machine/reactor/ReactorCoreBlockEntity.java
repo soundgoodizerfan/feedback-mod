@@ -402,7 +402,7 @@ public class ReactorCoreBlockEntity extends BlockEntity implements ThermalBody, 
         sustained = meanK >= ReactorTuning.REACTOR_K_CRITICAL && power > 0.05f ? sustained + 1 : 0;
         if (now % 20 == 0 && power > 0f) {
             if (sustained >= 200)
-                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.prove(server, worldPosition);
+                io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.running(server, worldPosition, 20);
             if (io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.work(server, worldPosition, 20))
                 breach(server);
         }

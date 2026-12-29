@@ -2,11 +2,16 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-29
+
+- Fixing the design clears four of one color touching in any shape; bolts drop, solder runs into gaps, welds hold on, the drawing shows the prototype's parts, and a test run shakes loose fixes down (see Treatise, Writing up a proven prototype).
+- A proven prototype that keeps working, or is caught in a blast, earns up to four test notes that help write it up, and its tooltip shows its wear (see Treatise, Test notes).
+
 ## 2026-12-28
 
 - Every tool head is drawn to one scale: its length and head size show in the icon, in the hand and as a loose part, and a blade also shows its width and thickness (see Composed Parts, How a part looks).
 - A tool with two plain sickle or reaping hook heads is drawn as two hooks back to back, joined at the haft.
-- A prototype that does its job is marked Proven. Write it up with a Blank Treatise on the Engineering Table's Treatise tab, in a falling-block game of fixing its bodges; an explosive that breaks a block leaves a Prototype Wreck to write up (see Treatise, Writing up a proven prototype).
+- A prototype that does its job is marked Proven. Write it up with a Blank Treatise on the Engineering Table's Treatise tab, in a falling-block game of fixing its bodges. Let it do its job again first, or catch it in a blast, and it earns up to four test notes that help in the game; an explosive that breaks a block leaves a Prototype Wreck to write up (see Treatise, Writing up a proven prototype).
 - Each modular prototype has one design, in any material its parts take (see Treatise, Prototype designs).
 - JEI shows how to build every prototype and lists each one: search `prototype` (see Treatise, Prototypes).
 - The Exo Chestplate and Jet can be built as prototypes: no build was accepted before.

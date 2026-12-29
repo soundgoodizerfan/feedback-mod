@@ -338,7 +338,12 @@ public final class EngineeringRework {
     }
 
     /** One distinct part of a prototype: a modular specimen's fill, else a stack it was built of; neither for a wreck's unknown parts. */
-    public record DesignPart(GearBuild.Fill fill, ItemStack stack) {
+    public record DesignPart(String socket, GearBuild.Fill fill, ItemStack stack) {
+
+        public net.minecraft.network.chat.Component name() {
+            return fill != null ? Component.translatable("modular.feedback.role." + socket)
+                    : stack.isEmpty() ? Component.translatable("gui.feedback.design_fix.part.unknown") : stack.getHoverName();
+        }
 
         /** The part's main material, or null when none is known (a finished item held whole, a wreck). */
         public ResourceLocation material(Map<ResourceLocation, Material> materials, GearData data) {
@@ -359,33 +364,37 @@ public final class EngineeringRework {
         GearBuild build = ModularStacks.build(specimen);
         var mark = Prototypes.of(specimen);
         if (build != null) {
-            for (GearBuild.Fill fill : build.fills())
-                if (seen.add(List.of(fill.part(), fill.materials())))
-                    out.add(new DesignPart(fill, ItemStack.EMPTY));
+            build.sockets().forEach((socket, fills) -> {
+                for (GearBuild.Fill fill : fills)
+                    if (seen.add(List.of(fill.part(), fill.materials())))
+                        out.add(new DesignPart(socket, fill, ItemStack.EMPTY));
+            });
         } else if (mark != null)
             for (ItemStack stack : mark.spent())
                 if (!stack.isEmpty() && seen.add(stack.getItem()))
-                    out.add(new DesignPart(null, stack));
+                    out.add(new DesignPart("", null, stack));
         if (out.isEmpty())
             for (int i = 0; i < ModularTuning.DESIGN_WRECK_PARTS; i++)
-                out.add(new DesignPart(null, ItemStack.EMPTY));
+                out.add(new DesignPart("", null, ItemStack.EMPTY));
         return out.size() > ModularTuning.DESIGN_MAX_PARTS ? List.copyOf(out.subList(0, ModularTuning.DESIGN_MAX_PARTS)) : out;
     }
 
-    /** The session data of the fix-the-design game: how many parts there are and their stock's mean figures, middling for a part of no known material. */
+    /** The session data of the fix-the-design game: each part's strength, their stock's mean toughness and weight (middling for a part of no known material) and the test notes. */
     public static String designData(ItemStack specimen, Level level) {
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
         List<DesignPart> parts = designParts(specimen);
-        float strong = 0f, tough = 0f, heavy = 0f;
+        List<Integer> strong = new ArrayList<>();
+        float tough = 0f, heavy = 0f;
         for (DesignPart part : parts) {
             ResourceLocation id = part.material(materials, GearData.on(level));
             Material m = id == null ? null : materials.get(id);
-            strong += m == null ? 0.5f : ModularBake.strong(m);
+            strong.add(Math.round(100f * (m == null ? 0.5f : ModularBake.strong(m))));
             tough += m == null ? 0.5f : ModularBake.tough(m);
             heavy += m == null ? 0.5f : GearTuning.saturate(m.density().muPerMb(), ModularTuning.DESIGN_HEAVY_HALF);
         }
         float each = 100f / parts.size();
-        return new DesignFix.Params(parts.size(), Math.round(strong * each), Math.round(tough * each), Math.round(heavy * each)).encode();
+        var mark = Prototypes.of(specimen);
+        return new DesignFix.Params(strong, Math.round(tough * each), Math.round(heavy * each), mark == null ? 0 : mark.notes()).encode();
     }
 
     /**

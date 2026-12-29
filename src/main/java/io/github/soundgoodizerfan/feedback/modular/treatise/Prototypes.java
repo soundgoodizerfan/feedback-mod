@@ -51,7 +51,8 @@ import net.neoforged.neoforge.event.level.PistonEvent;
 /**
  * Research by prototype: a gated thing built without its volume ({@link ProofTable}) works badly and wears out, and once it has done its job
  * it is marked proven, which the Engineering Table writes up as the volume. A machine asks {@link #output}, calls {@link #work} while it
- * really works and {@link #prove} when it has done the thing. Items carry the mark as a component, placed blocks in their chunk ({@link PrototypeMarks}).
+ * really works, and {@link #prove} each time it has done the thing or {@link #running} while it keeps doing it: the first proves it, and the rest
+ * earn its test notes ({@link Prototype#notes()}), as being caught in a blast does. Items carry the mark as a component, placed blocks in their chunk ({@link PrototypeMarks}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Prototypes {
@@ -181,7 +182,7 @@ public final class Prototypes {
 
     /** Marks a fresh build; a modular one starts at the worst fit. */
     static ItemStack stamp(ItemStack out, String volume, List<ItemStack> spent) {
-        out.set(FModular.PROTOTYPE.get(), new Prototype(volume, LIFE, false, spent));
+        out.set(FModular.PROTOTYPE.get(), new Prototype(volume, LIFE, spent));
         GearBuild build = ModularStacks.build(out);
         if (build != null) {
             ModularFit.Fit fit = new ModularFit.Fit(ModularTuning.FIT_MIN, ModularTuning.HEAD_MIN, false);
@@ -311,10 +312,14 @@ public final class Prototypes {
         PrototypeMarks.Placed p = placed(level, pos);
         if (p == null)
             return false;
+        int before = wear(p.life);
         p.life -= ticks;
         level.getChunkAt(pos).setUnsaved(true);
-        if (p.life > 0)
+        if (p.life > 0) {
+            if (wear(p.life) != before)
+                level.getChunkAt(pos).syncData(FCombat.PROTOTYPES);
             return false;
+        }
         clear(level, pos);
         level.destroyBlock(pos, false);
         gaveOut(level, pos, p.volume);
@@ -330,7 +335,7 @@ public final class Prototypes {
             stack.set(FModular.PROTOTYPE.get(), p.withLife(p.life() - ticks));
             return false;
         }
-        stack.set(FModular.PROTOTYPE.get(), p.withLife(LIFE)); // the rest of a stack is unused
+        stack.set(FModular.PROTOTYPE.get(), new Prototype(p.volume(), LIFE, p.spent())); // the rest of a stack is unused
         stack.shrink(1);
         gaveOut(level, near, p.volume());
         return true;
@@ -346,15 +351,45 @@ public final class Prototypes {
         return needs.isEmpty() ? Component.literal(volume) : Component.translatable(needs.get(0).school().itemKey(needs.get(0).volume()));
     }
 
-    /** The placed prototype at {@code pos} has done its job. */
+    /** How worn one with {@code life} left is: 0 hardly to 3 about to give out. */
+    public static int wear(int life) {
+        return Math.max(0, Math.min(3, (LIFE - life) * 4 / LIFE));
+    }
+
+    /** The placed prototype at {@code pos} has done its job once: it is proven, or counts one more towards its test notes. */
     public static void prove(ServerLevel level, BlockPos pos) {
         PrototypeMarks.Placed p = placed(level, pos);
-        if (p == null || p.proven)
+        if (p != null)
+            update(level, pos, p, p.proven ? again(level, pos, p.mark(), 0) : prove(level, pos, p.mark()));
+    }
+
+    /** The placed prototype at {@code pos} has been doing a job that has no end for {@code ticks} more: every {@link ModularTuning#PROTOTYPE_JOB_TICKS} count as one. */
+    public static void running(ServerLevel level, BlockPos pos, int ticks) {
+        PrototypeMarks.Placed p = placed(level, pos);
+        if (p != null)
+            update(level, pos, p, p.proven ? again(level, pos, p.mark(), ticks) : prove(level, pos, p.mark()));
+    }
+
+    private static void update(ServerLevel level, BlockPos pos, PrototypeMarks.Placed p, Prototype now) {
+        boolean shown = p.proven != now.proven() || p.jobs != now.jobs();
+        if (!shown && p.ran == now.ran())
             return;
-        p.proven = prove(level, pos, p.mark()).proven();
+        p.take(now);
         LevelChunk chunk = level.getChunkAt(pos);
         chunk.setUnsaved(true);
-        chunk.syncData(FCombat.PROTOTYPES);
+        if (shown)
+            chunk.syncData(FCombat.PROTOTYPES);
+    }
+
+    /** A proven mark after one job more, or after {@code ticks} of a running one; players near are told of a new test note. */
+    private static Prototype again(ServerLevel level, BlockPos pos, Prototype mark, int ticks) {
+        if (mark.jobs() >= Prototype.MAX_JOBS)
+            return mark;
+        Prototype now = ticks > 0 ? mark.withRun(ticks) : mark.withJob();
+        if (now.notes() > mark.notes())
+            for (ServerPlayer player : Awards.playersNear(level, pos))
+                player.displayClientMessage(Component.translatable("message.feedback.prototype.note", now.notes(), Prototype.MAX_NOTES), false);
+        return now;
     }
 
     /**
@@ -363,16 +398,16 @@ public final class Prototypes {
     public static void later(ServerLevel level, BlockPos pos, int ticks) {
         var server = level.getServer();
         server.tell(new TickTask(server.getTickCount(), () -> {
-            prove(level, pos);
+            running(level, pos, ticks);
             work(level, pos, ticks);
         }));
     }
 
-    /** The item has done its job at {@code pos}. */
+    /** The item has done its job once at {@code pos}: it is proven, or counts one more towards its test notes. */
     public static void prove(ServerLevel level, BlockPos pos, ItemStack stack) {
         Prototype p = of(stack);
-        if (p != null && !p.proven())
-            stack.set(FModular.PROTOTYPE.get(), prove(level, pos, p));
+        if (p != null)
+            stack.set(FModular.PROTOTYPE.get(), p.proven() ? again(level, pos, p, 0) : prove(level, pos, p));
     }
 
     /**
@@ -449,23 +484,110 @@ public final class Prototypes {
         clear(level, event.getPos());
     }
 
-    /** A blast's own drops skip {@link BlockDropsEvent} and would come out clean, so a prototype in one is broken the ordinary way first. */
+    /**
+     * What a blast does to prototypes. A proven one it catches counts it as a job done, for a share of its life. A blast's own drops skip
+     * {@link BlockDropsEvent} and would come out clean, so a placed one it breaks is broken the ordinary way first.
+     */
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !event.getExplosion().interactsWithBlocks())
+        var blast = event.getExplosion();
+        // a wind charge's burst only pushes
+        if (!(event.getLevel() instanceof ServerLevel level) || blast.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK)
             return;
         List<BlockPos> marked = new ArrayList<>();
-        for (BlockPos pos : event.getAffectedBlocks()) {
-            BlockState state = level.getBlockState(pos);
-            if (state.isAir())
-                continue;
-            broke = true;
-            if (is(level, pos) && state.canDropFromExplosion(level, pos, event.getExplosion()))
-                marked.add(pos);
-        }
+        if (blast.interactsWithBlocks())
+            for (BlockPos pos : event.getAffectedBlocks()) {
+                BlockState state = level.getBlockState(pos);
+                if (state.isAir())
+                    continue;
+                broke = true;
+                if (is(level, pos) && state.canDropFromExplosion(level, pos, blast))
+                    marked.add(pos);
+            }
         event.getAffectedBlocks().removeAll(marked);
+        for (BlockPos pos : caught(level, event.getAffectedBlocks(), marked))
+            blasted(level, pos);
         for (BlockPos pos : marked)
-            level.destroyBlock(pos, true);
+            if (is(level, pos)) // it may have given out
+                level.destroyBlock(pos, true);
+        event.getAffectedEntities().removeIf(e -> blasted(level, blast, e));
+    }
+
+    /** The placed proven prototypes a blast reaches: in it, or with a face against a place it is in (one too hard to break). */
+    private static List<BlockPos> caught(ServerLevel level, List<BlockPos> reached, List<BlockPos> broken) {
+        List<BlockPos> out = new ArrayList<>(broken);
+        if (reached.isEmpty())
+            return out;
+        int x0 = Integer.MAX_VALUE, z0 = x0, x1 = Integer.MIN_VALUE, z1 = x1;
+        for (BlockPos pos : reached) {
+            x0 = Math.min(x0, pos.getX() - 1);
+            x1 = Math.max(x1, pos.getX() + 1);
+            z0 = Math.min(z0, pos.getZ() - 1);
+            z1 = Math.max(z1, pos.getZ() + 1);
+        }
+        java.util.Set<BlockPos> in = null; // most blasts are nowhere near a prototype
+        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++)
+            for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null || !chunk.hasData(FCombat.PROTOTYPES))
+                    continue;
+                if (in == null)
+                    in = new java.util.HashSet<>(reached);
+                for (long key : chunk.getData(FCombat.PROTOTYPES).at.keySet()) {
+                    BlockPos pos = BlockPos.of(key);
+                    boolean near = in.contains(pos);
+                    for (Direction side : Direction.values())
+                        near |= in.contains(pos.relative(side));
+                    if (near && !broken.contains(pos))
+                        out.add(pos);
+                }
+            }
+        return out;
+    }
+
+    private static int blastWear() {
+        return Math.round(LIFE * ModularTuning.PROTOTYPE_BLAST_WEAR);
+    }
+
+    /** The placed prototype at {@code pos} was in a blast. */
+    private static void blasted(ServerLevel level, BlockPos pos) {
+        PrototypeMarks.Placed p = placed(level, pos);
+        if (p == null || !p.proven)
+            return;
+        prove(level, pos);
+        work(level, pos, blastWear());
+    }
+
+    /** Whether {@code e} is a proven prototype on the ground that came through the blast, thrown but whole. A robot counts it and takes the harm as well. */
+    private static boolean blasted(ServerLevel level, net.minecraft.world.level.Explosion blast, net.minecraft.world.entity.Entity e) {
+        ItemStack stack = e instanceof ItemEntity item ? item.getItem()
+                : e instanceof io.github.soundgoodizerfan.feedback.robot.RobotEntity robot ? robot.design() : ItemStack.EMPTY;
+        Prototype mark = of(stack);
+        if (mark == null || !mark.proven())
+            return false;
+        double far = Math.sqrt(e.distanceToSqr(blast.center())) / (blast.radius() * 2f);
+        float seen = far > 1.0 ? 0f : net.minecraft.world.level.Explosion.getSeenPercent(blast.center(), e);
+        if (seen <= 0f)
+            return false;
+        if (!(e instanceof ItemEntity item)) {
+            prove(level, e.blockPosition(), stack);
+            Prototype now = of(stack);
+            stack.set(FModular.PROTOTYPE.get(), now.withLife(Math.max(1, now.life() - blastWear())));
+            return false;
+        }
+        // a new stack, so the item on the ground tells its watchers
+        ItemStack after = stack.copy();
+        prove(level, e.blockPosition(), after);
+        if (!after.is(FModular.SPENT_PROTOTYPE.get()))
+            work(level, e.blockPosition(), after, blastWear());
+        if (after.isEmpty())
+            item.discard();
+        else
+            item.setItem(after);
+        Vec3 away = e.position().add(0, 0.25, 0).subtract(blast.center()).normalize().scale((1.0 - far) * seen);
+        e.setDeltaMovement(e.getDeltaMovement().add(away));
+        e.hasImpulse = true;
+        return true;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -500,5 +622,18 @@ public final class Prototypes {
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         if (!event.getLevel().isClientSide)
             event.getEntity().displayClientMessage(Component.translatable("message.feedback.prototype.unknown"), true);
+    }
+
+    // --- in words -------------------------------------------------------------------------------------
+
+    /** The lines a proven prototype's tooltips add: its test notes, and how worn it is unless it is a wreck, which wears no more. */
+    public static List<Component> lines(Prototype mark, boolean wreck) {
+        List<Component> out = new ArrayList<>();
+        if (mark.proven())
+            out.add(mark.notes() >= Prototype.MAX_NOTES ? Component.translatable("feedback.prototype.notes.all", Prototype.MAX_NOTES)
+                    : Component.translatable(mark.toNext() == 1 ? "feedback.prototype.notes.one" : "feedback.prototype.notes", mark.notes(), Prototype.MAX_NOTES, mark.toNext()));
+        if (!wreck)
+            out.add(Component.translatable("feedback.prototype.wear." + wear(mark.life())));
+        return out;
     }
 }

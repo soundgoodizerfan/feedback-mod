@@ -268,7 +268,7 @@ public class ThrusterBlockEntity extends BlockEntity implements BlockEntitySubLe
                 return;
             if (moved && server.getGameTime() % 20 == 0) {
                 moved = false;
-                Prototypes.prove(server, worldPosition);
+                Prototypes.running(server, worldPosition, 20);
             }
         }
         owed += figures.get("Burn", FTuning.THRUSTER_FUEL_MB_PER_TICK) / factor;

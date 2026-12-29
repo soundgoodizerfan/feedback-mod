@@ -304,7 +304,7 @@ public class PropBlockEntity extends RotationNode implements BlockEntitySubLevel
         hoverTicks = y - baseY >= VehicleTuning.PROTOTYPE_HOVER_RISE && drift <= VehicleTuning.PROTOTYPE_HOVER_DRIFT ? hoverTicks + 1 : 0;
         if (hoverTicks >= VehicleTuning.PROTOTYPE_HOVER_TICKS) {
             hoverTicks = 0;
-            Prototypes.prove(server, worldPosition);
+            Prototypes.running(server, worldPosition, VehicleTuning.PROTOTYPE_HOVER_TICKS);
         }
     }
 
