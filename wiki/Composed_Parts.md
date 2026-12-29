@@ -34,7 +34,10 @@ Counts and sizes are **axes**, set with a stepper and a slider on the Blueprint 
 
 ## How a part looks
 
-A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, hammer, sickle, blade, file, screwdriver bits) show their head shape at the length they were made to, so the measurements show before the part is put on a tool. A blade, file, screwdriver bit, hand drill bit or pry bar grows longer away from the grip.
+A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, hammer, sickle, blade, file, screwdriver bits) show their head shape at the size they were made to, so the measurements show before the part is put on a tool. Every head is drawn to the same scale, on the finished tool and as a loose part.
+
+- **Length.** An axe, pickaxe, shovel, hoe, hammer or sickle head is wider with a longer edge and narrower with a shorter one. A blade, file, screwdriver bit (by its shank length) or pry bar grows longer away from the grip.
+- **Head size.** A larger head is taller along the haft and a smaller one shorter. Pickaxe, plain hoe, rake, plain sickle and reaping hook heads show only the sizes above the default: smaller ones look like the default.
 
 A blade also shows its **width** and **thickness**, on the finished tool and as a loose part. A wider blade has a broader face, in the inventory icon too; tridents, pitchforks and harpoons look the same at any width. A thicker blade is deeper when held, which the icon does not show. The icon of a long tool or head part is drawn smaller as a whole to fit the slot, with the same length, width and haft proportions it has when held.
 
