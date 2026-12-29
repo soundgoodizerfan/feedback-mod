@@ -368,60 +368,47 @@ public final class HaftedLayers {
         return m == null ? "" : m.getPath();
     }
 
+    /** The step an icon's canvas grows by past {@link #SIZE}: few sizes, so texels stay an even width on screen at the usual GUI scales. */
+    private static final int ICON_STEP = 8;
+
     /**
-     * The inventory icon: the tool cut down to its slot. Each haft length is tried with the longest head that fits beside it, and the one
-     * whose head is nearest its true share of the tool is drawn, so a long blade on a long haft gives up some of both.
+     * What a slot shows: the whole tool, none of it cut away, on a square canvas {@code size} texels wide that the slot squeezes in. The
+     * texels' positions are on that canvas. A tool within the 16x16 one is drawn texel for texel where it stands.
      */
-    public static List<Placement> of(Plan plan, Sprites sprites) {
-        List<Placement> best = null, last = List.of();
-        float want = headShare(sprites, full(plan, sprites)), gap = Float.MAX_VALUE;
-        for (int steps = STEPS_PER_STICK * (plan.sticks() - 1); steps >= 0; steps--) {
-            last = shifted(place(plan, sprites, steps, true, Solids.NONE));
-            if (last.isEmpty())
-                return last;
-            float off = Math.abs(headShare(sprites, last) - want);
-            if (off < gap && fits(sprites, last)) {
-                best = last;
-                gap = off;
-            }
+    public record Icon(int size, List<Texel> texels) {
+        /** The sprite its particles come from: the haft's, else the first drawn. */
+        public String particle() {
+            return texels.stream().filter(t -> t.role().equals("S")).findFirst().orElse(texels.get(0)).file();
         }
-        return best == null ? last : best;
     }
 
-    /** The front head's span along its own edge axis, as a share of that and the haft's length together. */
-    private static float headShare(Sprites sprites, List<Placement> layers) {
-        String role = null;
-        int headLo = Integer.MAX_VALUE, headHi = Integer.MIN_VALUE, haftLo = Integer.MAX_VALUE, haftHi = Integer.MIN_VALUE;
-        for (Placement p : layers) {
-            boolean haft = p.file().startsWith("handle_"), head = p.file().startsWith("head_") && (role == null || role.equals(p.role()));
-            if (!haft && !head)
-                continue;
-            if (head)
-                role = p.role();
-            boolean along = haft || ALONG.stream().anyMatch(k -> p.file().startsWith("head_" + k + "_"));
-            for (int y = -p.margin(); y < SIZE + p.margin(); y++)
-                for (int x = -p.margin(); x < SIZE + p.margin(); x++)
-                    if (p.source(sprites, x, y) != null) {
-                        int v = along ? x + p.dx() - y - p.dy() : x + p.dx() + y + p.dy();
-                        if (haft) {
-                            haftLo = Math.min(haftLo, v);
-                            haftHi = Math.max(haftHi, v);
-                        } else {
-                            headLo = Math.min(headLo, v);
-                            headHi = Math.max(headHi, v);
-                        }
-                    }
+    /** The icon of {@code layers} (without 3D heads), or null when they draw nothing: the smallest canvas that holds them, centred on them. */
+    public static Icon icon(List<Placement> layers, Sprites sprites) {
+        List<Texel> texels = flatten(layers, sprites);
+        if (texels.isEmpty())
+            return null;
+        int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE;
+        for (Texel t : texels) {
+            x0 = Math.min(x0, t.x());
+            y0 = Math.min(y0, t.y());
+            x1 = Math.max(x1, t.x());
+            y1 = Math.max(y1, t.y());
         }
-        if (headHi < headLo || haftHi < haftLo)
-            return 0f;
-        float head = headHi - headLo + 1, haft = haftHi - haftLo + 1;
-        return head / (head + haft);
+        if (x0 >= 0 && y0 >= 0 && x1 < SIZE && y1 < SIZE)
+            return new Icon(SIZE, texels);
+        int size = SIZE;
+        while (size < Math.max(x1 - x0, y1 - y0) + 1)
+            size += ICON_STEP;
+        int ox = Math.floorDiv(x0 + x1 + 1 - size, 2), oy = Math.floorDiv(y0 + y1 + 1 - size, 2);
+        List<Texel> out = new ArrayList<>(texels.size());
+        for (Texel t : texels)
+            out.add(new Texel(t.x() - ox, t.y() - oy, t.role(), t.file(), t.ux(), t.uy(), t.depth()));
+        return new Icon(size, List.copyOf(out));
     }
 
     /**
      * The layers at the tool's true length: every stick and edge slice drawn, never shortened to fit the canvas, so layers may run past
-     * it. For the tool held or lying in the world, where a longer tool takes up more space at the same texel size; {@link #of} is the
-     * inventory icon, which only has to fit its slot.
+     * it. Held or lying in the world a longer tool takes up more space at the same texel size; in a slot it is an {@link #icon}.
      */
     public static List<Placement> full(GearBuild design, GearType type, Sprites sprites) {
         Plan plan = plan(design, type);
@@ -444,7 +431,7 @@ public final class HaftedLayers {
 
     /** As above, from a plan. */
     public static List<Placement> full(Plan plan, Sprites sprites, Solids solids) {
-        return shifted(place(plan, sprites, STEPS_PER_STICK * (plan.sticks() - 1), false, solids));
+        return shifted(place(plan, sprites, STEPS_PER_STICK * (plan.sticks() - 1), solids));
     }
 
     /** The layers moved to where the tool sits on the canvas: in the corner when a pommel is fitted (it sits flush there), else off it by the origin. */
@@ -457,7 +444,7 @@ public final class HaftedLayers {
         return List.copyOf(out);
     }
 
-    private static List<Placement> place(Plan plan, Sprites sprites, int steps, boolean clamp, Solids solids) {
+    private static List<Placement> place(Plan plan, Sprites sprites, int steps, Solids solids) {
         String form = plan.haft();
         if (!sprites.has("handle_" + form + "_base") || !sprites.has("handle_" + form + "_ext"))
             return List.of();
@@ -471,19 +458,19 @@ public final class HaftedLayers {
         for (int i = 0; i < sides.size(); i++) {
             // Two side heads face each other across the haft, each keeping its own side; one alone is never mirrored.
             int side = !twin ? 0 : i == 0 ? -1 : 1;
-            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, clamp, solids) != MISSING;
+            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, solids) != MISSING;
         }
         int top = steps, below = heads.isEmpty() ? Integer.MIN_VALUE : reach(sprites, heads)[1];
         for (Face face : tops) {
             int lift = 0;
             if (below != Integer.MIN_VALUE) {
                 List<Placement> probe = new ArrayList<>();
-                head(probe, sprites, face, steps, false, 0, clamp, solids);
+                head(probe, sprites, face, steps, false, 0, solids);
                 if (!probe.isEmpty())
                     lift = Math.max(0, Math.floorDiv(below + 1 - reach(sprites, probe)[0] + 1, 2));
             }
             List<Placement> mine = new ArrayList<>();
-            any |= head(mine, sprites, face, steps + lift, false, 0, clamp, solids) != MISSING;
+            any |= head(mine, sprites, face, steps + lift, false, 0, solids) != MISSING;
             if (!mine.isEmpty()) {
                 // The highest head comes first in the list, so the tip (which goes on the first head layer) lands on the tool's far end.
                 heads.addAll(0, mine);
@@ -547,8 +534,8 @@ public final class HaftedLayers {
         return null;
     }
 
-    /** A head in its three cuts, lengthened by its edge axis as far as the canvas allows: the slices its far end moved out by, or {@link #MISSING} if its files are missing (a blade pulled back returns a negative count, so -1 cannot mean missing). */
-    private static int head(List<Placement> out, Sprites sprites, Face face, int steps, boolean mirrored, int side, boolean clamp, Solids solids) {
+    /** A head in its three cuts, lengthened by its edge axis: the slices its far end moved out by, or {@link #MISSING} if its files are missing (a blade pulled back returns a negative count, so -1 cannot mean missing). */
+    private static int head(List<Placement> out, Sprites sprites, Face face, int steps, boolean mirrored, int side, Solids solids) {
         String kind = face.kind();
         // Only a head along the haft shortens: its cuts overlap. One across it (an axe, a pick) stays at its default.
         if (face.edge() < 0 && !ALONG.contains(kind))
@@ -573,29 +560,19 @@ public final class HaftedLayers {
         boolean along = ALONG.contains(kind), oddToBack = !along && oddSliceToBack(sprites, use, r, steps, sx, sy, side);
         // A crescent hung by its heel grows from the point's end only, or the heel would walk off the haft; the heel is the front cut (the back one mirrored).
         boolean heel = kind.equals("sickle") && !face.variant().equals("billhook");
-        int floor = along ? MIN_EDGE_STEPS : 0;
         int[] mid = face.rows() == 0 ? null : rowsOf(sprites, use + "_mid" + r);
-        int trueRows = mid == null ? 0 : Math.max(face.rows(), Math.min(0, MIN_ROWS - (mid[1] - mid[0] + 1)));
+        int rows = mid == null ? 0 : Math.max(face.rows(), Math.min(0, MIN_ROWS - (mid[1] - mid[0] + 1)));
         int centre = mid == null ? SPLIT : (mid[0] + mid[1]) / 2;
-        for (int k = face.edge(); k >= floor; k--) {
-            // A head along the haft grows from its far end only: its base stays at the guard and never runs down into the grip. Across the
-            // haft, the back end steps out by half the extra slices, the front by the rest, the slices filling between, and the odd slice
-            // goes to the end that keeps it nearest the haft's line, so it grows about the rod and not off to one side.
-            int a = along ? 0 : heel ? (mirrored ? 0 : k) : oddToBack ? (k + 1) / 2 : k / 2, c = k - a;
-            // A broad blade shortened to its slot gives up breadth with its length, or it reads as a spade.
-            float drawn = ModularTuning.BLADE_ART_DRAWN / ModularTuning.BLADE_STEP_CM;
-            int rows = trueRows <= 0 ? trueRows : Math.round(trueRows * (k + drawn) / (face.edge() + drawn));
-            List<Placement> cut = new ArrayList<>();
-            cut.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side, rows, centre, face.depth()));
-            for (int j = -a; j <= c; j++)
-                cut.add(new Placement(use + "_mid" + r, face.letter(), steps + j * dirX + sx, -steps + j * dirY + sy, side, rows, centre, face.depth()));
-            cut.add(new Placement(use + "_front" + r, face.letter(), steps + c * dirX + sx, -steps + c * dirY + sy, side, rows, centre, face.depth()));
-            if (k == floor || !clamp || fits(sprites, shifted(cut))) {
-                out.addAll(cut);
-                return c;
-            }
-        }
-        return 0;
+        int k = Math.max(face.edge(), along ? MIN_EDGE_STEPS : 0);
+        // A head along the haft grows from its far end only: its base stays at the guard and never runs down into the grip. Across the
+        // haft, the back end steps out by half the extra slices, the front by the rest, the slices filling between, and the odd slice
+        // goes to the end that keeps it nearest the haft's line, so it grows about the rod and not off to one side.
+        int a = along ? 0 : heel ? (mirrored ? 0 : k) : oddToBack ? (k + 1) / 2 : k / 2, c = k - a;
+        out.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side, rows, centre, face.depth()));
+        for (int j = -a; j <= c; j++)
+            out.add(new Placement(use + "_mid" + r, face.letter(), steps + j * dirX + sx, -steps + j * dirY + sy, side, rows, centre, face.depth()));
+        out.add(new Placement(use + "_front" + r, face.letter(), steps + c * dirX + sx, -steps + c * dirY + sy, side, rows, centre, face.depth()));
+        return c;
     }
 
     /**
@@ -710,13 +687,12 @@ public final class HaftedLayers {
     }
 
     /**
-     * A head part drawn alone, as it sits on a tool at the reference pose with no haft under it: what a head part's icon shows, so the part
-     * looks like what it will be. {@code full} keeps every edge slice (the part held or lying in the world), else the head is shortened to fit
-     * the canvas. {@code solids} names which heads have a 3D file, for the held part. Empty when the kind's layer files are missing.
+     * A head part drawn alone, as it sits on a tool at the reference pose with no haft under it, so the part looks like what it will be.
+     * {@code solids} names which heads have a 3D file, for the held part. Empty when the kind's layer files are missing.
      */
-    public static List<Placement> headAlone(Face face, Sprites sprites, boolean full, Solids solids) {
+    public static List<Placement> headAlone(Face face, Sprites sprites, Solids solids) {
         List<Placement> out = new ArrayList<>();
-        if (head(out, sprites, face, 0, false, 0, !full, solids) == MISSING)
+        if (head(out, sprites, face, 0, false, 0, solids) == MISSING)
             return List.of();
         return centred(out, sprites);
     }
@@ -747,18 +723,6 @@ public final class HaftedLayers {
         List<Placement> out = new ArrayList<>();
         part(out, sprites, new Plan("stick", 1, List.of(), Map.of(role, variant), null), role, name, 0);
         return centred(out, sprites);
-    }
-
-    /** Whether every layer, shifted, keeps all its opaque texels on the canvas (the tip and the edge guard are drawn on the head, so they always do). */
-    private static boolean fits(Sprites sprites, List<Placement> layers) {
-        for (Placement p : layers) {
-            if (p.role().equals("T") || p.role().equals("Z") || isSolid(p))
-                continue;
-            int[] b = p.bounds(sprites);
-            if (b != null && (b[0] + p.dx() < 0 || b[2] + p.dx() >= SIZE || b[1] + p.dy() < 0 || b[3] + p.dy() >= SIZE))
-                return false;
-        }
-        return true;
     }
 
     /** Canvas texels the flattened grid reaches past the 16x16 canvas on every side: room for a full-length tool. */

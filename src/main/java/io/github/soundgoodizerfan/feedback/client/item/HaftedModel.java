@@ -67,15 +67,11 @@ public final class HaftedModel {
 
     /**
      * The icon of {@code design} as the model draws it, one texel per canvas position with the role that owns it (a head's letter, a
-     * part's letter), or empty when the build has no haft or lacks layer files: what the Blueprint Table's drawing reads to find where each part is.
+     * part's letter), or null when the build has no haft or lacks layer files: what the Blueprint Table's drawing reads to find where each part is.
      */
-    public static List<HaftedLayers.Texel> iconTexels(GearBuild design, GearType type) {
-        HaftedLayers.Plan plan = HaftedLayers.plan(design, type);
-        if (plan == null)
-            return List.of();
+    public static HaftedLayers.Icon icon(GearBuild design, GearType type) {
         HaftedLayers.Sprites known = new Resolver(null).known;
-        List<HaftedLayers.Placement> layers = HaftedLayers.of(plan, known);
-        return layers.isEmpty() ? List.of() : HaftedLayers.flatten(layers, known);
+        return HaftedLayers.icon(HaftedLayers.full(design, type, known), known);
     }
 
     static final class Layered extends BakedModelWrapper<BakedModel> {
@@ -98,8 +94,8 @@ public final class HaftedModel {
     }
 
     /**
-     * The tool at two sizes: the icon that fits its slot in a screen, and the full-length tool everywhere in the world (in hand, on the
-     * ground, in a frame), where a longer haft or blade takes up more space at the same texel size.
+     * The tool at two sizes: in a screen the icon, squeezed into its slot whole, and everywhere in the world (in hand, on the ground, in a
+     * frame) the tool at its true size, where a longer haft or blade takes up more space at the same texel size.
      */
     static final class BySize extends BakedModelWrapper<BakedModel> {
         private final BakedModel held;
@@ -120,6 +116,7 @@ public final class HaftedModel {
         private final Map<String, TextureAtlasSprite> sprites = new HashMap<>();
         private final Map<String, int[]> bounds = new HashMap<>();
         final Map<List<HaftedLayers.Placement>, BakedModel> built = new HashMap<>();
+        final Map<HaftedLayers.Icon, BakedModel> icons = new HashMap<>();
         final Map<List<BakedModel>, BakedModel> bySize = new HashMap<>();
         // The finished model per design, so a hotbar of tools costs one hash lookup each per frame, not a re-plan and re-flatten. Empty = no layer files, use the whole-tool fallback.
         // Keyed by the design without its live state (the layer plan never reads wear, so a head wearing down is the same model), and held to the
@@ -200,13 +197,14 @@ public final class HaftedModel {
                 }
                 var cached = byDesign.computeIfAbsent(unworn(design), d -> {
                     HaftedLayers.Plan plan = HaftedLayers.plan(d, type);
-                    List<HaftedLayers.Placement> icon = HaftedLayers.of(plan, known);
-                    if (icon.isEmpty())
+                    HaftedLayers.Icon icon = plan == null ? null : HaftedLayers.icon(HaftedLayers.full(plan, known), known);
+                    if (icon == null)
                         return java.util.Optional.empty();
-                    Feedback.LOGGER.debug("Hafted model built: {}", plan);
-                    BakedModel slot = built.computeIfAbsent(icon, l -> bake(l, type));
-                    BakedModel held = built.computeIfAbsent(HaftedLayers.full(d, type, known, SolidHeads.INSTANCE), l -> bake(l, type));
-                    return java.util.Optional.of(slot == held ? slot : bySize.computeIfAbsent(List.of(slot, held), k -> new BySize(slot, held)));
+                    Feedback.LOGGER.debug("Hafted model built: {}, icon canvas {}", plan, icon.size());
+                    java.util.function.ToIntFunction<String> tintOf = tints(type);
+                    BakedModel slot = icons.computeIfAbsent(icon, i -> bake(i, tintOf));
+                    BakedModel held = built.computeIfAbsent(HaftedLayers.full(plan, known, SolidHeads.INSTANCE), l -> bake(l, tintOf));
+                    return java.util.Optional.of(bySize.computeIfAbsent(List.of(slot, held), k -> new BySize(slot, held)));
                 });
                 if (cached.isPresent())
                     return cached.get();
@@ -250,19 +248,29 @@ public final class HaftedModel {
             return quad;
         }
 
-        BakedModel bake(List<HaftedLayers.Placement> layers, GearType type) {
+        /** A role's tint index in {@code type}: layer roles are the old mount letters (H, S, B...), the index is the place of the socket a letter names. */
+        private static java.util.function.ToIntFunction<String> tints(GearType type) {
             List<String> order = List.copyOf(type.sockets().keySet());
-            // Layer roles are the old mount letters (H, S, B...): the tint index is the place of the socket a letter names.
-            return bake(layers, role -> Math.max(0, order.indexOf(HaftedLayers.socketOf(type, role))));
+            return role -> Math.max(0, order.indexOf(HaftedLayers.socketOf(type, role)));
         }
 
-        /** The layers as one model; {@code tintOf} gives a role's tint index. */
+        /** A slot's icon as a model: its canvas squeezed to the block's face, whatever its size; {@code tintOf} gives a role's tint index. */
+        BakedModel bake(HaftedLayers.Icon icon, java.util.function.ToIntFunction<String> tintOf) {
+            return bake(icon.texels(), List.of(), (float) HaftedLayers.SIZE / icon.size(), icon.particle(), tintOf);
+        }
+
+        /** The layers as one model at its true size; {@code tintOf} gives a role's tint index. */
         BakedModel bake(List<HaftedLayers.Placement> layers, java.util.function.ToIntFunction<String> tintOf) {
-            SimpleBakedModel.Builder out = new SimpleBakedModel.Builder(false, false, false, base.getTransforms(), ItemOverrides.EMPTY);
             // The flattened tool is HaftedLayers' (the offline sheet draws the same list): one texel per canvas position.
-            // A head with a 3D file (HaftedSolids) is drawn as its boxes below; the flat texels it covers outright are left out.
+            // A head with a 3D file (HaftedSolids) is drawn as its boxes; the flat texels it covers outright are left out.
             List<HaftedLayers.SolidHead> solidHeads = HaftedLayers.solidHeads(layers);
-            List<HaftedLayers.Texel> texels = HaftedSolids.uncovered(HaftedLayers.flatten(layers, known), solidHeads, SolidHeads::get);
+            return bake(HaftedSolids.uncovered(HaftedLayers.flatten(layers, known), solidHeads, SolidHeads::get), solidHeads, 1f,
+                    layers.stream().filter(p -> !HaftedLayers.isSolid(p)).findFirst().get().file(), tintOf);
+        }
+
+        /** Texels and 3D heads as one model, each texel {@code s} units wide from the canvas's upper left. */
+        private BakedModel bake(List<HaftedLayers.Texel> texels, List<HaftedLayers.SolidHead> solidHeads, float s, String particle, java.util.function.ToIntFunction<String> tintOf) {
+            SimpleBakedModel.Builder out = new SimpleBakedModel.Builder(false, false, false, base.getTransforms(), ItemOverrides.EMPTY);
             int n = GRID;
             // How deep the slab is at each canvas position, 0 for none: a texel's side shows wherever its neighbour is shallower.
             float[] deep = new float[n * n];
@@ -287,7 +295,8 @@ public final class HaftedModel {
                     faces.put(net.minecraft.core.Direction.UP, new BlockElementFace(null, tint, tex, edge));
                 if (y == n - 1 || deep[x + (y + 1) * n] < t.depth())
                     faces.put(net.minecraft.core.Direction.DOWN, new BlockElementFace(null, tint, tex, edge));
-                elements.add(new BlockElement(new Vector3f(cx, 15 - cy, 8f - t.depth() / 2), new Vector3f(cx + 1, 16 - cy, 8f + t.depth() / 2), faces, null, true));
+                float half = t.depth() * s / 2;
+                elements.add(new BlockElement(new Vector3f(cx * s, 16 - (cy + 1) * s, 8f - half), new Vector3f((cx + 1) * s, 16 - cy * s, 8f + half), faces, null, true));
             }
             for (BakedQuad q : UnbakedGeometryHelper.bakeElements(elements, m -> sprite(m.texture().getPath().substring("item/hafted/".length())),
                     BlockModelRotation.X0_Y0))
@@ -298,7 +307,7 @@ public final class HaftedModel {
                     for (HaftedSolids.Quad q : HaftedSolids.quads(def, head))
                         out.addUnculledFace(solidQuad(def, q, q.role().isEmpty() ? -1 : tintOf.applyAsInt(q.role())));
             }
-            return out.particle(sprite(layers.stream().filter(p -> !HaftedLayers.isSolid(p)).findFirst().get().file())).build();
+            return out.particle(sprite(particle)).build();
         }
     }
 }

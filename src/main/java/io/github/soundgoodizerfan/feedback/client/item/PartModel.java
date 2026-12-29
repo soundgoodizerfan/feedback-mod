@@ -89,17 +89,18 @@ public final class PartModel {
             if (kind.isPresent()) {
                 var part = GearData.known().parts().get(made.part());
                 var face = HaftedLayers.Face.of("H", kind.get(), made, GearBake.axes(part, GearBake.variant(part, made.variant()), made), GearBake.main(made, GearData.known()).getPath());
-                slot = HaftedLayers.headAlone(face, baker.known, false, HaftedLayers.Solids.NONE);
-                held = HaftedLayers.headAlone(face, baker.known, true, SolidHeads.INSTANCE);
+                slot = HaftedLayers.headAlone(face, baker.known, HaftedLayers.Solids.NONE);
+                held = HaftedLayers.headAlone(face, baker.known, SolidHeads.INSTANCE);
             } else {
                 String[] addon = ADDONS.get(path);
                 slot = held = HaftedLayers.addonAlone(addon[0], addon[1], HaftedLayers.artVariant(addon[0], made.variant(), made), baker.known);
             }
-            if (slot.isEmpty() || held.isEmpty())
+            HaftedLayers.Icon icon = HaftedLayers.icon(slot, baker.known);
+            if (icon == null || held.isEmpty())
                 return Optional.empty();
-            BakedModel in = baker.built.computeIfAbsent(slot, l -> baker.bake(l, role -> 0));
+            BakedModel in = baker.icons.computeIfAbsent(icon, i -> baker.bake(i, role -> 0));
             BakedModel out = baker.built.computeIfAbsent(held, l -> baker.bake(l, role -> 0));
-            return Optional.of(in == out ? in : baker.bySize.computeIfAbsent(List.of(in, out), k -> new HaftedModel.BySize(in, out)));
+            return Optional.of(baker.bySize.computeIfAbsent(List.of(in, out), k -> new HaftedModel.BySize(in, out)));
         }
     }
 }

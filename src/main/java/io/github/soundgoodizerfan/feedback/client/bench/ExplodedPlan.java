@@ -248,12 +248,17 @@ final class ExplodedPlan {
                 plan.pitch = entry.get("pitch").getAsFloat();
             return plan;
         }
-        String[] owner = new String[256];
+        // A hafted tool too long for 16 texels has a wider icon canvas; the marks are placed on that one.
+        HaftedLayers.Icon icon = type.heads().isEmpty() ? null : HaftedModel.icon(design, type);
+        int grid = icon == null ? 16 : icon.size();
+        String[] owner = new String[grid * grid];
         if (!type.heads().isEmpty()) {
-            for (HaftedLayers.Texel t : HaftedModel.iconTexels(design, type)) {
+            if (icon == null)
+                return null;
+            for (HaftedLayers.Texel t : icon.texels()) {
                 String socket = HaftedLayers.socketOf(type, t.role());
-                if (t.x() >= 0 && t.x() < 16 && t.y() >= 0 && t.y() < 16 && type.sockets().containsKey(socket))
-                    owner[t.x() + t.y() * 16] = socket;
+                if (type.sockets().containsKey(socket))
+                    owner[t.x() + t.y() * grid] = socket;
             }
         } else if (!layered(type, design, stack, owner))
             return null;
@@ -264,7 +269,7 @@ final class ExplodedPlan {
         if (seen.size() < 2)
             return null;
         Map<String, float[]> spots = new LinkedHashMap<>();
-        ExplodedPlan plan = new ExplodedPlan(Kind.FLAT, stack, spots, owner, 16, false);
+        ExplodedPlan plan = new ExplodedPlan(Kind.FLAT, stack, spots, owner, grid, false);
         for (String role : seen) {
             List<int[]> mine = plan.cellsOf(role);
             double mx = 0, my = 0;
@@ -283,7 +288,7 @@ final class ExplodedPlan {
                     best = c;
                 }
             }
-            spots.put(role, new float[]{(best[0] + 0.5f) / 16f, (best[1] + 0.5f) / 16f});
+            spots.put(role, new float[]{(best[0] + 0.5f) / grid, (best[1] + 0.5f) / grid});
         }
         return plan;
     }
