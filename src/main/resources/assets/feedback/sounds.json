@@ -41,6 +41,94 @@
       }
     ]
   },
+  "music.fixit.bass": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/bass",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.bass_bad": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/bass_bad",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.chords": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/chords",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.chords_bad": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/chords_bad",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.drums": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/drums",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.drums_bad": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/drums_bad",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.melody": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/melody",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.melody_bad": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/melody_bad",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.crashes": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/crashes",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.crashes_bad": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/crashes_bad",
+        "preload": true
+      }
+    ]
+  },
+  "music.fixit.thunk": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/thunk",
+        "preload": true
+      }
+    ]
+  },
   "forge.fanfare": {
     "sounds": [
       {

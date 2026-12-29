@@ -211,6 +211,14 @@ public final class DesignFix {
         return n;
     }
 
+    /** The row the pile reaches up to. */
+    public int top() {
+        int i = 0;
+        while (i < cells.length && cells[i] == 0)
+            i++;
+        return i / W;
+    }
+
     public int rattlesLeft() {
         return params.rattles() - rattles;
     }

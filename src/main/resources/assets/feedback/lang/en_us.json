@@ -1910,6 +1910,8 @@
   "feedback.configuration.gainWisp.tooltip": "A killing blow that earns skill points sends one small wisp in the tree's color from the fallen creature to you. Applies at once.",
   "feedback.configuration.changelogButton": "Changelog button on title screen",
   "feedback.configuration.changelogButton.tooltip": "Shows a Changelog button on the title screen that opens what has changed in Feedback.",
+  "feedback.configuration.puzzleMusic": "Minigame music",
+  "feedback.configuration.puzzleMusic.tooltip": "Minigames with a tune of their own play it instead of the game's music. The Jukebox/Note Blocks slider sets how loud.",
   "gui.feedback.changelog.title": "Feedback changelog",
   "gui.feedback.changelog.button": "Feedback Changelog",
   "gui.feedback.changelog.missing": "The changelog could not be read.",

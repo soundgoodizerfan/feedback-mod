@@ -5,6 +5,7 @@ Newest first. Player-facing changes only.
 ## 2026-12-29
 
 - Fixing the design clears four of one color touching in any shape; bolts drop, solder runs into gaps, welds hold on, the drawing shows the prototype's parts, and a test run shakes loose fixes down (see Treatise, Writing up a proven prototype).
+- Fixing the design has its own music, which builds up as you fix bodges and falls apart as the pile climbs; the mod's client settings can turn it off.
 - A proven prototype that keeps working, or is caught in a blast, earns up to four test notes that help write it up, and its tooltip shows its wear (see Treatise, Test notes).
 
 ## 2026-12-28

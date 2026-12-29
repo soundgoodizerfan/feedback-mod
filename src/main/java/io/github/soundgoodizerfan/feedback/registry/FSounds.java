@@ -320,6 +320,18 @@ public class FSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> COOKING_FANFARE_FAIL = ui("cooking.fanfare_fail");
     /** A perfect forging rhythm: every note clean (spec 4.1). */
     public static final DeferredHolder<SoundEvent, SoundEvent> FORGE_FANFARE = ui("forge.fanfare");
+    /** The parts of the fix-the-design puzzle's tune ({@code music.fixit.<part>}, a bad take ending in {@code _bad}): the same eight bars each. */
+    private static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> FIXIT = new java.util.HashMap<>();
+
+    static {
+        for (String part : new String[] {"bass", "bass_bad", "chords", "chords_bad", "drums", "drums_bad", "melody", "melody_bad", "crashes", "crashes_bad", "thunk"})
+            FIXIT.put(part, ui("music.fixit." + part));
+    }
+
+    public static SoundEvent fixit(String part) {
+        return FIXIT.get(part).get();
+    }
+
     /** A ruined forging: the worst flaw (spec 4.1). */
     public static final DeferredHolder<SoundEvent, SoundEvent> FORGE_FAILURE = ui("forge.failure");
 

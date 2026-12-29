@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.minigame;
 
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
@@ -68,6 +69,8 @@ final class DesignFixScreen extends Screen {
     private final DesignFix game;
     private final float[] samples = new float[ModularTuning.DESIGN_MAX_PAIRS + 2];
     private final Specks specks = new Specks(160);
+    /** Smoke off a prototype that is giving way, which rises where {@link #specks} fall. */
+    private final Specks fumes = new Specks(80);
     private final Juice juice = new Juice();
     private final Tutorial tutorial = new Tutorial("design_fix", "gui.feedback.design_fix.tutorial", 10);
     private final Component[] results = new Component[5], keys = new Component[4];
@@ -78,8 +81,11 @@ final class DesignFixScreen extends Screen {
     private final int[] rest = new int[2], tints;
     private final Component[] partNames;
     private final boolean[] done;
-    private int sent, restOf = -1, rattling;
-    private boolean fresh;
+    private int sent, restOf = -1, rattling, stage, danger;
+    private boolean fresh, cleared;
+    /** The trouble shown, easing after {@link PuzzleMusic#danger}, and how dark it is around the sheet. */
+    private float heat, dark;
+    private int rattleX, rattleY;
     private int px, py, phase = FALLING, x, y, turn, gravity, landed, slides, wait, lines, streak, hold;
     /** The sideways key held (-1, 0 or 1) with the ticks it has been, and whether the pair is being hurried. */
     private int held, heldTicks;
@@ -119,6 +125,8 @@ final class DesignFixScreen extends Screen {
     @Override
     protected void init() {
         opening.start();
+        if (phase != DONE)
+            PuzzleMusic.start();
         px = (width - PW) / 2;
         py = Math.max(0, (height - PH) / 2);
         name = font.split(specimen.isEmpty() ? title : specimen.getHoverName(), RW - 24);
@@ -268,6 +276,8 @@ final class DesignFixScreen extends Screen {
     private void resolve() {
         if (fresh)
             sparks();
+        stage = PuzzleMusic.stage(cleared, game.bodgesLeft(), game.params.bodges());
+        danger = PuzzleMusic.danger(game.top());
         lines = game.mark();
         if (lines > 0) {
             phase = FLASH;
@@ -298,6 +308,7 @@ final class DesignFixScreen extends Screen {
                             what == DesignFix.RIVETED ? 0xFF6C737B : HUES[game.kind(cx, cy)], 22, 2);
                 }
         game.clear(lines);
+        cleared = true;
         recount();
         GuiSkin.note(SoundEvents.NOTE_BLOCK_BELL.value(), (float) Math.pow(2, CHIMES[Math.min(streak, CHIMES.length - 1)] / 12.0), 0.6f);
         GuiSkin.play(SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 0.5f);
@@ -318,6 +329,7 @@ final class DesignFixScreen extends Screen {
             return;
         reported = true;
         phase = DONE;
+        PuzzleMusic.end();
         hold = DONE_TICKS;
         doneAt = Util.getMillis();
         stop.active = test.active = false;
@@ -344,6 +356,8 @@ final class DesignFixScreen extends Screen {
     @Override
     public void tick() {
         specks.tick(0.14f);
+        PuzzleMusic.tick(stage, danger);
+        trouble();
         juice.tick();
         if (rattling > 0 && --rattling % 3 == 0)
             juice.shake(3);
@@ -368,6 +382,28 @@ final class DesignFixScreen extends Screen {
             }
         } else
             fallTick();
+    }
+
+    /** The prototype giving way as the pile climbs, a step with each player the band loses: smoke, then sparks, then all but the sheet goes dark. */
+    private void trouble() {
+        int bad = PuzzleMusic.danger();
+        heat += (bad - heat) * 0.25f;
+        dark += ((bad >= 3 ? 1f : 0f) - dark) * 0.15f;
+        fumes.tick(-0.03f);
+        boolean still = ClientSettings.reduceMotion();
+        var random = ThreadLocalRandom.current();
+        rattleX = still || bad == 0 ? 0 : random.nextInt(-1, 2) * (bad + 1) / 2;
+        rattleY = still || bad == 0 ? 0 : random.nextInt(-1, 2) * (bad + 1) / 2;
+        if (still || bad == 0)
+            return;
+        float left = px + BX - 2, top = py + BY - 2, w = DesignFix.W * CELL + 4, h = DesignFix.H * CELL + 4;
+        if (random.nextInt(4) < bad) {
+            int grey = 0x50 + random.nextInt(0x40);
+            fumes.spawn(px + RX + 4 + random.nextFloat() * 10f, py + BY + 2, random.nextFloat() * 0.6f - 0.3f, -0.4f, 0xFF000000 | grey * 0x010101, 24, 2);
+            fumes.spawn(left + random.nextFloat() * w, top, random.nextFloat() * 0.6f - 0.3f, -0.3f, 0xFF000000 | grey * 0x010101, 20, 2);
+        }
+        if (bad >= 2 && random.nextInt(bad >= 3 ? 5 : 9) == 0)
+            specks.burst(random.nextBoolean() ? left : left + w, top + random.nextFloat() * h, 6, 1.6f, 1.6f, random.nextInt(3) == 0 ? 0xFFFFFFFF : SPARK, 14, 1);
     }
 
     private void fallTick() {
@@ -465,6 +501,12 @@ final class DesignFixScreen extends Screen {
     @Override
     public void onClose() {
         opening.close();
+        PuzzleMusic.end();
+    }
+
+    @Override
+    public void removed() {
+        PuzzleMusic.end();
     }
 
     // --- the picture ------------------------------------------------------------------------------
@@ -489,7 +531,13 @@ final class DesignFixScreen extends Screen {
             side(g, px + RX, py + BY);
             g.drawString(font, inked, px + BX, py + BY + DesignFix.H * CELL + 8, SKIN.ink(), false);
             super.render(g, mx, my, partial);
+            fumes.draw(g, partial);
             specks.draw(g, partial);
+            gloom(g);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 245); // over the dark, or it would be put out just when it matters
+            alarm(g, px + BX - 3, py + BY - 3, DesignFix.W * CELL + 6, DesignFix.H * CELL + 6);
+            g.pose().popPose();
             if (phase == DONE)
                 GuiStyle.stamp(g, results[star()], px + BX + 48, py + 90, Util.getMillis() - doneAt, star() >= 3 ? GOOD : star() >= 2 ? MID : BAD);
             // items and the pair draw high, so the window goes over them
@@ -498,6 +546,37 @@ final class DesignFixScreen extends Screen {
             tutorial.draw(g, font, px + 14, py + 26, PW - 28, VEIL, INK, BAD, INK, FADED);
             g.pose().popPose();
         });
+    }
+
+    /** A red glow round the sheet that swells on the beat; steady under reduce motion. */
+    private void alarm(GuiGraphics g, int x0, int y0, int w, int h) {
+        if (heat < 0.05f)
+            return;
+        float strength = heat / 3f * (0.45f + 0.55f * (ClientSettings.reduceMotion() ? 0.5f : PuzzleMusic.pulse()));
+        for (int ring = 0; ring < 9; ring++) {
+            int alpha = (int) (230f * strength * (9 - ring) / 9f);
+            if (alpha > 3) // an alpha near nothing draws solid
+                g.renderOutline(x0 - ring, y0 - ring, w + ring * 2, h + ring * 2, alpha << 24 | 0xE02818);
+        }
+    }
+
+    /** At the worst everything but the sheet and the pairs to come goes dark. */
+    private void gloom(GuiGraphics g) {
+        int alpha = (int) (0xB0 * dark);
+        if (alpha <= 3)
+            return;
+        int ink = alpha << 24 | 0x080408, x0 = px + BX - 2, x1 = px + BX + DesignFix.W * CELL + 2, y0 = py + BY - 2, y1 = py + BY + DesignFix.H * CELL + 2;
+        int n0 = py + BY + 24, n1 = py + BY + 40;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 240); // over the specimen's icon, under the how-to window
+        g.fill(0, 0, width, y0, ink);
+        g.fill(0, y1, width, height, ink);
+        g.fill(0, y0, x0, y1, ink);
+        g.fill(x1, y0, px + RX - 2, y1, ink);
+        g.fill(px + RX - 2, y0, width, n0, ink);
+        g.fill(px + RX - 2, n1, width, y1, ink);
+        g.fill(px + RX + RW + 3, n0, width, n1, ink);
+        g.pose().popPose();
     }
 
     private void sheet(GuiGraphics g, int x0, int y0) {
@@ -602,7 +681,7 @@ final class DesignFixScreen extends Screen {
     /** Beside the sheet: what is being written up, the next pair, what clears what with the bodges left, and the keys or how it ended. */
     private void side(GuiGraphics g, int x0, int y0) {
         SKIN.slot(g, x0, y0);
-        g.renderItem(specimen, x0 + 1, y0 + 1);
+        g.renderItem(specimen, x0 + 1 + rattleX, y0 + 1 + rattleY);
         for (int i = 0; i < Math.min(2, name.size()); i++)
             g.drawString(font, name.get(i), x0 + 23, y0 + (name.size() > 1 ? 0 : 5) + i * 10, SKIN.ink(), false);
         g.drawString(font, Component.translatable("gui.feedback.design_fix.next"), x0, y0 + 28, SKIN.ink(), false);

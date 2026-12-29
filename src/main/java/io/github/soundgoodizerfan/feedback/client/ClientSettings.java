@@ -41,6 +41,10 @@ public final class ClientSettings {
             .comment("Show a Changelog button on the title screen.")
             .define("changelogButton", false);
 
+    private static final ModConfigSpec.BooleanValue PUZZLE_MUSIC = B
+            .comment("Minigames that have a tune of their own play it, in place of the game's music. The jukebox slider sets how loud.")
+            .define("puzzleMusic", true);
+
     /** How big the crosshair HUD ({@link AimHud}) draws: its dial, needle, mode strip and link chip. */
     public enum AimSize {
         SMALL(1f), MEDIUM(1.5f), LARGE(2f);
@@ -131,6 +135,10 @@ public final class ClientSettings {
     /** True when the player asked for the title screen's Changelog button. False before the config has loaded. */
     public static boolean changelogButton() {
         return SPEC.isLoaded() && CHANGELOG_BUTTON.get();
+    }
+
+    public static boolean puzzleMusic() {
+        return !SPEC.isLoaded() || PUZZLE_MUSIC.get();
     }
 
     public static boolean shaderFlame() {
