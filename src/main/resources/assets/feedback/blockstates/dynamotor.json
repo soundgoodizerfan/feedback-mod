@@ -1,56 +1,108 @@
 {
- "variants": {
-  "facing=up,mode=generator": {
-   "model": "feedback:block/dynamotor"
-  },
-  "facing=down,mode=generator": {
-   "model": "feedback:block/dynamotor",
-   "x": 180
-  },
-  "facing=north,mode=generator": {
-   "model": "feedback:block/dynamotor",
-   "x": 90
-  },
-  "facing=south,mode=generator": {
-   "model": "feedback:block/dynamotor",
-   "x": 90,
-   "y": 180
-  },
-  "facing=west,mode=generator": {
-   "model": "feedback:block/dynamotor",
-   "x": 90,
-   "y": 270
-  },
-  "facing=east,mode=generator": {
-   "model": "feedback:block/dynamotor",
-   "x": 90,
-   "y": 90
-  },
-  "facing=up,mode=motor": {
-   "model": "feedback:block/dynamotor"
-  },
-  "facing=down,mode=motor": {
-   "model": "feedback:block/dynamotor",
-   "x": 180
-  },
-  "facing=north,mode=motor": {
-   "model": "feedback:block/dynamotor",
-   "x": 90
-  },
-  "facing=south,mode=motor": {
-   "model": "feedback:block/dynamotor",
-   "x": 90,
-   "y": 180
-  },
-  "facing=west,mode=motor": {
-   "model": "feedback:block/dynamotor",
-   "x": 90,
-   "y": 270
-  },
-  "facing=east,mode=motor": {
-   "model": "feedback:block/dynamotor",
-   "x": 90,
-   "y": 90
+  "variants": {
+    "facing=up,mode=generator,prototype=false": {
+      "model": "feedback:block/dynamotor"
+    },
+    "facing=up,mode=generator,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype"
+    },
+    "facing=down,mode=generator,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 180
+    },
+    "facing=down,mode=generator,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 180
+    },
+    "facing=north,mode=generator,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90
+    },
+    "facing=north,mode=generator,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90
+    },
+    "facing=south,mode=generator,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=generator,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,mode=generator,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=generator,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,mode=generator,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=generator,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,mode=motor,prototype=false": {
+      "model": "feedback:block/dynamotor"
+    },
+    "facing=up,mode=motor,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype"
+    },
+    "facing=down,mode=motor,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 180
+    },
+    "facing=down,mode=motor,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 180
+    },
+    "facing=north,mode=motor,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90
+    },
+    "facing=north,mode=motor,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90
+    },
+    "facing=south,mode=motor,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=motor,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,mode=motor,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=motor,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,mode=motor,prototype=false": {
+      "model": "feedback:block/dynamotor",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=motor,prototype=true": {
+      "model": "feedback:block/dynamotor_prototype",
+      "x": 90,
+      "y": 90
+    }
   }
- }
 }

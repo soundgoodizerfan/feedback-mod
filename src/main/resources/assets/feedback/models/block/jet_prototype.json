@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/jet_prototype_side",
+    "down": "feedback:block/jet_prototype_exhaust",
+    "up": "feedback:block/jet_prototype_intake",
+    "north": "feedback:block/jet_prototype_side",
+    "south": "feedback:block/jet_prototype_side",
+    "west": "feedback:block/jet_prototype_side",
+    "east": "feedback:block/jet_prototype_side"
+  }
+}

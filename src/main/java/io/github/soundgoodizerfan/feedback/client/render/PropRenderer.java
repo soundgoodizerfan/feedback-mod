@@ -34,6 +34,10 @@ import net.minecraft.resources.ResourceLocation;
 public class PropRenderer implements BlockEntityRenderer<PropBlockEntity> {
 
     static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/entity/propeller_blade.png");
+    /** A prototype's blades: two unlike patched sheets, turn about. */
+    private static final ResourceLocation[] PROTOTYPE = {
+            ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/entity/propeller_blade_prototype_a.png"),
+            ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/entity/propeller_blade_prototype_b.png")};
     private static final float HUB_RADIUS = 0.2f, THICKNESS = 1f / 16f;
     /** Blade angle to the disc plane at the tip for fine, medium and coarse pitch (radians): 12, 22 and 34 degrees. */
     private static final float[] TIP_ANGLE = {0.21f, 0.38f, 0.59f};
@@ -59,7 +63,7 @@ public class PropRenderer implements BlockEntityRenderer<PropBlockEntity> {
         boolean positive = facing.getAxisDirection() == Direction.AxisDirection.POSITIVE;
         int rgb = MaterialColors.of(design.material());
         int r = rgb >> 16 & 255, g = rgb >> 8 & 255, bl = rgb & 255;
-        VertexConsumer out = buffers.getBuffer(RenderType.entityCutout(TEXTURE));
+        boolean prototype = be.getBlockState().getValue(io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeLook.PROTOTYPE);
 
         pose.pushPose();
         pose.translate(0.5f, 0.5f, 0.5f);
@@ -76,6 +80,7 @@ public class PropRenderer implements BlockEntityRenderer<PropBlockEntity> {
         int segments = design.diameter() > 2.0 ? 3 : 2;
         float span = radius - HUB_RADIUS;
         for (int k = 0; k < design.blades(); k++) {
+            VertexConsumer out = buffers.getBuffer(RenderType.entityCutout(prototype ? PROTOTYPE[k & 1] : TEXTURE));
             double alpha = 2 * Math.PI * k / design.blades();
             float ex = (float) Math.cos(alpha), ez = (float) Math.sin(alpha);
             float tx = -ez, tz = ex;

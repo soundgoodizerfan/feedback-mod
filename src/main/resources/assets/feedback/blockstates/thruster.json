@@ -1,106 +1,210 @@
 {
   "variants": {
-    "facing=up,nozzle=bell": {
+    "facing=up,nozzle=bell,prototype=false": {
       "model": "feedback:block/thruster"
     },
-    "facing=up,nozzle=cone": {
+    "facing=up,nozzle=bell,prototype=true": {
+      "model": "feedback:block/thruster_prototype"
+    },
+    "facing=up,nozzle=cone,prototype=false": {
       "model": "feedback:block/thruster_cone"
     },
-    "facing=up,nozzle=throat": {
+    "facing=up,nozzle=cone,prototype=true": {
+      "model": "feedback:block/thruster_prototype"
+    },
+    "facing=up,nozzle=throat,prototype=false": {
       "model": "feedback:block/thruster_throat"
     },
-    "facing=up,nozzle=gimbal": {
+    "facing=up,nozzle=throat,prototype=true": {
+      "model": "feedback:block/thruster_prototype"
+    },
+    "facing=up,nozzle=gimbal,prototype=false": {
       "model": "feedback:block/thruster_gimbal"
     },
-    "facing=down,nozzle=bell": {
+    "facing=up,nozzle=gimbal,prototype=true": {
+      "model": "feedback:block/thruster_prototype"
+    },
+    "facing=down,nozzle=bell,prototype=false": {
       "model": "feedback:block/thruster",
       "x": 180
     },
-    "facing=down,nozzle=cone": {
+    "facing=down,nozzle=bell,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 180
+    },
+    "facing=down,nozzle=cone,prototype=false": {
       "model": "feedback:block/thruster_cone",
       "x": 180
     },
-    "facing=down,nozzle=throat": {
+    "facing=down,nozzle=cone,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 180
+    },
+    "facing=down,nozzle=throat,prototype=false": {
       "model": "feedback:block/thruster_throat",
       "x": 180
     },
-    "facing=down,nozzle=gimbal": {
+    "facing=down,nozzle=throat,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 180
+    },
+    "facing=down,nozzle=gimbal,prototype=false": {
       "model": "feedback:block/thruster_gimbal",
       "x": 180
     },
-    "facing=north,nozzle=bell": {
+    "facing=down,nozzle=gimbal,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 180
+    },
+    "facing=north,nozzle=bell,prototype=false": {
       "model": "feedback:block/thruster",
       "x": 90
     },
-    "facing=north,nozzle=cone": {
+    "facing=north,nozzle=bell,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90
+    },
+    "facing=north,nozzle=cone,prototype=false": {
       "model": "feedback:block/thruster_cone",
       "x": 90
     },
-    "facing=north,nozzle=throat": {
+    "facing=north,nozzle=cone,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90
+    },
+    "facing=north,nozzle=throat,prototype=false": {
       "model": "feedback:block/thruster_throat",
       "x": 90
     },
-    "facing=north,nozzle=gimbal": {
+    "facing=north,nozzle=throat,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90
+    },
+    "facing=north,nozzle=gimbal,prototype=false": {
       "model": "feedback:block/thruster_gimbal",
       "x": 90
     },
-    "facing=south,nozzle=bell": {
+    "facing=north,nozzle=gimbal,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90
+    },
+    "facing=south,nozzle=bell,prototype=false": {
       "model": "feedback:block/thruster",
       "x": 90,
       "y": 180
     },
-    "facing=south,nozzle=cone": {
+    "facing=south,nozzle=bell,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,nozzle=cone,prototype=false": {
       "model": "feedback:block/thruster_cone",
       "x": 90,
       "y": 180
     },
-    "facing=south,nozzle=throat": {
+    "facing=south,nozzle=cone,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,nozzle=throat,prototype=false": {
       "model": "feedback:block/thruster_throat",
       "x": 90,
       "y": 180
     },
-    "facing=south,nozzle=gimbal": {
+    "facing=south,nozzle=throat,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,nozzle=gimbal,prototype=false": {
       "model": "feedback:block/thruster_gimbal",
       "x": 90,
       "y": 180
     },
-    "facing=west,nozzle=bell": {
+    "facing=south,nozzle=gimbal,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,nozzle=bell,prototype=false": {
       "model": "feedback:block/thruster",
       "x": 90,
       "y": 270
     },
-    "facing=west,nozzle=cone": {
+    "facing=west,nozzle=bell,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,nozzle=cone,prototype=false": {
       "model": "feedback:block/thruster_cone",
       "x": 90,
       "y": 270
     },
-    "facing=west,nozzle=throat": {
+    "facing=west,nozzle=cone,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,nozzle=throat,prototype=false": {
       "model": "feedback:block/thruster_throat",
       "x": 90,
       "y": 270
     },
-    "facing=west,nozzle=gimbal": {
+    "facing=west,nozzle=throat,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,nozzle=gimbal,prototype=false": {
       "model": "feedback:block/thruster_gimbal",
       "x": 90,
       "y": 270
     },
-    "facing=east,nozzle=bell": {
+    "facing=west,nozzle=gimbal,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,nozzle=bell,prototype=false": {
       "model": "feedback:block/thruster",
       "x": 90,
       "y": 90
     },
-    "facing=east,nozzle=cone": {
+    "facing=east,nozzle=bell,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,nozzle=cone,prototype=false": {
       "model": "feedback:block/thruster_cone",
       "x": 90,
       "y": 90
     },
-    "facing=east,nozzle=throat": {
+    "facing=east,nozzle=cone,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,nozzle=throat,prototype=false": {
       "model": "feedback:block/thruster_throat",
       "x": 90,
       "y": 90
     },
-    "facing=east,nozzle=gimbal": {
+    "facing=east,nozzle=throat,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,nozzle=gimbal,prototype=false": {
       "model": "feedback:block/thruster_gimbal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,nozzle=gimbal,prototype=true": {
+      "model": "feedback:block/thruster_prototype",
       "x": 90,
       "y": 90
     }

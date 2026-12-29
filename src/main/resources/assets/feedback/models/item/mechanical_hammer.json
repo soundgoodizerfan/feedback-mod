@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/mechanical_hammer_full" }
+{
+  "parent": "feedback:block/mechanical_hammer_full",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/mechanical_hammer_prototype_item"
+    }
+  ]
+}

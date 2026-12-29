@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/fusion_chamber" }
+{
+  "parent": "feedback:block/fusion_chamber",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/fusion_chamber_prototype"
+    }
+  ]
+}

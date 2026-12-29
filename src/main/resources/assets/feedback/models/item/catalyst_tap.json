@@ -1,3 +1,11 @@
 {
-  "parent": "feedback:block/catalyst_tap"
+  "parent": "feedback:block/catalyst_tap",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/catalyst_tap_prototype"
+    }
+  ]
 }

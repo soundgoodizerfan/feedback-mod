@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/demolition_charge_prototype_side",
+    "north": "feedback:block/demolition_charge_prototype_side",
+    "south": "feedback:block/demolition_charge_prototype_side",
+    "east": "feedback:block/demolition_charge_prototype_side",
+    "west": "feedback:block/demolition_charge_prototype_side",
+    "up": "feedback:block/demolition_charge_prototype_top",
+    "down": "feedback:block/demolition_charge_prototype_bottom"
+  }
+}

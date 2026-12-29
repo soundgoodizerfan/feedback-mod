@@ -1,10 +1,56 @@
 {
   "variants": {
-    "facing=up":    { "model": "feedback:block/propeller" },
-    "facing=down":  { "model": "feedback:block/propeller", "x": 180 },
-    "facing=north": { "model": "feedback:block/propeller", "x": 90 },
-    "facing=south": { "model": "feedback:block/propeller", "x": 90, "y": 180 },
-    "facing=west":  { "model": "feedback:block/propeller", "x": 90, "y": 270 },
-    "facing=east":  { "model": "feedback:block/propeller", "x": 90, "y": 90 }
+    "facing=up,prototype=false": {
+      "model": "feedback:block/propeller"
+    },
+    "facing=up,prototype=true": {
+      "model": "feedback:block/propeller_prototype"
+    },
+    "facing=down,prototype=false": {
+      "model": "feedback:block/propeller",
+      "x": 180
+    },
+    "facing=down,prototype=true": {
+      "model": "feedback:block/propeller_prototype",
+      "x": 180
+    },
+    "facing=north,prototype=false": {
+      "model": "feedback:block/propeller",
+      "x": 90
+    },
+    "facing=north,prototype=true": {
+      "model": "feedback:block/propeller_prototype",
+      "x": 90
+    },
+    "facing=south,prototype=false": {
+      "model": "feedback:block/propeller",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,prototype=true": {
+      "model": "feedback:block/propeller_prototype",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,prototype=false": {
+      "model": "feedback:block/propeller",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,prototype=true": {
+      "model": "feedback:block/propeller_prototype",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,prototype=false": {
+      "model": "feedback:block/propeller",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,prototype=true": {
+      "model": "feedback:block/propeller_prototype",
+      "x": 90,
+      "y": 90
+    }
   }
 }

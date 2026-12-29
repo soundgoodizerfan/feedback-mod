@@ -1,0 +1,345 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/prototype_patch_iron",
+    "iron": "feedback:block/prototype_patch_iron",
+    "steel": "feedback:block/prototype_patch_steel",
+    "brass": "feedback:block/prototype_patch_brass",
+    "copper": "feedback:block/prototype_patch_copper",
+    "wood": "feedback:block/housing_wood",
+    "wire": "feedback:block/laser_prototype_wire",
+    "baked": "feedback:block/propeller_prototype_faces"
+  },
+  "elements": [
+    {
+      "name": "shaft",
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            0.25,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            0.375,
+            0.0,
+            0.625,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            0.75,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            1.125,
+            0.0,
+            1.375,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            1.5,
+            0.0,
+            1.75,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            1.875,
+            0.0,
+            2.125,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_low",
+      "from": [
+        5,
+        4,
+        5
+      ],
+      "to": [
+        11,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            2.25,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            3.125,
+            0.0,
+            3.875,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            4.0,
+            0.0,
+            4.75,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            4.875,
+            0.0,
+            5.625,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            5.75,
+            0.0,
+            6.5,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            6.625,
+            0.0,
+            7.375,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_high",
+      "from": [
+        6,
+        8,
+        5
+      ],
+      "to": [
+        11,
+        12,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            7.5,
+            0.0,
+            8.125,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            8.25,
+            0.0,
+            8.875,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            9.0,
+            0.0,
+            9.75,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            9.875,
+            0.0,
+            10.625,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            10.75,
+            0.0,
+            11.375,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            11.5,
+            0.0,
+            12.125,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "strap",
+      "from": [
+        5,
+        10,
+        6
+      ],
+      "to": [
+        6,
+        11,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wire"
+        },
+        "south": {
+          "texture": "#wire"
+        },
+        "east": {
+          "texture": "#wire"
+        },
+        "west": {
+          "texture": "#wire"
+        },
+        "up": {
+          "texture": "#wire"
+        },
+        "down": {
+          "texture": "#wire"
+        }
+      }
+    },
+    {
+      "name": "cap",
+      "from": [
+        6,
+        12,
+        6
+      ],
+      "to": [
+        10,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            12.25,
+            0.0,
+            12.75,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            12.875,
+            0.0,
+            13.375,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wedge",
+      "from": [
+        9,
+        13,
+        7
+      ],
+      "to": [
+        10,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            13.5,
+            0.0,
+            13.75,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            13.875,
+            0.0,
+            14.125,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "prototype=false": {
       "model": "feedback:block/demolition_charge"
+    },
+    "prototype=true": {
+      "model": "feedback:block/demolition_charge_prototype"
     }
   }
 }

@@ -1,3 +1,11 @@
 {
- "parent": "feedback:block/dynamotor_item"
+  "parent": "feedback:block/dynamotor_item",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/dynamotor_prototype_item"
+    }
+  ]
 }

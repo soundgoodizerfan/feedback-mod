@@ -1,1 +1,10 @@
-{ "variants": { "": { "model": "feedback:block/mechanical_hammer" } } }
+{
+  "variants": {
+    "prototype=false": {
+      "model": "feedback:block/mechanical_hammer"
+    },
+    "prototype=true": {
+      "model": "feedback:block/mechanical_hammer_prototype"
+    }
+  }
+}

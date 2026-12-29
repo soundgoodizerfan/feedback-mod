@@ -1,33 +1,63 @@
 {
   "variants": {
-    "facing=north,open=true": {
+    "facing=north,open=true,prototype=false": {
       "model": "feedback:block/ore_tap"
     },
-    "facing=north,open=false": {
+    "facing=north,open=true,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype"
+    },
+    "facing=north,open=false,prototype=false": {
       "model": "feedback:block/ore_tap_closed"
     },
-    "facing=east,open=true": {
+    "facing=north,open=false,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype_closed"
+    },
+    "facing=east,open=true,prototype=false": {
       "model": "feedback:block/ore_tap",
       "y": 90
     },
-    "facing=east,open=false": {
+    "facing=east,open=true,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype",
+      "y": 90
+    },
+    "facing=east,open=false,prototype=false": {
       "model": "feedback:block/ore_tap_closed",
       "y": 90
     },
-    "facing=south,open=true": {
+    "facing=east,open=false,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype_closed",
+      "y": 90
+    },
+    "facing=south,open=true,prototype=false": {
       "model": "feedback:block/ore_tap",
       "y": 180
     },
-    "facing=south,open=false": {
+    "facing=south,open=true,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype",
+      "y": 180
+    },
+    "facing=south,open=false,prototype=false": {
       "model": "feedback:block/ore_tap_closed",
       "y": 180
     },
-    "facing=west,open=true": {
+    "facing=south,open=false,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype_closed",
+      "y": 180
+    },
+    "facing=west,open=true,prototype=false": {
       "model": "feedback:block/ore_tap",
       "y": 270
     },
-    "facing=west,open=false": {
+    "facing=west,open=true,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype",
+      "y": 270
+    },
+    "facing=west,open=false,prototype=false": {
       "model": "feedback:block/ore_tap_closed",
+      "y": 270
+    },
+    "facing=west,open=false,prototype=true": {
+      "model": "feedback:block/ore_tap_prototype_closed",
       "y": 270
     }
   }
