@@ -368,15 +368,54 @@ public final class HaftedLayers {
         return m == null ? "" : m.getPath();
     }
 
-    /** As {@link #of(GearBuild, GearType, Sprites)}, from a plan. */
+    /**
+     * The inventory icon: the tool cut down to its slot. Each haft length is tried with the longest head that fits beside it, and the one
+     * whose head is nearest its true share of the tool is drawn, so a long blade on a long haft gives up some of both.
+     */
     public static List<Placement> of(Plan plan, Sprites sprites) {
-        List<Placement> last = List.of();
+        List<Placement> best = null, last = List.of();
+        float want = headShare(sprites, full(plan, sprites)), gap = Float.MAX_VALUE;
         for (int steps = STEPS_PER_STICK * (plan.sticks() - 1); steps >= 0; steps--) {
             last = shifted(place(plan, sprites, steps, true, Solids.NONE));
-            if (last.isEmpty() || fits(sprites, last))
+            if (last.isEmpty())
                 return last;
+            float off = Math.abs(headShare(sprites, last) - want);
+            if (off < gap && fits(sprites, last)) {
+                best = last;
+                gap = off;
+            }
         }
-        return last;
+        return best == null ? last : best;
+    }
+
+    /** The front head's span along its own edge axis, as a share of that and the haft's length together. */
+    private static float headShare(Sprites sprites, List<Placement> layers) {
+        String role = null;
+        int headLo = Integer.MAX_VALUE, headHi = Integer.MIN_VALUE, haftLo = Integer.MAX_VALUE, haftHi = Integer.MIN_VALUE;
+        for (Placement p : layers) {
+            boolean haft = p.file().startsWith("handle_"), head = p.file().startsWith("head_") && (role == null || role.equals(p.role()));
+            if (!haft && !head)
+                continue;
+            if (head)
+                role = p.role();
+            boolean along = haft || ALONG.stream().anyMatch(k -> p.file().startsWith("head_" + k + "_"));
+            for (int y = -p.margin(); y < SIZE + p.margin(); y++)
+                for (int x = -p.margin(); x < SIZE + p.margin(); x++)
+                    if (p.source(sprites, x, y) != null) {
+                        int v = along ? x + p.dx() - y - p.dy() : x + p.dx() + y + p.dy();
+                        if (haft) {
+                            haftLo = Math.min(haftLo, v);
+                            haftHi = Math.max(haftHi, v);
+                        } else {
+                            headLo = Math.min(headLo, v);
+                            headHi = Math.max(headHi, v);
+                        }
+                    }
+        }
+        if (headHi < headLo || haftHi < haftLo)
+            return 0f;
+        float head = headHi - headLo + 1, haft = haftHi - haftLo + 1;
+        return head / (head + haft);
     }
 
     /**
@@ -536,13 +575,16 @@ public final class HaftedLayers {
         boolean heel = kind.equals("sickle") && !face.variant().equals("billhook");
         int floor = along ? MIN_EDGE_STEPS : 0;
         int[] mid = face.rows() == 0 ? null : rowsOf(sprites, use + "_mid" + r);
-        int rows = mid == null ? 0 : Math.max(face.rows(), Math.min(0, MIN_ROWS - (mid[1] - mid[0] + 1)));
+        int trueRows = mid == null ? 0 : Math.max(face.rows(), Math.min(0, MIN_ROWS - (mid[1] - mid[0] + 1)));
         int centre = mid == null ? SPLIT : (mid[0] + mid[1]) / 2;
         for (int k = face.edge(); k >= floor; k--) {
             // A head along the haft grows from its far end only: its base stays at the guard and never runs down into the grip. Across the
             // haft, the back end steps out by half the extra slices, the front by the rest, the slices filling between, and the odd slice
             // goes to the end that keeps it nearest the haft's line, so it grows about the rod and not off to one side.
             int a = along ? 0 : heel ? (mirrored ? 0 : k) : oddToBack ? (k + 1) / 2 : k / 2, c = k - a;
+            // A broad blade shortened to its slot gives up breadth with its length, or it reads as a spade.
+            float drawn = ModularTuning.BLADE_ART_DRAWN / ModularTuning.BLADE_STEP_CM;
+            int rows = trueRows <= 0 ? trueRows : Math.round(trueRows * (k + drawn) / (face.edge() + drawn));
             List<Placement> cut = new ArrayList<>();
             cut.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side, rows, centre, face.depth()));
             for (int j = -a; j <= c; j++)
