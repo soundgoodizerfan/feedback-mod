@@ -24,6 +24,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
@@ -289,6 +290,14 @@ public final class ModularClient {
             // A shaped part's icon follows its variant too (the bedroll and the flat mattress, the bedstead and the cot).
             FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
                     part.get(), Feedback.id("variant"), (stack, level, entity, seed) -> partVariant(stack)));
+            // Shears and their loose blade are drawn at the blade's length: 0 the usual, 1 long, 2 longest, 3 short.
+            net.minecraft.client.renderer.item.ItemProperties.register(FModular.SHEARS.get(), Feedback.id("shears_length"),
+                    (stack, level, entity, seed) -> {
+                        GearBuild build = ModularStacks.build(stack);
+                        return shearsLength(build == null ? null : build.fill("blade"));
+                    });
+            FModular.PARTS.stream().filter(part -> part.getId().equals(SHEARS_BLADE)).forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
+                    part.get(), Feedback.id("shears_length"), (stack, level, entity, seed) -> shearsLength(stack.get(FModular.FILL.get()))));
             // The hafted tool is drawn as its front face's tool: 1 plus the place of the face's head kind in ModularFaces.KINDS.
             net.minecraft.client.renderer.item.ItemProperties.register(FModular.HAFTED_TOOL.get(), Feedback.id("face"),
                     (stack, level, entity, seed) -> face(stack));
@@ -339,6 +348,17 @@ public final class ModularClient {
             if (!head.spent())
                 return 1 + HEAD_KINDS.indexOf(head.kind());
         return 0;
+    }
+
+    private static final net.minecraft.resources.ResourceLocation SHEARS_BLADE = Feedback.id("shears_blade");
+
+    /** Which length of shears a blade draws as (the {@code feedback:shears_length} property); 0, the usual, for none. */
+    private static float shearsLength(GearBuild.Fill blade) {
+        GearPart part = blade == null ? null : GearData.known().parts().get(blade.part());
+        if (part == null || !part.axes().containsKey("length"))
+            return 0;
+        float cm = blade.axis("length", part.axes().get("length").def());
+        return cm <= ModularTuning.SHEARS_ART_SHORT ? 3 : cm > ModularTuning.SHEARS_ART_LONGEST ? 2 : cm > ModularTuning.SHEARS_ART_LONG ? 1 : 0;
     }
 
     /** The sockets of {@code type} in order. */

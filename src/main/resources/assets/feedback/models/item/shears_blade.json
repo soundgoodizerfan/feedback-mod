@@ -2,5 +2,25 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "feedback:item/part/shears_blade"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:shears_length": 1
+      },
+      "model": "feedback:item/shears_blade_long"
+    },
+    {
+      "predicate": {
+        "feedback:shears_length": 2
+      },
+      "model": "feedback:item/shears_blade_longest"
+    },
+    {
+      "predicate": {
+        "feedback:shears_length": 3
+      },
+      "model": "feedback:item/shears_blade_short"
+    }
+  ]
 }

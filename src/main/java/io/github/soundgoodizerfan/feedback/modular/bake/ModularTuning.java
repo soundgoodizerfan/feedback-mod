@@ -109,6 +109,8 @@ public final class ModularTuning {
     public static final int BLADE_ROWS_NARROW = 2, BLADE_ROWS_WIDE = 3;
     /** A plain sickle head longer than this (cm; the top of its "normal" edge_length band) draws as a scythe, and the scythe art's edge steps count from here. */
     public static final float SICKLE_ART_SCYTHE = 31.25f;
+    /** Shears draw short up to the first blade length (cm), long past the second and longest past the third: the length axis's own bands, the long one in two. */
+    public static final float SHEARS_ART_SHORT = 8f, SHEARS_ART_LONG = 14f, SHEARS_ART_LONGEST = 19f;
     /** The hand hammer's head: its size and edge length, cm. */
     public static final float HAND_HEAD_SIZE = 8f, HAND_HEAD_LENGTH = 5f;
     /** A converted trident's blade (cm long, cm wide) and tines, its haft's sticks and its pommel's weight: slim, so it balances for the hand and throws. */

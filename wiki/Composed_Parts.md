@@ -36,9 +36,14 @@ Counts and sizes are **axes**, set with a stepper and a slider on the Blueprint 
 
 A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, hammer, sickle, blade, file, screwdriver bits) show their head shape at the size they were made to, so the measurements show before the part is put on a tool. Every head is drawn to the same scale, on the finished tool and as a loose part.
 
-- **Length.** An axe, pickaxe, shovel, hoe, hammer or sickle head is wider with a longer edge and narrower with a shorter one. A blade, file, screwdriver bit (by its shank length) or pry bar grows longer away from the grip.
-- **Head size.** A larger head is taller along the haft and a smaller one shorter. Pickaxe, plain hoe, rake, plain sickle and reaping hook heads show only the sizes above the default: smaller ones look like the default.
+- **Length.** An axe, pickaxe, shovel, hoe, hammer or sickle head is wider with a longer edge and narrower with a shorter one. A blade, file, screwdriver bit (by its shank length) or pry bar grows longer away from the grip. A shorter blade is its whole shape drawn smaller and slimmer, so a variant such as the bowie or skinning blade keeps its outline. Knife and sword blades under about 45 cm look about the same length.
+- **Shears.** Shears and a loose Shears Blade come in four drawn lengths by blade length: short up to 8 cm, usual up to 14 cm, long up to 19 cm and longest above that.
+- **Head size.** A larger head is taller along the haft and a smaller one shorter. Pickaxe (plain, prospector's and miner's), hoe (plain, rake and kama), sickle and reaping hook heads have their own drawing when large. Pickaxe, plain hoe, rake, plain sickle and reaping hook heads smaller than the default look like the default.
 
-A blade also shows its **width** and **thickness**, on the finished tool and as a loose part. A wider blade has a broader face, in the inventory icon too; tridents, pitchforks and harpoons look the same at any width. A thicker blade is deeper when held, which the icon does not show. The icon of a long tool or head part is drawn smaller as a whole to fit the slot, with the same length, width and haft proportions it has when held.
+A blade also shows its **width** and **thickness**, on the finished tool and as a loose part. A wider blade has a broader face and a longer point, in the inventory icon too; tridents, pitchforks and harpoons look the same at any width. A thicker blade is deeper when held, which the icon does not show. A curved blade bends along its whole length, more the longer it is. A tapered blade narrows evenly from guard to tip, and a leaf blade swells along its length to a long point.
+
+Two sickle heads or two reaping hook heads on one haft are drawn as two whole hooks back to back.
+
+The icon of a long tool or head part is drawn smaller as a whole to fit the slot, with the same length, width and haft proportions it has when held.
 
 The sword guard and the binding show their layer in their variant (crossguard, knuckle, wrapped and so on). Every part is tinted by its material.

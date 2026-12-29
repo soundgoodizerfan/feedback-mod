@@ -19,7 +19,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
  * Where each layer of a hafted tool's sprite goes: the pure half of the layered drawing (the client turns the placements into quads).
  * Every layer is a 16x16 grey sprite drawn at the reference pose (one stick of haft, no extra edge); a placement moves it by a whole
  * number of texels and never scales it, so one texel stays 1/16 of a block face; only a blade's depth follows its thickness. The contract the sprites follow is
- * {@code docs/specs/hafted_sprite_layers_spec.md}.
+ * {@code docs/dev/modular/hafted-sprite-layers.md}.
  *
  * <p>Stick count moves the socket along the haft and stamps the haft's one-step slice to fill; the head's edge length stamps the head's
  * one-step middle slice between its two ends. A layer whose files are missing falls back (variant to plain), and a tool whose haft or head
@@ -33,13 +33,13 @@ public final class HaftedLayers {
     /** Texel size of every layer. */
     public static final int SIZE = 16;
     /** The most extra edge slices a head grows by, and the most it shortens by: the end cuts pulled over each other, no middle slice left. */
-    public static final int MAX_EDGE_STEPS = 8, MIN_EDGE_STEPS = -5, MIN_POINT_STEPS = -2;
-    /** The fewest rows of texels a narrowed blade keeps: an outline each side of one of metal. */
-    private static final int MIN_ROWS = 3;
+    public static final int MAX_EDGE_STEPS = 8, MIN_EDGE_STEPS = -8;
+    /** How far up the haft ({@code x - y}) the tip of a plain blade's front cut is, which is drawn {@link ModularTuning#BLADE_ART_DRAWN} long. */
+    private static final int BLADE_TIP = 15;
+    /** The same for the shortest a blade is drawn, a knife's: any shorter and it is a stub in the guard. */
+    private static final int KNIFE_TIP = 6;
     /** What {@link #head} returns when the head's layer files are missing. */
     private static final int MISSING = Integer.MIN_VALUE;
-    /** The size of {@link Placement#side} for one of a pair of hooks. */
-    private static final int HOOKED = 2;
     /** The fewest rows up the haft a head's middle keeps when its size shortens it: an outline and a shade each side. A pick or hoe is thinner than that already. */
     private static final int MIN_TALL = 4;
     /** Steps of haft a stick adds beyond the first. */
@@ -59,15 +59,11 @@ public final class HaftedLayers {
     /**
      * One layer in place: its sprite file (under {@code textures/item/hafted/}), the role whose material tints it, its shift in texels (y down),
      * and which side of the haft's line it keeps ({@link #SPLIT}): 0 all of it, negative only up-left of the line, positive only down-right.
-     * {@code rows} widens (or, negative, narrows) a head along the haft by whole rows of texels: the sprite is split down its row
-     * {@code centre} (texels with that {@code x + y}), its halves moved apart or together, and the gap filled with the centre row.
-     * {@code depth} is how thick its texels are, 1 for a plain sprite. {@code tall} makes a head across the haft taller (or, negative,
-     * shorter) along it by whole steps: all of the sprite above its waist (texels with {@code x - y} past {@code waist}) moves up the haft and
-     * the two rows at the waist repeat into the gap.
+     * {@code form} is how its part's measures reshape it.
      */
-    public record Placement(String file, String role, int dx, int dy, int side, int rows, int centre, float depth, int tall, int waist) {
+    public record Placement(String file, String role, int dx, int dy, int side, Form form) {
         public Placement(String file, String role, int dx, int dy, int side) {
-            this(file, role, dx, dy, side, 0, SPLIT, 1f, 0, 0);
+            this(file, role, dx, dy, side, Form.PLAIN);
         }
 
         public Placement(String file, String role, int dx, int dy) {
@@ -76,28 +72,28 @@ public final class HaftedLayers {
 
         /** This layer moved by whole texels. */
         Placement moved(int x, int y) {
-            return new Placement(file, role, dx + x, dy + y, side, rows, centre, depth, tall, waist);
+            return new Placement(file, role, dx + x, dy + y, side, form);
         }
 
         /** How far outside its 16x16 sprite the layer's texels can lie. */
         int margin() {
-            return Math.max(0, Math.max(rows, tall));
+            int out = Math.max(0, form.tall());
+            if (form.cells() != null)
+                for (int at : form.cells().keySet())
+                    out = Math.max(out, Math.max(Math.max(-Form.x(at), -Form.y(at)), Math.max(Form.x(at), Form.y(at)) - SIZE + 1));
+            return out;
         }
 
-        /**
-         * The sprite texel shown at (x, y) of the layer's own frame, {@code {ux, uy}}, or null where it draws nothing. A half moved by an odd
-         * number of rows goes half a step back down the haft, so the middle of a point always leads.
-         */
+        /** The sprite texel shown at (x, y) of the layer's own frame, {@code {ux, uy}}, or null where it draws nothing. */
         int[] source(Sprites sprites, int x, int y) {
-            int ux = x, uy = y;
-            if (rows != 0) {
-                int right = Integer.signum(rows) * ((Math.abs(rows) + 1) / 2), left = rows - right, row = x + y - centre;
-                int from = row < 0 ? Math.min(0, row + left) : row > 0 ? Math.max(0, row - right) : 0, by = row - from;
-                int mx = Math.floorDiv(by, 2);
-                ux = x - mx;
-                uy = y - (by - mx);
+            if (form.cells() != null) {
+                Integer from = form.cells().get(Form.pack(x, y));
+                return from == null ? null : new int[] {Form.x(from), Form.y(from)};
             }
-            int up = ux - uy - waist;
+            if (x - y >= form.end())
+                return null;
+            int ux = x, uy = y;
+            int tall = form.tall(), up = ux - uy - form.waist();
             if (tall != 0 && up >= 0) {
                 int by = tall > 0 ? Math.min(tall, up / 2) : tall;
                 ux -= by;
@@ -108,7 +104,7 @@ public final class HaftedLayers {
 
         /** {@code {minX, minY, maxX, maxY}} of what the layer draws, in its own frame, or null for nothing. */
         int[] bounds(Sprites sprites) {
-            if (rows == 0 && tall == 0)
+            if (form.flat())
                 return sprites.bounds(file);
             int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE, m = margin();
             for (int y = -m; y < SIZE + m; y++)
@@ -124,9 +120,49 @@ public final class HaftedLayers {
 
         /** Whether this layer draws its texel at canvas (x, y). */
         public boolean keeps(int x, int y) {
-            int d = (x + y - SPLIT) * Integer.signum(side);
-            // Of a pair of hooks each keeps its belly, back to back, and its point stops short of the other's; only the heels meet, on the haft.
-            return side == 0 || d >= (Math.abs(side) == HOOKED && x - dx > y - dy ? 3 : 0);
+            int d = x + y - SPLIT;
+            return side == 0 || (side < 0 ? d <= 0 : d >= 0);
+        }
+    }
+
+    /**
+     * How a head's measures reshape one of its cuts, in the cut's own frame.
+     *
+     * @param cells  all the cut draws of a blade reshaped as a whole ({@link HaftedBlade}): where, to which of the sprite's texels, both packed;
+     *               null for a cut drawn as it is or made taller
+     * @param depth  how thick its texels are, 1 for a plain sprite
+     * @param tall   steps a head across the haft is taller (or, negative, shorter) along it by: all of the sprite above its waist (texels with
+     *               {@code x - y} past {@code waist}) moves up the haft and the two rows at the waist repeat into the gap
+     * @param waist  the lower of those two rows
+     * @param end    where the cut stops up the haft: only texels with a smaller {@code x - y} are drawn
+     */
+    public record Form(Map<Integer, Integer> cells, float depth, int tall, int waist, int end) {
+        static final Form PLAIN = new Form(null, 1f, 0, 0, Integer.MAX_VALUE);
+        /** What a packed coordinate is raised by, so that those left of or above the sprite pack too. */
+        private static final int BIAS = 128;
+
+        Form endingAt(int row) {
+            return new Form(cells, depth, tall, waist, row);
+        }
+
+        Form of(Map<Integer, Integer> cells) {
+            return new Form(cells, depth, tall, waist, end);
+        }
+
+        boolean flat() {
+            return cells == null && tall == 0 && end == Integer.MAX_VALUE;
+        }
+
+        static int pack(int x, int y) {
+            return (x + BIAS) << 8 | y + BIAS;
+        }
+
+        static int x(int packed) {
+            return (packed >> 8) - BIAS;
+        }
+
+        static int y(int packed) {
+            return (packed & 0xFF) - BIAS;
         }
     }
 
@@ -472,10 +508,14 @@ public final class HaftedLayers {
         List<Placement> heads = new ArrayList<>();
         boolean any = false, twin = sides.size() == 2;
         for (int i = 0; i < sides.size(); i++) {
-            // Two side heads face each other across the haft, each keeping its own side; one alone is never mirrored. A lone hook's
-            // belly swings out down-right of the haft from its heel, so that is the side it keeps: its up-left half is a loose point.
-            int side = !twin ? 0 : (i == 0 ? -1 : 1) * (crescent(sides.get(i)) ? -HOOKED : 1);
-            any |= head(heads, sprites, sides.get(i), steps, twin && i == 1, side, solids) != MISSING;
+            // Two side heads face each other across the haft, each keeping its own side; one alone is never mirrored. A hook crosses the
+            // haft's line and would lose its heel to that, so one of a pair has cuts of its own that keep to their side. Its belly is on
+            // the down-right in its sprite, so it is the front one that is mirrored.
+            Face face = sides.get(i), hook = twin ? hooked(sprites, face) : null;
+            if (hook != null)
+                any |= head(heads, sprites, hook, steps, i == 0, 0, solids) != MISSING;
+            else
+                any |= head(heads, sprites, face, steps, twin && i == 1, !twin ? 0 : i == 0 ? -1 : 1, solids) != MISSING;
         }
         int top = steps, below = heads.isEmpty() ? Integer.MIN_VALUE : reach(sprites, heads)[1];
         for (Face face : tops) {
@@ -567,6 +607,12 @@ public final class HaftedLayers {
             out.add(mark(solid, face, mirrored, side != 0, steps, -steps));
         if (use == null)
             return face.edge();
+        // A head too thin to stretch has cuts of its own for a step taller.
+        int taller = face.tall();
+        if (taller > 0 && cuts(sprites, use + BIG, mirrored)) {
+            use += BIG;
+            taller--;
+        }
         String r = mirrored ? "_r" : "";
         int dirX = 1, dirY = ALONG.contains(kind) ? -1 : 1;
         int[] seat = Optional.ofNullable(seat(kind, face.variant())).orElse(new int[] {0, 0});
@@ -574,21 +620,48 @@ public final class HaftedLayers {
         boolean along = ALONG.contains(kind), oddToBack = !along && oddSliceToBack(sprites, use, r, steps, sx, sy, side);
         // A crescent hung by its heel grows from the point's end only, or the heel would walk off the haft; the heel is the front cut (the back one mirrored).
         boolean heel = kind.equals("sickle") && !face.variant().equals("billhook");
-        int[] mid = face.rows() == 0 ? null : rowsOf(sprites, use + "_mid" + r);
-        int rows = mid == null ? 0 : Math.max(face.rows(), Math.min(0, MIN_ROWS - (mid[1] - mid[0] + 1)));
-        int centre = mid == null ? SPLIT : (mid[0] + mid[1]) / 2;
-        int k = Math.max(face.edge(), MIN_EDGE_STEPS);
-        int[] body = face.tall() == 0 ? null : waistOf(sprites, use + "_mid" + r, face.tall() < 0);
-        int waist = body == null ? 0 : body[0], tall = body == null || face.tall() < 0 && body[1] - 2 < MIN_TALL ? 0 : face.tall();
+        int k = Math.max(face.edge(), MIN_EDGE_STEPS), end = Integer.MAX_VALUE;
+        // A knife's art is shorter than a sword's: made up here, so that blades of one length are drawn at one length.
+        if (kind.equals("blade") && !SOCKETED.contains(face.variant())) {
+            int tip = highest(sprites, use + "_front" + r);
+            k = Math.max(k + (BLADE_TIP - tip) / 2, (KNIFE_TIP - tip) / 2);
+        }
+        int asked = k;
+        if (along && k < 0) {
+            // The end cut, whole, is the shortest a head can be: pulled back further it would come out below the guard. What it is pulled over
+            // stops where it begins, so a slim point never has the wider blade behind it showing on either side.
+            int from = lowest(sprites, use + "_front" + r);
+            k = Math.max(k, Math.min(0, -Math.floorDiv(from - lowest(sprites, use + "_back" + r), 2)));
+            end = from + 2 * k;
+        }
+        int[] body = taller == 0 ? null : waistOf(sprites, use + "_mid" + r, taller < 0);
+        int waist = body == null ? 0 : body[0], tall = body == null || taller < 0 && body[1] - 2 < MIN_TALL ? 0 : taller;
         // A head along the haft grows from its far end only: its base stays at the guard and never runs down into the grip. Across the
         // haft, the back end steps out by half the extra slices, the front by the rest, the slices filling between, and the odd slice
         // goes to the end that keeps it nearest the haft's line, so it grows about the rod and not off to one side. A shorter one loses
         // its odd slice from the end that stands off the line the most.
         int a = along ? 0 : heel ? (mirrored ? 0 : k) : Math.floorDiv(oddToBack ? k + 1 : k, 2), c = k - a;
-        out.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side, rows, centre, face.depth(), tall, waist));
+        Form form = new Form(null, face.depth(), tall, waist, Integer.MAX_VALUE);
+        HaftedBlade.Shape shape = HaftedBlade.Shape.of(use);
+        if (kind.equals("blade") && !TINED.contains(face.variant()) && (face.rows() != 0 || asked < 0 || shape != HaftedBlade.Shape.AS_DRAWN)) {
+            // A blade shorter than its art is the whole of it drawn smaller, so a knife has its variant's shape and not only its tip.
+            int drawn = Math.max(0, asked);
+            List<HaftedBlade.Cut> cuts = new ArrayList<>();
+            cuts.add(new HaftedBlade.Cut(use + "_back" + r, 0));
+            for (int j = 0; j <= drawn; j++)
+                cuts.add(new HaftedBlade.Cut(use + "_mid" + r, j));
+            cuts.add(new HaftedBlade.Cut(use + "_front" + r, drawn));
+            List<Map<Integer, Integer>> cells = HaftedBlade.cells(sprites, cuts, drawn - asked, face.rows(), shape);
+            if (cells != null) {
+                for (int i = 0; i < cuts.size(); i++)
+                    out.add(new Placement(cuts.get(i).file(), face.letter(), steps + sx, -steps + sy, side, form.of(cells.get(i))));
+                return asked;
+            }
+        }
+        out.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side, form.endingAt(end)));
         for (int j = -a; j <= c; j++)
-            out.add(new Placement(use + "_mid" + r, face.letter(), steps + j * dirX + sx, -steps + j * dirY + sy, side, rows, centre, face.depth(), tall, waist));
-        out.add(new Placement(use + "_front" + r, face.letter(), steps + c * dirX + sx, -steps + c * dirY + sy, side, rows, centre, face.depth(), tall, waist));
+            out.add(new Placement(use + "_mid" + r, face.letter(), steps + j * dirX + sx, -steps + j * dirY + sy, side, form));
+        out.add(new Placement(use + "_front" + r, face.letter(), steps + c * dirX + sx, -steps + c * dirY + sy, side, form));
         return c;
     }
 
@@ -625,16 +698,24 @@ public final class HaftedLayers {
         return new int[] {lo, hi};
     }
 
-    /** The first and last row across the haft ({@code x + y}) a sprite draws in, or null for a blank one. */
-    private static int[] rowsOf(Sprites sprites, String file) {
-        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+    /** The least {@code x - y} a sprite draws at: how far down the haft it starts. */
+    private static int lowest(Sprites sprites, String file) {
+        int lo = SIZE;
         for (int y = 0; y < SIZE; y++)
             for (int x = 0; x < SIZE; x++)
-                if (sprites.lum(file, x, y) >= 0) {
-                    lo = Math.min(lo, x + y);
-                    hi = Math.max(hi, x + y);
-                }
-        return lo > hi ? null : new int[] {lo, hi};
+                if (sprites.lum(file, x, y) >= 0)
+                    lo = Math.min(lo, x - y);
+        return lo;
+    }
+
+    /** The greatest {@code x - y} a sprite draws at: how far up the haft it ends. */
+    private static int highest(Sprites sprites, String file) {
+        int hi = -SIZE;
+        for (int y = 0; y < SIZE; y++)
+            for (int x = 0; x < SIZE; x++)
+                if (sprites.lum(file, x, y) >= 0)
+                    hi = Math.max(hi, x - y);
+        return hi;
     }
 
     /**
@@ -672,9 +753,16 @@ public final class HaftedLayers {
         return new int[] {best, hi - lo + 1};
     }
 
-    /** Whether a head is a hook hung by its heel, whose blade swings over the haft's line and back. */
-    private static boolean crescent(Face face) {
-        return face.kind().equals("sickle") && Set.of("", "standard", "reaping_hook").contains(face.variant());
+    /**
+     * One of a pair of heads as the hook it draws as ({@code head_sickle[_<variant>]_pair}, which has one size), or null for a head that is cut
+     * at the haft's line like any other: one with no such cuts, or a relic with a head of its own.
+     */
+    private static Face hooked(Sprites sprites, Face face) {
+        String stem = "head_" + face.kind();
+        if (!face.material().isEmpty() && cuts(sprites, stem + RELIC + face.material(), false))
+            return null;
+        String variant = face.variant().isEmpty() || face.variant().equals("standard") ? PAIR : face.variant() + "_" + PAIR;
+        return cuts(sprites, stem + "_" + variant, false) ? new Face(face.letter(), face.kind(), variant, 0, face.material()) : null;
     }
 
     /** Whether a head rides above the others: one along the haft, or on the top mount. */
@@ -702,7 +790,7 @@ public final class HaftedLayers {
                 // far they tear: a point gives up a little, prongs nothing.
                 String art = faceVariant("blade", measures.variant(), measures);
                 float drawn = SOCKETED.contains(art) ? ModularTuning.BLADE_ART_POINT : ModularTuning.BLADE_ART_DRAWN;
-                int least = TINED.contains(art) ? 0 : art.equals("point") ? MIN_POINT_STEPS : MIN_EDGE_STEPS;
+                int least = TINED.contains(art) ? 0 : MIN_EDGE_STEPS;
                 return artSteps(value, drawn, least);
             }
             // The scythe's art (a plain sickle past the long band) grows from the band's start, not from the sickle's default length.
@@ -802,6 +890,9 @@ public final class HaftedLayers {
         }
     }
 
+    /** What ends the name of the cuts a head draws from when it is a step taller, and of those for one of a pair of hooks. */
+    private static final String BIG = "_big", PAIR = "pair";
+
     /** What marks a relic's own cuts in a sprite's name ({@code head_<kind>_relic_<material>_<cut>}). */
     private static final String RELIC = "_relic_";
 
@@ -893,7 +984,7 @@ public final class HaftedLayers {
                     ux = light[0];
                     uy = light[1];
                 }
-                out.add(new Texel(cx, cy, role, file, ux, uy, p.depth()));
+                out.add(new Texel(cx, cy, role, file, ux, uy, p.form().depth()));
             }
         return List.copyOf(out);
     }

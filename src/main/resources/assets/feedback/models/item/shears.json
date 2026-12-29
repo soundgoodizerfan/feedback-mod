@@ -3,5 +3,25 @@
   "textures": {
     "layer0": "feedback:item/modular/shears_0",
     "layer1": "feedback:item/modular/shears_1"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:shears_length": 1
+      },
+      "model": "feedback:item/shears_long"
+    },
+    {
+      "predicate": {
+        "feedback:shears_length": 2
+      },
+      "model": "feedback:item/shears_longest"
+    },
+    {
+      "predicate": {
+        "feedback:shears_length": 3
+      },
+      "model": "feedback:item/shears_short"
+    }
+  ]
 }
