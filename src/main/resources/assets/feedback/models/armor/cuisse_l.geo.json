@@ -1,0 +1,149 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.cuisse_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.04999999999999982,
+        8.25,
+        -2.85
+       ],
+       "size": [
+        5.157,
+        3.75,
+        0.15
+       ],
+       "uv": [
+        48,
+        0
+       ],
+       "surface": "banded",
+       "hand": "x_mitre_banded_4_3_1_100",
+       "taper": [
+        0,
+        0.457,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        12,
+        -2.85
+       ],
+       "rotation": [
+        -7,
+        0,
+        0
+       ],
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        4,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        0.04999999999999982,
+        8.25,
+        2.85
+       ],
+       "size": [
+        5.157,
+        3.75,
+        0.15
+       ],
+       "uv": [
+        48,
+        0
+       ],
+       "tone": 0.94,
+       "surface": "banded",
+       "hand": "x_mitre_banded_4_3_1_100",
+       "taper": [
+        0,
+        0.457,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        12,
+        2.85
+       ],
+       "rotation": [
+        7,
+        0,
+        0
+       ],
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        4,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        4.6,
+        8.25,
+        -3.307
+       ],
+       "size": [
+        0.15,
+        3.75,
+        6.614
+       ],
+       "uv": [
+        28,
+        0
+       ],
+       "tone": 0.97,
+       "surface": "banded",
+       "hand": "x_mitre_banded_1_3_5_100",
+       "taper": [
+        0,
+        0,
+        0.457,
+        0.457
+       ],
+       "pivot": [
+        4.75,
+        12,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -7
+       ],
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        3,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

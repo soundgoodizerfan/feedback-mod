@@ -81,7 +81,8 @@ public final class GearModels {
     private static final boolean GECKOLIB = net.neoforged.fml.ModList.get().isLoaded("geckolib");
     /** One owner per zone: a chest's waist pieces cover the leggings', a knee cop covers the boot's cuff. */
     private static final Set<String> CHEST_WAIST = Set.of("breast_fauld", "brigandine_belt", "hauberk_belt", "lamellar_belt", "segmented_waist", "robe_sash");
-    private static final Set<String> LEG_WAIST = Set.of("plain_belt", "chausse_belt", "trouser_sash", "skirt_band");
+    private static final Set<String> LEG_WAIST = Set.of("plain_belt", "chausse_belt", "trouser_sash", "skirt_band",
+            "plain_hip_r", "plain_hip_l", "chausse_hip_r", "chausse_hip_l", "cuisse_r", "cuisse_l");
     private static final Set<String> KNEES = Set.of("knee_r", "knee_l", "poleyn_cop_r", "poleyn_cop_l");
     private static final Set<String> CUFFS = Set.of("cuff_r", "cuff_l");
 
@@ -496,8 +497,9 @@ public final class GearModels {
         private void snug(EquipmentSlot slot, LivingEntity wearer) {
             switch (slot) {
                 case HEAD -> {
-                    girth(head, 0.95f, 0.95f);
-                    girth(hat, 0.95f, 0.95f);
+                    // inside the skin's hat layer, which HatLayer hides under a helmet
+                    girth(head, 0.88f, 0.88f);
+                    girth(hat, 0.88f, 0.88f);
                 }
                 case CHEST -> {
                     girth(body, 0.90f, 0.82f);
@@ -759,6 +761,18 @@ public final class GearModels {
 
     private static Gear of(ItemStack stack) {
         return stack.getItem() instanceof ArmorItem armour && armour.getEquipmentSlot() == EquipmentSlot.LEGS ? inner : outer;
+    }
+
+    /** Our helmets sit closer than the skin's hat layer, so that layer is not drawn under one. */
+    @net.neoforged.fml.common.EventBusSubscriber(modid = io.github.soundgoodizerfan.feedback.Feedback.MOD_ID, value = net.neoforged.api.distmarker.Dist.CLIENT)
+    static final class HatLayer {
+        /** PlayerRenderer resets part visibility before this event, every frame, so nothing needs restoring. */
+        @net.neoforged.bus.api.SubscribeEvent
+        static void hide(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre event) {
+            if (ModularStacks.build(event.getEntity().getItemBySlot(EquipmentSlot.HEAD)) != null) {
+                event.getRenderer().getModel().hat.visible = false;
+            }
+        }
     }
 
     /** Lets a modular armour piece draw as vanilla armour plus its extras. */

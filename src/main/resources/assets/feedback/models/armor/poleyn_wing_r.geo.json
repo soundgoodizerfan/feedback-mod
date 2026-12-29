@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.poleyn_wing_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.45,
+        4.75,
+        -1.875
+       ],
+       "size": [
+        0.15,
+        2.5,
+        3.75
+       ],
+       "uv": [
+        40,
+        0
+       ],
+       "tone": 1.15,
+       "accent": "all",
+       "hand": "x_poleyn_wing_r_0",
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

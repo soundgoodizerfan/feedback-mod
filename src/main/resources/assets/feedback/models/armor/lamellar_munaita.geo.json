@@ -20,20 +20,19 @@
        "origin": [
         -3.75,
         22.5,
-        -3.45
+        -3.35
        ],
        "size": [
         7.5,
         2.5,
-        0.4
+        0.15
        ],
        "uv": [
-        48,
+        50,
         12
        ],
        "tone": 1.08,
        "accent": "rim",
-       "surface": "plate",
        "hand": "x_lamellar_munaita_0",
        "grow": 0.0,
        "texels": [

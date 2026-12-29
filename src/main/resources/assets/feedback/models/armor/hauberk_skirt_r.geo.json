@@ -18,14 +18,14 @@
      "cubes": [
       {
        "origin": [
-        -5.09,
-        6.335,
-        -3.165
+        -5.35,
+        6.075,
+        -3.425
        ],
        "size": [
-        5.08,
-        6.33,
-        6.33
+        5.6,
+        6.85,
+        6.85
        ],
        "uv": [
         0,
@@ -35,7 +35,7 @@
        "accent": "hem",
        "surface": "mail",
        "hand": "x_hauberk_skirt_r_0",
-       "grow": 0.04,
+       "grow": 0.3,
        "texels": [
         4,
         5,
@@ -44,66 +44,39 @@
       },
       {
        "origin": [
-        -4.74,
-        5.36,
-        -3.34
+        -4.9,
+        4.31,
+        -3.3
        ],
        "size": [
-        1.33,
-        1.33,
-        0.48
+        5.0,
+        2.5,
+        0.15
        ],
        "uv": [
-        54,
+        48,
         0
        ],
        "tone": 0.9,
        "accent": "all",
-       "surface": "mail",
        "hand": "x_hauberk_skirt_r_1",
-       "grow": 0.04,
+       "grow": 0.0,
        "texels": [
-        1,
-        1,
+        4,
+        2,
         1
        ]
       },
       {
        "origin": [
-        -2.24,
-        5.36,
-        -3.34
+        -4.9,
+        4.31,
+        3.15
        ],
        "size": [
-        1.33,
-        1.33,
-        0.48
-       ],
-       "uv": [
-        58,
-        0
-       ],
-       "tone": 0.9,
-       "accent": "all",
-       "surface": "mail",
-       "hand": "x_hauberk_skirt_r_2",
-       "grow": 0.04,
-       "texels": [
-        1,
-        1,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -4.74,
-        5.36,
-        2.86
-       ],
-       "size": [
-        1.33,
-        1.33,
-        0.48
+        5.0,
+        2.5,
+        0.15
        ],
        "uv": [
         0,
@@ -111,38 +84,11 @@
        ],
        "tone": 0.9,
        "accent": "all",
-       "surface": "mail",
-       "hand": "x_hauberk_skirt_r_3",
-       "grow": 0.04,
+       "hand": "x_hauberk_skirt_r_2",
+       "grow": 0.0,
        "texels": [
-        1,
-        1,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -2.24,
-        5.36,
-        2.86
-       ],
-       "size": [
-        1.33,
-        1.33,
-        0.48
-       ],
-       "uv": [
         4,
-        10
-       ],
-       "tone": 0.9,
-       "accent": "all",
-       "surface": "mail",
-       "hand": "x_hauberk_skirt_r_4",
-       "grow": 0.04,
-       "texels": [
-        1,
-        1,
+        2,
         1
        ]
       }

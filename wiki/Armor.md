@@ -43,13 +43,13 @@ Each plate shape looks different when worn, in the color of the plate. Each shap
 | Shape | Worn look | Build |
 | --- | --- | --- |
 | Round | cap with a round kettle brim | standard |
-| Conical | stepped cone with a nasal bar | light, thick |
+| Conical | tall slanted cone with a nasal bar | light, thick |
 | Ridged | comb and cheek plates | heavy, thick |
-| Tailed | sallet with a peak and a stepped neck guard | standard |
+| Tailed | sallet with a peak and a sloped neck guard | standard |
 | Pointed-face | bascinet with a snout | slightly heavy, thick |
 | Pointed hat | wide brim, buckled band and bent pointed crown | light, thin |
 
-A helmet with an open face opening shows no visor or snout, and a round helmet's brim drops. A pointed hat is drawn as its cloth shape alone, without a helmet shell, visor or studs.
+A helmet with an open face opening shows no visor or snout, and a round helmet's brim drops. A pointed hat is drawn as its cloth shape alone, without a helmet shell, visor or studs. A modular helmet hides your skin's hat layer while you wear it.
 
 ### Chestplates
 
@@ -60,7 +60,7 @@ A helmet with an open face opening shows no visor or snout, and a round helmet's
 | Breastplate | keeled front and a fauld | standard |
 | Hauberk | mail with a belt and skirt | standard |
 | Scale | shoulder caps and a stepped hem | light, thin |
-| Lamellar | shoulder boards, a belt and tassets | slightly thin |
+| Lamellar | two layers of shoulder boards, a belt and tassets | slightly thin |
 | Segmented | lames on the shoulders and waist | heavy, thick |
 | Robe | long open coat with deep cuffs, a collar, a sash and a split skirt | light, thin |
 
@@ -69,8 +69,8 @@ A helmet with an open face opening shows no visor or snout, and a round helmet's
 | Shape | Worn look | Build |
 | --- | --- | --- |
 | Plain | belted | standard |
-| Articulated | knee cops | standard |
-| Mail chausses | mail with a belt and garters | standard |
+| Articulated | angled thigh plates and pointed knee cops | standard |
+| Mail chausses | mail with a belt, garters and a dagged hem | standard |
 | Quilted | padded thighs and knees | light, thin |
 | Sash trousers | loose gathered trousers under a wide sash | the lightest of these, thin |
 | Long skirt | split skirt to the ankle | slightly light, thin |
@@ -84,6 +84,13 @@ A helmet with an open face opening shows no visor or snout, and a round helmet's
 | Wrapped | strips wound about the foot | light, thin |
 | Folded boot | soft shaft turned down at the top over a thick sole | light, thin |
 | Sandals | a sole and straps | the lightest and thinnest of these |
+
+### Overlapping pieces
+
+Where two worn pieces cover the same spot, one of them is drawn there:
+
+- A brigandine, breastplate, hauberk, lamellar, segmented chestplate or robe covers the leggings' belt or sash, hip flaps and thigh plates.
+- Knee cops on the leggings, from the articulated shape or a fitted poleyn, cover the cuffs of your boots.
 
 ## Lining and studs
 

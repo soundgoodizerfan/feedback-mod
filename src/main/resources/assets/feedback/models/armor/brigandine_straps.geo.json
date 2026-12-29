@@ -90,77 +90,24 @@
        "origin": [
         -1.25,
         15.5,
-        -3.45
+        -3.35
        ],
        "size": [
         2.5,
-        0.6,
-        0.4
+        6.25,
+        0.15
        ],
        "uv": [
-        26,
+        0,
         8
        ],
        "tone": 1.15,
        "accent": "all",
-       "surface": "plate",
        "hand": "x_brigandine_straps_2",
        "grow": 0.0,
        "texels": [
         2,
-        1,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -1.25,
-        18,
-        -3.45
-       ],
-       "size": [
-        2.5,
-        0.6,
-        0.4
-       ],
-       "uv": [
-        32,
-        8
-       ],
-       "tone": 1.15,
-       "accent": "all",
-       "surface": "plate",
-       "hand": "x_brigandine_straps_3",
-       "grow": 0.0,
-       "texels": [
-        2,
-        1,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -1.25,
-        20.5,
-        -3.45
-       ],
-       "size": [
-        2.5,
-        0.6,
-        0.4
-       ],
-       "uv": [
-        38,
-        8
-       ],
-       "tone": 1.15,
-       "accent": "all",
-       "surface": "plate",
-       "hand": "x_brigandine_straps_4",
-       "grow": 0.0,
-       "texels": [
-        2,
-        1,
+        5,
         1
        ]
       }
