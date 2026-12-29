@@ -87,9 +87,10 @@ public final class PartModel {
                 return Optional.empty();
             var kind = HaftedLayers.kindFile(path);
             if (kind.isPresent()) {
-                int edge = HaftedLayers.edgeSteps(made, GearBake.axes(GearData.known().parts().get(made.part()), GearBake.variant(GearData.known().parts().get(made.part()), made.variant()), made));
-                slot = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, false);
-                held = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, true, SolidHeads.INSTANCE);
+                var part = GearData.known().parts().get(made.part());
+                var face = HaftedLayers.Face.of("H", kind.get(), made, GearBake.axes(part, GearBake.variant(part, made.variant()), made), GearBake.main(made, GearData.known()).getPath());
+                slot = HaftedLayers.headAlone(face, baker.known, false, HaftedLayers.Solids.NONE);
+                held = HaftedLayers.headAlone(face, baker.known, true, SolidHeads.INSTANCE);
             } else {
                 String[] addon = ADDONS.get(path);
                 slot = held = HaftedLayers.addonAlone(addon[0], addon[1], HaftedLayers.artVariant(addon[0], made.variant(), made), baker.known);

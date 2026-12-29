@@ -199,9 +199,11 @@ public final class HaftedModel {
                     dataGeneration = GearData.generation();
                 }
                 var cached = byDesign.computeIfAbsent(unworn(design), d -> {
-                    List<HaftedLayers.Placement> icon = HaftedLayers.of(HaftedLayers.plan(d, type), known);
+                    HaftedLayers.Plan plan = HaftedLayers.plan(d, type);
+                    List<HaftedLayers.Placement> icon = HaftedLayers.of(plan, known);
                     if (icon.isEmpty())
                         return java.util.Optional.empty();
+                    Feedback.LOGGER.debug("Hafted model built: {}", plan);
                     BakedModel slot = built.computeIfAbsent(icon, l -> bake(l, type));
                     BakedModel held = built.computeIfAbsent(HaftedLayers.full(d, type, known, SolidHeads.INSTANCE), l -> bake(l, type));
                     return java.util.Optional.of(slot == held ? slot : bySize.computeIfAbsent(List.of(slot, held), k -> new BySize(slot, held)));
@@ -262,9 +264,10 @@ public final class HaftedModel {
             List<HaftedLayers.SolidHead> solidHeads = HaftedLayers.solidHeads(layers);
             List<HaftedLayers.Texel> texels = HaftedSolids.uncovered(HaftedLayers.flatten(layers, known), solidHeads, SolidHeads::get);
             int n = GRID;
-            boolean[] filled = new boolean[n * n];
+            // How deep the slab is at each canvas position, 0 for none: a texel's side shows wherever its neighbour is shallower.
+            float[] deep = new float[n * n];
             for (HaftedLayers.Texel t : texels)
-                filled[t.x() + PAD + (t.y() + PAD) * n] = true;
+                deep[t.x() + PAD + (t.y() + PAD) * n] = t.depth();
             List<BlockElement> elements = new ArrayList<>();
             for (HaftedLayers.Texel t : texels) {
                 int x = t.x() + PAD, y = t.y() + PAD, cx = t.x(), cy = t.y();
@@ -276,15 +279,15 @@ public final class HaftedModel {
                 faces.put(net.minecraft.core.Direction.SOUTH, new BlockElementFace(null, tint, tex, new BlockFaceUV(new float[] {u0, v0, u1, v1}, 0)));
                 faces.put(net.minecraft.core.Direction.NORTH, new BlockElementFace(null, tint, tex, new BlockFaceUV(new float[] {u1, v0, u0, v1}, 0)));
                 BlockFaceUV edge = new BlockFaceUV(new float[] {u0, v0, u1, v1}, 0);
-                if (x == 0 || !filled[x - 1 + y * n])
+                if (x == 0 || deep[x - 1 + y * n] < t.depth())
                     faces.put(net.minecraft.core.Direction.WEST, new BlockElementFace(null, tint, tex, edge));
-                if (x == n - 1 || !filled[x + 1 + y * n])
+                if (x == n - 1 || deep[x + 1 + y * n] < t.depth())
                     faces.put(net.minecraft.core.Direction.EAST, new BlockElementFace(null, tint, tex, edge));
-                if (y == 0 || !filled[x + (y - 1) * n])
+                if (y == 0 || deep[x + (y - 1) * n] < t.depth())
                     faces.put(net.minecraft.core.Direction.UP, new BlockElementFace(null, tint, tex, edge));
-                if (y == n - 1 || !filled[x + (y + 1) * n])
+                if (y == n - 1 || deep[x + (y + 1) * n] < t.depth())
                     faces.put(net.minecraft.core.Direction.DOWN, new BlockElementFace(null, tint, tex, edge));
-                elements.add(new BlockElement(new Vector3f(cx, 15 - cy, 7.5f), new Vector3f(cx + 1, 16 - cy, 8.5f), faces, null, true));
+                elements.add(new BlockElement(new Vector3f(cx, 15 - cy, 8f - t.depth() / 2), new Vector3f(cx + 1, 16 - cy, 8f + t.depth() / 2), faces, null, true));
             }
             for (BakedQuad q : UnbakedGeometryHelper.bakeElements(elements, m -> sprite(m.texture().getPath().substring("item/hafted/".length())),
                     BlockModelRotation.X0_Y0))

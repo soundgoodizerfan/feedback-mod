@@ -291,15 +291,16 @@ public final class HaftedSolids {
         for (HaftedLayers.Texel t : texels) {
             boolean hidden = false;
             for (int i = 0; i < boxes.size() && !hidden; i++)
-                hidden = covers(boxes.get(i), origin.get(i), flip.get(i), t.x(), t.y());
+                hidden = covers(boxes.get(i), origin.get(i), flip.get(i), t);
             if (!hidden)
                 out.add(t);
         }
         return out;
     }
 
-    private static boolean covers(Placed p, float[] o, HaftedLayers.SolidHead head, int x, int y) {
-        if (p.z0 > -0.5f - 0.01f || p.z1 < 0.5f + 0.01f)
+    private static boolean covers(Placed p, float[] o, HaftedLayers.SolidHead head, HaftedLayers.Texel texel) {
+        int x = texel.x(), y = texel.y();
+        if (p.z0 > -texel.depth() / 2 - 0.01f || p.z1 < texel.depth() / 2 + 0.01f)
             return false;
         double rad = Math.toRadians(p.turn()), cos = Math.cos(rad), sin = Math.sin(rad);
         float g = p.inflate();

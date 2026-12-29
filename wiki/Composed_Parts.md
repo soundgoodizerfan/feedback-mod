@@ -34,4 +34,8 @@ Counts and sizes are **axes**, set with a stepper and a slider on the Blueprint 
 
 ## How a part looks
 
-A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, hammer, sickle, blade, file, screwdriver bits) show their head shape at the length they were made to: a shorter blade is drawn shorter and a longer one longer, up to five extra slices, so the measurements show before the part is put on a tool. The sword guard and the binding show their layer in their variant (crossguard, knuckle, wrapped and so on). Every part is tinted by its material.
+A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, hammer, sickle, blade, file, screwdriver bits) show their head shape at the length they were made to, so the measurements show before the part is put on a tool. A blade, file, screwdriver bit, hand drill bit or pry bar grows longer away from the grip.
+
+A blade also shows its **width** and **thickness**, on the finished tool and as a loose part. A wider blade has a broader face, in the inventory icon too; tridents, pitchforks and harpoons look the same at any width. A thicker blade is deeper when held, which the icon does not show. The icon shortens a long blade to fit the slot; held in the world, it is drawn at its full length.
+
+The sword guard and the binding show their layer in their variant (crossguard, knuckle, wrapped and so on). Every part is tinted by its material.
