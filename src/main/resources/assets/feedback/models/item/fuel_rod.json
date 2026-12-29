@@ -1,1 +1,14 @@
-{ "parent": "item/generated", "textures": { "layer0": "feedback:item/fuel_rod" } }
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/fuel_rod"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:item/fuel_rod_prototype"
+    }
+  ]
+}

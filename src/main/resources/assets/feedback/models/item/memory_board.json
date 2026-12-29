@@ -2,5 +2,13 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "feedback:item/part_electronic_circuit_integrated"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:item/memory_board_prototype"
+    }
+  ]
 }
