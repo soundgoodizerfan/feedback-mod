@@ -69,7 +69,8 @@
    "hauberk": [
     "hauberk_skirt_r",
     "hauberk_skirt_l",
-    "hauberk_belt"
+    "hauberk_belt",
+    "hauberk_tail_r"
    ],
    "scale": [
     "scale_cap_r",
@@ -341,6 +342,7 @@
   "hauberk_skirt_r": "modular_var_hauberk",
   "hauberk_skirt_l": "modular_var_hauberk",
   "hauberk_belt": "modular_var_hauberk",
+  "hauberk_tail_r": "modular_var_hauberk",
   "scale_cap_r": "modular_var_scale",
   "scale_cap_l": "modular_var_scale",
   "scale_skirt_r": "modular_var_scale",
