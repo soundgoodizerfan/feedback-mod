@@ -19,6 +19,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 import io.github.soundgoodizerfan.feedback.compat.geckolib.GeoWorn;
 import io.github.soundgoodizerfan.feedback.modular.item.HostLook;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
@@ -74,6 +75,8 @@ public final class GearModels {
                 .orElse(false);
     }
     static final int DEFAULT_SUIT = 0xFF2A3040;
+    /** What a prototype exo piece is lashed together with ({@code prototype.*} in the looks table), in its own colours whatever the piece is made of. */
+    private static final Map<String, Integer> LASHINGS = Map.of("prototype.wire", 0xFFD07A55, "prototype.tape", 0xFFCFC6A0, "prototype.plate", 0xFFC59C4A);
     /** Whether GeckoLib, which draws the armour of the mods whose look a converted piece keeps, is here ({@link GeoWorn}). */
     private static final boolean GECKOLIB = net.neoforged.fml.ModList.get().isLoaded("geckolib");
     /** The tint of see-through glass: pale blue at a little under half opacity. */
@@ -127,6 +130,7 @@ public final class GearModels {
         private boolean bracerRead, bracerValue;
         /** Whether the last set() read the chest's suit state and charge (for the lit looks), and what it read. */
         private boolean litRead, litPowered, litCut;
+        private boolean lastPrototype;
         private int litToggles;
         private int rebuilds;
 
@@ -181,7 +185,7 @@ public final class GearModels {
             hostWearer = wearer;
             hostSlot = slot;
             motion = GeoWorn.Motion.STILL;
-            if (design != null && design == lastDesign && slot == lastSlot && lastData == GearData.generation() && wearerUnchanged(wearer)) {
+            if (design != null && design == lastDesign && Prototypes.is(stack) == lastPrototype && slot == lastSlot && lastData == GearData.generation() && wearerUnchanged(wearer)) {
                 pass = EVERY_CUBE;
                 return;
             }
@@ -191,6 +195,7 @@ public final class GearModels {
                 Feedback.LOGGER.debug("Worn armour model set up {} times ({})", rebuilds, slot);
             setUp(stack, slot, wearer, design);
             lastDesign = design;
+            lastPrototype = Prototypes.is(stack);
             lastSlot = slot;
             lastData = GearData.generation();
         }
@@ -285,7 +290,7 @@ public final class GearModels {
             if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
                 suit = suitColour;
             if (design.type().getPath().startsWith("exo_"))
-                looks(design, type, slotName, wearer);
+                looks(design, type, slotName, wearer, Prototypes.is(stack));
             if (logged.size() < 200) {
                 String look = slotName + " variant=" + variant + " plate=" + on + " fitted=" + fitted.keySet()
                         + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
@@ -298,9 +303,9 @@ public final class GearModels {
         /**
          * The worn looks of what an exo piece holds: each upgrade slot's module draws its mechanism (and, where the table has them, its
          * mount's kind and its other filled roles, a program's card) in its casing's colour, a second module of one mechanism its offset copy;
-         * the piece's own plain parts and battery bay draw theirs in their material's. A glowing look is lit while its switch is on.
+         * the piece's own plain parts and battery bay draw theirs in their material's. A prototype's lashings go over them. A glowing look is lit while its switch is on.
          */
-        private void looks(GearBuild design, GearType type, String slotName, LivingEntity wearer) {
+        private void looks(GearBuild design, GearType type, String slotName, LivingEntity wearer, boolean prototype) {
             Map<String, Integer> seen = new HashMap<>();
             for (var entry : design.sockets().entrySet()) for (GearBuild.Fill part : entry.getValue()) {
                 String roleName = entry.getKey();
@@ -356,6 +361,8 @@ public final class GearModels {
                         socketOf.put(n, entry.getKey());
                     }
             }
+            if (prototype)
+                LASHINGS.forEach((key, colour) -> plainLook(slotName, key, colour, wearing));
             if (looks.isEmpty())
                 return;
             ItemStack chest = wearer.getItemBySlot(EquipmentSlot.CHEST);

@@ -1,0 +1,190 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_prototype_wire",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        12.3,
+        4.21
+       ],
+       "size": [
+        1.25,
+        6.25,
+        1.25
+       ],
+       "uv": [
+        98,
+        53
+       ],
+       "tone": 0.9,
+       "surface": "metal",
+       "hand": "x_look_actuator_chest_2",
+       "texels": [
+        1,
+        5,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.25,
+        12.3,
+        4.21
+       ],
+       "size": [
+        1.25,
+        6.25,
+        1.25
+       ],
+       "uv": [
+        98,
+        53
+       ],
+       "tone": 0.9,
+       "surface": "metal",
+       "hand": "x_look_actuator_chest_2",
+       "texels": [
+        1,
+        5,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.8,
+        15.07,
+        4.36
+       ],
+       "size": [
+        7.5,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        52,
+        80
+       ],
+       "tone": 1.1,
+       "surface": "metal",
+       "hand": "x_look_heatpump_1",
+       "texels": [
+        6,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.875,
+        24.38,
+        -2.5
+       ],
+       "size": [
+        1.25,
+        1.25,
+        5.0
+       ],
+       "uv": [
+        42,
+        59
+       ],
+       "surface": "metal",
+       "hand": "x_look_coil_chest_2",
+       "texels": [
+        1,
+        1,
+        4
+       ]
+      },
+      {
+       "origin": [
+        1.855,
+        14.1,
+        -4.15
+       ],
+       "size": [
+        1.25,
+        10.0,
+        1.25
+       ],
+       "uv": [
+        42,
+        23
+       ],
+       "surface": "metal",
+       "hand": "x_look_mount_back_0",
+       "texels": [
+        1,
+        8,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.8,
+        14.45,
+        -4.25
+       ],
+       "size": [
+        7.5,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        66,
+        80
+       ],
+       "tone": 1.1,
+       "surface": "metal",
+       "hand": "x_look_heatpump_2",
+       "texels": [
+        6,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        2.4,
+        7.4,
+        2.95
+       ],
+       "size": [
+        1.25,
+        6.25,
+        1.25
+       ],
+       "uv": [
+        98,
+        53
+       ],
+       "tone": 0.9,
+       "surface": "metal",
+       "hand": "x_look_actuator_chest_2",
+       "texels": [
+        1,
+        5,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

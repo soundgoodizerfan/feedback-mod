@@ -561,6 +561,15 @@
    "battery_bay": [
     "look_battery_bay"
    ],
+   "prototype.wire": [
+    "look_prototype_wire"
+   ],
+   "prototype.tape": [
+    "look_prototype_tape"
+   ],
+   "prototype.plate": [
+    "look_prototype_plate"
+   ],
    "exo_pauldron.round": [
     "add_exo_pauldron_round"
    ],
