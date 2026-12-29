@@ -56,6 +56,7 @@ The table's status line reads *Prototype: half, breaks*. A modular prototype has
 
 - delivers **half** its figures, and a modular one has the loosest fit;
 - has about **10 minutes** of real work in it. Then a block breaks with nothing dropped, an item is used up, and a message says which volume it was built without. A prototype boiler or pressure vessel bursts, a reactor breaches and a fusion chamber explodes. A robot drops its battery, disk and cargo, and a suit returns its battery. This applies to proven prototypes too;
+- looks patched together, in the slot, in the hand and placed: tape, bare wire, hose clamps and odd plates over the materials you used;
 - shows its name, *Prototype* and whether it is proven on its tooltip, with its figures unknown, and no instrument reads it;
 - is an ingredient only in another prototype of the same volume: the Memory Board in an Electric Controller, the Ore Pickup in an Ore Tap and the Sculk Charge Cell in a Catalyst Tap;
 - cannot be recorded on a [Recipe Data Stick](Data_Stick.md), drawn onto blank paper at the Treatise tab, or run by a card program a [Gun Mount](Gun_Mount.md) or a suit mount. A data cable links only to a prototype controller.
