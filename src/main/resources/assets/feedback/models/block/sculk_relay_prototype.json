@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/sculk_relay_prototype_side",
+    "north": "feedback:block/sculk_relay_prototype_side",
+    "south": "feedback:block/sculk_relay_prototype_side",
+    "east": "feedback:block/sculk_relay_prototype_side",
+    "west": "feedback:block/sculk_relay_prototype_side",
+    "up": "feedback:block/sculk_relay_prototype_top",
+    "down": "feedback:block/sculk_relay_prototype_bottom"
+  }
+}

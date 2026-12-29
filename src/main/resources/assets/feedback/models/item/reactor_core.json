@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/reactor_core" }
+{
+  "parent": "feedback:block/reactor_core",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/reactor_core_prototype"
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "prototype=false": {
       "model": "feedback:block/field_coil"
+    },
+    "prototype=true": {
+      "model": "feedback:block/field_coil_prototype"
     }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/reloading_press_prototype_front",
+    "north": "feedback:block/reloading_press_prototype_front",
+    "south": "feedback:block/reloading_press_prototype_front",
+    "east": "feedback:block/reloading_press_prototype_side",
+    "west": "feedback:block/reloading_press_prototype_side",
+    "up": "feedback:block/reloading_press_prototype_end",
+    "down": "feedback:block/reloading_press_prototype_end"
+  }
+}

@@ -1,1 +1,10 @@
-{ "variants": { "": { "model": "feedback:block/crystal_holder" } } }
+{
+  "variants": {
+    "prototype=false": {
+      "model": "feedback:block/crystal_holder"
+    },
+    "prototype=true": {
+      "model": "feedback:block/crystal_holder_prototype"
+    }
+  }
+}

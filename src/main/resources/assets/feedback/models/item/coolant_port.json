@@ -1,3 +1,11 @@
 {
-  "parent": "feedback:block/coolant_port"
+  "parent": "feedback:block/coolant_port",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/coolant_port_prototype"
+    }
+  ]
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/field_coil_prototype_side",
+    "north": "feedback:block/field_coil_prototype_side",
+    "south": "feedback:block/field_coil_prototype_side",
+    "east": "feedback:block/field_coil_prototype_side",
+    "west": "feedback:block/field_coil_prototype_side",
+    "up": "feedback:block/field_coil_prototype_end",
+    "down": "feedback:block/field_coil_prototype_end"
+  }
+}

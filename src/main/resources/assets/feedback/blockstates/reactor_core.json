@@ -1,1 +1,10 @@
-{ "variants": { "": { "model": "feedback:block/reactor_core" } } }
+{
+  "variants": {
+    "prototype=false": {
+      "model": "feedback:block/reactor_core"
+    },
+    "prototype=true": {
+      "model": "feedback:block/reactor_core_prototype"
+    }
+  }
+}

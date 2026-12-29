@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "feedback:block/reactor_core_prototype_side",
+    "north": "feedback:block/reactor_core_prototype_side",
+    "south": "feedback:block/reactor_core_prototype_side",
+    "east": "feedback:block/reactor_core_prototype_side",
+    "west": "feedback:block/reactor_core_prototype_side",
+    "up": "feedback:block/reactor_core_prototype_end",
+    "down": "feedback:block/reactor_core_prototype_end"
+  }
+}

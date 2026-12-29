@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "prototype=false": {
       "model": "feedback:block/coolant_port"
+    },
+    "prototype=true": {
+      "model": "feedback:block/coolant_port_prototype"
     }
   }
 }

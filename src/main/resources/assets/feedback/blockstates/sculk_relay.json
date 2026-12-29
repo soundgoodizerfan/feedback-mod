@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "prototype=false": {
       "model": "feedback:block/sculk_relay"
+    },
+    "prototype=true": {
+      "model": "feedback:block/sculk_relay_prototype"
     }
   }
 }

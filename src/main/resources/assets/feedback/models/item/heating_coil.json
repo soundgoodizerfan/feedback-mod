@@ -1,1 +1,11 @@
-{ "parent": "feedback:block/heating_coil" }
+{
+  "parent": "feedback:block/heating_coil",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/heating_coil_prototype"
+    }
+  ]
+}

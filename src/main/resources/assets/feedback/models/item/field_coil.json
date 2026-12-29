@@ -1,1 +1,11 @@
-{"parent": "feedback:block/field_coil"}
+{
+  "parent": "feedback:block/field_coil",
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:block/field_coil_prototype"
+    }
+  ]
+}

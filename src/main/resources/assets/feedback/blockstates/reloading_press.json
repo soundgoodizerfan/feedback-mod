@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "prototype=false": {
       "model": "feedback:block/reloading_press"
+    },
+    "prototype=true": {
+      "model": "feedback:block/reloading_press_prototype"
     }
   }
 }
