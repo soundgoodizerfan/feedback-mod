@@ -41,6 +41,110 @@
         5,
         5
        ]
+      },
+      {
+       "origin": [
+        -4.74,
+        5.36,
+        -3.34
+       ],
+       "size": [
+        1.33,
+        1.33,
+        0.48
+       ],
+       "uv": [
+        54,
+        0
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "surface": "mail",
+       "hand": "x_hauberk_skirt_r_1",
+       "grow": 0.04,
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -2.24,
+        5.36,
+        -3.34
+       ],
+       "size": [
+        1.33,
+        1.33,
+        0.48
+       ],
+       "uv": [
+        58,
+        0
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "surface": "mail",
+       "hand": "x_hauberk_skirt_r_2",
+       "grow": 0.04,
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.74,
+        5.36,
+        2.86
+       ],
+       "size": [
+        1.33,
+        1.33,
+        0.48
+       ],
+       "uv": [
+        0,
+        10
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "surface": "mail",
+       "hand": "x_hauberk_skirt_r_3",
+       "grow": 0.04,
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -2.24,
+        5.36,
+        2.86
+       ],
+       "size": [
+        1.33,
+        1.33,
+        0.48
+       ],
+       "uv": [
+        4,
+        10
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "surface": "mail",
+       "hand": "x_hauberk_skirt_r_4",
+       "grow": 0.04,
+       "texels": [
+        1,
+        1,
+        1
+       ]
       }
      ]
     }

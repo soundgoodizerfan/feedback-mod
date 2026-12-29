@@ -18,52 +18,131 @@
      "cubes": [
       {
        "origin": [
-        -5.625,
-        13.125,
-        -3.75
+        -5.15,
+        19.5,
+        -3.125
        ],
        "size": [
-        11.25,
-        2.5,
-        7.5
+        10.0,
+        1.25,
+        6.25
        ],
        "uv": [
-        0,
-        0
+        24,
+        7
        ],
+       "tone": 1.08,
        "accent": "hem",
        "surface": "plate",
        "hand": "x_segmented_waist_0",
        "grow": 0.0,
        "texels": [
-        9,
-        2,
-        6
+        8,
+        1,
+        5
        ]
       },
       {
        "origin": [
-        -5.665,
-        11.21,
-        -3.165
+        -5.15,
+        17.75,
+        -3.125
        ],
        "size": [
-        11.33,
-        2.58,
-        6.33
+        10.0,
+        1.25,
+        6.25
        ],
        "uv": [
-        22,
-        8
+        0,
+        14
        ],
-       "tone": 0.88,
+       "tone": 0.98,
        "accent": "hem",
        "surface": "plate",
        "hand": "x_segmented_waist_1",
-       "grow": 0.04,
+       "grow": 0.0,
        "texels": [
-        9,
-        2,
+        8,
+        1,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -5.15,
+        16.0,
+        -3.125
+       ],
+       "size": [
+        10.0,
+        1.25,
+        6.25
+       ],
+       "uv": [
+        26,
+        14
+       ],
+       "tone": 1.06,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_segmented_waist_2",
+       "grow": 0.0,
+       "texels": [
+        8,
+        1,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -5.15,
+        14.25,
+        -3.125
+       ],
+       "size": [
+        10.0,
+        1.25,
+        6.25
+       ],
+       "uv": [
+        0,
+        20
+       ],
+       "tone": 0.96,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_segmented_waist_3",
+       "grow": 0.0,
+       "texels": [
+        8,
+        1,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -5.23,
+        12.42,
+        -3.205
+       ],
+       "size": [
+        10.16,
+        1.41,
+        6.41
+       ],
+       "uv": [
+        26,
+        20
+       ],
+       "tone": 1.02,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_segmented_waist_4",
+       "grow": 0.08,
+       "texels": [
+        8,
+        1,
         5
        ]
       }

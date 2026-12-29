@@ -1,0 +1,159 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.lamellar_kote_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        8.25,
+        12.5,
+        -2.4
+       ],
+       "size": [
+        0.5,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        20,
+        12
+       ],
+       "tone": 1.05,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_lamellar_kote_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        8.25,
+        12.5,
+        -0.625
+       ],
+       "size": [
+        0.5,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        24,
+        12
+       ],
+       "tone": 1.05,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_lamellar_kote_r_1",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        8.25,
+        12.5,
+        1.15
+       ],
+       "size": [
+        0.5,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        28,
+        12
+       ],
+       "tone": 1.05,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_lamellar_kote_r_2",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        8.25,
+        17.6,
+        -1.9
+       ],
+       "size": [
+        0.55,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        32,
+        12
+       ],
+       "tone": 0.75,
+       "accent": "all",
+       "surface": "hidebound",
+       "hand": "x_lamellar_kote_r_3",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        8.25,
+        11.25,
+        -1.9
+       ],
+       "size": [
+        0.6,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        40,
+        12
+       ],
+       "tone": 1.12,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_lamellar_kote_r_4",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

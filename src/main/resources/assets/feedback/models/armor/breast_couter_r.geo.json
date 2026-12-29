@@ -1,0 +1,85 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.breast_couter_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.85,
+        16.25,
+        -1.9
+       ],
+       "size": [
+        0.6,
+        2.5,
+        3.75
+       ],
+       "uv": [
+        30,
+        8
+       ],
+       "tone": 1.14,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_breast_couter_r_0",
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "origin": [
+        -9.2,
+        16.25,
+        -1.25
+       ],
+       "size": [
+        0.5,
+        2.5,
+        2.5
+       ],
+       "uv": [
+        38,
+        8
+       ],
+       "tone": 0.95,
+       "surface": "plate",
+       "hand": "x_breast_couter_r_1",
+       "pivot": [
+        -8.9,
+        17.5,
+        0
+       ],
+       "rotation": [
+        45,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
