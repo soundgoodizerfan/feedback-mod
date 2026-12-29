@@ -14,7 +14,8 @@
         "part": "feedback:lining"
       },
       "battery_bay": {
-        "part": "feedback:battery_bay"
+        "part": "feedback:battery_bay",
+        "count": 2
       },
       "upgrade": {
         "held": true

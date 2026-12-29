@@ -79,7 +79,10 @@ public final class CardKinds {
         if (level != null)
             for (var holder : level.getRecipeManager().getAllRecipesFor(io.github.soundgoodizerfan.feedback.registry.FEngineering.TYPE.get()))
                 out.add(EngineeringCard.of(holder.id(), holder.value()));
+        List<EngineeringCard> recipes = List.copyOf(out);
         out.addAll(EngineeringCard.generated(io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types()));
+        out.addAll(EngineeringCard.prototypes(io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get().clientEntries(),
+                io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types(), recipes));
         return out;
     }
 

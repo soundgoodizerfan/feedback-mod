@@ -180,7 +180,7 @@ public final class Prototypes {
     }
 
     /** Marks a fresh build; a modular one starts at the worst fit. */
-    private static ItemStack stamp(ItemStack out, String volume, List<ItemStack> spent) {
+    static ItemStack stamp(ItemStack out, String volume, List<ItemStack> spent) {
         out.set(FModular.PROTOTYPE.get(), new Prototype(volume, LIFE, false, spent));
         GearBuild build = ModularStacks.build(out);
         if (build != null) {

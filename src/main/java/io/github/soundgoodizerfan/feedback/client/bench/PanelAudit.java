@@ -36,6 +36,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours;
  * <ul>
  * <li>FAIL dead: nothing the part is changed by moves any listed row.</li>
  * <li>FAIL variant: a shape of the part leaves every listed row where the standard shape has it.</li>
+ * <li>FAIL prototype: a proof's design that the Engineering Table does not build as drawn (its recipe page would be blank or wrong).</li>
  * <li>FAIL gem: a part cut from gem stock moves only its mass (a stone's magic figures must show).</li>
  * <li>WARN weight: the only listed row the part moves is its mass.</li>
  * </ul>
@@ -85,6 +86,7 @@ public final class PanelAudit {
             }
             promises(id, type, data, mats, out);
         }
+        io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeSamples.audit(data, mats).forEach(p -> out.add("FAIL prototype: " + p));
         ClientMaterials.set(mats);
         return out;
     }

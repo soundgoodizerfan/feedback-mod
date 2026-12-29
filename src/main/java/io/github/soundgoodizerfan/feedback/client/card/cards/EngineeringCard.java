@@ -18,6 +18,8 @@ import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringMiniga
 import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringRecipe;
 import io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
+import io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeSamples;
+import io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -48,14 +50,17 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
  * {@code type} is empty for a recipe (its {@code grid} is the nine cells, empty ones {@link Ingredient#EMPTY}, and {@code output} the
  * result) and the modular type's id for a generated build (grid and output are made when the card is shown). The cards of a recipe are
  * told apart by {@code id}.
+ * <p>
+ * {@code prototype} is empty, or the volume a prototype card is built without: the grid is then the type's one design
+ * ({@link PrototypeSamples}) or the recipe's own, the output carries the mark, and {@code school} names the volumes still needed.
  */
 public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingredient> grid, ItemStack output,
-                              List<EngineeringRecipe.Tool> tools, Fasteners.Need need, String school, String minigame, boolean carriesCircuit)
+                              List<EngineeringRecipe.Tool> tools, Fasteners.Need need, String school, String minigame, boolean carriesCircuit, String prototype)
         implements CardView {
 
     public static final String KIND = "feedback:engineering";
     public static final int WIDTH = 168, HEIGHT = 168;
-    private static final int TOOLS_Y = 76, ROW = 18, MAX_TOOLS = 4, RIGHT_X = 130, BUILDS = 40;
+    private static final int TOOLS_Y = 76, ROW = 18, MAX_TOOLS = 4, RIGHT_X = 130, NOTE_X = 44, BUILDS = 40, PROTOTYPE_BUILDS = 16;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
 
     /** The grid, the tool and fastener rows under it, the treatise column and the chips beside it: whichever reaches lowest. */
@@ -65,17 +70,19 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
         int end = 14 + 3 * ROW;
         if (rows > 0)
             end = Math.max(end, TOOLS_Y + ROW * rows);
+        if (!prototype.isEmpty())
+            end = Math.max(end, TOOLS_Y + note().size() * Minecraft.getInstance().font.lineHeight);
         return Math.max(Math.max(end, 14 + ROW * treatises().size()), CardChip.bottom(chips()));
     }
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof EngineeringCard c && c.generated == generated && c.id.equals(id);
+        return o instanceof EngineeringCard c && c.generated == generated && c.id.equals(id) && c.prototype.equals(prototype);
     }
 
     @Override
     public int hashCode() {
-        return id.hashCode() * 31 + (generated ? 1 : 0);
+        return (id.hashCode() * 31 + (generated ? 1 : 0)) * 31 + prototype.hashCode();
     }
 
     @Override
@@ -114,7 +121,7 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
         }
         return new EngineeringCard(id, false, cells, recipe.getResultItem(null), recipe.tools(), recipe.fasteners(), recipe.school(),
                 recipe.minigame().orElse(recipe.fasteners().count() > 0 && EngineeringMinigames.rivetsOnly(recipe.fasteners())
-                        ? EngineeringMinigames.UPSET.toString() : ""), recipe.carriesCircuit());
+                        ? EngineeringMinigames.UPSET.toString() : ""), recipe.carriesCircuit(), "");
     }
 
     /** The cards of every complex type with a build, from the client's copy of the types. */
@@ -124,15 +131,51 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
             var carried = type.carried();
             if (!carried.has("blueprint") || !carried.get("blueprint").getAsBoolean())
                 return;
-            // shortcut: the new type carries no hand-tool list; the card shows no tools until types name them.
-            List<EngineeringRecipe.Tool> tools = new ArrayList<>();
-            Fasteners.Need need = carried.has("fasteners")
-                    ? Fasteners.Need.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, carried.get("fasteners")).result().orElse(NO_FASTENERS)
-                    : NO_FASTENERS;
-            out.add(new EngineeringCard(id, true, List.of(), ItemStack.EMPTY, tools, need, type.school(),
-                    EngineeringMinigames.forType(type, need.count()), false));
+            out.add(of(id, type, type.school(), ""));
         });
         return out;
+    }
+
+    private static EngineeringCard of(ResourceLocation id, GearType type, String school, String prototype) {
+        // shortcut: the new type carries no hand-tool list; the card shows no tools until types name them.
+        Fasteners.Need need = type.carried().has("fasteners")
+                ? Fasteners.Need.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, type.carried().get("fasteners")).result().orElse(NO_FASTENERS)
+                : NO_FASTENERS;
+        return new EngineeringCard(id, true, List.of(), ItemStack.EMPTY, List.of(), need, school,
+                EngineeringMinigames.forType(type, need.count()), false, prototype);
+    }
+
+    /** A card for everything a proof set lets a maker build without its volume: the modular types' designs, and {@code recipes} that make the rest. */
+    public static List<EngineeringCard> prototypes(List<ProofTable.Proof> proofs, Map<ResourceLocation, GearType> types, List<EngineeringCard> recipes) {
+        List<EngineeringCard> out = new ArrayList<>();
+        for (ProofTable.Proof proof : proofs) {
+            var lacking = School.needs(proof.volume());
+            if (lacking.isEmpty())
+                continue;
+            for (ResourceLocation part : proof.parts()) {
+                if (proof.designs().containsKey(part)) {
+                    GearType type = types.get(part);
+                    if (type != null)
+                        out.add(of(part, type, stillNeeded(type.school(), lacking.get(0)), proof.volume()));
+                    continue;
+                }
+                for (EngineeringCard c : recipes)
+                    if (!c.generated && BuiltInRegistries.ITEM.getKey(c.output.getItem()).equals(part))
+                        out.add(new EngineeringCard(c.id, false, c.grid, PrototypeSamples.mark(c.output, proof.volume()), c.tools, c.need,
+                                stillNeeded(c.school, lacking.get(0)), c.minigame, c.carriesCircuit, proof.volume()));
+            }
+        }
+        return out;
+    }
+
+    /** The volumes a prototype lacking {@code lacking} asks for: the rest of its own gate, the volume under it and those {@link School#alsoNeeds} names. */
+    private static String stillNeeded(String gate, School.Need lacking) {
+        Set<School.Need> held = new LinkedHashSet<>(School.needs(gate));
+        held.remove(lacking);
+        if (lacking.volume() > 1)
+            held.addAll(School.needs(lacking.school().id() + ":" + (lacking.volume() - 1)));
+        held.addAll(School.needs(lacking.school().alsoNeeds(lacking.volume())));
+        return String.join("+", held.stream().map(n -> n.school().id() + ":" + n.volume()).toList());
     }
 
     private static final Fasteners.Need NO_FASTENERS = new Fasteners.Need(0, 1, List.of(), List.of());
@@ -186,7 +229,18 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
     @Override
     public List<CardSlot> slots() {
         List<CardSlot> out = new ArrayList<>();
-        if (generated) {
+        if (generated && !prototype.isEmpty()) {
+            GearData data = GearData.known();
+            ProofTable.Proof proof = ProofTable.get().clientEntries().stream().filter(p -> p.volume().equals(prototype)).findFirst().orElse(null);
+            List<PrototypeSamples.Sample> samples = proof == null ? List.of() : PrototypeSamples.of(proof, id, data, ClientMaterials.get(), PROTOTYPE_BUILDS);
+            int cells = samples.isEmpty() ? 0 : samples.get(0).cells().size();
+            for (int i = 0; i < 9; i++) {
+                int cell = i;
+                out.add(new CardSlot(1 + 18 * (i % 3), 14 + 18 * (i / 3), CardSlot.Role.INPUT, i >= cells ? List.of() : samples.stream().map(s -> s.cells().get(cell)).toList(),
+                        List.of(), i >= cells ? List.of() : List.of(proof.designs().get(id).describe(samples.get(0).sockets().get(i), data))));
+            }
+            out.add(outputSlot(samples.stream().map(PrototypeSamples.Sample::output).toList(), new ItemStack(BuiltInRegistries.ITEM.get(id))));
+        } else if (generated) {
             List<Build> builds = builds(id);
             for (int i = 0; i < 9; i++) {
                 int cell = i;
@@ -198,9 +252,11 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
         } else {
             for (int i = 0; i < 9; i++) {
                 Ingredient in = grid.get(i);
-                out.add(new CardSlot(1 + 18 * (i % 3), 14 + 18 * (i / 3), CardSlot.Role.INPUT, in.isEmpty() ? List.of() : List.of(in.getItems())));
+                out.add(new CardSlot(1 + 18 * (i % 3), 14 + 18 * (i / 3), CardSlot.Role.INPUT, in.isEmpty() ? List.of()
+                        : prototype.isEmpty() ? List.of(in.getItems())
+                        : java.util.Arrays.stream(in.getItems()).map(s -> PrototypeSamples.ingredient(s, prototype)).toList()));
             }
-            out.add(new CardSlot(98, 32, CardSlot.Role.OUTPUT, List.of(output)));
+            out.add(prototype.isEmpty() ? new CardSlot(98, 32, CardSlot.Role.OUTPUT, List.of(output)) : outputSlot(List.of(output), new ItemStack(output.getItem())));
         }
 
         int y = TOOLS_Y;
@@ -223,6 +279,11 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
             ty += ROW;
         }
         return out;
+    }
+
+    /** A prototype's output: a recipe lookup on the finished thing finds the card too. */
+    private static CardSlot outputSlot(List<ItemStack> made, ItemStack finished) {
+        return new CardSlot(98, 32, CardSlot.Role.OUTPUT, made, List.of(), List.of(), 0, List.of(finished));
     }
 
     // --- chips and drawing ---------------------------------------------------------------------
@@ -273,11 +334,22 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("feedback.jei.engineering").getString().toUpperCase(Locale.ROOT),
+        graphics.drawString(font, Component.translatable(prototype.isEmpty() ? "feedback.jei.engineering" : "feedback.prototype").getString().toUpperCase(Locale.ROOT),
                 1, 1, TITLE_COLOUR, false);
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
         arrow(graphics, 66, 32);
         CardChip.drawAll(graphics, chips());
+        int y = TOOLS_Y;
+        for (var line : note()) {
+            graphics.drawString(font, line, NOTE_X, y, TITLE_COLOUR, false);
+            y += font.lineHeight;
+        }
+    }
+
+    /** What a prototype card says under its output: the volume it is built without, and that proving it writes that volume. */
+    private List<net.minecraft.util.FormattedCharSequence> note() {
+        return prototype.isEmpty() ? List.of() : Minecraft.getInstance().font.split(
+                Component.translatable("feedback.jei.engineering.prototype", schoolName(prototype)), WIDTH - NOTE_X - 1);
     }
 
     /** The recipe arrow: a shaft and a head, 22 by 15 pixels. */

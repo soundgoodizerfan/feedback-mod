@@ -13,10 +13,12 @@
         }
       },
       "combustor_liner": {
-        "part": "feedback:combustor_liner"
+        "part": "feedback:combustor_liner",
+        "count": 2
       },
       "turbine_blades": {
-        "part": "feedback:turbine_blades"
+        "part": "feedback:turbine_blades",
+        "count": 2
       },
       "jet_nozzle": {
         "part": "feedback:jet_nozzle",

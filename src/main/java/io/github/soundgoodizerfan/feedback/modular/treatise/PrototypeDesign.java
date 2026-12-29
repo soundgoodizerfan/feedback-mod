@@ -51,24 +51,28 @@ public record PrototypeDesign(Map<String, Slot> sockets) {
     /** The design in words, a line a socket: what goes in it, its shape, how many and at what sizes. */
     public Component describe(GearData data) {
         MutableComponent out = Component.translatable("feedback.jei.info.prototype.design");
-        sockets.forEach((socket, slot) -> {
-            MutableComponent line = Component.translatable("modular.feedback.role." + socket);
-            if (slot.held())
-                line.append(": ").append(Component.translatable("feedback.jei.info.prototype.any"));
-            else if (!slot.variant().isEmpty() && !slot.variant().equals("standard"))
-                line.append(": ").append(Component.translatable("modular.feedback.variant." + slot.variant()));
-            if (slot.count() > 1)
-                line.append(" x" + slot.count());
-            GearPart part = slot.part().map(data.parts()::get).orElse(null);
-            slot.axes().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
-                GearAxis axis = part == null ? null : part.axes().get(e.getKey());
-                String unit = axis == null || axis.unit().isEmpty() ? "" : " " + axis.unit();
-                String value = e.getValue() == Math.rint(e.getValue()) ? String.valueOf(Math.round(e.getValue())) : String.valueOf(e.getValue());
-                line.append(", ").append(Component.translatable("modular.feedback.axis." + e.getKey())).append(" " + value + unit);
-            });
-            out.append("\n- ").append(line);
-        });
+        sockets.keySet().forEach(socket -> out.append("\n- ").append(describe(socket, data)));
         return out;
+    }
+
+    /** One socket of the design in words: what goes in it, its shape, how many and at what sizes. */
+    public Component describe(String socket, GearData data) {
+        Slot slot = sockets.get(socket);
+        MutableComponent line = Component.translatable("modular.feedback.role." + socket);
+        if (slot.held())
+            line.append(": ").append(Component.translatable("feedback.jei.info.prototype.any"));
+        else if (!slot.variant().isEmpty() && !slot.variant().equals("standard"))
+            line.append(": ").append(Component.translatable("modular.feedback.variant." + slot.variant()));
+        if (slot.count() > 1)
+            line.append(" x" + slot.count());
+        GearPart part = slot.part().map(data.parts()::get).orElse(null);
+        slot.axes().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
+            GearAxis axis = part == null ? null : part.axes().get(e.getKey());
+            String unit = axis == null || axis.unit().isEmpty() ? "" : " " + axis.unit();
+            String value = e.getValue() == Math.rint(e.getValue()) ? String.valueOf(Math.round(e.getValue())) : String.valueOf(e.getValue());
+            line.append(", ").append(Component.translatable("modular.feedback.axis." + e.getKey())).append(" " + value + unit);
+        });
+        return line;
     }
 
     /** Whether {@code build} is this design, whatever it is made of. */

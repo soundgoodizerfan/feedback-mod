@@ -185,6 +185,21 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.registerSubtypeInterpreter(FModular.VACUUM_TUBE.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.TUBE.get()));
         registration.registerSubtypeInterpreter(FModular.RESONATOR.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.ELEMENT.get()));
         registration.registerSubtypeInterpreter(FModular.LATTICE.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.ELEMENT.get()));
+        // A prototype is its own entry, whatever it is made of and however worn; the finished thing stays one entry.
+        for (var proof : io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get().clientEntries())
+            for (var part : proof.parts())
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(part).ifPresent(item ->
+                        registration.registerSubtypeInterpreter(item, new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<>() {
+                            @Override
+                            public Object getSubtypeData(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext context) {
+                                return io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(stack) ? "prototype" : null;
+                            }
+
+                            @Override
+                            public String getLegacyStringSubtypeInfo(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext context) {
+                                return io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(stack) ? "prototype" : "";
+                            }
+                        }));
         // A slice is told apart by its food alone, never how many pieces it was cut in or how evenly.
         registration.registerSubtypeInterpreter(FItems.FOOD_SLICE.get(), new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<>() {
             @Override
@@ -210,6 +225,29 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 return String.valueOf(getSubtypeData(stack, context));
             }
         });
+    }
+
+    private static List<io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard> prototypeCards(
+            List<io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard> recipes) {
+        return io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard.prototypes(
+                io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get().clientEntries(),
+                io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types(), recipes);
+    }
+
+    /** One marked prototype of each thing a proof set names, for the ingredient list: each is told from the finished thing by its mark. */
+    private static List<ItemStack> prototypeStacks() {
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
+        List<ItemStack> out = new ArrayList<>();
+        for (var proof : io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get().clientEntries())
+            for (var part : proof.parts()) {
+                if (proof.designs().containsKey(part))
+                    io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeSamples.of(proof, part, data, materials, 1).forEach(s -> out.add(s.output()));
+                else
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(part).ifPresent(item -> out.add(
+                            io.github.soundgoodizerfan.feedback.modular.treatise.PrototypeSamples.mark(new ItemStack(item), proof.volume())));
+            }
+        return out;
     }
 
     private static mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<ItemStack> component(
@@ -325,6 +363,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
             for (var holder : level.getRecipeManager().getAllRecipesFor(io.github.soundgoodizerfan.feedback.registry.FEngineering.TYPE.get()))
                 cards.add(EngineeringCategory.of(holder.id(), holder.value()));
             registration.addRecipes(EngineeringCategory.TYPE, cards);
+            // after every finished recipe, so a finished thing's own page comes first
+            registration.addRecipes(EngineeringCategory.TYPE, prototypeCards(cards));
         }
         info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.ENGINEERING_TABLE_ITEM.get(), "engineering_table");
         for (var proof : io.github.soundgoodizerfan.feedback.modular.treatise.ProofTable.get().clientEntries())
@@ -950,6 +990,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
         showPartIngredients(materials);
         showTemplateTools(materials);
+        List<ItemStack> prototypes = prototypeStacks();
+        Feedback.LOGGER.info("JEI prototypes: {} listed", prototypes.size());
+        if (!prototypes.isEmpty())
+            jeiRuntime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, prototypes);
     }
 
     /**
@@ -982,6 +1026,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addAliases(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
                 tools.stream().filter(s -> io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.face(s, "pickaxe_head") != null).toList(),
                 net.minecraft.client.resources.language.I18n.get("feedback.jei.alias.pickaxe"));
+        List<ItemStack> prototypes = prototypeStacks();
+        if (!prototypes.isEmpty())
+            registration.addAliases(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, prototypes,
+                    net.minecraft.client.resources.language.I18n.get("feedback.prototype"));
     }
 
     /**
