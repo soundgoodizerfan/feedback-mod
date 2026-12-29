@@ -7,6 +7,9 @@ Newest first. Player-facing changes only.
 - A blade shows its length, width and thickness: it is drawn at its real length from the guard to the tip, its face is broader or narrower, and it is deeper or thinner in the hand (see Composed Parts, How a part looks).
 - A prototype that does its job is marked Proven. Write it up with a Blank Treatise on the Engineering Table's Treatise tab, in a game of redrawing its bodged parts; an explosive that breaks a block leaves a Prototype Wreck to write up (see Treatise, Writing up a proven prototype).
 - Each modular prototype has one design, in any material its parts take (see Treatise, Prototype designs).
+- JEI shows how to build every prototype and lists each one: search `prototype` (see Treatise, Prototypes).
+- The Exo Chestplate and Jet can be built as prototypes: no build was accepted before.
+- Every prototype looks patched together, in the slot, in the hand, placed and worn.
 - Either end of a staff takes a focus or a butt, so a staff can have two foci, two butts, or be built upside down from a blueprint (see Staff).
 - A backpack can be set down on a block: sneak and use it. It opens where it stands, and its lamp bracket, crafting pad and bedroll work there (see Backpack, Setting it down).
 - Every whole hafted tool and weapon can be thrown: pick Throw on the stance wheel, hold use and release. The build sets how fast it flies, how hard it hits and what a throw costs in durability (see Tools and Weapons, Throw, and Combat, Stance wheel).
