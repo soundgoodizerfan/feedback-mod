@@ -1,0 +1,45 @@
+{
+  "__comment": "Cloth tape wound on a prototype's grip in two goes that do not meet (origin: the grip's top rear edge).",
+  "elements": [
+    {
+      "name": "high|CHECKER",
+      "from": [
+        -0.75,
+        -1.25,
+        -2
+      ],
+      "to": [
+        0.75,
+        -0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "low|CHECKER",
+      "from": [
+        -0.75,
+        -3,
+        -2
+      ],
+      "to": [
+        0.75,
+        -1.75,
+        0.25
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0,
+        1
+      ]
+    }
+  ]
+}

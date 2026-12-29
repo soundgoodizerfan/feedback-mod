@@ -47,6 +47,7 @@ public final class GunSheetDump {
                 texture[0] = image == null ? "sheet" : image == GunMesh.GLASS ? "glass" : "image";
                 return quads ? rec : NOWHERE;
             }, 0xF000F0, 0, null);
+            m.patched = line.contains("prototype=1");
             if (quads) {
                 java.util.regex.Matcher open = java.util.regex.Pattern.compile("\\bopen=([0-9.]+)").matcher(line);
                 GunDraw.draw(m, v, new GunMotion.Parts(0, 0, 0, 0, 0, open.find() ? Float.parseFloat(open.group(1)) : 0f, 0, 0, 0, false, 0, 0, -1, -1, 0, -1, 0, -1));

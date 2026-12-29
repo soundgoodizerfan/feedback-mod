@@ -1,0 +1,55 @@
+{
+  "__comment": "Two lashings round a prototype launcher's pipe and the block under it, the front one a set way back from the muzzle (r = the pipe's radius, vlen its length).",
+  "elements": [
+    {
+      "name": "front|COIL",
+      "from": [
+        -1.375,
+        -1,
+        -4.5
+      ],
+      "to": [
+        1.375,
+        2.875,
+        -3.5
+      ]
+    },
+    {
+      "name": "rear|COIL",
+      "from": [
+        -1.375,
+        -1,
+        -1.5
+      ],
+      "to": [
+        1.375,
+        2.875,
+        -1
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "bind:x0:r*-1@1.125;bind:x1:r*1@1.125;bind:y1:r*1@1.125;bind:z0:vlen*-1@6;bind:z1:vlen*-1@6",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0
+      ]
+    },
+    {
+      "name": "bind:x0:r*-1@1.125;bind:x1:r*1@1.125;bind:y1:r*1@1.125",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        1
+      ]
+    }
+  ]
+}

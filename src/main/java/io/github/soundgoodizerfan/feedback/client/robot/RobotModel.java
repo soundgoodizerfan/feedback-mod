@@ -9,6 +9,7 @@ import com.mojang.math.Axis;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
+import io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes;
 import io.github.soundgoodizerfan.feedback.robot.RobotSpec;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,7 +22,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
  * A robot built from boxes, one set per part, each tinted by its own part's material on the shared grey storage-block sprite
  * (the sprite every metal block is tinted on). The chassis is the body; the drive is wheels, legs or a rotor by its variant; the head
  * sits on top with its tool at the front; the sensor is a probe, a pair of rangefinder eyes or an inertial plate by its variant; a
- * loader is a hopper on the back and a radio a mast with a ball. Absent parts draw nothing.
+ * loader is a hopper on the back and a radio a mast with a ball. Absent parts draw nothing. A prototype ({@link Prototypes#is}) has a panel
+ * missing with its circuit in the open, and odd plates, tape and wire in colours of their own.
  *
  * <p>Model space is pixels, y up, the front toward -z, standing on y 0 and centred on x and z. Every face samples the sprite at one texel
  * per model pixel from its corner, so a face is never stretched and a texel is a pixel everywhere (the faces are at most 16 pixels long).
@@ -53,7 +55,11 @@ public final class RobotModel {
 
         // chassis: the body, a lip round its top and a belly plate
         // (the body stops where the lip starts: two tops in one plane would fight)
-        b.box(chassis, -5, 4, -5, 5, 9, 5);
+        boolean prototype = Prototypes.is(stack);
+        if (prototype)
+            openBody(b, chassis);
+        else
+            b.box(chassis, -5, 4, -5, 5, 9, 5);
         b.box(chassis, -5.5f, 9, -5.5f, 5.5f, 10, 5.5f);
         b.box(chassis, -3, 3, -3, 3, 4, 3);
 
@@ -113,6 +119,9 @@ public final class RobotModel {
         b.box(head, -2.5f, 10.5f, -6, -1.5f, 11.5f, -4);
         b.box(head, 1.5f, 10.5f, -6, 2.5f, 11.5f, -4);
 
+        if (prototype)
+            lashings(b);
+
         GearBuild.Fill sensor = design.fill("robot_sensor");
         if (sensor != null) {
             int c = colour(design, "robot_sensor");
@@ -144,6 +153,35 @@ public final class RobotModel {
             b.box(c, 2.5f, 17, 2, 5, 19, 4.5f);
         }
         pose.popPose();
+    }
+
+    /** What a prototype is lashed up with, whatever its parts are made of: brass and copper sheet, steel, bare wire, cloth tape, a circuit board and its chips. */
+    private static final int BRASS = 0xFFD9A94F, COPPER = 0xFFD8764F, STEEL = 0xFF9FB0C8, TAPE = 0xFFCFC6A0, BOARD = 0xFF3F8A4A, CHIP = 0xFF34343C, LAMP = 0xFFE05038;
+
+    /** A prototype's body: the panel on its left side (+x) was never made, so the frame stands open there and the circuit shows. */
+    private static void openBody(Brush b, int chassis) {
+        b.box(chassis, -5, 4, -5, 3, 9, 5);
+        b.box(chassis, 3, 4, -5, 5, 9, -4);
+        b.box(chassis, 3, 4, 4, 5, 9, 5);
+        b.box(chassis, 3, 4, -4, 5, 5, 4);
+        b.box(BOARD, 3, 5, -3.5f, 3.5f, 9, 3.5f);
+        b.box(CHIP, 3.5f, 6.5f, -2.5f, 4.25f, 8, -0.5f);
+        b.box(CHIP, 3.5f, 5.5f, 1, 4, 6.5f, 3);
+        b.box(COPPER, 3.5f, 7.25f, -0.5f, 4, 7.75f, 2.5f);
+        b.box(LAMP, 3.5f, 8, 2, 4, 8.5f, 2.5f);
+    }
+
+    /** A prototype's patches: odd plates on the front, back and right side, tape over the head, a clamp round its neck, a wire hanging from the circuit to the head. */
+    private static void lashings(Brush b) {
+        b.box(BRASS, -4, 5, -5.25f, 0, 8, -5);
+        b.box(STEEL, 1, 4.5f, -5.25f, 4, 7, -5);
+        b.box(COPPER, -5.25f, 5, -3, -5, 8.5f, 2);
+        b.box(STEEL, -3, 4.5f, 5, 2, 7.5f, 5.25f);
+        b.box(STEEL, -3.25f, 10, -3.25f, 3.25f, 11, 3.25f);
+        b.box(TAPE, -3.25f, 11.5f, -1.5f, 3.25f, 15.25f, 0.5f);
+        b.box(COPPER, 5.5f, 7, 1, 6, 12, 1.5f);
+        b.box(COPPER, 4, 7, 1, 5.5f, 7.5f, 1.5f);
+        b.box(COPPER, 3, 12, 1, 6, 12.5f, 1.5f);
     }
 
     private static int colour(GearBuild design, String role) {

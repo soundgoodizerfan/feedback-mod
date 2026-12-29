@@ -1,0 +1,31 @@
+{
+  "__comment": "A prototype's wire wound on the barrel by hand (outer = barrel outer + 0.25; origin: the turns' rear edge).",
+  "elements": [
+    {
+      "name": "turns|COIL",
+      "from": [
+        -1,
+        -1,
+        -1
+      ],
+      "to": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "radial:outer@1;stretch:-z:span@1",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0
+      ]
+    }
+  ]
+}

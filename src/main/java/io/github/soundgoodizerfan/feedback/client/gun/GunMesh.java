@@ -121,6 +121,14 @@ public final class GunMesh {
      * only touched still only touch, as growing them would not. {@link GunFaceCheck} lists faces left on one level.
      */
     boolean layered;
+    /** The gun is a prototype: {@link GunDraw} adds the tape, wire, clamps and odd plates it is held together with. */
+    boolean patched;
+
+    /** Marks this mesh as drawing {@code stack}'s gun: patched when it is a prototype. */
+    GunMesh of(net.minecraft.world.item.ItemStack stack) {
+        patched = io.github.soundgoodizerfan.feedback.modular.treatise.Prototypes.is(stack);
+        return this;
+    }
     /** Each role's layer, inner to outer: receiver, barrels, moving parts, sleeves, under-barrel, muzzle, furniture, sights. */
     private static final java.util.Map<String, Integer> LAYERS = layers("R", "B", "D", "K", "F", "A", "H", "J", "Z", "P", "Q",
             "I", "E", "C", "a", "V", "N", "M", "G", "Gw", "i", "iw", "W", "T", "L", "d", "b", "Y", "S", "e", "s", "g", "h", "p", "l", "z", "u", "j", "k");

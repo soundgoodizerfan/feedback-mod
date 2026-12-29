@@ -27,6 +27,8 @@ final class GunDraw {
         m.layered = true; // parts nest and share planes: each role draws a hair larger than the one inside it
         if (v.tool()) {
             tool(m, v);
+            if (m.patched && v.action().equals("launcher"))
+                patchLauncher(m, v);
             return;
         }
         switch (v.type()) {
@@ -55,6 +57,8 @@ final class GunDraw {
         }
         muzzle(m, v);
         m.glowAt(0);
+        if (m.patched)
+            patchBarrel(m, v);
         underBarrel(m, v);
         m.pop();
         // The rear notch sits on the receiver, so it stays put while the barrels tip.
@@ -65,6 +69,8 @@ final class GunDraw {
                 model(m, "sight_riser", v.top(), z, null, "height", v.mount() - v.top(), "length", 0.5f);
             modelAt(m, "rear_notch", 0, v.mount(), z, null);
         }
+        if (m.patched)
+            patchFrame(m, v);
         sides(m, v);
         sight(m, v); // last: its see-through panes and lens go through other buffers
     }
@@ -451,6 +457,8 @@ final class GunDraw {
             m.part(v, "G");
         } // without a wrap the grip block's painted sides carry the checkering
         GunSpec.draw(m, v, shape, "pistol_grip", java.util.Map.of("y", y, "length", length, "f", f, "z", z));
+        if (m.patched)
+            model(m.colour(TAPE), "patch_tape", y, z, null);
         if (well && (v.boxMagazine() || p.magDrop() > 0) && !p.magOut()) {
             float ext = v.magLength();
             m.push();
@@ -468,6 +476,38 @@ final class GunDraw {
             m.pop();
         }
         m.pop();
+    }
+
+    /** What prototypes are lashed up with, whatever the gun itself is made of. */
+    private static final int WIRE = 0xFFD07A55, CLAMP = 0xFFA4AFBF, BRASS = 0xFFC59C4A, TAPE = 0xFFCFC6A0, OFFCUT = 0xFFB28F5B;
+
+    /** A prototype's barrel: wire wound over the middle of it and a hose clamp nearer the muzzle. Drawn with the barrel, so it tips with a break action. */
+    private static void patchBarrel(GunMesh m, GunView v) {
+        float start = breech(v), len = start - front(v), outer = v.r() + 0.25f;
+        if (len < 2f)
+            return;
+        model(m.colour(WIRE), "patch_wire", 0, start - 0.5f, null, "outer", outer, "span", GunView.snap(len * 0.3f, 0.5f));
+        model(m.colour(CLAMP), "patch_clamp", 0, start - GunView.snap(len * 0.7f, 0.5f), null, "outer", outer);
+    }
+
+    /** A prototype handgun's frame: a brass plate over the receiver, the hinge a bent bracket; a pulse gun's leads hang bare along the side. */
+    private static void patchFrame(GunMesh m, GunView v) {
+        if (v.type() != GunLayout.Type.HANDGUN)
+            return;
+        if (v.electric()) {
+            model(m.colour(WIRE), "patch_leads", 0, 0, null);
+            return;
+        }
+        model(m.colour(BRASS), "patch_plate", 0, 0, null);
+        if (v.action().equals("break"))
+            model(m.colour(CLAMP), "patch_bracket", 0, 0, null);
+    }
+
+    /** A prototype launcher: its pipe laid on a wood offcut and lashed down, the stock taped. */
+    private static void patchLauncher(GunMesh m, GunView v) {
+        model(m.colour(OFFCUT), "patch_block", 0, 0, null, "vlen", v.len());
+        model(m.colour(WIRE), "patch_lashing", 0, 0, null, "r", v.r(), "vlen", v.len());
+        model(m.colour(TAPE), "patch_stock", 0, 0, null);
     }
 
     /** Magazines are drawn in blued steel: the gun knows the magazine's size, not its material. */

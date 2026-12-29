@@ -1,0 +1,31 @@
+{
+  "__comment": "Tape round a prototype launcher's stock.",
+  "elements": [
+    {
+      "name": "tape|CHECKER",
+      "from": [
+        -0.75,
+        -0.75,
+        9.5
+      ],
+      "to": [
+        0.75,
+        2.5,
+        11.5
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0
+      ]
+    }
+  ]
+}

@@ -86,7 +86,7 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
         pose.last().pose().transformPosition(0, view.muzzleY(), -(view.muzzle() + view.muzzleReach()), HELD_MUZZLE);
         heldMuzzleMs = now;
         io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(buffers, stack.hasFoil(), source -> {
-            var mesh = new GunMesh(pose, outputs(source), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            var mesh = new GunMesh(pose, outputs(source), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).of(stack);
             mesh.sighted = hand == GunMotion.hand(false) && io.github.soundgoodizerfan.feedback.client.gun.GunClient.aim() > 0.5f;
             GunDraw.draw(mesh, view, parts);
         });
@@ -168,7 +168,7 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
         }
         var moving = GunMotion.parts(view, hand, now);
         io.github.soundgoodizerfan.feedback.client.render.AttunedGlint.pass(buffers, stack.hasFoil(),
-                source -> GunDraw.draw(new GunMesh(pose, outputs(source), light, overlay), view, moving));
+                source -> GunDraw.draw(new GunMesh(pose, outputs(source), light, overlay).of(stack), view, moving));
         pose.popPose();
     }
 

@@ -1,0 +1,55 @@
+{
+  "__comment": "A hose clamp round a prototype's barrel, its screw standing off one side (outer = barrel outer + 0.25; origin: the band's rear edge).",
+  "elements": [
+    {
+      "name": "band|RIBBED",
+      "from": [
+        -1,
+        -1,
+        -0.5
+      ],
+      "to": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "screw|KNURL",
+      "from": [
+        1,
+        -0.5,
+        -0.75
+      ],
+      "to": [
+        1.5,
+        0.5,
+        0.25
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "radial:outer@1",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0
+      ]
+    },
+    {
+      "name": "follow:+x:outer@1",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "__comment": "A plate of another metal bolted across a prototype handgun's receiver; it shows on both sides.",
+  "elements": [
+    {
+      "name": "plate|PANEL|faces:side=PLATE_SIDE",
+      "from": [
+        -1,
+        -1.25,
+        -2.5
+      ],
+      "to": [
+        1,
+        0.25,
+        -0.5
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "fixed",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0
+      ]
+    }
+  ]
+}

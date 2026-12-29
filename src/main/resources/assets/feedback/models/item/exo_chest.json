@@ -40,6 +40,12 @@
         "feedback:variant": 6
       },
       "model": "feedback:item/armour/exo_chest_slab"
+    },
+    {
+      "predicate": {
+        "feedback:prototype": 1
+      },
+      "model": "feedback:item/exo_chest_prototype"
     }
   ]
 }

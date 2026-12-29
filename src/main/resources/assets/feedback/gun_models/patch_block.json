@@ -1,0 +1,31 @@
+{
+  "__comment": "The offcut a prototype launcher's pipe is laid on.",
+  "elements": [
+    {
+      "name": "block|GRAIN",
+      "from": [
+        -0.75,
+        -0.75,
+        -5
+      ],
+      "to": [
+        0.75,
+        1,
+        0.5
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "bind:z0:vlen*-1@6",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        0
+      ]
+    }
+  ]
+}
