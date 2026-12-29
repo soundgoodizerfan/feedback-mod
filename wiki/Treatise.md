@@ -52,7 +52,7 @@ The things that can be built this way are those in the second column of [Proving
 | Robots | Engines II and Electricity II |
 | Nuclear I | Chemistry II and Electricity II |
 
-The table's status line reads *Prototype: half, breaks*. A modular prototype has [one design](#prototype-designs). A prototype:
+The table's status line reads *Prototype: half, breaks*. A modular prototype has [one design](#prototype-designs). With [JEI](Mod_JEI.md), search `prototype` to list them; each one's recipe page is in the Engineering Table tab. A prototype:
 
 - delivers **half** its figures, and a modular one has the loosest fit;
 - has about **10 minutes** of real work in it. Then a block breaks with nothing dropped, an item is used up, and a message says which volume it was built without. A prototype boiler or pressure vessel bursts, a reactor breaches and a fusion chamber explodes. A robot drops its battery, disk and cargo, and a suit returns its battery. This applies to proven prototypes too;
@@ -76,7 +76,7 @@ Without its volume, a modular type is built to one design. Every part, shape, co
 | Guns II | Electric Gun | Handgun Receiver, Smoothbore Barrel (bore 9 mm, outer diameter 14 mm, length 0.2 m), Trigger Group, grip, Cylinder Seat (power tier 1, 6 chambers) |
 | Propellers | Propeller | Prop Hub (2 blades), Prop Blade Set (diameter 300 cm, pitch 1) |
 | Rockets I | Thruster | Bell Nozzle (bore 20 mm) |
-| Rockets II | Jet | Three-stage Compressor (diameter 60 cm), combustor liner, turbine blades, Converging Nozzle |
+| Rockets II | Jet | Three-stage Compressor (diameter 60 cm), combustor liner (2 plates), turbine blades (2 plates), Converging Nozzle |
 | Chemistry I | Boiler | Flat Shell (wall 5 cm) |
 | Chemistry I | Pressure Vessel | Box Tank (wall 5 cm) |
 | Chemistry II | Heat Exchanger | Plain Tubes (tube area 50%) |
@@ -86,7 +86,7 @@ Without its volume, a modular type is built to one design. Every part, shape, co
 | Electricity I | Battery | Battery Plates (cell size 2, 1 cell), case |
 | Electricity II | Dynamotor | Machine Frame (size 2), Right-wound Machine Winding (1 turn), core, Machine Housing |
 | Electricity II | Heating Coil | Coil Element (gauge 50%, 2 turns) |
-| Exosuits | Exo Chest | Rig Frame, underlayer, battery bay, *any* upgrade |
+| Exosuits | Exo Chest | Rig Frame, underlayer, battery bay (2 plates), *any* upgrade |
 | Exosuits | Suit Module | Module Casing, Module Wiring (1 turn), Module Actuator (bore 16 mm, stroke 8 cm), *any* motor |
 | Robots | Robot | Robot Chassis, Wheeled Robot Drive, Robot Tool Head, *any* controller |
 
