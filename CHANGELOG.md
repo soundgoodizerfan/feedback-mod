@@ -5,7 +5,7 @@ Newest first. Player-facing changes only.
 ## 2026-12-28
 
 - A blade shows its length, width and thickness: it is drawn at its real length from the guard to the tip, its face is broader or narrower, and it is deeper or thinner in the hand (see Composed Parts, How a part looks).
-- A prototype that does its job is marked Proven. Write it up with a Blank Treatise on the Engineering Table's Treatise tab, in a game of redrawing its bodged parts; an explosive that breaks a block leaves a Prototype Wreck to write up (see Treatise, Writing up a proven prototype).
+- A prototype that does its job is marked Proven. Write it up with a Blank Treatise on the Engineering Table's Treatise tab, in a falling-block game of fixing its bodges; an explosive that breaks a block leaves a Prototype Wreck to write up (see Treatise, Writing up a proven prototype).
 - Each modular prototype has one design, in any material its parts take (see Treatise, Prototype designs).
 - JEI shows how to build every prototype and lists each one: search `prototype` (see Treatise, Prototypes).
 - The Exo Chestplate and Jet can be built as prototypes: no build was accepted before.

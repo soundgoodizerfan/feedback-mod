@@ -122,17 +122,37 @@ Machine Shop Treatise II is proven with a die: [hand-cut one](Shaping_Dies.md#cu
 
 Pick a proven block up, then put it in the specimen slot of the Engineering Table's [Treatise tab](Engineering_Table.md#treatise-tab) with a [Blank Treatise](#blank-treatise) and a hammer in the tool row, and press **Take apart**. An unproven prototype is refused. Volumes that need another held need it here too. The prototype is used up: a modular one gives back its parts and anything loaded in it, such as a battery, rounds or cargo, and a machine gives back what it was crafted from, without the fasteners.
 
-The prototype opens as a drawing of its parts, some of them bodged: taped, patched, riveted crooked or wired together. Three to five parts are bodged, or every part when there are fewer than three.
+The game **Fixing the design** opens: a falling-block puzzle on a drawing sheet 8 wide and 14 tall. Bodges sit on the sheet, and fixes fall onto them in pairs. Four or more of one color in a row or column clear, bodges and fixes alike. Fixes left without support then fall, which can clear further lines.
 
-1. Click a bodged part to open it. Clicking a sound part costs a little score.
-2. Hold the mouse button and drag up or down to draw the replacement's thickness, then let go.
-3. A part that is too thin snaps. One that is too thick jams against its neighbors.
+| Color | Bodge | Fix that clears it |
+| --- | --- | --- |
+| Yellow | tape | bolts |
+| Blue | wire | solder |
+| Red | crooked plates | welds |
 
-A weak material needs a thick part. A strong one holds thin, with less room to spare. A bigger load on the part needs more thickness. A tough material sags clearly while it is too thin; a brittle one hardly shows it. Each bodge is drawn once. The score sets the quality of the treatise's **notes**, and the volume is written at any score. Esc before the last bodge is drawn keeps the prototype and the Blank Treatise.
+A bodge with rivets in its corners needs two clears.
+
+A how-to window opens first, and **?** brings it back. The controls are your movement keys or the arrow keys:
+
+- Left and right move the pair.
+- Forward or up turns it, and `Z` turns it the other way.
+- Back or down makes it fall faster.
+- Jump drops it.
+
+The prototype sets the sheet:
+
+| Prototype | Sheet |
+| --- | --- |
+| More distinct parts | more bodges, from 6 to 13 |
+| Stronger materials | more riveted bodges |
+| Heavier (denser) materials | pairs fall faster |
+| Tougher materials | more time to slide a pair after it lands |
+
+The number of pairs is limited and shown as **Fixes left**. The game ends when every bodge is cleared, the pile reaches the top, the fixes run out or you press **Write it up now**. The share of bodges cleared sets the quality of the treatise's **notes**: a riveted bodge loosened by one clear counts half, and extra lines add a small bonus. The volume is written at any score. Esc before the end keeps the prototype and the Blank Treatise.
 
 ### Prototype Wreck
 
-A demolition charge or grenade prototype is destroyed by its own blast. A blast that breaks a block leaves a **Prototype Wreck**. It writes up the volume the same way, with three unknown parts on the drawing, and gives nothing back.
+A demolition charge or grenade prototype is destroyed by its own blast. A blast that breaks a block leaves a **Prototype Wreck**. It writes up the volume the same way, with a sheet for three unknown parts of middling material, and gives nothing back.
 
 ## Obtaining
 

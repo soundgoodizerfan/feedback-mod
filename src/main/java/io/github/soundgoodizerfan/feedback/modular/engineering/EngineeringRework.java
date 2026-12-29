@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
+import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.treatise.DesignFix;
@@ -325,7 +326,7 @@ public final class EngineeringRework {
     }
 
     /**
-     * The one place the learning game is chosen: a prototype's drawing is fixed ({@link EngineeringMinigames#DESIGN_FIX}, a round per part),
+     * The one place the learning game is chosen: a prototype's drawing is cleared of its bodges ({@link EngineeringMinigames#DESIGN_FIX}, a round per part),
      * anything else is measured, and a specimen with no design of its own is measured whole.
      */
     public static LearnGame learnGame(ItemStack specimen) {
@@ -336,7 +337,7 @@ public final class EngineeringRework {
         return new LearnGame(EngineeringMinigames.NOTES, rounds);
     }
 
-    /** One part on the fix-the-design sheet: a modular specimen's fill, else a stack it was built of; neither for a wreck's unknown parts. */
+    /** One distinct part of a prototype: a modular specimen's fill, else a stack it was built of; neither for a wreck's unknown parts. */
     public record DesignPart(GearBuild.Fill fill, ItemStack stack) {
 
         /** The part's main material, or null when none is known (a finished item held whole, a wreck). */
@@ -348,7 +349,7 @@ public final class EngineeringRework {
     }
 
     /**
-     * The parts of a prototype as the fix-the-design game lays them out, the same list in the same order on both sides: a modular one's fills,
+     * The distinct parts of a prototype, which set the fix-the-design game's sheet: a modular one's fills,
      * alike ones once; else what it was built of, one of each item; else (a wreck) three unknown ones. At most
      * {@link ModularTuning#DESIGN_MAX_PARTS}.
      */
@@ -366,23 +367,25 @@ public final class EngineeringRework {
                 if (!stack.isEmpty() && seen.add(stack.getItem()))
                     out.add(new DesignPart(null, stack));
         if (out.isEmpty())
-            for (int i = 0; i < ModularTuning.DESIGN_MIN_BODGES; i++)
+            for (int i = 0; i < ModularTuning.DESIGN_WRECK_PARTS; i++)
                 out.add(new DesignPart(null, ItemStack.EMPTY));
         return out.size() > ModularTuning.DESIGN_MAX_PARTS ? List.copyOf(out.subList(0, ModularTuning.DESIGN_MAX_PARTS)) : out;
     }
 
-    /** The session data of the fix-the-design game: each part's strength and toughness, middling for a part of no known material. */
+    /** The session data of the fix-the-design game: how many parts there are and their stock's mean figures, middling for a part of no known material. */
     public static String designData(ItemStack specimen, Level level) {
         Map<ResourceLocation, Material> materials = ClientMaterials.on(level);
         List<DesignPart> parts = designParts(specimen);
-        int[] strong = new int[parts.size()], tough = new int[parts.size()];
-        for (int i = 0; i < strong.length; i++) {
-            ResourceLocation id = parts.get(i).material(materials, GearData.on(level));
+        float strong = 0f, tough = 0f, heavy = 0f;
+        for (DesignPart part : parts) {
+            ResourceLocation id = part.material(materials, GearData.on(level));
             Material m = id == null ? null : materials.get(id);
-            strong[i] = m == null ? 50 : Math.round(ModularBake.strong(m) * 100f);
-            tough[i] = m == null ? 50 : Math.round(ModularBake.tough(m) * 100f);
+            strong += m == null ? 0.5f : ModularBake.strong(m);
+            tough += m == null ? 0.5f : ModularBake.tough(m);
+            heavy += m == null ? 0.5f : GearTuning.saturate(m.density().muPerMb(), ModularTuning.DESIGN_HEAVY_HALF);
         }
-        return DesignFix.encode(strong, tough);
+        float each = 100f / parts.size();
+        return new DesignFix.Params(parts.size(), Math.round(strong * each), Math.round(tough * each), Math.round(heavy * each)).encode();
     }
 
     /**

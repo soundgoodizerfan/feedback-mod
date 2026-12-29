@@ -22,7 +22,7 @@ final class DevKnife {
 
     private DevKnife() { }
 
-    static void give(ServerPlayer player) {
+    static void give(ServerPlayer player, String head) {
         var data = GearData.get();
         // table-side-ok: runs for a ServerPlayer, on the server
         var materials = MaterialTable.get().materials();
@@ -34,9 +34,9 @@ final class DevKnife {
             return;
         }
         var socket = type.sockets().get("head");
-        var shape = ToolDesigns.shapes(socket, data.all()).stream().filter(o -> o.partId().getPath().equals("blade")).findFirst().orElse(null);
+        var shape = ToolDesigns.shapes(socket, data.all()).stream().filter(o -> o.partId().getPath().equals(head)).findFirst().orElse(null);
         if (shape == null) {
-            Feedback.LOGGER.warn("devtool knife: no blade shape");
+            Feedback.LOGGER.warn("devtool knife: no shape {}", head);
             return;
         }
         GearBuild.Fill old = starter.get().fill("head");
@@ -46,7 +46,9 @@ final class DevKnife {
             Feedback.LOGGER.warn("devtool knife: no blade material");
             return;
         }
-        GearBuild.Fill blade = ToolDesigns.part("head", socket, what.get(), shape, 1).withAxis("length", 12f);
+        GearBuild.Fill blade = ToolDesigns.part("head", socket, what.get(), shape, 1);
+        if (head.equals("blade"))
+            blade = blade.withAxis("length", 12f);
         GearBuild design = starter.get().with("head", List.of(blade));
         ItemStack stack = ToolDesigns.build(design, data, materials).orElse(ItemStack.EMPTY);
         Feedback.LOGGER.info("devtool knife: {}", stack.isEmpty() ? "not built" : "given");

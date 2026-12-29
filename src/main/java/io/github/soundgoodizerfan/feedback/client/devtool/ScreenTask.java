@@ -177,6 +177,17 @@ final class ScreenTask implements DevTask {
             mc.setScreen(io.github.soundgoodizerfan.feedback.client.bench.MarksShot.of(shot));
             return;
         }
+        if (!opened && "design_fix".equals(shot.get("task"))) {
+            // Not a block: the prototype write-up game on a sheet of its own, once the commands' items have arrived.
+            if (ticks - mark < 20) {
+                if (ticks - mark == 1)
+                    commands(mc);
+                return;
+            }
+            opened = true;
+            mc.setScreen(io.github.soundgoodizerfan.feedback.client.minigame.DesignFixShot.of(shot));
+            return;
+        }
         if (!opened && "feedback:preferred_configs".equals(shot.get("task"))) {
             // Not a block: the first-launch popup, with every entry of the data file whatever is installed.
             opened = true;
@@ -194,7 +205,7 @@ final class ScreenTask implements DevTask {
                 for (String c : commands)
                     server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), c.trim());
                 if (shot.containsKey("knife"))
-                    DevKnife.give(sp);
+                    DevKnife.give(sp, "hammer".equals(shot.get("knife")) ? "hammer_head" : "blade");
                 var block = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
                 if (block == null)
                     return;
@@ -219,6 +230,31 @@ final class ScreenTask implements DevTask {
             mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         } else if (ticks - mark > 20 * 8)
             throw new IllegalStateException(shot.containsKey("jei") ? "the recipes screen did not open" : "the block did not open a screen");
+    }
+
+    /** Runs the shot's server commands as the player, with every permission. */
+    private void commands(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            ServerPlayer sp = server.getPlayerList().getPlayers().get(0);
+            for (String c : shot.getOrDefault("commands", "").split("\\|"))
+                if (!c.isBlank())
+                    server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4), c.trim());
+        });
+    }
+
+    /** Key presses timed like the pointer work: {@code tkeys=key:N[,..]} presses and lets go key code {@code key} N ticks after the picture's layout. */
+    private void keys(Minecraft mc, int at) {
+        if (!shot.containsKey("tkeys"))
+            return;
+        for (String c : shot.get("tkeys").split(",")) {
+            String[] v = c.trim().split(":");
+            if (at == Integer.parseInt(v[1]) && mc.screen != null) {
+                mc.screen.keyPressed(Integer.parseInt(v[0]), 0, 0);
+                if (mc.screen != null)
+                    mc.screen.keyReleased(Integer.parseInt(v[0]), 0, 0);
+            }
+        }
     }
 
     private void buildActions(Minecraft mc) {
@@ -270,6 +306,7 @@ final class ScreenTask implements DevTask {
         int at = ticks - mark - 6;
         if (at < 0 || mc.screen == null)
             return;
+        keys(mc, at);
         if (shot.containsKey("sweep")) {
             String[] v = shot.get("sweep").split(":");
             double x0 = Double.parseDouble(v[0]), x1 = Double.parseDouble(v[1]), y = Double.parseDouble(v[2]);

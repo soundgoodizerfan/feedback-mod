@@ -28,7 +28,7 @@ public final class EngineeringMinigames {
     /** Read a specimen's parts with calipers onto a notebook page; its score is the quality of the notes. */
     public static final ResourceLocation NOTES = Feedback.id("notes");
 
-    /** Draw the proper part over each bodge of a proven prototype's drawing; its score is the quality of the notes ({@code DesignFix}). */
+    /** Clear the bodges off a proven prototype's drawing with falling pairs of proper fixes; its score is the quality of the notes ({@code DesignFix}). */
     public static final ResourceLocation DESIGN_FIX = Feedback.id("design_fix");
 
     /** Put samples in a row by a volume's own property, a few comparisons at a time; its score is the quality of the notes of a researched treatise. */
@@ -84,7 +84,7 @@ public final class EngineeringMinigames {
         if (NOTES.toString().equals(id))
             return (long) rounds * ModularTuning.NOTES_MIN_READ_TICKS;
         if (DESIGN_FIX.toString().equals(id))
-            return (long) Math.min(rounds, ModularTuning.DESIGN_MIN_BODGES) * ModularTuning.DESIGN_MIN_BODGE_TICKS;
+            return (long) (ModularTuning.DESIGN_BASE_BODGES + rounds) * ModularTuning.DESIGN_MIN_BODGE_TICKS;
         if (FITTING.toString().equals(id))
             return (long) rounds * ModularTuning.FIT_MIN_SEAT_TICKS;
         if (UPSET.toString().equals(id))
