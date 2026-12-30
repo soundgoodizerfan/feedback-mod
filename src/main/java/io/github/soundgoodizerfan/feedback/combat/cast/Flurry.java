@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.hit.GripStrain;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
@@ -24,7 +25,7 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Flurry: six quick blows with bare hands or any melee weapon, the last a stagger. With a gun or a bow in hand it is {@link WalkingFire}'s three shots. */
+/** Flurry: quick blows with bare hands or any melee weapon, more the faster it swings, the last a stagger. With a gun or a bow in hand it is {@link WalkingFire}'s three shots. */
 final class Flurry {
 
     /** STAND-INS: blows, ticks between them, the share of a full blow each is, and the work of the last. */
@@ -44,7 +45,7 @@ final class Flurry {
         if (!bare && !Casts.melee(p))
             return false;
         float damage = Casts.blow(p) * SHARE;
-        int blows = (int) Math.clamp(Math.round(p.getAttributeValue(Attributes.ATTACK_SPEED) * PER_SWING), LEAST, MOST);
+        int blows = (int) Math.clamp(Math.round((bare ? GripStrain.bareSwings(p) : p.getAttributeValue(Attributes.ATTACK_SPEED)) * PER_SWING), LEAST, MOST);
         for (int i = 0; i < blows; i++) {
             int n = i;
             later(p, i * EVERY, () -> {

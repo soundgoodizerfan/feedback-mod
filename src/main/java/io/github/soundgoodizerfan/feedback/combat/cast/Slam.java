@@ -62,7 +62,7 @@ final class Slam {
             return Casts.refuse(p, "slam_bare"); // a fist has no weight to bring down: it needs a body to drive into the ground
         double reach = CRACK + Stats.of(p, Stat.GROUND_REACH);
         float damage = Casts.blow(p);
-        boolean cracks = Features.heavy(p.getMainHandItem()); // the ground gives only under weight
+        boolean cracks = Features.heavy(Features.struck(p)); // the ground gives only under weight
         Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, 0.6, 0);
         CastFx.gather(p.serverLevel(), hand, CastFx.STEEL, 1.2f, 6);
         CastFx.sound(p.serverLevel(), hand, FSounds.CAST_WHOOSH.get(), 0.8f, 0.8f);

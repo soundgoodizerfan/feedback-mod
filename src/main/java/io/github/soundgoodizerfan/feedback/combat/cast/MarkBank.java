@@ -51,6 +51,7 @@ public final class MarkBank {
     private static LivingEntity cashOn;
     private static float cash;
     /** What an Execute landing now takes from the bank, and on whom. */
+    private static UUID pricedBy;
     private static LivingEntity pricedOn;
     private static float price;
 
@@ -147,8 +148,9 @@ public final class MarkBank {
         cash = 0f;
     }
 
-    /** What killing {@code t} takes out of the bank on it, while an Execute is landing; null for nobody. A body that lives through it costs nothing. */
-    static void price(LivingEntity t, float amount) {
+    /** What killing {@code t} takes out of {@code by}'s bank on it, while an Execute is landing; null for nobody. A body that lives through it costs nothing. */
+    static void price(ServerPlayer by, LivingEntity t, float amount) {
+        pricedBy = by == null ? null : by.getUUID();
         pricedOn = t;
         price = amount;
     }
@@ -209,7 +211,7 @@ public final class MarkBank {
             Bank b = BANKS.get(id).remove(dead.getUUID());
             if (b == null || !(level.getPlayerByUUID(id) instanceof ServerPlayer p) || p == dead || !p.isAlive() || !Weakness.marked(p, dead.getUUID()))
                 continue;
-            float left = Math.max(0f, b.amount - (dead == pricedOn ? price : 0f)) * FinisherTuning.PASS_SHARE;
+            float left = Math.max(0f, b.amount - (dead == pricedOn && id.equals(pricedBy) ? price : 0f)) * FinisherTuning.PASS_SHARE;
             if (left < 0.5f || !Skills.unlocked(p, SkillKey.PASS_IT_ON))
                 continue;
             List<LivingEntity> near = Casts.near(p, dead.position(), FinisherTuning.PASS_REACH);
@@ -235,6 +237,6 @@ public final class MarkBank {
     public static void onStopped(ServerStoppedEvent event) {
         BANKS.clear();
         clearCash();
-        price(null, 0f);
+        price(null, null, 0f);
     }
 }

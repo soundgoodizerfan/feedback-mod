@@ -57,13 +57,13 @@ public final class Finishers {
         float left = left(t);
         boolean kill = MarkBank.amount(p, t) >= left;
         if (kill)
-            MarkBank.price(t, left); // paid only if it dies; what is over may still be passed on
+            MarkBank.price(p, t, left); // paid only if it dies; what is over may still be passed on
         doomed = kill ? t : null;
         try {
             strike(p, t, Casts.blow(p) * EXECUTE);
         } finally {
             doomed = null;
-            MarkBank.price(null, 0f);
+            MarkBank.price(null, null, 0f);
         }
         StateMoves.land(p, SkillKey.EXECUTE, t);
         if (!t.isAlive())

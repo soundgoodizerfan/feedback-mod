@@ -16,6 +16,8 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.UUID;
+
 /** Friendly Fire: a blow or shot you dodge goes on and lands on whoever is behind you, as its owner's own. */
 public final class FriendlyFire {
 
@@ -24,6 +26,12 @@ public final class FriendlyFire {
     private static final Transient<Boolean> THROUGH = Transient.create(DefenceTuning.PAST_EVERY);
 
     private FriendlyFire() {
+    }
+
+    /** One key for {@code p} and {@code other} together, so that one fighter's dodge does not use up another's. */
+    public static UUID pair(ServerPlayer p, Entity other) {
+        UUID a = p.getUUID(), b = other.getUUID();
+        return new UUID(a.getMostSignificantBits() ^ b.getMostSignificantBits(), a.getLeastSignificantBits() ^ b.getLeastSignificantBits());
     }
 
     /** Whether a blow is going on into somebody it was not meant for. */
@@ -47,7 +55,7 @@ public final class FriendlyFire {
     /** {@code p} has dodged {@code amount} of {@code source}. */
     public static void dodged(ServerPlayer p, DamageSource source, float amount) {
         Entity direct = source.getDirectEntity();
-        if (passing || direct == null || THROUGH.get(direct.getUUID()) != null || !Skills.unlocked(p, SkillKey.FRIENDLY_FIRE) || !Parrying.parryable(source))
+        if (passing || direct == null || THROUGH.get(pair(p, direct)) != null || !Skills.unlocked(p, SkillKey.FRIENDLY_FIRE) || !Parrying.parryable(source))
             return;
         boolean shot = direct instanceof Projectile || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet();
         Vec3 way = (direct instanceof Projectile ? direct.getDeltaMovement() : p.position().subtract(direct.position())).multiply(1, 0, 1);
@@ -66,7 +74,7 @@ public final class FriendlyFire {
         }
         if (t == null)
             return;
-        THROUGH.put(direct.getUUID(), true);
+        THROUGH.put(pair(p, direct), true);
         if (!carry(p, t, source, amount))
             return;
         Vec3 c = t.getBoundingBox().getCenter();

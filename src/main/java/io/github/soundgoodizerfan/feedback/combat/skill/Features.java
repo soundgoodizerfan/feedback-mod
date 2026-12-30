@@ -43,8 +43,9 @@ public final class Features {
             case "blade" -> "blade".equals(io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(main)) && !ModularStacks.broken(main);
             case "shield" -> shield(main) || shield(who.getOffhandItem());
             case "staff" -> staff(main);
-            case "heavy" -> heavy(main);
+            case "heavy" -> heavy(struck(who));
             case "quick" -> quick(who);
+            case "light" -> !struck(who).isEmpty() && quick(who);
             default -> false;
         };
     }
@@ -52,13 +53,22 @@ public final class Features {
     /** STAND-INS: the one line between heavy and quick on {@link Wielding#heaviness} (builds vary: metal swords run up to 0.41, metal axes from 0.38), and the swings a second at or under which a weapon without figures is heavy. */
     private static final float HEAVY = 0.4f;
     private static final double SLOW = 1.1;
+    /** The families that are swung: a shield or a lump of anything else has weight but is no heavy weapon. */
+    private static final java.util.Set<String> MELEE = java.util.Set.of("blade", "hammer", "dig", "staff");
+
+    /** What {@code who} strikes with: nothing in a bare grip, whatever is stowed in the hand. */
+    public static ItemStack struck(LivingEntity who) {
+        return who instanceof Player p ? Stances.mainHand(p) : who.getMainHandItem();
+    }
 
     /** A melee weapon that hits by its weight: an axe or a mace of metal, whatever is dense enough. Every other melee weapon is {@link #quick}. */
     public static boolean heavy(ItemStack weapon) {
-        if (weapon.isEmpty() || shoots(weapon))
+        if (weapon.isEmpty() || shoots(weapon) || ModularStacks.broken(weapon))
             return false;
-        if (ModularStacks.figures(weapon) != null)
-            return Wielding.heaviness(weapon) > HEAVY;
+        if (ModularStacks.figures(weapon) != null) {
+            String family = WeaponProfile.combat(weapon);
+            return family != null && MELEE.contains(family) && Wielding.heaviness(weapon) > HEAVY;
+        }
         double[] swing = {4}; // a player's own
         weapon.forEachModifier(EquipmentSlot.MAINHAND, (attribute, m) -> {
             if (attribute.is(Attributes.ATTACK_SPEED) && m.operation() == AttributeModifier.Operation.ADD_VALUE)
@@ -69,14 +79,17 @@ public final class Features {
 
     /** Bare hands, or a melee weapon light enough not to be {@link #heavy}. */
     public static boolean quick(LivingEntity who) {
-        ItemStack main = who instanceof Player p ? Stances.mainHand(p) : who.getMainHandItem();
-        return !shoots(main) && !heavy(main);
+        ItemStack weapon = struck(who);
+        return !shoots(weapon) && !heavy(weapon) && !ModularStacks.broken(weapon);
     }
 
     /** Whether what {@code who} strikes with is too loud for a quiet blow. */
     public static boolean loud(LivingEntity who) {
+        ItemStack weapon = struck(who);
+        if (shoots(weapon)) // swung as a club: no shot, so its weight and not its report
+            return Wielding.heaviness(weapon) > HEAVY;
         WeaponProfile w = WeaponProfile.of(who);
-        return w == WeaponProfile.NONE ? heavy(who.getMainHandItem()) : w.stealth() < LOUD;
+        return w == WeaponProfile.NONE ? heavy(weapon) : w.stealth() < LOUD;
     }
 
     /** STAND-IN: the stealth under which a weapon is loud (iron swords run from 0.37 up, iron axes down from 0.36). */

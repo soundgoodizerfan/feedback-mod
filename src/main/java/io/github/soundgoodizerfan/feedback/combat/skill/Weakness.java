@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
+import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
@@ -17,6 +19,8 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.net.SizeUpPayload;
 
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -324,7 +328,7 @@ public final class Weakness {
         boolean exploit = armed != null && !io.github.soundgoodizerfan.feedback.combat.cast.Finishers.striking() && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
         boolean opening = Skills.unlocked(p, SkillKey.OPENING);
         SteamBurst.struck(p, t);
-        float bonus = exploit ? armed.share() * (EXACT_LEAST + EXACT_MORE * WeaponProfile.of(p).precision()) : 0f;
+        float bonus = exploit ? armed.share() * (EXACT_LEAST + EXACT_MORE * precision(p, event.getSource())) : 0f;
         if (FightStates.has(t, FightState.MARKED))
             bonus += Stats.of(p, Stat.MARKED_DAMAGE);
         if (opening) {
@@ -340,6 +344,14 @@ public final class Weakness {
         if (exploit)
             spendMark(p, t);
         io.github.soundgoodizerfan.feedback.combat.DamageResolver.add(event, bonus);
+    }
+
+    /** How exact the weapon that dealt {@code source} is: the one thrown or shot, else that of the hand that struck. One without figures is as a plain sword. */
+    private static float precision(ServerPlayer p, DamageSource source) {
+        ItemStack sent = source.getDirectEntity() instanceof Projectile shot ? shot.getWeaponItem() : null;
+        WeaponProfile w = sent != null && !sent.isEmpty() ? WeaponProfile.of(sent)
+                : StrikeSource.hand(source) == InteractionHand.OFF_HAND && !Stances.bare(p) ? WeaponProfile.of(p.getOffhandItem()) : WeaponProfile.of(p);
+        return w == WeaponProfile.NONE ? 0.5f : w.precision();
     }
 
     /** Exploit lands: the mark is used up, and nothing else. */

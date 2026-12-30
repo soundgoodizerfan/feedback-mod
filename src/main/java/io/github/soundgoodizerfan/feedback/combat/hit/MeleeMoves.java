@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
+import io.github.soundgoodizerfan.feedback.combat.skill.Features;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
@@ -19,12 +21,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /**
- * Ground shock: a blow heavy enough to carry the energy, from any weapon or a plated fist, shakes the ground; every other body near the struck one is
+ * Ground shock: a blow heavy enough to carry the energy, from a heavy weapon in either hand, shakes the ground; every other body near the struck one is
  * shoved and staggered by the blow's impact over its own mass, so a golem shrugs it off.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -43,7 +46,8 @@ public final class MeleeMoves {
     public static void onDamaged(LivingDamageEvent.Post event) {
         var source = event.getSource();
         if (event.getNewDamage() < MIN_DAMAGE || !(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
-                || !source.is(DamageTypes.PLAYER_ATTACK) || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() || !Skills.unlocked(player, SkillKey.GROUND_SHOCK)
+                || !source.is(DamageTypes.PLAYER_ATTACK) || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet() || !Skills.owned(player, SkillKey.GROUND_SHOCK)
+                || !Features.heavy(Stances.bare(player) ? ItemStack.EMPTY : StrikeSource.weapon(player, source)) // the hand that struck, not the main one
                 || !Rearms.ready(player, SkillKey.GROUND_SHOCK))
             return;
         LivingEntity target = event.getEntity();

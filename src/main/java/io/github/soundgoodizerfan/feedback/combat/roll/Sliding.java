@@ -95,8 +95,8 @@ public final class Sliding {
                 || foe.getEyeY() - p.getY() < DefenceTuning.SLIDE_UNDER)
             return;
         event.setCanceled(true);
-        if (PAID.get(foe.getUUID()) == null) { // a body you keep touching strikes every tick
-            PAID.put(foe.getUUID(), true);
+        if (PAID.get(FriendlyFire.pair(p, foe)) == null) { // a body you keep touching strikes every tick
+            PAID.put(FriendlyFire.pair(p, foe), true);
             SkillEarning.dodged(p, event.getSource());
         }
         FriendlyFire.dodged(p, event.getSource(), event.getAmount());
