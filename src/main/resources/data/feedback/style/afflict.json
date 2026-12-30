@@ -9,19 +9,19 @@
     {"stat": "affliction_stamina", "amount": 1},
     {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "uproot", "rearm": "time", "leaves": ["staggered", "disordered"]}},
     {"stat": "cast_reach", "amount": 0.04},
-    {"stat": "ground_reach", "amount": 0.5},
+    {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "drag_in", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "ground_shock", "rearm": "time", "leaves": ["staggered"]}},
-    {"stat": "affliction_time", "amount": 0.04},
-    {"stat": "cast_reach", "amount": 0.04},
+    {"stat": "affliction_time", "amount": 0.04, "modifier": "epicentre"},
+    {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "undermine", "rearm": "time", "leaves": ["pinned"]}},
     {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "steam_burst", "rearm": "time", "leaves": ["disordered"]}},
     {"stat": "affliction_stamina", "amount": 1},
     {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "flashpoint", "rearm": "time", "needs": ["hot"], "consumes": true}},
-    {"stat": "cast_reach", "amount": 0.04},
-    {"stat": "ground_reach", "amount": 0.5},
+    {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "panic", "rearm": "time", "needs": ["staggered", "pinned", "disordered", "hot"]}},
+    {"stat": "ground_reach", "amount": 0.5, "modifier": "hands_off"},
     {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "quake_leap", "rearm": "time", "leaves": ["staggered"], "moves_you": true}},
     {"stat": "affliction_time", "amount": 0.04},
-    {"stat": "cast_reach", "amount": 0.04},
+    {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "spread", "rearm": "time"}},
     {"stat": "ground_reach", "amount": 0.5},
-    {"stat": "affliction_stamina", "amount": 1}
+    {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "walk_away", "rearm": "time"}}
   ]
 }

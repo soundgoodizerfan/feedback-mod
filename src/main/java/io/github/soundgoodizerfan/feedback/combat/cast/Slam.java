@@ -87,15 +87,15 @@ final class Slam {
                     StateMoves.land(p, "slam", t);
             }
             for (LivingEntity e : near(p, start.add(d.scale(reach / 2)), reach / 2 + 0.7)) {
-                Vec3 off = e.position().subtract(start);
-                double along = off.dot(d), side = off.subtract(d.scale(along)).multiply(1, 0, 1).length();
-                if (along < 0 || along > reach || side > 1.4 || e == t)
+                if (e == t || !BrokenGround.on(e, start, d, reach))
                     continue;
+                double along = e.position().subtract(start).dot(d);
                 if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / (reach + 2)))))
                     StateMoves.land(p, "slam", e);
             }
+            BrokenGround.lay(p, start, d, reach);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);
-            CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, 60);
+            CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, AfflictTuning.BROKEN_TICKS);
             CastFx.debris(lv, start, 20, 0.6);
             CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.7f);
             CastFx.sound(lv, start, FSounds.CAST_CRACK.get(), 1f, 1f);

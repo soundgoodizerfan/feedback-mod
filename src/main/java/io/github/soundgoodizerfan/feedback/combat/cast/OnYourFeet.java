@@ -29,7 +29,7 @@ final class OnYourFeet {
             who = p;
             if (!down(p))
                 return Casts.refuse(p, "on_your_feet");
-            if (Stamina.get(p) < RallyTuning.FEET_COST + RallyTuning.FEET_SELF || !Stamina.spend(p, RallyTuning.FEET_SELF))
+            if (!Casts.surcharge(p, RallyTuning.FEET_SELF))
                 return Casts.refuse(p, "on_your_feet_tired");
         }
         if (who.hasData(FCombat.TETHERS))

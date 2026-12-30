@@ -180,6 +180,10 @@ public final class Casts {
             new Cast("throw", 20, io.github.soundgoodizerfan.feedback.combat.grab.Throwing::act),
             new Cast("whirl", 30, Whirl::act),
             new Cast("uproot", 25, Uproot::act),
+            new Cast("drag_in", 20, DragIn::act),
+            new Cast("undermine", 25, Undermine::act),
+            new Cast("panic", 25, Affliction::panic),
+            new Cast("walk_away", 30, Affliction::walkAway),
             new Cast("quake_leap", 25, QuakeLeap::act),
             new Cast("flurry", 30, Flurry::act),
             new Cast("passing_cut", 25, PassingCut::act),
@@ -287,13 +291,26 @@ public final class Casts {
 
     /** Takes {@code cost} from the bar, and with Blood Price what the bar lacks from the body. */
     private static void pay(ServerPlayer p, float cost) {
-        if (Stamina.spend(p, cost) || !bleeds(p, cost))
+        if (Stamina.spend(p, cost))
             return;
+        if (!bleeds(p, cost)) { // the act itself used up what would have paid
+            Stamina.spend(p, Stamina.get(p));
+            return;
+        }
         float blood = blood(p, cost);
         Stamina.spend(p, Stamina.get(p));
         p.setHealth(p.getHealth() - blood);
         CastFx.shards(p.serverLevel(), p.position().add(0, 1, 0), CastFx.CRIMSON, 0.7f, 5);
         CastFx.heartbeat(p, 1.2f);
+    }
+
+    /** {@code p}'s running cast costs {@code more} than its price: takes it now if both can be paid. @return whether it did. */
+    static boolean surcharge(ServerPlayer p, float more) {
+        float all = more + (acting(p) ? cost(p, find(ACT.id())) : 0f);
+        if (Stamina.get(p) < all && !bleeds(p, all))
+            return false;
+        pay(p, more);
+        return true;
     }
 
     /** Tells {@code p} why a cast did nothing. @return false, for the act to return. */
@@ -488,9 +505,20 @@ public final class Casts {
         return hit != null && p.hasLineOfSight(hit.getEntity()) ? (LivingEntity) hit.getEntity() : null;
     }
 
-    /** How far a cast that goes off round {@code p} reaches, for one of {@code radius}. */
-    static double reach(ServerPlayer p, double radius) {
-        return radius * (1 + Stats.of(p, Stat.CAST_REACH));
+    /** The tick each Epicentre fighter was last caught by their own cast. */
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> CAUGHT = io.github.soundgoodizerfan.feedback.core.Transient.create(20);
+
+    /** A cast goes off round {@code p}: how far it reaches, for one of {@code radius}. With Epicentre that is further, and it catches {@code p} too, a tick later. */
+    static double burst(ServerPlayer p, double radius) {
+        double reach = radius * (1 + Stats.of(p, Stat.CAST_REACH));
+        if (!Modifiers.equipped(p, Modifier.EPICENTRE))
+            return reach;
+        long now = p.level().getGameTime();
+        if (!Long.valueOf(now).equals(CAUGHT.get(p.getUUID()))) {
+            CAUGHT.put(p.getUUID(), now);
+            later(p, 1, () -> CombatTicker.stagger(p, AfflictTuning.EPICENTRE_TICKS, ParryTuning.STAGGER_SLOW));
+        }
+        return reach * AfflictTuning.EPICENTRE_REACH;
     }
 
     /** {@link #near} with the players {@code p} may not harm: for a cast that helps. */

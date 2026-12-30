@@ -7,7 +7,9 @@ import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
@@ -43,6 +45,18 @@ public final class StepIn {
         Casts.later(p, 1, () -> dash(p, ally, left - 1));
     }
 
+    /** A player's blow is already scaled by the world's difficulty, and the guard's own hurt scales it again: the blow as it was struck. */
+    private static float unscaled(LivingIncomingDamageEvent event) {
+        float a = event.getAmount();
+        if (!event.getSource().scalesWithDifficulty())
+            return a;
+        return switch (event.getEntity().level().getDifficulty()) {
+            case EASY -> a <= 2f ? a : (a - 1f) * 2f; // vanilla: the lesser of a and a / 2 + 1
+            case HARD -> a / 1.5f;
+            default -> a;
+        };
+    }
+
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity ally = event.getEntity();
@@ -51,10 +65,12 @@ public final class StepIn {
             return;
         if (!p.isAlive() || p.isRemoved() || p.level() != ally.level() || p.distanceToSqr(ally) > RallyTuning.GUARD_REACH * RallyTuning.GUARD_REACH)
             return;
+        if (ally.invulnerableTime > 10 && !event.getSource().is(DamageTypeTags.BYPASSES_COOLDOWN))
+            return; // just hit: this one would hardly touch them
         GUARDS.remove(ally.getUUID());
         event.setCanceled(true);
         p.invulnerableTime = 0;
-        p.hurt(event.getSource(), event.getAmount());
+        p.hurt(event.getSource(), ally instanceof Player ? unscaled(event) : event.getAmount());
         Vec3 at = p.position().add(0, 1, 0);
         CastFx.streak(p.serverLevel(), ally.getBoundingBox().getCenter(), at, CastFx.GOLD, 0.12f, 8);
         CastFx.sound(p.serverLevel(), at, FSounds.CAST_GUARD.get(), 1f, 1f);

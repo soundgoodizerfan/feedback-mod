@@ -53,6 +53,7 @@ public final class SkillKey {
     public static final String SLIP = "slip";
     public static final String SLIP_THROUGH = "slip_through";
     public static final String SMOKE_STEP = "smoke_step";
+    public static final String SPREAD = "spread";
     public static final String STAFF_GUARD = "staff_guard";
     public static final String STEAM_BURST = "steam_burst";
     public static final String THROW = "throw";

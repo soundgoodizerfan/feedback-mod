@@ -37,8 +37,19 @@ final class Fastball {
         Casts.fling(ally, v.x, Mth.clamp(v.y, GrabTuning.THROW_UP, GrabTuning.THROW_UP_MAX), v.z);
         ally.setOnGround(false); // else ground friction eats nearly half the speed on the first tick
         Launches.launchAlly(p, ally);
+        carry(p, ally, 0);
         CastFx.trail(p.serverLevel(), ally, new Vec3(0, 0.9, 0), CastFx.GOLD, 0.2f, 16);
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.2f);
         return true;
+    }
+
+    /** STAND-IN: the longest a thrown ally is kept from the hurt of the fall, in ticks. */
+    private static final int LONGEST = 200;
+
+    /** The throw's own fall does not hurt, however steep or long: until they land, whatever becomes of the flight. */
+    private static void carry(ServerPlayer p, LivingEntity ally, int ticks) {
+        ally.resetFallDistance();
+        if (ticks < LONGEST && ally.isAlive() && (ticks < 4 || !ally.onGround()))
+            Casts.later(p, 1, () -> carry(p, ally, ticks + 1));
     }
 }

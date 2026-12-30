@@ -6,6 +6,8 @@ Newest first. Player-facing changes only.
 
 - Rally has all twenty levels: Bounce Back, On Your Feet, Share Dose, Walk It Off, Back to Back, Step In, Fastball, Scar Tissue, With Me and Not Today, and the modifiers Blood Price and Lifeline (see Skills, Rally).
 - Health you can still win back shows as pale hearts.
+- Afflict has all twenty levels: Drag In, Undermine, Panic, Spread and Walk Away, and the modifiers Epicentre and Hands Off (see Skills, Afflict).
+- Slam's crack leaves broken ground for a few seconds, where foes stumble and slow down.
 
 ## 2026-12-29
 

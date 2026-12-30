@@ -15,9 +15,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -35,6 +37,9 @@ public final class LooseHealth {
     private static final Transient<Loose> LOOSE = Transient.create();
     /** The player who last hurt each fighter: a creature shows who it is after, a player does not. */
     private static final Transient<Player> HUNTER = Transient.create(RallyTuning.LOOSE_TICKS * 2L);
+
+    /** The heal running now is loose health coming back. */
+    private static boolean winning;
 
     private LooseHealth() {
     }
@@ -72,9 +77,22 @@ public final class LooseHealth {
 
     /** Brings up to {@code amount} of the loose health back, the rest staying loose for {@code ticks}. */
     private static void win(LivingEntity who, Loose l, float amount, int ticks) {
-        float back = Math.min(amount, l.amount());
-        who.heal(back);
-        put(who, l.amount() - back, ticks);
+        float back = Math.min(amount, l.amount()), before = who.getHealth();
+        winning = true;
+        try {
+            who.heal(back);
+        } finally {
+            winning = false;
+        }
+        put(who, l.amount() - Math.max(back, who.getHealth() - before), ticks); // stronger healing wins it back sooner, never more of it
+    }
+
+    /** Health that comes back some other way is no longer loose. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onHeal(LivingHealEvent event) {
+        Loose l = winning || event.getEntity().level().isClientSide ? null : live(event.getEntity());
+        if (l != null)
+            put(event.getEntity(), l.amount() - event.getAmount(), (int) (l.until() - event.getEntity().level().getGameTime()));
     }
 
     @SubscribeEvent
@@ -103,7 +121,7 @@ public final class LooseHealth {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % RallyTuning.CLEAR_EVERY != 0)
             return;
         Loose l = live(p);
-        if (l == null || !p.isAlive() || !Skills.unlocked(p, SkillKey.WALK_IT_OFF) || !clear(p))
+        if (l == null || !p.isAlive() || NotToday.standing(p) || !Skills.unlocked(p, SkillKey.WALK_IT_OFF) || !clear(p))
             return;
         win(p, l, RallyTuning.CLEAR_HEAL, Math.max(RallyTuning.CLEAR_EVERY * 2, (int) (l.until() - p.level().getGameTime())));
         CastFx.sound(p.serverLevel(), p.position().add(0, 1, 0), FSounds.CAST_BREATH.get(), 0.4f, 1.3f);

@@ -61,8 +61,10 @@ public final class Launches {
         final Set<UUID> struck;
         /** Whether it strikes the creatures it meets, or blocks alone. */
         final boolean bodies;
-        /** Whether the body is the thrower's ally: it strikes no ally, and neither the flight nor the landing hurts it. */
+        /** Whether the body is the thrower's ally: the flight does not hurt it. */
         boolean ally;
+        /** Whether the flight passes the thrower's allies and players they may not harm: an ally's, and those of all it knocks on. */
+        boolean careful;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
         Vec3 velocity;
         Vec3 last;
@@ -92,7 +94,7 @@ public final class Launches {
     /** Watches {@code ally}, whom {@code thrower} has just thrown: what it meets is hurt by its whole mass, and it is not. */
     public static void launchAlly(ServerPlayer thrower, LivingEntity ally) {
         Flight f = new Flight(thrower, ally, new HashSet<>(List.of(thrower.getUUID())), true);
-        f.ally = true;
+        f.ally = f.careful = true;
         start(f);
     }
 
@@ -136,8 +138,6 @@ public final class Launches {
         if (step.length() > KickTuning.FLIGHT_MAX_STEP)
             return false;
         KickFx.trail((ServerLevel) body.level(), body, work(ParryTuning.standInMass(body), f.velocity.length()));
-        if (f.ally)
-            body.resetFallDistance();
         LivingEntity other = f.bodies ? met(f, step) : null;
         if (other != null && collide(f, other))
             return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
@@ -192,7 +192,7 @@ public final class Launches {
         LivingEntity best = null;
         double bestDist = Double.MAX_VALUE;
         for (LivingEntity e : body.level().getEntitiesOfClass(LivingEntity.class, swept, e -> e != body && e.isAlive() && !e.isSpectator()
-                && !(e instanceof ArmorStand stand && stand.isMarker()) && !f.struck.contains(e.getUUID()) && !(f.ally && (Allies.of(f.kicker, e) || e instanceof Player foe && !f.kicker.canHarmPlayer(foe))) && !e.isPassengerOfSameVehicle(body))) {
+                && !(e instanceof ArmorStand stand && stand.isMarker()) && !f.struck.contains(e.getUUID()) && !(f.careful && (Allies.of(f.kicker, e) || e instanceof Player foe && !f.kicker.canHarmPlayer(foe))) && !e.isPassengerOfSameVehicle(body))) {
             Vec3 to = e.position().subtract(from);
             double dist = to.horizontalDistanceSqr();
             if (to.multiply(1, 0, 1).dot(f.velocity) > 0 && dist < bestDist) {
@@ -236,7 +236,9 @@ public final class Launches {
                 dir, work, null);
         cue(other, FSounds.FEEL_HEAVY.get(), 1f);
         f.velocity = on;
-        start(new Flight(f.kicker, other, f.struck, true));
+        Flight next = new Flight(f.kicker, other, f.struck, true);
+        next.careful = f.careful;
+        start(next);
         return true;
     }
 

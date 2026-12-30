@@ -16,7 +16,7 @@ import net.minecraft.util.StringRepresentable;
  * slot, so modifiers never stack. A modifier is a rule, not a stat, and a trade: every one costs something.
  */
 public enum Modifier implements StringRepresentable {
-    WIND_UP(Slot.FORM), REFLEX(Slot.FORM), NEIGHBOURS(Slot.FORM),
+    WIND_UP(Slot.FORM), REFLEX(Slot.FORM), NEIGHBOURS(Slot.FORM), EPICENTRE(Slot.FORM), HANDS_OFF(Slot.FORM),
     IRONFOOT(Slot.FOOTING), LOW_GUARD(Slot.FOOTING), HIGH_GROUND(Slot.FOOTING), DRIFTER(Slot.FOOTING), LIFELINE(Slot.FOOTING),
     BANKED(Slot.FLOW), MAILED(Slot.FLOW), FADE(Slot.FLOW), DUELIST(Slot.FLOW), CULL(Slot.FLOW), BLOOD_PRICE(Slot.FLOW);
 

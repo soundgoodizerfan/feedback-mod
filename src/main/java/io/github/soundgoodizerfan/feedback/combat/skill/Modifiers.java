@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
+import io.github.soundgoodizerfan.feedback.combat.cast.AfflictTuning;
 import io.github.soundgoodizerfan.feedback.combat.cast.RallyTuning;
 import io.github.soundgoodizerfan.feedback.combat.gear.WornLoad;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -134,8 +135,15 @@ public final class Modifiers {
     /** A shared heal must not be shared back. */
     private static boolean sharing;
 
+    /** After everything that may stop or change the heal: what never arrives is not shared. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)
+    public static void onHeal(net.neoforged.neoforge.event.entity.living.LivingHealEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && p.getHealth() < p.getMaxHealth())
+            event.setAmount(lifeline(p, event.getAmount()));
+    }
+
     /** What Lifeline leaves {@code p} of a heal of {@code amount}: more of it, half of which goes to the nearest hurt ally and is lost with none near. */
-    static float lifeline(ServerPlayer p, float amount) {
+    private static float lifeline(ServerPlayer p, float amount) {
         if (sharing || amount <= 0f || !equipped(p, Modifier.LIFELINE))
             return amount;
         float share = amount * RallyTuning.LINE_POWER * RallyTuning.LINE_SHARE;
@@ -207,6 +215,8 @@ public final class Modifiers {
                 DamageResolver.add(event, Mth.clamp((float) (p.getY() - event.getEntity().getY()) * CastTuning.HEIGHT_POWER, -CastTuning.HEIGHT_MAX, CastTuning.HEIGHT_MAX));
             else if (equipped(p, Modifier.DRIFTER))
                 DamageResolver.add(event, CastTuning.DRIFT_POWER * (2f * Math.min(1f, pace(p) / CastTuning.DRIFT_FULL) - 1f));
+            if (!cast && equipped(p, Modifier.HANDS_OFF))
+                DamageResolver.add(event, -AfflictTuning.HANDS_LOSS);
             if (equipped(p, Modifier.DUELIST))
                 DamageResolver.add(event, duel(p, event.getEntity()) - 1f);
         }

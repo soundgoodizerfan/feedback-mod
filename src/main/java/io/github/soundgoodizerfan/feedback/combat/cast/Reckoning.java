@@ -65,7 +65,7 @@ final class Reckoning {
         if (held <= 0 || !p.onGround())
             return false;
         spend(p);
-        double radius = Casts.reach(p, CastTuning.DISCHARGE_REACH) + Stats.of(p, Stat.GROUND_REACH);
+        double radius = Casts.burst(p, CastTuning.DISCHARGE_REACH) + Stats.of(p, Stat.GROUND_REACH);
         for (LivingEntity e : Casts.near(p, p.position(), radius)) {
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), held * CastTuning.DISCHARGE_SHARE);

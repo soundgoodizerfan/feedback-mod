@@ -5,6 +5,8 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import java.util.HashSet;
 import java.util.Set;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifier;
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifiers;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning;
@@ -22,7 +24,7 @@ public final class Disorder {
 
     /** How long what {@code p}'s cast leaves on a body lasts, for something of {@code ticks}. */
     static int lasts(ServerPlayer p, int ticks) {
-        return Math.round(ticks * (1 + Stats.of(p, Stat.AFFLICTION_TIME)));
+        return Math.round(ticks * (1 + Stats.of(p, Stat.AFFLICTION_TIME)) * (Modifiers.equipped(p, Modifier.HANDS_OFF) ? AfflictTuning.HANDS_TIME : 1f));
     }
 
     /** The bodies already paid for in game tick {@link #paidAt}, as caster and body: one that a cast both staggers and blinds pays once. */
@@ -33,6 +35,7 @@ public final class Disorder {
 
     /** {@code p}'s cast has staggered or disordered {@code target}: what that gives back. */
     static void afflicted(ServerPlayer p, LivingEntity target) {
+        Affliction.caught(p, target);
         float back = Stats.of(p, Stat.AFFLICTION_STAMINA);
         if (back <= 0f)
             return;

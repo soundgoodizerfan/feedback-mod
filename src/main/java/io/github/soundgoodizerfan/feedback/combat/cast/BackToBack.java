@@ -27,7 +27,7 @@ public final class BackToBack {
         return BodyMass.of(e) + BodyMass.worn(e);
     }
 
-    /** Mu that stand with {@code p}: the heaviest ally close by, else the fighter's own again off a wall; 0 for neither. */
+    /** Mu that stand with {@code p}: the heaviest ally close by, and the fighter's own again off a wall. */
     static float support(ServerPlayer p) {
         if (!Skills.unlocked(p, SkillKey.BACK_TO_BACK))
             return 0f;
@@ -35,12 +35,10 @@ public final class BackToBack {
         for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(RallyTuning.BACK_REACH),
                 e -> e != p && e.isAlive() && !e.isSpectator() && Allies.of(p, e)))
             best = Math.max(best, mass(e));
-        if (best > 0f)
-            return best;
         Vec3 back = Vec3.directionFromRotation(0, p.getYRot()).scale(-RallyTuning.WALL_REACH);
         AABB box = p.getBoundingBox();
         AABB torso = new AABB(box.minX, box.minY + p.maxUpStep() + 0.05, box.minZ, box.maxX, box.maxY, box.maxZ).move(back);
-        return p.level().getBlockCollisions(p, torso).iterator().hasNext() ? mass(p) : 0f;
+        return p.level().getBlockCollisions(p, torso).iterator().hasNext() ? best + mass(p) : best;
     }
 
     @SubscribeEvent

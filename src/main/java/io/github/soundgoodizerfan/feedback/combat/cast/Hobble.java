@@ -64,6 +64,13 @@ final class Hobble {
         return h;
     }
 
+    /** Slows {@code t} for {@code ticks}, unless something already holds its legs for longer. */
+    static void slow(LivingEntity t, int ticks, double slow) {
+        Held h = HELD.get(t.getUUID());
+        if (h == null || h.until() < t.level().getGameTime() + ticks)
+            put(t, ticks, slow);
+    }
+
     /** Ends {@code h} early, unless it is null, over, or a later hold took its place. */
     static void free(Held h) {
         if (h == null || HELD.get(h.body().getUUID()) != h)

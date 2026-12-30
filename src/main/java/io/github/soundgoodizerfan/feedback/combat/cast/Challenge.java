@@ -26,7 +26,7 @@ final class Challenge {
     static boolean act(ServerPlayer p) {
         Vec3 c = p.position().add(0, 1, 0);
         int drawn = 0;
-        float reach = (float) Casts.reach(p, 10) * Casts.power(p);
+        float reach = (float) Casts.burst(p, 10) * Casts.power(p);
         for (LivingEntity e : near(p, c, reach))
             if (e instanceof Mob m && e instanceof Enemy) {
                 m.setTarget(p);
