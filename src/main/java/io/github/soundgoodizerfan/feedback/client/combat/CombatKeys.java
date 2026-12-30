@@ -39,7 +39,7 @@ public final class CombatKeys {
     public static final KeyMapping[] CAST = {
             new KeyMapping("key.feedback.cast_1", InputConstants.KEY_Z, "key.categories.feedback"),
             new KeyMapping("key.feedback.cast_2", InputConstants.KEY_Y, "key.categories.feedback"),
-            new KeyMapping("key.feedback.cast_3", InputConstants.KEY_G, "key.categories.feedback"),
+            new KeyMapping("key.feedback.cast_3", InputConstants.KEY_GRAVE, "key.categories.feedback"),
             new KeyMapping("key.feedback.cast_4", InputConstants.UNKNOWN.getValue(), "key.categories.feedback"),
             new KeyMapping("key.feedback.cast_5", InputConstants.UNKNOWN.getValue(), "key.categories.feedback")};
 

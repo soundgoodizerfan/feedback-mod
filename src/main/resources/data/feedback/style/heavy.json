@@ -22,6 +22,6 @@
     {"stat": "stagger", "amount": 0.06},
     {"stat": "grip", "amount": 0.04, "skill": {"id": "through_it", "rearm": "time"}},
     {"stat": "throw_power", "amount": 0.08},
-    {"stat": "recovery", "amount": 0.04, "skill": {"id": "pile_driver", "rearm": "time", "needs": ["staggered", "airborne"]}}
+    {"stat": "recovery", "amount": 0.04, "skill": {"id": "pile_driver", "rearm": "time", "needs": ["staggered", "airborne"], "moves_you": true}}
   ]
 }

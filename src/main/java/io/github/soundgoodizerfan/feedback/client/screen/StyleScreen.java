@@ -140,6 +140,8 @@ public class StyleScreen extends Screen {
     private int cellW;
     /** Where the styles tab's block of rows starts, how wide one half of it is, and where the levels left stand under it. */
     private int blockX, blockY, colW, footY;
+    /** The line under the levels left: {@link #footLine}. */
+    private Component foot = Component.empty();
 
     // the bar
     private final int[] slotCx = new int[SLOTS + SOCKETS];
@@ -323,8 +325,35 @@ public class StyleScreen extends Screen {
         buildInfo();
     }
 
+    /** The style of {@code half} the player leans on: the one climbed furthest, null while none is or two are level. */
+    private Style lead(Style.Half half) {
+        Style best = null;
+        boolean tied = false;
+        for (Style t : styles()) {
+            if (t.half() != half || shown.level(t) == 0)
+                continue;
+            int by = best == null ? 1 : shown.level(t) - shown.level(best);
+            tied = by == 0 || tied && by < 0;
+            if (by > 0)
+                best = t;
+        }
+        return tied ? null : best;
+    }
+
+    /** The name of the player's pair of styles and how it plays, or the rule of the cap until there is a pair. */
+    private Component footLine() {
+        Style d = lead(Style.Half.DEFENCE), o = lead(Style.Half.OFFENCE);
+        if (d == null || o == null)
+            return Component.literal(fit(Component.translatable("screen.feedback.skills.rule", Style.LEVELS, Style.SIDE_LEVEL).getString(), width - 2 * MARGIN));
+        String pair = "skill.feedback.pair." + d.style() + "_" + o.style();
+        String name = Component.translatable(pair).getString();
+        return Component.empty().append(Component.literal(name).withColor(SKIN.ink() & 0xFFFFFF))
+                .append(fit(": " + Component.translatable(pair + ".desc").getString(), width - 2 * MARGIN - font.width(name)));
+    }
+
     private void layClimbs() {
         climbs.clear();
+        foot = footLine();
         int nameW = 0;
         for (Style t : styles())
             nameW = Math.max(nameW, font.width(styleName(t.style())));
@@ -830,8 +859,7 @@ public class StyleScreen extends Screen {
         g.fillGradient(0, height - FOOT - 10, width, height, 0, 0xE0000000); // the hotbar shows through the glass here
         g.drawCenteredString(font, Component.translatable("screen.feedback.skills.left", shown.free()), width / 2, top, shown.free() > 0 ? 0xFF000000 | StyleHue.POINTS : SKIN.ink());
         SKIN.bar(g, (width - w) / 2, top + 12, w, 3, shown.toNext(), -1);
-        Component rule = Component.translatable("screen.feedback.skills.rule", Style.LEVELS, Style.SIDE_LEVEL);
-        g.drawCenteredString(font, fit(rule.getString(), width - 2 * MARGIN), width / 2, top + 21, SKIN.dim());
+        g.drawCenteredString(font, foot, width / 2, top + 21, SKIN.dim());
     }
 
     private void climb(GuiGraphics g, Climb c, int mouseX, int mouseY, long now) {

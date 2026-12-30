@@ -37,7 +37,7 @@ public final class HeavyTuning {
     /** Pile Driver: reach, the leap (blocks a tick), how far off the body may be while it is drawn in, and the ticks of it, how many times the fighter's mass it lifts, damage per Mu of the body and its armour, and the most of it. */
     public static final double PILE_REACH = 5, PILE_LEAP = 0.95, PILE_GATHER = 8;
     public static final int PILE_RISE = 9;
-    public static final float PILE_CARRY = 3f, PILE_PER_MU = 0.14f, PILE_MAX = 40f;
+    public static final float PILE_CARRY = 3f, PILE_PER_MU = 0.21f, PILE_MAX = 60f;
 
     /** Damage each Mu of worn armour adds to its wearer's landing when they are slammed. */
     public static final float OWN_PER_MU = 0.1f;
