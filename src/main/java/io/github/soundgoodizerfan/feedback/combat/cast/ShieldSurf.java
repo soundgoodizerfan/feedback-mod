@@ -224,9 +224,9 @@ public final class ShieldSurf {
         r.age++;
         r.distance += r.moved;
         if (r.age > r.trust) {
-            // halved, not the last step alone: a tick may bring no movement packet, or two
+            // a quarter of the last step, not all of it: a tick may bring no movement packet, or two
             double was = r.speed;
-            r.speed = (r.speed + Math.min(r.moved, DefenceTuning.SURF_TOP)) / 2;
+            r.speed = (3 * r.speed + Math.min(r.moved, DefenceTuning.SURF_TOP)) / 4;
             if (r.moved < was / 2 && walled(p, r)) {
                 end(p, "wall");
                 return;
