@@ -157,13 +157,13 @@ A skill ([Pressure style](Skills.md#pressure)) you slot into a cast slot. It kic
 
 ### Launched bodies
 
-A kicked or thrown creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
+A kicked, thrown or batted ([Home Run](Skills.md#heavy)) creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. Worn armor makes a thrown or batted creature fly less far, and adds to the damage it takes from a wall. With [Through It](Skills.md#heavy), it can break through soft blocks. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
 
 An ally thrown with [Fastball](Skills.md#rally) takes no damage from the flight or the fall, and what they strike takes the whole impact. The bodies they knock on pass through your allies.
 
-A launched body (kicked or thrown) leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight. The tumble is visual only.
+A launched body (kicked, thrown or batted) leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight. The tumble is visual only.
 
 ### Recoil
 

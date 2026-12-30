@@ -72,7 +72,7 @@ Many skills unlock a **cast**: a technique you slot into one of five **cast slot
 
 ## Fight states
 
-Moves and the world leave eight **fight states** on bodies: **staggered**, **pinned**, **airborne**, **marked**, **unaware**, **braced**, **hot** and **disordered**. Some skills leave a state, some need one, and a skill that needs a state can **use it up**. A skill that uses up a state your own skill left in the last 5 seconds refunds half its stamina. Styles combine through them: a Tank grab leaves a body pinned, and a Heavy throw needs a body that is staggered, airborne or held. Chaining skills adds no damage by itself. Damage bonuses from different skills and modifiers (Opening, Exploit, Known Quarry, Planted, Riposte, Banked, Duelist, Low Guard, High Ground, Drifter) add up; they do not multiply each other. A player is staggered for 1 second at most and then cannot be staggered for 1 second; a weaker stagger does not cut a longer one short. Skills act on other players only where player fighting is on. A cast that finds no body in the state it needs says so above the hotbar.
+Moves and the world leave eight **fight states** on bodies: **staggered**, **pinned**, **airborne**, **marked**, **unaware**, **braced**, **hot** and **disordered**. Some skills leave a state, some need one, and a skill that needs a state can **use it up**. A skill that uses up a state your own skill left in the last 5 seconds refunds half its stamina. Styles combine through them: a Tank grab leaves a body pinned, a Heavy throw needs a body that is staggered, airborne or held, Home Run needs one that is airborne and Pile Driver one that is staggered or airborne. Chaining skills adds no damage by itself. Damage bonuses from different skills and modifiers (Opening, Exploit, Known Quarry, Planted, Riposte, Banked, Duelist, Low Guard, High Ground, Drifter) add up; they do not multiply each other. A player is staggered for 1 second at most and then cannot be staggered for 1 second; a weaker stagger does not cut a longer one short. Skills act on other players only where player fighting is on. A cast that finds no body in the state it needs says so above the hotbar.
 
 World sources:
 
@@ -230,7 +230,7 @@ Launching, throwing and staggering bodies.
 | --- | --- | --- | --- | --- |
 | Heavy Hands | 6% | 1, 5, 9, 13, 17 | 30% | Your casts and ground shocks stagger harder. |
 | Big Grip | 4% | 2, 6, 10, 14, 18 | 20% | Your hands hold more weapon before it [strains](Combat.md#two-hands-or-one-in-each) them. |
-| Long Arm | 8% | 3, 7, 11, 15, 19 | 40% | Bodies you throw fly faster. |
+| Long Arm | 8% | 3, 7, 11, 15, 19 | 40% | Bodies you throw or bat away fly faster. |
 | Fast Reset | 4% | 4, 8, 12, 16, 20 | 20% | Casts on a timer rearm sooner. |
 
 | Level | Skill | What it does |
@@ -238,9 +238,15 @@ Launching, throwing and staggering bodies.
 | 1 | Uppercut | Cast: a quick windup, then a rising blow with whatever you hold, launching a body about seven blocks up. Crouch as you cast and you go up with it, ready to Slam it back down. Bare hands and plated fists hit for seven and up; a weapon hits for its own damage. Leaves airborne. A miss staggers you. Costs 25 stamina. |
 | 3 | Throw | Cast: throw something staggered, airborne or held. The body in reach flies along your look (look up to lob it), and mass decides how far. A wall or creature it hits hurts it. Leaves airborne. It leaves you recovering. Costs 20 stamina. |
 | 5 | Planted | Stand still for a second and your blows and shots land a fifth harder, or two fifths while you are braced. Being braced also keeps an arrow on your sight line and most of the heat out of a gun's spread. Moving loses it. |
+| 7 | Leave It In | Cast, with a melee weapon: a full blow that leaves your weapon in the body. The body walks slower, more so the heavier the weapon, and you fight without it. Cast again within five blocks, with the body in sight, to rip it out for half again the damage; that press costs no stamina and waits for no rearm. The weapon drops out by itself after ten seconds (two and a half from a player) or when the body dies. Rearms on a timer. Costs 25 stamina. |
 | 8 | Sunder | Cast, with a melee weapon: strike what they hold. A raised shield is knocked out of use, whatever you strike wears by your hardness against its, and a staggered creature loses its grip on it. The body takes half a full blow, and your own weapon wears too. Rearms when you stagger something. Costs 25 stamina. |
+| 10 | Double Down | When Uppercut, Slam, Home Run, Leave It In or Pile Driver misses or is blocked, the next of them within two seconds is half again as strong. If that one fails too, you are staggered. |
 | 11 | Point Blank | A bullet, arrow or bolt that lands within four blocks staggers the target by its own force over the target's mass, so a heavy bore shoves hard. Rearms on a timer. Leaves staggered. |
+| 13 | Can Opener | A melee blow at close to full strength dents the armor it lands on. For five seconds that armor counts for 15% less, up to 40% less with the heaviest weapons. Dents do not add up; the deepest counts. |
+| 14 | Home Run | Cast: bat an airborne body away along your look. It flies faster the lighter it is against you and the heavier your weapon, and hurts itself and what it hits as [launched bodies](Combat.md#launched-bodies) do. If it gets out of reach before the swing lands, you are staggered. Needs airborne. Leaves airborne. Rearms on a timer. Costs 25 stamina. |
 | 16 | Bowling | A body you throw flies as a ball: every creature it strikes is staggered by its mass (armor counts), and the body takes the knocks and the walls it hits. A high lob counts as a ball when it lands. Leaves staggered. |
+| 18 | Through It | A body you kick, throw or bat away goes on through soft blocks, such as glass and planks, if it flies hard enough. Each block breaks, slows it and hurts it. A wall stops it if it is harder than planks, needs a tool, is a block that holds things (a chest, a furnace) or is one you may not break. |
+| 20 | Pile Driver | Cast: seize a staggered or airborne body, jump, and land on it headfirst. Its own mass, worn armor included, hurts it, more the heavier it is and the farther you fall, and its armor does not reduce this. You can lift up to three times your own mass (armor counts on both sides). Needs staggered or airborne. Rearms on a timer. Costs 35 stamina. |
 
 | Level | Modifier | Socket | What it does |
 | --- | --- | --- | --- |
@@ -368,7 +374,7 @@ Casts that stagger, blind, burn or hold several bodies.
 | Level | Skill | What it does |
 | --- | --- | --- |
 | 1 | Whirl | Cast: one full turn with whatever you hold, three quarters of a full blow to everything within three and a half blocks. Each body it staggers brings the next turn a second sooner, up to four. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
-| 3 | Slam | Cast, on the ground: bring what you hold down. Bare-handed (plated fists count), it works only on a body that is in the air, such as after Uppercut; with a weapon it hits any target. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. The crack leaves broken ground for four seconds: a foe who steps onto it stumbles once and walks at half speed while on it. In the air (a clear block below you), bare-handed or not: dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
+| 3 | Slam | Cast, on the ground: bring what you hold down. Bare-handed (plated fists count), it works only on a body that is in the air, such as after Uppercut; with a weapon it hits any target. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. The crack leaves broken ground for four seconds: a foe who steps onto it stumbles once and walks at half speed while on it. In the air (a clear block below you), bare-handed or not: dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body you slam out of the air, or ride down, takes extra damage from the weight of the armor it wears, which that armor does not reduce. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
 | 5 | Uproot | Cast, on the ground: tear out the block at your feet and hurl it. Light blocks fly far and heavy ones barely, and a harder one hurts more. Soft ground bursts on a body and blinds it; stone or metal staggers it. It comes to rest as a block where you may build, and breaks up where you may not. It has to be a block you could dig, with the tool for it on your hotbar. Leaves staggered or disordered. Rearms on a timer. Costs 25 stamina. |
 | 7 | Drag In | Cast: pull everything in sight within six blocks toward you and off balance. A body heavier than you comes less far. Leaves staggered. Rearms on a timer. Costs 20 stamina. |
 | 8 | Ground Shock | A blow of 5 damage or more, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. At most once every three seconds. Leaves staggered. |
@@ -391,7 +397,7 @@ The [cap](#styles) decides which of these one player can have at once.
 
 - Crouch and cast Uppercut: you rise with the body. Cast Slam in the air to ride it back into the ground.
 - Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring, Bind and Undermine leave pinned too, as do cobweb, powder snow, berry bushes and honey.
-- Barge leaves a body staggered and airborne: Throw or Slam in the air can follow.
+- Barge leaves a body staggered and airborne: Throw, Home Run, Pile Driver or Slam in the air can follow.
 - Whirl staggers everything around you, and Throw then works on any of them.
 - Vault or Slip Through leaves the creature unaware of you, so Quiet Kill works at once.
 - Size Up or a Coin Flip rebound marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
