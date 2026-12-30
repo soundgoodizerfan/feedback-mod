@@ -43,6 +43,7 @@ Pour a melt into a mold pressed from an ingot, from a [crucible or ladle](Castin
 | Mat | rolling the polymer's string into a felted flat mat |
 | Fiber | drawing an ingot into a fine strand |
 | Tire | blows on a rubber ingot ([Tire](Tire.md)) |
+| Music Disc (PVC only) | turning a PVC substrate at the [Lathe](Lathe.md) ([Blank Music Disc](Music_Discs.md#blank-music-disc)) |
 
 Bakelite, amber, soul resin and bitumen have no Foam, Mat or Fiber. Aramid has Mat and Fiber but no Foam. A part slot takes Foam as loose fill, a Mat as a mat and a Fiber as cord ([What a Part Slot Takes](What_a_Part_Slot_Takes.md#shapes)). Rubbers are soft, light and heat insulating, so a rubber foam pad cushions a [bed](Bed.md), an armor lining, a backpack liner or the lagging of a thermal store; a rubber mat serves as a bed cover, a glove body or a backpack panel; rubber fiber serves as a strap, a binding or, where the polymer is tough enough, a bowstring.
 

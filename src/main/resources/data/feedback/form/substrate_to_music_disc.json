@@ -1,0 +1,10 @@
+{
+  "from": "substrate",
+  "to": "music_disc",
+  "operation": "turn",
+  "base": 4,
+  "slope": 0.5,
+  "kinds": [
+    "polymer"
+  ]
+}

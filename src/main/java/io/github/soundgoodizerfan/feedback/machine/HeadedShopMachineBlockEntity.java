@@ -100,9 +100,14 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
         return true;
     }
 
+    /** Whether {@code stack} seats as this machine's die: any die family's, unless the machine takes more. */
+    protected boolean takesDie(ItemStack stack, net.minecraft.world.level.Level level) {
+        return io.github.soundgoodizerfan.feedback.process.Dies.is(stack, level);
+    }
+
     /** A player right-clicks with {@code stack}: a die of any family is seated and the one it replaces comes back. Returns whether it was a die. */
     public boolean tryDie(net.minecraft.world.entity.player.Player player, ItemStack stack) {
-        if (!io.github.soundgoodizerfan.feedback.process.Dies.is(stack, player.level()))
+        if (!takesDie(stack, player.level()))
             return false;
         if (!player.level().isClientSide) {
             ItemStack old = die;

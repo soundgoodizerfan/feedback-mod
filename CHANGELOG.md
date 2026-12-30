@@ -7,7 +7,8 @@ Newest first. Player-facing changes only.
 - Fixing the design clears four of one color touching in any shape; bolts drop, solder runs into gaps, welds hold on, the drawing shows the prototype's parts, and a test run shakes loose fixes down (see Treatise, Writing up a proven prototype).
 - Fixing the design has its own music, which builds up as you fix bodges and falls apart as the pile climbs; the mod's client settings can turn it off.
 - Researching a blob has its own music, which builds up as you narrow the words down and thins out as the tries run low; the mod's client settings can turn it off (see Research Table, Blobs).
-- Two music discs play the music of fixing the design and of researching a blob at full length. They are in the creative menu; there is no recipe yet.
+- Two music discs play the music of fixing the design and of researching a blob at full length. Clear every bodge off a design, or research a blob, with a Blank Music Disc in your inventory to cut the first one.
+- Every music disc, from any mod, can be copied: grow a Record Stamper on it in an Electrolytic Cell, then press Blank Music Discs (PVC, turned on a Lathe) in a Mechanical Press (see Music Discs).
 - A proven prototype that keeps working, or is caught in a blast, earns up to four test notes that help write it up, and its tooltip shows its wear (see Treatise, Test notes).
 
 ## 2026-12-28

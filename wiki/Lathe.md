@@ -41,6 +41,8 @@ A turned rod is also cut to a **Thread Cut** rod, a metal's rod with a thread on
 
 It keeps running after the rod is finished. Leave it and it cuts the rod away to swarf. Swarf also pops out of the top while it works.
 
+With the die slot empty, a PVC Substrate is turned to a [Blank Music Disc](Music_Discs.md#blank-music-disc).
+
 It also turns [gun parts](Gun_Parts.md):
 
 - **Grips**: from an ingot of any gun metal, or from a **Stick** (wood), a **Bone** or **Bamboo**.

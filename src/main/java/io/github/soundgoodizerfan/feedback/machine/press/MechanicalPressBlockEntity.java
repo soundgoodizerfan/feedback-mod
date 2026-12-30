@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.process.Deforming;
 import io.github.soundgoodizerfan.feedback.process.Operation;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 
+import io.github.soundgoodizerfan.feedback.item.RecordStamperItem;
 import io.github.soundgoodizerfan.feedback.item.SauceBottleItem;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
@@ -17,6 +18,8 @@ import io.github.soundgoodizerfan.feedback.process.Deformation;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
+import io.github.soundgoodizerfan.feedback.process.RecordGroove;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -25,6 +28,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -112,6 +116,19 @@ public class MechanicalPressBlockEntity extends HeadedShopMachineBlockEntity {
         return Squeeze.PRESSED;
     }
 
+    /** The press also seats a record stamper, whose groove it presses into blank discs. */
+    @Override
+    protected boolean takesDie(ItemStack stack, Level level) {
+        return stack.has(FDataComponents.RECORD_GROOVE.get()) || super.takesDie(stack, level);
+    }
+
+    /** The disc the seated stamper makes of the workpiece: its own song when the workpiece is a blank disc, else empty and the stroke is an ordinary one. */
+    private ItemStack stamped() {
+        RecordGroove groove = getDie().get(FDataComponents.RECORD_GROOVE.get());
+        return groove == null || Material.find(ClientMaterials.on(level), workpiece.getItem())
+                .filter(l -> l.form().equals(RecordStamperItem.BLANK_FORM)).isEmpty() ? ItemStack.EMPTY : groove.disc();
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -135,6 +152,18 @@ public class MechanicalPressBlockEntity extends HeadedShopMachineBlockEntity {
         boolean changed = false;
         for (int due = strokesDue(); due > 0 && !workpiece.isEmpty() && !dieBlocks(workpiece); due--) {
             St strength = getHead().stroke(this);
+            ItemStack disc = stamped();
+            if (!disc.isEmpty()) {
+                if (Material.find(ClientMaterials.on(level), workpiece.getItem())
+                        .filter(l -> Deformation.landed(strength, l.material().hardness()) > 0).isEmpty()) {
+                    wear(strength.value());
+                    continue;
+                }
+                workpiece = disc;
+                wearDie();
+                changed = true;
+                continue;
+            }
             Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, dieFamily(workpiece));
             if (blow.outcome() == Deforming.Outcome.NO_PROCESS) {
                 Squeeze squeezed = squeeze(strength);

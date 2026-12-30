@@ -150,7 +150,7 @@ The game **Fixing the design** opens: a falling-block puzzle on a drawing sheet 
 
 A pair comes apart where it lands, and an outline shows where each half ends up. A bodge with rivets in its corners needs two clears. A **slimeball**, earned by [test notes](#test-notes), holds on like a weld, counts as any color, and pulls off every bodge beside it when it clears, riveted ones included.
 
-The music gains players as you fix bodges and loses its grip as the pile nears the top, while the prototype smokes and the sheet glows red. A [Music Disc](Music_Discs.md) plays it at full length.
+The music gains players as you fix bodges and loses its grip as the pile nears the top, while the prototype smokes and the sheet glows red. A [Music Disc](Music_Discs.md) plays it at full length: clear every bodge with a [Blank Music Disc](Music_Discs.md#blank-music-disc) in your inventory and the blank becomes that disc.
 
 A **test run** (`T` or the button), once per game, shakes every loose fix down into the gaps, and welds let go.
 

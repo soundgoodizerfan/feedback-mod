@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.process;
 
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +19,13 @@ import net.minecraft.world.level.Level;
 public final class Dies {
 
     private Dies() {
+    }
+
+    /** The material a die is of: its item's, or the metal a record stamper was grown in. */
+    private static java.util.Optional<Material> material(ItemStack die, Level level) {
+        RecordGroove groove = die.get(FDataComponents.RECORD_GROOVE.get());
+        return groove != null ? java.util.Optional.ofNullable(ClientMaterials.on(level).get(groove.metal()))
+                : Material.find(ClientMaterials.on(level), die.getItem()).map(Material.Located::material);
     }
 
     /** The die family {@code stack} is, or empty when it is no die. */
@@ -38,10 +46,10 @@ public final class Dies {
             return true;
         if (ModularStacks.broken(die))
             return false;
-        var dieMaterial = Material.find(ClientMaterials.on(level), die.getItem());
+        var dieMaterial = material(die, level);
         var stockMaterial = Material.find(ClientMaterials.on(level), stock.getItem());
         return dieMaterial.isPresent() && (stockMaterial.isEmpty()
-                || dieMaterial.get().material().hardness().value() >= stockMaterial.get().material().hardness().value());
+                || dieMaterial.get().hardness().value() >= stockMaterial.get().material().hardness().value());
     }
 
     /** One piece worked through {@code die}: it wears a point. */

@@ -246,4 +246,7 @@ public final class ItemTuning {
 
     /** The flux meter's step, as a fraction of full power. [OPEN] until played */
     public static final float FLUX_METER_RESOLUTION = 0.05f;
+
+    /** Placeholder. Discs a sound record stamper presses before its groove is worn flat; a rough one starts at half. */
+    public static final int RECORD_STAMPER_PRESSINGS = 64;
 }

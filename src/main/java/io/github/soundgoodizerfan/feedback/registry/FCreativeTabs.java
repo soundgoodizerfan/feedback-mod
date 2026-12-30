@@ -135,7 +135,7 @@ public class FCreativeTabs {
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
             FItems.ANALOG_ADAPTER, FItems.PHOTOCELL, FItems.DATA_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
-            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.ORDER_READER, FItems.WARD_GAUGE, FItems.RADIATION_LINED_CLOTH, FItems.MUSIC_DISC_FIXIT, FItems.MUSIC_DISC_HACK);
+            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.ORDER_READER, FItems.WARD_GAUGE, FItems.RADIATION_LINED_CLOTH, FItems.MUSIC_DISC_FIXIT, FItems.MUSIC_DISC_HACK, FItems.BLANK_MUSIC_DISC);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */
     private static final List<DeferredItem<?>> CONTROLLERS = of(FItems.TIMER, FItems.CONTROLLER, FItems.PROGRAMMER,
@@ -528,6 +528,13 @@ public class FCreativeTabs {
 
     private static void fillControl(CreativeModeTab.Output out) {
         all(out, SIGNALS);
+        // A stamper in each metal a cell plates by itself (an alloy dissolves into its metals) that is hard enough to press the blank.
+        Material blank = FormItems.materials().get(io.github.soundgoodizerfan.feedback.Feedback.id("pvc"));
+        forMaterials((id, m) -> {
+            if (m.electrical().electrodePotential().isPresent() && m.get(MaterialFacets.COMPOSITION).isEmpty()
+                    && m.item(id, "ingot").isPresent() && blank != null && m.hardness().value() >= blank.hardness().value())
+                out.accept(io.github.soundgoodizerfan.feedback.item.RecordStamperItem.of(new ItemStack(FItems.MUSIC_DISC_HACK.get()), id, false));
+        });
         all(out, CONTROLLERS);
         for (String app : io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.DISK_APPS)
             out.accept(io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.disk(app));

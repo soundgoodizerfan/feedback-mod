@@ -296,6 +296,8 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         table.setItem(ResearchTableBlockEntity.BLANK_DISK, ComputerApps.disk(app));
         HudReadoutPayload.send(server, Component.translatable("message.feedback.research.app", Component.translatable("item.feedback.app." + app)), 60);
         note.set(NOTE_APP_WRITTEN);
+        // The word found also cuts the game's music into a blank disc the researcher carries.
+        io.github.soundgoodizerfan.feedback.item.RecordStamperItem.cut(server, io.github.soundgoodizerfan.feedback.registry.FItems.MUSIC_DISC_HACK.get());
     }
 
     @Override

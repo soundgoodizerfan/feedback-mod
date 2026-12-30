@@ -473,6 +473,8 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         for (int i = 0; i < raw.length; i++)
             raw[i] = samples.get(i);
         float graded = EngineeringGames.grade(game, raw);
+        boolean cleared = graded >= 0f && EngineeringMinigames.DESIGN_FIX.toString().equals(gameId)
+                && io.github.soundgoodizerfan.feedback.modular.treatise.DesignFix.cleared(game.seed(), game.data(), raw);
         game = null;
         String id = gameId;
         int rounds = gameRounds;
@@ -485,6 +487,9 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
                 EngineeringRework.Outcome out = EngineeringRework.learn(table, server, score, true);
                 note.set(out.note());
                 noteVolume.set(out.volume());
+                // A drawing cleared of every bodge cuts the game's music into a blank disc the maker carries.
+                if (cleared && elapsed >= EngineeringMinigames.minTicks(id, rounds))
+                    io.github.soundgoodizerfan.feedback.item.RecordStamperItem.cut(server, io.github.soundgoodizerfan.feedback.registry.FItems.MUSIC_DISC_FIXIT.get());
                 broadcastChanges();
             }
             return;

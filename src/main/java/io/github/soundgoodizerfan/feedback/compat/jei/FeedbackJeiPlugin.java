@@ -324,6 +324,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
     private static void registerTables(IRecipeRegistration registration) {
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
         registration.addRecipes(DeformationCategory.TYPE, ClientDeformations.get());
+        registration.addRecipes(DeformationCategory.TYPE, io.github.soundgoodizerfan.feedback.item.RecordStamperItem.cards(materials));
         registration.addRecipes(RemovalCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardSources.withCuts(ClientRemovals.get()));
         registration.addRecipes(ThermalProcessCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardSources.thermalCards());
         registration.addRecipes(SolderingCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.SolderingCard.cards(materials));
@@ -722,6 +723,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.USB_DRIVE.get(), "usb_drive");
         info(registration, FItems.MUSIC_DISC_FIXIT.get(), "music_disc_fixit");
         info(registration, FItems.MUSIC_DISC_HACK.get(), "music_disc_hack");
+        info(registration, FItems.BLANK_MUSIC_DISC.get(), "blank_music_disc");
+        info(registration, FItems.RECORD_STAMPER.get(), "record_stamper");
         info(registration, FItems.FUNCTION_CARD.get(), "function_card");
         info(registration, FItems.LIBRARY_RACK.get(), "library_rack");
         info(registration, FModular.GAS_CENTRIFUGE.get(), "gas_centrifuge");

@@ -14,7 +14,7 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 
 - **Right-click with an item** to put a workpiece in (or swap it).
 - **Right-click with an empty hand** to take it out.
-- **Right-click with a loose [Hammer Head](Hammer.md#in-machines)** to seat it as the head (the old one comes back); **sneak and right-click with an empty hand** to pull it. With no head the press does nothing and says so.
+- **Right-click with a loose [Hammer Head](Hammer.md#in-machines)** to seat it as the head (the old one comes back); **sneak and right-click with an empty hand** to pull it. A seated [die](Shaping_Dies.md) comes out first. With no head the press does nothing and says so.
 
 ## The stroke
 
@@ -24,6 +24,10 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 - A stroke that carries the piece past its mark leaves it overworked; see [Worked past its mark](Metalworking.md#worked-past-its-mark).
 - A stroke that achieves nothing (metal too cold, scrap already) wears the **head** (not the press); replace a spent head to reset it. **Ward** on the head slows that wear and **Edge** raises the stroke by 25% a level ([Enchanting Table](Enchanting_Table.md#on-a-machine)).
 - It's a **110 Su** load, one of the heaviest you can put on a shaft network.
+
+## Records
+
+A [Record Stamper](Music_Discs.md#record-stamper) seats as the press's die: right-click the press with it. A stroke on a [Blank Music Disc](Music_Discs.md#blank-music-disc) then makes a disc of the stamper's song and wears the stamper by one. Sneak and right-click with an empty hand to take the stamper out; a second time takes the head.
 
 ## Oil
 

@@ -1,6 +1,6 @@
 # Electrolytic Cell
 
-A glass tank of water with two electrodes. Run current through it and it **dissolves one metal and plates another back out**. It refines alloys and scrap into pure metal, and it coats metal pieces in another metal.
+A glass tank of water with two electrodes. Run current through it and it **dissolves one metal and plates another back out**. It refines alloys and scrap into pure metal, and it coats metal pieces in another metal. It also grows [record stampers](Music_Discs.md#record-stamper) on music discs.
 
 ## Crafting
 
@@ -18,7 +18,7 @@ feedback:electrolytic_cell
 | --- | --- |
 | Take metal off the cathode | Right-click with an empty hand |
 | Take the anode back | Sneak-right-click with an empty hand |
-| Hang a piece to be plated | Right-click a **side** with a metal piece |
+| Hang a piece to be plated | Right-click a **side** with a metal piece or a music disc |
 
 ## Refining
 
@@ -92,6 +92,10 @@ At 1 A, a piece is in the good window from about **12 s to 48 s**. At 2 A, half 
 A plated piece hung again keeps its coat and grows it further. A plated iron piece stays an iron item. A piece can also take a zinc or tin coat by [hot dipping](Casting.md#hot-dipping) in a vessel of molten metal, without current.
 
 A [Mass Probe](Instruments.md#mass-probe) hung on a side reads how much the cell is plating.
+
+## Record stampers
+
+A music disc hung on a **side** of the cell grows metal as a plated piece does. Taken off with an ingot's worth or more, it gives a [Record Stamper](Music_Discs.md#record-stamper) and the disc.
 
 ## Circuit
 

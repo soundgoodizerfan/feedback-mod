@@ -773,6 +773,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.item.SauceBottle.STREAM_CODEC)
                     .build());
 
+    /** The song and metal of a record stamper -- see {@code process/RecordGroove}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.RecordGroove>> RECORD_GROOVE =
+            COMPONENTS.register("record_groove", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.RecordGroove>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.process.RecordGroove.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.RecordGroove.STREAM_CODEC)
+                    .build());
+
     private FDataComponents() {
     }
 

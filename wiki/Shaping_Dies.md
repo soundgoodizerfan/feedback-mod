@@ -31,7 +31,7 @@ Put the die in the **Die** slot of a [Smithing Table](Smithing_Table.md) or [Anv
 | Fibre | fibre | rod | drawing |
 | Counterweight, Resonance Weight, Foam, Insulation, Receiver, Foregrip, Eddy Sleeve, Selector Switch, Green Compact, Swarf | the matching part | the stock that step takes | the step's own process |
 
-Steps that make a rivet, pipe, slide, turned rod, bolt, wire, ground ingot, substrate, solder wire, thermal sleeve, relief vent, crushed stock, cut thread rod or gun grip run with the die slot empty. The [Swage Block](Swage_Block.md) and [Draw Plate](Draw_Plate.md) are dies of the same kind for rods and wire.
+Steps that make a rivet, pipe, slide, turned rod, bolt, wire, ground ingot, substrate, blank music disc, solder wire, thermal sleeve, relief vent, crushed stock, cut thread rod or gun grip run with the die slot empty. The [Swage Block](Swage_Block.md) and [Draw Plate](Draw_Plate.md) are dies of the same kind for rods and wire.
 
 ## How it works
 

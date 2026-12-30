@@ -607,14 +607,26 @@ public final class DesignFix {
 
     /** The score of the samples of a play, or -1 when they cannot belong to it. A play may stop early; it may not go on past its end. */
     public static float grade(long seed, String data, float[] samples) {
+        DesignFix game = replay(seed, data, samples);
+        return game == null ? -1f : game.score();
+    }
+
+    /** Whether the samples of a play cleared every bodge off the drawing. */
+    public static boolean cleared(long seed, String data, float[] samples) {
+        DesignFix game = replay(seed, data, samples);
+        return game != null && game.bodgesLeft() == 0;
+    }
+
+    /** The samples played again from the start, or null when they cannot belong to the play. */
+    private static DesignFix replay(long seed, String data, float[] samples) {
         Params params = Params.decode(data);
         if (params == null)
-            return -1f;
+            return null;
         DesignFix game = new DesignFix(params, seed);
         for (float sample : samples)
             if (sample != Math.round(sample) || !game.play(Math.round(sample)))
-                return -1f;
-        return game.score();
+                return null;
+        return game;
     }
 
     private static int clamp(int v, int least, int most) {

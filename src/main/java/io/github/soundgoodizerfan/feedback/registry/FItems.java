@@ -124,6 +124,12 @@ public class FItems {
     /** Music discs of the minigames' tunes at full length; the songs are {@code data/feedback/jukebox_song}. */
     public static final DeferredItem<Item> MUSIC_DISC_FIXIT = musicDisc("fixit");
     public static final DeferredItem<Item> MUSIC_DISC_HACK = musicDisc("hack");
+    /** A disc with no groove yet: PVC's {@code music_disc} form, turned round on the lathe. */
+    public static final DeferredItem<Item> BLANK_MUSIC_DISC =
+            ITEMS.registerItem("blank_music_disc", Item::new, new Item.Properties().stacksTo(16));
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.RecordStamperItem> RECORD_STAMPER =
+            ITEMS.registerItem("record_stamper", io.github.soundgoodizerfan.feedback.item.RecordStamperItem::new,
+                    new Item.Properties().durability(io.github.soundgoodizerfan.feedback.item.ItemTuning.RECORD_STAMPER_PRESSINGS));
 
     private static DeferredItem<Item> musicDisc(String song) {
         return ITEMS.registerItem("music_disc_" + song, Item::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)

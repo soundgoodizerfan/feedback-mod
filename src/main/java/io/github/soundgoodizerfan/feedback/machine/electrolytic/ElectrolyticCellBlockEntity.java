@@ -28,6 +28,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.item.MassProbeItem;
+import io.github.soundgoodizerfan.feedback.item.RecordStamperItem;
 import io.github.soundgoodizerfan.feedback.machine.Wearing;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -355,8 +356,8 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
     }
 
     /**
-     * Hangs one of {@code stack} as the cathode, to be plated. Only a metal conducts, so only a
-     * metal can be a cathode. A piece already plated carries its coat back in, to grow further.
+     * Hangs one of {@code stack} as the cathode, to be plated. Only what {@link #hangable} takes
+     * can be a cathode. A piece already plated carries its coat back in, to grow further.
      */
     public boolean hangWork(ItemStack stack) {
         if (!work.isEmpty() || !hangable(stack))
@@ -376,6 +377,8 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
      * {@link MachineTuning#PLATING_SPALLS_ABOVE_QU} is too thick to hold and flakes off as the piece
      * comes out -- the overrun, spoiling the finished coat -- leaving the piece bare and the metal
      * as nuggets, which hang as an anode again: the loss is time and current, as a scrap cathode's.
+     * A music disc takes no coat: an ingot's worth grown on it comes off as a stamper of its groove
+     * ({@link RecordStamperItem}), less as nuggets, and the disc is unharmed either way.
      */
     public List<ItemStack> takeWork() {
         if (work.isEmpty())
@@ -398,8 +401,15 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
             ModularStacks.rebake(piece);
             return List.of(piece);
         }
-        if (total > MachineTuning.PLATING_SPALLS_ABOVE_QU) {
+        boolean disc = RecordStamperItem.isDisc(piece);
+        if (disc || total > MachineTuning.PLATING_SPALLS_ABOVE_QU) {
             List<ItemStack> out = new ArrayList<>(List.of(piece));
+            // Metal never grips a disc: it lifts off whole. An ingot's worth is stiff enough to be a stamper of the groove; the rest is nuggets.
+            if (disc && total + 1e-4f >= FTuning.QU_PER_INGOT.value()) {
+                out.add(RecordStamperItem.of(piece, dominant, burnt / total > ElectricMachineTuning.PLATING_BURNT_SHARE
+                        || purity(grown.get(dominant), total) < ElectricMachineTuning.ELECTROLYTIC_PURE_FRACTION));
+                total -= FTuning.QU_PER_INGOT.value();
+            }
             Material material = MaterialTable.get().materials().get(dominant);
             int nuggets = (int) Math.floor(total / quPerItem("nugget").value() + 1e-4f);
             if (material != null && nuggets > 0)
@@ -431,9 +441,9 @@ public class ElectrolyticCellBlockEntity extends ElectricNode implements Thermal
     // --- the player's side --------------------------------------------------------------------
 
     /** Whether {@code stack} can hang as an anode: a metal or an alloy of metals, in any form. */
-    /** A piece that can hang as a cathode: an anode's metal, or a modular tool or plate whose wearing part is one. */
+    /** A piece that can hang as a cathode: an anode's metal, a modular tool or plate whose wearing part is one, or a music disc to grow a stamper on. */
     public static boolean hangable(ItemStack stack) {
-        return isAnode(stack) || ModularStacks.platable(stack) || stack.getItem() instanceof MassProbeItem;
+        return isAnode(stack) || ModularStacks.platable(stack) || stack.getItem() instanceof MassProbeItem || RecordStamperItem.isDisc(stack);
     }
 
     public static boolean isAnode(ItemStack stack) {

@@ -1,6 +1,9 @@
 {
   "color": "#c9d6e0",
   "kind": "polymer",
+  "forms": {
+    "music_disc": "feedback:blank_music_disc"
+  },
   "hardness": 1.5,
   "density": 1.4,
   "thermal": {
