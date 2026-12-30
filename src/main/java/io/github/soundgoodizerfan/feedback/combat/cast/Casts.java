@@ -177,6 +177,9 @@ public final class Casts {
             new Cast("reckoning", 30, Reckoning::act),
             new Cast("uppercut", 25, Uppercut::act),
             new Cast("slam", 30, Slam::act),
+            new Cast("leave_it_in", 25, LeaveItIn::act),
+            new Cast("home_run", 25, HomeRun::act),
+            new Cast("pile_driver", 35, Dive::pile),
             new Cast("throw", 20, io.github.soundgoodizerfan.feedback.combat.grab.Throwing::act),
             new Cast("whirl", 30, Whirl::act),
             new Cast("uproot", 25, Uproot::act),
@@ -274,7 +277,7 @@ public final class Casts {
 
     /** What {@code c} costs {@code p} now. */
     private static float cost(ServerPlayer p, Cast c) {
-        if (reflex(p, c) || c.hold() == null && Evade.free(p))
+        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p) || reflex(p, c) || c.hold() == null && Evade.free(p))
             return 0f;
         return Combo.count(p) > 0 ? c.cost() * (1f - Stats.of(p, Stat.COMBO_COST)) : c.cost();
     }
@@ -329,8 +332,36 @@ public final class Casts {
         refunded = true;
     }
 
+    /** Whether {@code c} is only being finished, which takes no rearm: Second coin's other coin, or a weapon left in a body. */
+    private static boolean followUp(ServerPlayer p, Cast c) {
+        return c.id().equals("coin_flip") && CoinShot.followUp(p) || c.id().equals("leave_it_in") && LeaveItIn.waiting(p);
+    }
+
+    /** One committed blow of a big cast on {@code t}. @return whether it landed: a guard or a miss is what {@link DoubleDown} is for */
+    static boolean commit(ServerPlayer p, LivingEntity t, float damage) {
+        t.invulnerableTime = 0;
+        boolean hit = t.hurt(p.damageSources().playerAttack(p), damage);
+        if (hit)
+            DoubleDown.landed(p);
+        else
+            DoubleDown.missed(p);
+        return hit;
+    }
+
+    /** {@code t} is driven into the ground by {@code p}: {@code damage} of its own weight, which its armour adds to and does not stop. */
+    static void ownWeight(ServerPlayer p, LivingEntity t, float damage) {
+        if (damage < 0.5f || !t.isAlive())
+            return;
+        t.setLastHurtByPlayer(p);
+        t.setLastHurtByMob(p);
+        t.invulnerableTime = 0;
+        t.hurt(t.damageSources().flyIntoWall(), damage * power(p));
+    }
+
     /** Whether {@code c} may start now: stamina, and a rearmed technique (a suit cast waits on its own clock). */
     private static boolean canFire(ServerPlayer p, Cast c) {
+        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p))
+            return true;
         if (reflex(p, c)) {
             if (!Modifiers.answering(p))
                 p.displayClientMessage(Component.translatable("message.feedback.reflex_waits"), true);
@@ -339,7 +370,7 @@ public final class Casts {
         if (Stamina.get(p) < cost(p, c) && !bleeds(p, cost(p, c)))
             return false;
         // Second coin's other coin costs stamina but no rearm.
-        boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
+        boolean followUp = followUp(p, c);
         boolean jewel = JewelCasts.is(c.id());
         if (io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id()) > 0)
             return false;
@@ -348,18 +379,21 @@ public final class Casts {
 
     /** Runs the act at {@code power} (staggering every body it hurts if {@code stagger}) and, if it happened, pays: stamina, rearm, the bank. */
     private static boolean complete(ServerPlayer p, Cast c, float power, boolean stagger) {
-        boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
+        boolean followUp = followUp(p, c);
         boolean jewel = JewelCasts.is(c.id());
+        float doubled = followUp ? 1f : DoubleDown.power(p, c.id());
         float cost = cost(p, c); // before the act, which may spend the combo that makes it cheaper
         boolean reflex = reflex(p, c);
         refunded = false;
         Act before = ACT;
-        ACT = new Act(p.getUUID(), c.id(), power, stagger, Modifiers.bankShare(p));
+        ACT = new Act(p.getUUID(), c.id(), power * doubled, stagger, Modifiers.bankShare(p));
         boolean did;
         float owedBefore = Disorder.open(), back = 0f;
         try {
             pressing = true;
             catches = false;
+            if (!followUp)
+                DoubleDown.start(p, c.id(), doubled);
             did = c.act().test(p);
             if (did && catches)
                 catchSelf(p);
@@ -653,8 +687,8 @@ public final class Casts {
             waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id())
                     || io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && !Skills.owned(p, c.id()) ? WRONG_GEAR
                     : io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) ? io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id())
-                    : reflex(p, c) ? Modifiers.answering(p) ? 0 : 2 // the code of a parry
-                    : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0
+                    : reflex(p, c) && !followUp(p, c) ? Modifiers.answering(p) ? 0 : 2 // the code of a parry
+                    : !c.rearms() || followUp(p, c) ? 0
                     : JewelCasts.is(c.id()) ? JewelCasts.wait(p, c.id()) : Rearms.wait(p, c.id()));
         }
         if (waits.equals(st.waits()))

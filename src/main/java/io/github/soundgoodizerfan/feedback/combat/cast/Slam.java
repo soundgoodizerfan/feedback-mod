@@ -9,6 +9,7 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -79,20 +80,27 @@ final class Slam {
             else if (bare && (!t.isAlive() || t.distanceTo(p) > AIR_REACH + 1))
                 return;
             if (t != null) {
-                t.invulnerableTime = 0;
-                t.hurt(p.damageSources().playerAttack(p), damage * SHARE);
-                if (FightStates.has(t, FightState.AIRBORNE)) // the fall it is thrown into is its own damage
+                Casts.commit(p, t, damage * SHARE);
+                if (FightStates.has(t, FightState.AIRBORNE)) { // the fall it is thrown into is its own damage
                     Casts.fling(t, 0, -DRIVE, 0);
+                    Casts.ownWeight(p, t, BodyMass.worn(t) * HeavyTuning.OWN_PER_MU);
+                }
                 if (stagger(p, t, new Work(damage * ParryTuning.WORK_PER_DAMAGE)))
                     StateMoves.land(p, "slam", t);
             }
+            boolean met = t != null;
             for (LivingEntity e : near(p, start.add(d.scale(reach / 2)), reach / 2 + 0.7)) {
                 if (e == t || !BrokenGround.on(e, start, d, reach))
                     continue;
+                met = true;
                 double along = e.position().subtract(start).dot(d);
                 if (stagger(p, e, new Work(damage * ParryTuning.WORK_PER_DAMAGE * (float) (1 - along / (reach + 2)))))
                     StateMoves.land(p, "slam", e);
             }
+            if (!met)
+                DoubleDown.missed(p);
+            else if (t == null)
+                DoubleDown.landed(p);
             BrokenGround.lay(p, start, d, reach);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);
             CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, AfflictTuning.BROKEN_TICKS);

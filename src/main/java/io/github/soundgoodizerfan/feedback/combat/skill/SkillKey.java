@@ -18,10 +18,12 @@ public final class SkillKey {
     public static final String BOWLING = "bowling";
     public static final String BRACE = "brace";
     public static final String BREAK_FREE = "break_free";
+    public static final String CAN_OPENER = "can_opener";
     public static final String CAUTERIZE = "cauterize";
     public static final String CHALLENGE = "challenge";
     public static final String COIN_FLIP = "coin_flip";
     public static final String DISCHARGE = "discharge";
+    public static final String DOUBLE_DOWN = "double_down";
     public static final String EXECUTE = "execute";
     public static final String EXPLOIT = "exploit";
     public static final String FIELD_DRESSING = "field_dressing";
@@ -56,6 +58,7 @@ public final class SkillKey {
     public static final String SPREAD = "spread";
     public static final String STAFF_GUARD = "staff_guard";
     public static final String STEAM_BURST = "steam_burst";
+    public static final String THROUGH_IT = "through_it";
     public static final String THROW = "throw";
     public static final String THROWBACK = "throwback";
     public static final String UNMOVED = "unmoved";

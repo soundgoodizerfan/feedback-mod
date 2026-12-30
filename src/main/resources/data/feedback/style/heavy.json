@@ -9,19 +9,19 @@
     {"stat": "recovery", "amount": 0.04},
     {"stat": "stagger", "amount": 0.06, "skill": {"id": "planted", "rearm": "time"}},
     {"stat": "grip", "amount": 0.04},
-    {"stat": "throw_power", "amount": 0.08},
+    {"stat": "throw_power", "amount": 0.08, "skill": {"id": "leave_it_in", "rearm": "time"}},
     {"stat": "recovery", "amount": 0.04, "skill": {"id": "sunder", "rearm": "stagger"}},
     {"stat": "stagger", "amount": 0.06, "modifier": "high_ground"},
-    {"stat": "grip", "amount": 0.04},
+    {"stat": "grip", "amount": 0.04, "skill": {"id": "double_down", "rearm": "time"}},
     {"stat": "throw_power", "amount": 0.08, "skill": {"id": "point_blank", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "recovery", "amount": 0.04},
-    {"stat": "stagger", "amount": 0.06},
-    {"stat": "grip", "amount": 0.04},
+    {"stat": "stagger", "amount": 0.06, "skill": {"id": "can_opener", "rearm": "time"}},
+    {"stat": "grip", "amount": 0.04, "skill": {"id": "home_run", "rearm": "time", "needs": ["airborne"], "leaves": ["airborne"]}},
     {"stat": "throw_power", "amount": 0.08, "modifier": "wind_up"},
     {"stat": "recovery", "amount": 0.04, "skill": {"id": "bowling", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "stagger", "amount": 0.06},
-    {"stat": "grip", "amount": 0.04},
+    {"stat": "grip", "amount": 0.04, "skill": {"id": "through_it", "rearm": "time"}},
     {"stat": "throw_power", "amount": 0.08},
-    {"stat": "recovery", "amount": 0.04}
+    {"stat": "recovery", "amount": 0.04, "skill": {"id": "pile_driver", "rearm": "time", "needs": ["staggered", "airborne"]}}
   ]
 }

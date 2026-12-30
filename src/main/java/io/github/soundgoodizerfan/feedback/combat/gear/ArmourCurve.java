@@ -55,7 +55,7 @@ public final class ArmourCurve {
         LivingEntity victim = event.getEntity();
         event.addReductionModifier(DamageContainer.Reduction.ARMOR, (container, vanilla) -> {
             float damage = container.getNewDamage();
-            float armour = (float) victim.getAttributeValue(Attributes.ARMOR);
+            float armour = (float) victim.getAttributeValue(Attributes.ARMOR) * io.github.soundgoodizerfan.feedback.combat.cast.CanOpener.left(victim);
             float toughness = (float) victim.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
             return damage - after(damage, armour, toughness);
         });

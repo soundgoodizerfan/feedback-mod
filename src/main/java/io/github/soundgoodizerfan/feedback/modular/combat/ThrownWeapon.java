@@ -117,6 +117,33 @@ public class ThrownWeapon extends AbstractArrow {
         entityData.set(DATA_TUMBLE, flight.tumble());
     }
 
+    /** Ticks a buried weapon (Leave It In) still stays in its host before it falls out, 0 for one that is not, and the speed it takes. */
+    private int buried;
+    private double drag;
+
+    /** {@code stack}, driven by {@code p} into {@code host} and left there for {@code ticks}: it rides the host, slowing it by {@code slow}, and then falls. */
+    public static ThrownWeapon bury(net.minecraft.server.level.ServerPlayer p, ItemStack stack, LivingEntity host, int ticks, double slow) {
+        ThrownWeapon w = new ThrownWeapon(p.level(), p, stack, Flight.NONE);
+        w.setPos(host.position().add(0, host.getBbHeight() * 0.6, 0));
+        w.setYRot(p.getYRot() + 180f);
+        w.setXRot(20f);
+        w.pickup = Pickup.ALLOWED;
+        w.spent = true;
+        w.buried = Math.max(1, ticks);
+        w.drag = slow;
+        w.setNoPhysics(true);
+        w.entityData.set(DATA_HOST, host.getId());
+        p.level().addFreshEntity(w);
+        return w;
+    }
+
+    /** Takes a buried weapon out of its host. @return the weapon */
+    public ItemStack takeOut() {
+        ItemStack out = getPickupItem();
+        discard();
+        return out;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -204,7 +231,14 @@ public class ThrownWeapon extends AbstractArrow {
         Entity owner = getOwner();
         Entity host = host();
         if (host != null) {
-            if (!level().isClientSide)
+            if (!level().isClientSide && buried > 0) {
+                if (--buried == 0 || !host.isAlive()) {
+                    fall();
+                    return;
+                }
+                if (host instanceof LivingEntity living && tickCount % 20 == 1)
+                    io.github.soundgoodizerfan.feedback.combat.cast.LeaveItIn.weigh(living, drag);
+            } else if (!level().isClientSide)
                 reel(owner, host);
             host = host();
             if (host != null) {
@@ -212,7 +246,11 @@ public class ThrownWeapon extends AbstractArrow {
                 return;
             }
         } else if (entityData.get(DATA_HOST) != -1 && !level().isClientSide) {
-            // What it was in is gone (killed, unloaded): let go and come back.
+            // What it was in is gone (killed, unloaded): let go and come back, or drop if it was left there.
+            if (buried > 0) {
+                fall();
+                return;
+            }
             detach();
             startReturn();
         }

@@ -29,6 +29,12 @@ public final class BodyMass {
         return WornLoad.mass(e);
     }
 
+    /** What worn armour leaves of the speed a heave gives {@code e}: the same work moves more mass. */
+    public static double drag(net.minecraft.world.entity.LivingEntity e) {
+        float body = of(e);
+        return Math.sqrt(body / (body + worn(e)));
+    }
+
     /** STAND-IN: the armour attribute times {@link #ARMOUR_MU_PER_POINT}, for a wearer whose pieces carry no mass. */
     public static float standIn(net.minecraft.world.entity.LivingEntity e) {
         return (float) e.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) * ARMOUR_MU_PER_POINT;

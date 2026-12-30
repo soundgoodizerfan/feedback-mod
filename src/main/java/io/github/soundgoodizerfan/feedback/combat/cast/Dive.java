@@ -9,6 +9,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
@@ -41,7 +43,7 @@ final class Dive {
     private LivingEntity goal, carried;
     private double top;
     private int ticks;
-    private boolean bounced;
+    private boolean bounced, pile;
 
     private Dive(ServerPlayer p) {
         this.p = p;
@@ -83,6 +85,28 @@ final class Dive {
         return true;
     }
 
+    /** Pile Driver: a staggered or airborne body is taken up with the fighter and landed on headfirst. */
+    static boolean pile(ServerPlayer p) {
+        LivingEntity t = StateMoves.target(p, "pile_driver", HeavyTuning.PILE_REACH);
+        if (t == null)
+            return false;
+        if (Unmoved.on(t) || BodyMass.of(t) + BodyMass.worn(t) > (BodyMass.of(p) + BodyMass.worn(p)) * HeavyTuning.PILE_CARRY)
+            return Casts.refuse(p, "pile_driver");
+        Dive d = new Dive(p);
+        d.pile = true;
+        d.carried = t;
+        Vec3 f = d.forward().scale(0.25);
+        p.setDeltaMovement(f.x, HeavyTuning.PILE_LEAP, f.z);
+        p.hurtMarked = true;
+        p.setOnGround(false);
+        t.setOnGround(false);
+        StateMoves.land(p, "pile_driver", t);
+        CastFx.trail(p.serverLevel(), p, new Vec3(0, 0.9, 0), CastFx.EMBER, 0.16f, 22);
+        CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_WHOOSH.get(), 1f, 0.7f);
+        Casts.later(p, 1, d::tick);
+        return true;
+    }
+
     private Vec3 forward() {
         Vec3 f = p.getLookAngle().multiply(1, 0, 1);
         return f.lengthSqr() < 1e-6 ? Vec3.ZERO : f.normalize();
@@ -107,7 +131,9 @@ final class Dive {
             drop();
             return;
         }
-        if (carried == null && !bounced)
+        if (pile && ticks == HeavyTuning.PILE_RISE)
+            steer();
+        if (carried == null && !bounced && !pile)
             meet();
         if (goal != null) {
             if (carried != null || bounced || ticks >= SEEK_TICKS || !goal.isAlive())
@@ -158,11 +184,32 @@ final class Dive {
             CombatTicker.stagger(carried, 20, ParryTuning.STAGGER_SLOW);
     }
 
+    /** The end of a Pile Driver: the body's own mass, armour and all, comes down on its head. */
+    private void drive(float fall) {
+        if (carried == null) {
+            DoubleDown.missed(p); // it got loose on the way
+            return;
+        }
+        DoubleDown.landed(p);
+        float mass = BodyMass.of(carried) + BodyMass.worn(carried);
+        Casts.ownWeight(p, carried, Math.min(HeavyTuning.PILE_MAX, mass * HeavyTuning.PILE_PER_MU + fall));
+        if (carried.isAlive())
+            Casts.stagger(p, carried, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 3f));
+    }
+
     private void land() {
         float fell = (float) Math.max(0, top - p.getY()), blow = Casts.blow(p), fall = Math.min(FALL_MAX, fell * PER_BLOCK);
         Work work = new Work((BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * Math.max(3f, fell));
-        double radius = Casts.burst(p, RADIUS) + Stats.of(p, Stat.GROUND_REACH);
-        for (LivingEntity e : Casts.near(p, p.position(), radius)) {
+        double radius = pile ? 1.5 : Casts.burst(p, RADIUS) + Stats.of(p, Stat.GROUND_REACH);
+        if (pile)
+            drive(fall);
+        else if (Casts.near(p, p.position(), radius).isEmpty())
+            DoubleDown.missed(p);
+        else
+            DoubleDown.landed(p);
+        for (LivingEntity e : pile ? List.<LivingEntity>of() : Casts.near(p, p.position(), radius)) {
+            if (e == carried)
+                Casts.ownWeight(p, e, BodyMass.worn(e) * HeavyTuning.OWN_PER_MU);
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), e == carried ? blow * CARRIED_SHARE + fall : (blow + fall) * NEAR_SHARE);
             if (Casts.stagger(p, e, work))

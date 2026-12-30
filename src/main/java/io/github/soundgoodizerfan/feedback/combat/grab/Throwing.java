@@ -43,7 +43,7 @@ public final class Throwing {
         StateMoves.land(p, "throw", target);
         if (held != null)
             Grabbing.drop(p);
-        double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target),
+        double speed = Mth.clamp(GrabTuning.THROW_SPEED * BodyMass.of(p) / BodyMass.of(target) * BodyMass.drag(target),
                 GrabTuning.THROW_MIN, GrabTuning.THROW_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p);
         Vec3 v = p.getLookAngle().scale(speed);
         Casts.fling(target, v.x, Mth.clamp(v.y, GrabTuning.THROW_UP, GrabTuning.THROW_UP_MAX), v.z);
@@ -52,7 +52,7 @@ public final class Throwing {
         // What it dies of on the way is the thrower's kill.
         target.setLastHurtByPlayer(p);
         boolean bowling = Skills.unlocked(p, SkillKey.BOWLING);
-        Launches.launch(p, target, !bowling);
+        Launches.launchThrown(p, target, !bowling);
         if (bowling)
             Bowling.launch(p, target);
         CombatState s = CombatState.of(p);

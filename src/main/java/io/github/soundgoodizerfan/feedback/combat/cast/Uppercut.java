@@ -41,13 +41,13 @@ final class Uppercut {
             LivingEntity t = ahead(p, 3.2, 0.5);
             if (t == null) {
                 CombatTicker.hold(p, 15, ParryTuning.STAGGER_SLOW);
+                DoubleDown.missed(p);
                 CastFx.streak(lv, hand, hand.add(0, 1.2, 0), CastFx.STEEL, 0.03f, 5);
                 CastFx.sound(lv, hand, FSounds.CAST_WHOOSH.get(), 0.8f, 1.1f);
                 return;
             }
-            t.invulnerableTime = 0;
             float dmg = Casts.blow(p);
-            t.hurt(p.damageSources().playerAttack(p), dmg);
+            Casts.commit(p, t, dmg);
             Casts.fling(t, t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
             if (crouched)
                 Dive.rise(p, LAUNCH);

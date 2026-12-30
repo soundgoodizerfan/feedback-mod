@@ -6,7 +6,10 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.combat.cast.HeavyTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
+import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
@@ -18,7 +21,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
@@ -65,6 +71,8 @@ public final class Launches {
         boolean ally;
         /** Whether the flight passes the thrower's allies and players they may not harm: an ally's, and those of all it knocks on. */
         boolean careful;
+        /** Whether it was thrown or batted: what it wears comes down on it when it meets a wall. */
+        boolean thrown;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
         Vec3 velocity;
         Vec3 last;
@@ -89,6 +97,13 @@ public final class Launches {
     /** Watches {@code body}, which {@code kicker} has just given its velocity; without {@code bodies} it strikes blocks alone. */
     public static void launch(ServerPlayer kicker, LivingEntity body, boolean bodies) {
         start(new Flight(kicker, body, new HashSet<>(List.of(kicker.getUUID())), bodies));
+    }
+
+    /** {@link #launch} for a body thrown or batted, which its own armour hurts when it lands against something. */
+    public static void launchThrown(ServerPlayer thrower, LivingEntity body, boolean bodies) {
+        Flight f = new Flight(thrower, body, new HashSet<>(List.of(thrower.getUUID())), bodies);
+        f.thrown = true;
+        start(f);
     }
 
     /** Watches {@code ally}, whom {@code thrower} has just thrown: what it meets is hurt by its whole mass, and it is not. */
@@ -145,6 +160,8 @@ public final class Launches {
         if (blocked.length() >= KickTuning.IMPACT_MIN_SPEED) {
             if (f.ally)
                 tumble(body, blocked.normalize(), 0f);
+            else if (through(f, blocked))
+                return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
             else
                 wall(f, blocked);
             return false;
@@ -242,6 +259,48 @@ public final class Launches {
         return true;
     }
 
+    /**
+     * Through It: the body goes on through what it meets if every block of it is one bare hands could break, the fighter may break it, and the flight has the
+     * work to spare. That work is taken from the flight and hurts the body.
+     */
+    private static boolean through(Flight f, Vec3 blocked) {
+        ServerPlayer p = f.kicker;
+        LivingEntity body = f.body;
+        ServerLevel level = (ServerLevel) body.level();
+        if (!Skills.unlocked(p, SkillKey.THROUGH_IT) || !p.mayBuild())
+            return false;
+        AABB box = body.getBoundingBox();
+        double lift = Math.min(KickTuning.IMPACT_STEP_OVER, box.getYsize() * 0.5);
+        AABB probe = new AABB(box.minX, box.minY + lift, box.minZ, box.maxX, box.maxY - 1e-3, box.maxZ)
+                .expandTowards(Math.signum(blocked.x) * KickTuning.IMPACT_TOUCH, 0, Math.signum(blocked.z) * KickTuning.IMPACT_TOUCH);
+        List<BlockPos> wall = new ArrayList<>();
+        float hardness = 0f;
+        for (BlockPos at : BlockPos.betweenClosed(BlockPos.containing(probe.minX, probe.minY, probe.minZ), BlockPos.containing(probe.maxX, probe.maxY, probe.maxZ))) {
+            BlockState s = level.getBlockState(at);
+            if (s.getCollisionShape(level, at).isEmpty())
+                continue;
+            float h = s.getDestroySpeed(level, at);
+            if (h < 0 || h > HeavyTuning.THROUGH_HARDEST || s.requiresCorrectToolForDrops() || s.hasBlockEntity() || !level.mayInteract(p, at))
+                return false;
+            hardness += h;
+            wall.add(at.immutable());
+        }
+        float work = work(ParryTuning.standInMass(body), f.velocity.length()), spent = hardness * HeavyTuning.THROUGH_WORK;
+        if (wall.isEmpty() || spent >= work)
+            return false;
+        for (BlockPos at : wall) {
+            if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, at, level.getBlockState(at), p)).isCanceled())
+                return false;
+            level.destroyBlock(at, true, p);
+        }
+        strike(p, body, spent, 0);
+        f.velocity = f.velocity.scale(Math.sqrt(1 - spent / work));
+        body.setDeltaMovement(f.velocity.x, body.getDeltaMovement().y, f.velocity.z);
+        body.hurtMarked = true;
+        cue(body, FSounds.FEEL_HEAVY.get(), 0.8f);
+        return true;
+    }
+
     /** The flying body meets a block with {@code blocked} of its velocity: all of that energy goes into the body. */
     private static void wall(Flight f, Vec3 blocked) {
         LivingEntity body = f.body;
@@ -252,7 +311,8 @@ public final class Launches {
         Vec3 delta = body.getDeltaMovement();
         body.setDeltaMovement(blocked.x != 0 ? 0 : delta.x, delta.y, blocked.z != 0 ? 0 : delta.z);
         // The wall is the second hit, half again as hard; the armour the target carries goes into it with the body.
-        strike(f.kicker, body, work * KickTuning.WALL_MULT, -1);
+        float own = f.thrown ? 1f + BodyMass.worn(body) / mass : 1f; // squared: the armour already slowed the flight by its root
+        strike(f.kicker, body, work * KickTuning.WALL_MULT * own * own, -1);
         Kicking.stagger(body, ParryTuning.staggerTicks(new Work(work + armour), mass), ParryTuning.STAGGER_SLOW);
         Rearms.on(f.kicker, Rearm.STAGGER);
         FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());
