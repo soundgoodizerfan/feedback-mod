@@ -16,8 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 /**
- * The suit's card, bottom left, while one is worn: five lamps (one per ability: lit cyan when on and live, stuttering amber when on but
- * starved, outlined when off, dark when nothing fitted provides it), a charge bar and a heat bar, and the pack's overload warning. The bars read
+ * The suit's card, bottom left, while one is worn: a lamp for each ability its modules give (lit cyan when on and live, stuttering amber when on but
+ * starved, outlined when off), a charge bar and a heat bar, and the pack's overload warning. The bars read
  * in words or figures as the suit's gauges allow ({@link SuitReadout}). It slides in when a suit goes on, and is drawn on the suit skin so it
  * reads as the armour's own display, not the game's.
  */
@@ -25,7 +25,6 @@ public final class SuitHud {
 
     private static final GuiSkin SKIN = GuiSkin.SUIT;
     private static final int BASE_W = 104, BAR_H = 5;
-    private static final String[] TAG = { "LN", "NV", "TH", "ST", "MG", "MB", "CL" };
 
     private static final GuiStyle.Slide SLIDE = new GuiStyle.Slide();
     private static final GuiStyle.Flash FLASH = new GuiStyle.Flash(2);
@@ -49,12 +48,8 @@ public final class SuitHud {
         charge = charge < 0 ? ct : charge + (ct - charge) * 0.25;
         heat = heat < 0 ? ht : heat + (ht - heat) * 0.25;
         // a lamp for each switch a fitted module gives
-        Ability[] all = Ability.values();
-        java.util.List<Integer> lit = new java.util.ArrayList<>();
-        for (int i = 0; i < all.length; i++)
-            if (SuitClient.can(all[i]))
-                lit.add(i);
-        int W = Math.max(BASE_W, 10 + lit.size() * 19);
+        Ability[] lit = SuitClient.shown();
+        int W = Math.max(BASE_W, 10 + lit.length * 19);
         int slide = SLIDE.offset(Boolean.TRUE, W + 14);
         int x0 = 6 - slide, y1 = g.guiHeight() - 6, h = 60, y0 = y1 - h, x1 = x0 + W;
         long now = net.minecraft.Util.getMillis();
@@ -70,16 +65,15 @@ public final class SuitHud {
 
         var font = mc.font;
         // lamps
-        for (int k = 0; k < lit.size(); k++) {
-            int i = lit.get(k);
-            Ability a = all[i];
+        for (int k = 0; k < lit.length; k++) {
+            Ability a = lit[k];
             int lx = x0 + 5 + k * 19, ly = y0 + 5;
-            boolean can = SuitClient.can(a), on = SuitClient.on(a), live = SuitClient.live(a);
-            int c = !can ? 0x40 << 24 | 0x7C99A6 : live ? 0xFF << 24 | 0x4FE3FF : on ? ((now / 90) % 3 != 0 ? 0xFF << 24 | 0xFFA52E : 0x60 << 24 | 0xFFA52E) : 0xA0 << 24 | 0x2E7F94;
+            boolean on = SuitClient.on(a), live = SuitClient.live(a);
+            int c = live ? 0xFF << 24 | 0x4FE3FF : on ? ((now / 90) % 3 != 0 ? 0xFF << 24 | 0xFFA52E : 0x60 << 24 | 0xFFA52E) : 0xA0 << 24 | 0x2E7F94;
             if (live)
                 g.fill(lx, ly, lx + 17, ly + 11, 0x38 << 24 | 0x4FE3FF);
             g.renderOutline(lx, ly, 17, 11, c);
-            g.drawCenteredString(font, TAG[i], lx + 9, ly + 2, can ? c | 0xFF000000 : c);
+            g.drawCenteredString(font, a.tag, lx + 9, ly + 2, c | 0xFF000000);
         }
         // charge and heat
         int bx = x0 + 5, bw = W - 10;
