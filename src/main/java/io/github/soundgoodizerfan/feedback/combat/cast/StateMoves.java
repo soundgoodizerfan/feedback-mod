@@ -7,8 +7,8 @@ import java.util.Optional;
 
 import javax.annotation.Nullable;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees;
+import io.github.soundgoodizerfan.feedback.combat.skill.Style;
+import io.github.soundgoodizerfan.feedback.combat.skill.Styles;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 
@@ -29,21 +29,21 @@ public final class StateMoves {
     private StateMoves() {
     }
 
-    public static Optional<SkillTree.Node> node(String move) {
-        List<SkillTrees.Unlocker> us = SkillTrees.get().unlockers(move);
-        return us.isEmpty() ? Optional.empty() : Optional.of(us.get(0).node());
+    public static Optional<Style.Skill> skill(String move) {
+        List<Styles.Unlocker> us = Styles.get().unlockers(move);
+        return us.isEmpty() ? Optional.empty() : Optional.of(us.get(0).skill());
     }
 
     public static List<FightState> needs(ServerPlayer p, String move) {
-        return node(move).map(SkillTree.Node::needs).orElse(List.of());
+        return skill(move).map(Style.Skill::needs).orElse(List.of());
     }
 
     public static List<FightState> leaves(ServerPlayer p, String move) {
-        return node(move).map(SkillTree.Node::leaves).orElse(List.of());
+        return skill(move).map(Style.Skill::leaves).orElse(List.of());
     }
 
     public static boolean consumes(ServerPlayer p, String move) {
-        return node(move).map(SkillTree.Node::consumes).orElse(false);
+        return skill(move).map(Style.Skill::consumes).orElse(false);
     }
 
     /** The first needed state {@code t} has, if any. */

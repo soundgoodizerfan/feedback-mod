@@ -43,6 +43,10 @@ public final class CombatKeys {
             new KeyMapping("key.feedback.cast_4", InputConstants.UNKNOWN.getValue(), "key.categories.feedback"),
             new KeyMapping("key.feedback.cast_5", InputConstants.UNKNOWN.getValue(), "key.categories.feedback")};
 
+    /** Hands on a vehicle while it is held ({@code combat/cast/Shove}); the server checks everything. */
+    public static final KeyMapping SHOVE = new KeyMapping("key.feedback.shove", InputConstants.KEY_O, "key.categories.feedback");
+    private static boolean shoveHeld;
+
     /** The radial key: tap casts the technique selected in the radial, hold opens {@link CastRadialScreen} to select another. An alternative to the cast keys, not a replacement. */
     public static final KeyMapping RADIAL = new KeyMapping("key.feedback.cast_radial", InputConstants.KEY_C, "key.categories.feedback");
     /** Ticks the radial key must be held before the radial opens; a shorter press is a tap. */
@@ -85,6 +89,10 @@ public final class CombatKeys {
                 PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release(i));
             castHeld[i] = down;
         }
+        boolean shove = live && SHOVE.isDown();
+        if (shove != shoveHeld && player != null)
+            PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.ShoveKey(shove));
+        shoveHeld = shove;
         radial(mc, player, live);
         if (!live) {
             while (PARRY.consumeClick() || ROLL.consumeClick()) {

@@ -19,7 +19,7 @@ import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
+import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;

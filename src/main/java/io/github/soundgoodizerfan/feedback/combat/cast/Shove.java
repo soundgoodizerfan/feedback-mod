@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.joml.Vector3d;
 
 /**
- * Shove and Carry: hands on a vehicle body, held while the cast key is down. The ratio of the body's mass to yours
+ * Shove and Carry: hands on a vehicle body, held while the shove key is down. The ratio of the body's mass to yours
  * (plus worn armour) decides the act: within your carry ratio you hold it at a point in front of the camera like a
  * prop; past it you shove it along the ground, or drag it back, by impulse at the contact point. A shove delivers
  * your momentum (mass times how fast you move) and the body gives an equal reaction back to you; the tyres' grip and
@@ -41,14 +41,26 @@ final class Shove {
     /** A held body is found again each tick by the contact point in its own plot space. */
     private static final Map<UUID, Vec3> GRIPS = new HashMap<>();
 
-    static final Casts.Hold HOLD = new Casts.Hold(ShoveTuning.HOLD_DRAIN, Shove::tick, Shove::drop);
-
     private Shove() {
     }
 
-    static boolean act(ServerPlayer p) {
+    /** The shove key went down or was let go. Anyone can shove: it takes no skill and no slot. */
+    static void key(ServerPlayer p, boolean down) {
+        if (!down)
+            drop(p);
+        else if (!GRIPS.containsKey(p.getUUID()))
+            act(p);
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer p && GRIPS.containsKey(p.getUUID()) && tick(p) && !Stamina.spend(p, ShoveTuning.HOLD_DRAIN))
+            drop(p);
+    }
+
+    private static boolean act(ServerPlayer p) {
         Vec3 eye = p.getEyePosition();
-        if (p.isPassenger())
+        if (p.isPassenger() || p.isSpectator() || !p.isAlive())
             return false;
         var hit = p.level().clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(ShoveTuning.REACH)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         if (hit.getType() != HitResult.Type.BLOCK)
@@ -81,7 +93,7 @@ final class Shove {
     }
 
     /** One tick of the hold; false once it has ended itself. */
-    static boolean tick(ServerPlayer p) {
+    private static boolean tick(ServerPlayer p) {
         Vec3 local = GRIPS.get(p.getUUID());
         if (local == null)
             return false;
@@ -142,7 +154,7 @@ final class Shove {
         return true;
     }
 
-    static void drop(ServerPlayer p) {
+    private static void drop(ServerPlayer p) {
         GRIPS.remove(p.getUUID());
     }
 

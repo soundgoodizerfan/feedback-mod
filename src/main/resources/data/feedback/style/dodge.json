@@ -1,0 +1,27 @@
+{
+  "style": "dodge",
+  "half": "defence",
+  "order": 2,
+  "levels": [
+    {"stat": "sprint", "amount": 0.04, "skill": {"id": "shadow_step", "rearm": "time", "moves_you": true}},
+    {"stat": "safe_fall", "amount": 1},
+    {"stat": "quiet", "amount": 0.12, "skill": {"id": "slip_through", "rearm": "time", "leaves": ["unaware"]}},
+    {"stat": "roll_rest", "amount": 0.05},
+    {"stat": "sprint", "amount": 0.04, "skill": {"id": "pocket_sand", "rearm": "time", "leaves": ["disordered"]}},
+    {"stat": "safe_fall", "amount": 1},
+    {"stat": "quiet", "amount": 0.12},
+    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "vault", "rearm": "time", "leaves": ["unaware"], "moves_you": true}},
+    {"stat": "sprint", "amount": 0.04, "modifier": "low_guard"},
+    {"stat": "safe_fall", "amount": 1, "skill": {"id": "hamstring", "rearm": "time", "leaves": ["pinned"]}},
+    {"stat": "quiet", "amount": 0.12, "skill": {"id": "follow_through", "rearm": "time"}},
+    {"stat": "roll_rest", "amount": 0.05},
+    {"stat": "sprint", "amount": 0.04, "skill": {"id": "wall_kick", "rearm": "time"}},
+    {"stat": "safe_fall", "amount": 1},
+    {"stat": "quiet", "amount": 0.12, "modifier": "fade"},
+    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "smoke_step", "rearm": "time", "leaves": ["unaware"]}},
+    {"stat": "sprint", "amount": 0.04},
+    {"stat": "safe_fall", "amount": 1, "skill": {"id": "afterimage", "rearm": "time", "leaves": ["unaware"]}},
+    {"stat": "quiet", "amount": 0.12},
+    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "vanish", "rearm": "time"}}
+  ]
+}

@@ -65,9 +65,9 @@ public final class Modifiers {
     /** Whether {@code p} has bought a node whose effect is {@code m}. */
     public static boolean owned(Player p, Modifier m) {
         SkillPools pools = SkillPools.of(p);
-        for (SkillTree t : SkillTrees.get().trees())
-            for (SkillTree.Node n : t.nodes())
-                if (n.effect().modifier().filter(m::equals).isPresent() && pools.has(t, n.id()))
+        for (Style s : Styles.get().styles())
+            for (int n = pools.level(s); n > 0; n--)
+                if (s.level(n).modifier().filter(m::equals).isPresent())
                     return true;
         return false;
     }
@@ -121,8 +121,8 @@ public final class Modifiers {
     public static boolean refuses(Player p, String move) {
         if (!equipped(p, Modifier.IRONFOOT))
             return false;
-        for (SkillTrees.Unlocker u : SkillTrees.get().unlockers(move))
-            if (u.node().movesYou())
+        for (Styles.Unlocker u : Styles.get().unlockers(move))
+            if (u.skill().movesYou())
                 return true;
         return false;
     }
@@ -282,7 +282,8 @@ public final class Modifiers {
 
     /** How long a timed rearm of {@code who} takes: longer with Neighbours, which readies casts its own way. */
     static int rearmTicks(LivingEntity who, int base) {
-        return who instanceof ServerPlayer p && equipped(p, Modifier.NEIGHBOURS) ? Math.round(base * CastTuning.NEIGHBOUR_REARM) : base;
+        float ticks = base * (1f - Stats.of(who, Stat.RECOVERY));
+        return Math.round(who instanceof ServerPlayer p && equipped(p, Modifier.NEIGHBOURS) ? ticks * CastTuning.NEIGHBOUR_REARM : ticks);
     }
 
     /** {@code cast} fired and is spent: with Neighbours on, the next cast along the wheel is ready again. The last readies none, or a full wheel would never wait. */
@@ -382,7 +383,7 @@ public final class Modifiers {
         CastState s = CastState.of(p);
         for (Modifier.Slot slot : Modifier.Slot.values()) {
             Modifier m = byId(s.modifier(slot));
-            if (m != null && !owned(p, m)) { // a respec took the node: the socket empties, fight or not
+            if (m != null && !owned(p, m)) { // a respec took the level: the socket empties, fight or not
                 s = s.withModifier(slot, "");
                 CastState.set(p, s);
                 refresh(p);

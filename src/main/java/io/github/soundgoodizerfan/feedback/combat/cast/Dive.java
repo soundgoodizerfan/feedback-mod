@@ -161,7 +161,7 @@ final class Dive {
     private void land() {
         float fell = (float) Math.max(0, top - p.getY()), blow = Casts.blow(p), fall = Math.min(FALL_MAX, fell * PER_BLOCK);
         Work work = new Work((BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2 * Math.max(3f, fell));
-        double radius = RADIUS + Stats.of(p, Stat.GROUND_REACH);
+        double radius = Casts.reach(p, RADIUS) + Stats.of(p, Stat.GROUND_REACH);
         for (LivingEntity e : Casts.near(p, p.position(), radius)) {
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), e == carried ? blow * CARRIED_SHARE + fall : (blow + fall) * NEAR_SHARE);

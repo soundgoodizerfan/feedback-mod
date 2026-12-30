@@ -133,8 +133,8 @@ final class Uproot {
         hit.invulnerableTime = 0;
         hit.hurt(p.damageSources().playerAttack(p), DAMAGE + hardness * PER_HARDNESS);
         if (soft) {
-            hit.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLIND, 0, false, false));
-            FightStates.put(hit, FightState.DISORDERED, BLIND, p);
+            hit.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, Disorder.lasts(p, BLIND), 0, false, false));
+            FightStates.put(hit, FightState.DISORDERED, Disorder.lasts(p, BLIND), p);
             Disorder.note(p, hit, Disorder.Kind.BLINDED);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, rock.getBlockState()), c.x, c.y, c.z, 60, 0.4, 0.4, 0.4, 0.2);
             ROCKS.remove(rock);

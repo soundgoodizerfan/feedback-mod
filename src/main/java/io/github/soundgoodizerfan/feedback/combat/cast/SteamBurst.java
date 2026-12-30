@@ -49,7 +49,7 @@ public final class SteamBurst {
         for (LivingEntity e : Casts.near(p, c, REACH)) {
             e.invulnerableTime = 0; // the scald is its own hurt
             e.hurt(Hazards.source(lv, Hazards.SCALD, p), damage);
-            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, BLIND, 0, false, false));
+            e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, Disorder.lasts(p, BLIND), 0, false, false));
             StateMoves.land(p, SkillKey.STEAM_BURST, e);
             Disorder.note(p, e, Disorder.Kind.BLINDED);
         }

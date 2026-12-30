@@ -57,7 +57,7 @@ public final class SkillEarning {
                 || !(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow)
                 && (source.getDirectEntity() != player || !source.is(DamageTypes.PLAYER_ATTACK)))
             return;
-        Rearms.on(player, SkillTree.Rearm.STRIKE);
+        Rearms.on(player, Style.Rearm.STRIKE);
         int before = SkillPools.of(player).points();
         hit(player, event.getEntity());
         if (event.getEntity().isDeadOrDying() && SkillPools.of(player).points() > before)
@@ -67,7 +67,7 @@ public final class SkillEarning {
     /** A kill that paid: one wisp, sent to the killer alone. */
     private static void wisp(ServerPlayer player, LivingEntity target) {
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new io.github.soundgoodizerfan.feedback.net.SkillWispPayload(
-                TreeHue.POINTS, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ()));
+                StyleHue.POINTS, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ()));
     }
 
     /** A blow, bullet or arrow of {@code player}'s has landed on {@code target}. */

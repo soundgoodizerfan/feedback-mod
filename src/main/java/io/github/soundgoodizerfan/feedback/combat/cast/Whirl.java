@@ -34,8 +34,9 @@ final class Whirl {
         float damage = Casts.blow(p) * SHARE;
         ServerLevel level = p.serverLevel();
         int staggered = 0;
-        for (LivingEntity e : near(p, p.position().add(0, 0.9, 0), REACH)) {
-            if (e.distanceTo(p) > REACH + e.getBbWidth() / 2 || !p.hasLineOfSight(e))
+        double reach = Casts.reach(p, REACH);
+        for (LivingEntity e : near(p, p.position().add(0, 0.9, 0), reach)) {
+            if (e.distanceTo(p) > reach + e.getBbWidth() / 2 || !p.hasLineOfSight(e))
                 continue;
             Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 1e-6 ? Vec3.ZERO : away.normalize();

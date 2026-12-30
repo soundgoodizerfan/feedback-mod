@@ -23,7 +23,7 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Modifier;
 import io.github.soundgoodizerfan.feedback.combat.skill.Modifiers;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
+import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -148,13 +148,12 @@ public final class Casts {
 
     private static final List<Later> LATER = new ArrayList<>();
 
-    /** The wait code (see {@link Rearms#wait}) for a skill whose node needs a trait the held weapon lacks. */
+    /** The wait code (see {@link Rearms#wait}) for a skill that needs a trait the held weapon lacks. */
     public static final int WRONG_GEAR = 4;
 
     public static final List<Cast> ALL = List.of(
             new Cast("kick", 10, false, Casts::kick),
             new Cast("field_dressing", 0, FieldDressing::act, FieldDressing.HOLD),
-            new Cast("shove", 0, false, Shove::act, Shove.HOLD),
             new Cast("staff_guard", 5, false, StaffGuard::act, StaffGuard.HOLD),
             new Cast("grab", 0, false, Casts::grab),
             new Cast("cauterize", 15, Cauterize::act),
@@ -186,7 +185,6 @@ public final class Casts {
             new Cast("mark_and_fire", 10, MarkAndFire::act, MarkAndFire.HOLD),
             new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
             new Cast("coin_flip", 15, CoinShot::flip),
-            new Cast("crack_vial", 15, CrackVial::act),
             new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit),
             new Cast("quiet_kill", 25, Finishers::quietKill),
             new Cast("flashpoint", 25, Flashpoint::act),
@@ -206,15 +204,6 @@ public final class Casts {
             if (c.id().equals(id))
                 return c;
         return null;
-    }
-
-    /** The skill tree whose node unlocks cast {@code id}, if any. */
-    private static java.util.Optional<String> treeOf(String id) {
-        for (var tree : io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees.get().trees())
-            for (var node : tree.nodes())
-                if (node.effect().unlock().filter(id::equals).isPresent())
-                    return java.util.Optional.of(tree.tree());
-        return java.util.Optional.empty();
     }
 
     /** Slots {@code tech} (or clears the slot, for ""): only a technique the player has and that is castable. */
@@ -339,7 +328,9 @@ public final class Casts {
             return false;
         }
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/first_cast");
-        treeOf(c.id()).ifPresent(t -> io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + t));
+        String style = io.github.soundgoodizerfan.feedback.combat.skill.StyleHue.styleOfTechnique(c.id());
+        if (style != null)
+            io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + style);
         if (cost > 0f && !refunded)
             Stamina.spend(p, cost);
         if (c.hold() == null && c.cost() > 0f && !reflex)
@@ -460,6 +451,11 @@ public final class Casts {
         return all;
     }
 
+    /** How far a cast that goes off round {@code p} reaches, for one of {@code radius}. */
+    static double reach(ServerPlayer p, double radius) {
+        return radius * (1 + Stats.of(p, Stat.CAST_REACH));
+    }
+
     /** {@link #near} with the players {@code p} may not harm: for a cast that helps. */
     static List<LivingEntity> around(ServerPlayer p, Vec3 at, double radius) {
         return p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(radius),
@@ -487,7 +483,8 @@ public final class Casts {
         int ticks = ParryTuning.staggerTicks(new Work(work.value() * power(p) * (1f + Stats.of(p, Stat.STAGGER))), BodyMass.of(target) + BodyMass.worn(target));
         if (ticks <= 0)
             return false;
-        CombatTicker.stagger(target, ticks, ParryTuning.STAGGER_SLOW);
+        CombatTicker.stagger(target, Disorder.lasts(p, ticks), ParryTuning.STAGGER_SLOW);
+        Disorder.afflicted(p);
         impact(p, target, STAGGER_FEEL);
         Rearms.on(p, Rearm.STAGGER);
         return true;

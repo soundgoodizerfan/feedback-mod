@@ -1209,6 +1209,13 @@
       }
     ]
   },
+  "radial.afflict": {
+    "sounds": [
+      {
+        "name": "feedback:radial/chaos"
+      }
+    ]
+  },
   "radial.chaos": {
     "sounds": [
       {

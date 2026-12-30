@@ -48,6 +48,22 @@ public final class CastPayloads {
         }
     }
 
+    /** Client to server: the shove key went down or was let go. */
+    public record ShoveKey(boolean down) implements CustomPacketPayload {
+        public static final Type<ShoveKey> TYPE = new Type<>(Feedback.id("shove_key"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ShoveKey> STREAM_CODEC =
+                ByteBufCodecs.BOOL.map(ShoveKey::new, ShoveKey::down).cast();
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public static void handle(ShoveKey p, IPayloadContext context) {
+            context.enqueueWork(() -> Shove.key((ServerPlayer) context.player(), p.down()));
+        }
+    }
+
     public record Slot(int slot, String tech) implements CustomPacketPayload {
         public static final Type<Slot> TYPE = new Type<>(Feedback.id("cast_slot"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Slot> STREAM_CODEC = StreamCodec.composite(

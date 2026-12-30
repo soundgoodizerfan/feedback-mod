@@ -242,7 +242,7 @@ public class Feedback {
         event.addListener(io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get());
         event.addListener(io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get());
         event.addListener(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get());
-        event.addListener(io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees.get());
+        event.addListener(io.github.soundgoodizerfan.feedback.combat.skill.Styles.get());
         return all;
     }
 
@@ -607,6 +607,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Release::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.ShoveKey.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.ShoveKey.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.ShoveKey::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Equip::handle)

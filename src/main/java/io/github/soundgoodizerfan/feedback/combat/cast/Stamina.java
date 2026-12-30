@@ -3,6 +3,8 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import io.github.soundgoodizerfan.feedback.Feedback;
 
 import net.minecraft.network.chat.Component;
@@ -128,7 +130,8 @@ public final class Stamina {
             float base = REGEN * (float) Math.pow(max / (double) BASE_MAX, REGEN_GROWTH);
             float regen = base * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
                     * io.github.soundgoodizerfan.feedback.potion.SecondWind.regenFactor(p) * io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.regenFactor(p)
-                    * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p);
+                    * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p)
+                    * (Combo.count(p) > 0 ? 1f + Stats.of(p, Stat.COMBO_STAMINA) : 1f);
             float to = Math.min(max, l.value() + regen);
             p.causeFoodExhaustion((to - l.value()) * EXHAUSTION_PER_POINT);
             io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.regained(p, to - l.value());

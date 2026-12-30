@@ -19,7 +19,7 @@ import java.util.function.Predicate;
 
 /**
  * What a weapon skill needs the thing in hand to have: a physical feature read off the build, never a shape's name
- * standing for an ability. A tree node names one in {@code needs_feature}.
+ * standing for an ability. A style's skill names one in {@code needs_feature}.
  */
 public final class Features {
 

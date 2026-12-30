@@ -4,6 +4,12 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-29
 
+- Skill trees are now eight styles of twenty levels, four for defence (Tank, Dodge, Parry, Rally) and four for offence (Heavy, Pressure, Finisher, Afflict). Every level raises an attribute, and many also teach a skill or give a modifier. In each half one style goes to level 20 and a second to level 6 (see Skills).
+- Rally and Afflict are new. Field Dressing and Cauterize are in Rally; Slam, Whirl, Uproot, Ground Shock, Quake Leap, Steam Burst and Flashpoint are in Afflict. Sunder is in Heavy and Staff Guard in Parry.
+- Field Dressing also binds the wounds of a hurt ally, villager or golem you look at.
+- Shove is no longer a skill: anyone can use it, on its own key (O by default).
+- Health from the Tank style makes your body heavier.
+- Crack Vial is gone.
 - Sweeps, area casts, suit pulses and other area effects pass over allies: scoreboard teammates, FTB Teams party members and allies, and their pets (see Combat, Allies).
 - Without FTB Teams, `/ally invite`, `/ally accept` and `/ally leave` make a team (see Combat, Allies).
 - Polypropylene, PVC, synthetic rubber, bitumen and boron can be made, and with them fiberglass, carbon fiber, basalt fiber, carbon-carbon and blank music discs (see Polymer Materials, Chemicals).

@@ -24,10 +24,11 @@ final class RadialFx {
         switch (pool) {
             case "tank" -> anchor(g, slot, t, e, rgb);
             case "heavy" -> brute(g, slot, t, e, rgb);
+            case "afflict" -> chaos(g, slot, t, e, rgb);
             case "finisher" -> chaos(g, slot, t, e, rgb);
             case "parry" -> observation(g, slot, t, e, rgb);
             case "pressure" -> onslaught(g, slot, t, e, rgb);
-            case "basics" -> proficiency(g, slot, t, e, rgb);
+            case "rally" -> proficiency(g, slot, t, e, rgb);
             case "dodge" -> veil(g, slot, t, e, rgb);
             default -> {
             }

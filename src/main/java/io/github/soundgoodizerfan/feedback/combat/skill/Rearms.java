@@ -6,18 +6,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
+import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 
 import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Which techniques a fighter has spent and what will give them back (spec 3.2). A technique that fires calls
- * {@link #spend}; the kind of rearm comes from its node in the tree ({@link SkillTree#rearmOf}), so a stem's
- * variants share one clock unless a variant names its own. The events that rearm ({@code STRIKE},
+ * {@link #spend}; the kind of rearm is the skill's own ({@link Style.Skill#rearm}). The events that rearm ({@code STRIKE},
  * {@code PARRY}, {@code STAGGER}) call {@link #on}; {@code TIME} runs out against the game clock.
  *
  * <p>Server side only and not persisted: a spent technique is combat-short state, and a stale entry is
- * harmless (compared against the clock or cleared by its event). Techniques with no node in any tree
+ * harmless (compared against the clock or cleared by its event). Techniques no style teaches
  * (granted by gear alone) have no rule, so they are never spent.
  */
 public final class Rearms {
@@ -70,20 +69,17 @@ public final class Rearms {
         };
     }
 
-    /** {@code tech} fired: spend it until its rearm. A technique no tree node carries is not spent. */
+    /** {@code tech} fired: spend it until its rearm. A technique no style teaches is not spent. */
     public static void spend(LivingEntity who, String tech) {
-        for (SkillTree t : SkillTrees.get().trees())
-            for (SkillTree.Node n : t.nodes())
-                if (n.effect().unlock().filter(tech::equals).isPresent()) {
-                    Rearm kind = t.rearmOf(n);
-                    long until = who.level().getGameTime()
-                            + Modifiers.rearmTicks(who, BASE_TICKS);
-                    SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(kind, until, who.level().getGameTime(), false));
-                    return;
-                }
+        var teachers = Styles.get().unlockers(tech);
+        if (teachers.isEmpty())
+            return;
+        long now = who.level().getGameTime();
+        SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech,
+                new Spent(teachers.get(0).skill().rearm(), now + Modifiers.rearmTicks(who, BASE_TICKS), now, false));
     }
 
-    /** {@code tech} fired and waits {@code ticks} (a jewel cast, which no tree node carries and which sets its own cooldown). */
+    /** {@code tech} fired and waits {@code ticks} (a jewel cast, which no style teaches and which sets its own cooldown). */
     public static void spendFor(LivingEntity who, String tech, int ticks) {
         long now = who.level().getGameTime();
         long until = now + Math.max(1, ticks);

@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.CastState;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
-import io.github.soundgoodizerfan.feedback.combat.skill.TreeHue;
+import io.github.soundgoodizerfan.feedback.combat.skill.StyleHue;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.ClientSettings;
@@ -172,8 +172,8 @@ public final class CastRadialScreen extends Screen {
         var slots = CastState.of(mc.player).slots();
         for (int i = 0; i < hue.length; i++) {
             String tech = i < slots.size() ? slots.get(i) : "";
-            hue[i] = TreeHue.ofTechnique(tech, SKIN.accent()) | 0xFF000000;
-            pool[i] = tech.isEmpty() ? null : TreeHue.treeOfTechnique(tech);
+            hue[i] = StyleHue.ofTechnique(tech, SKIN.accent()) | 0xFF000000;
+            pool[i] = tech.isEmpty() ? null : StyleHue.styleOfTechnique(tech);
         }
     }
 

@@ -30,7 +30,7 @@ public final class Concealment {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
         ItemStack held = p.getMainHandItem();
-        // Cheapest test first: every mob that can see the player asks this each tick, and the skill lookup walks every skill tree.
+        // Cheapest test first: every mob that can see the player asks this each tick, and the skill lookup walks every style.
         if (held.isEmpty())
             return;
         long now = p.level().getGameTime();

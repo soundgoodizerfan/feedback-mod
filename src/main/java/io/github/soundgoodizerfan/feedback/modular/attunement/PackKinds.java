@@ -16,7 +16,7 @@ public final class PackKinds {
     /** Blocks around the holder an ally counts from. [OPEN] until played. */
     private static final double RADIUS = 6.0;
     /** Tag of mob types that stand with anyone (an iron golem). A pack adds entries; the code never names an id. */
-    private static final TagKey<EntityType<?>> ALLIES = TagKey.create(Registries.ENTITY_TYPE, Feedback.id("pack_allies"));
+    public static final TagKey<EntityType<?>> ALLIES = TagKey.create(Registries.ENTITY_TYPE, Feedback.id("pack_allies"));
 
     private PackKinds() {
     }

@@ -41,7 +41,7 @@ public final class Planted {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
         Stand s = STANDS.get(p.getUUID());
-        if ((p.level().getGameTime() + p.getId()) % 20 == 0) { // the skill lookup walks every tree: once a second is plenty
+        if ((p.level().getGameTime() + p.getId()) % 20 == 0) { // the skill lookup walks every style: once a second is plenty
             if (!Skills.unlocked(p, SkillKey.PLANTED))
                 STANDS.remove(p.getUUID());
             else if (s == null)

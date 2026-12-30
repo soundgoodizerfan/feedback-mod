@@ -12,7 +12,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * A fighter's rule change (skill rework spec 5): bought as a tree node ({@code {"modifier": id}}), equipped in the socket of its slot, one per
+ * A fighter's rule change (skill rework spec 5): learned with a level of a style ({@code "modifier": id}), equipped in the socket of its slot, one per
  * slot, so modifiers never stack. A modifier is a rule, not a stat, and a trade: every one costs something.
  */
 public enum Modifier implements StringRepresentable {

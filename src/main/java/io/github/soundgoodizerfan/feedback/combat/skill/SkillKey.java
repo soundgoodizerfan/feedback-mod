@@ -4,9 +4,9 @@ package io.github.soundgoodizerfan.feedback.combat.skill;
 
 /**
  * Every skill id code asks about ({@code Skills.unlocked(who, SkillKey.BRACE)}): the {@code unlock} of a node in
- * {@code data/feedback/skill_tree/*.json}, or a move a worn item grants. A renamed skill used to fail silently; now the
- * constants are checked against the trees at every reload ({@link SkillTrees}) and by {@code scripts/check_skill_ids.py}.
- * A move that is only ever granted by gear (no node unlocks it) is listed in {@link #GEAR_ONLY}.
+ * {@code data/feedback/style/*.json}, or a move a worn item grants. A renamed skill used to fail silently; now the
+ * constants are checked against the styles at every reload ({@link Styles}) and by {@code scripts/check_skill_ids.py}.
+ * A move that is only ever granted by gear (no style teaches it) is listed in {@link #GEAR_ONLY}.
  */
 public final class SkillKey {
 
@@ -21,7 +21,6 @@ public final class SkillKey {
     public static final String CAUTERIZE = "cauterize";
     public static final String CHALLENGE = "challenge";
     public static final String COIN_FLIP = "coin_flip";
-    public static final String CRACK_VIAL = "crack_vial";
     public static final String DISCHARGE = "discharge";
     public static final String EXECUTE = "execute";
     public static final String EXPLOIT = "exploit";
@@ -49,7 +48,6 @@ public final class SkillKey {
     public static final String RISING_TEMPO = "rising_tempo";
     public static final String SHADOW_STEP = "shadow_step";
     public static final String SHIELD_WALL = "shield_wall";
-    public static final String SHOVE = "shove";
     public static final String SIZE_UP = "size_up";
     public static final String SLAM = "slam";
     public static final String SLIP = "slip";
@@ -66,6 +64,6 @@ public final class SkillKey {
     public static final String DEAD_TO_RIGHTS = "dead_to_rights";
     public static final String WALL_KICK = "wall_kick";
 
-    /** Ids that only worn gear grants, so no tree node names them. */
+    /** Ids that only worn gear grants, so no style teaches them. */
     public static final java.util.Set<String> GEAR_ONLY = java.util.Set.of();
 }

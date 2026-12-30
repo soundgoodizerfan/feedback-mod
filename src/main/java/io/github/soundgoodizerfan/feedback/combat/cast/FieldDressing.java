@@ -7,7 +7,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
@@ -27,10 +33,13 @@ final class FieldDressing {
     /** How far the feet may drift (squared, horizontal) before it counts as moving. */
     private static final double STILL = 0.3 * 0.3;
 
-    static final Casts.Hold HOLD = new Casts.Hold(DRAIN, FieldDressing::tick, FieldDressing::stop);
+    /** How far off a patient may be. */
+    private static final double REACH = 3;
 
-    /** Per dresser: where the feet were planted and the health left after the last tick's dressing. */
-    private record Dressing(Vec3 at, float health) {
+    static final Casts.Hold HOLD = new Casts.Hold(0f, FieldDressing::tick, FieldDressing::stop); // tick() pays, since the price depends on who dresses
+
+    /** Per dresser: whose wounds, where the dresser's feet were planted, and the health both had after the last tick's dressing. */
+    private record Dressing(LivingEntity patient, Vec3 at, float health, float mine) {
     }
 
     private static final Map<UUID, Dressing> PLANTED = new HashMap<>();
@@ -39,26 +48,41 @@ final class FieldDressing {
     }
 
     static boolean act(ServerPlayer p) {
-        if (p.getHealth() >= p.getMaxHealth() || Stamina.get(p) < DRAIN)
+        LivingEntity patient = patient(p);
+        if (patient.getHealth() >= patient.getMaxHealth() || Stamina.get(p) < price(p))
             return false;
-        PLANTED.put(p.getUUID(), new Dressing(p.position(), p.getHealth()));
-        CastFx.gather(p.serverLevel(), p.position().add(0, 1, 0), 0x6BE06B, 1f, 6);
-        CastFx.sound(p.serverLevel(), p.position().add(0, 1, 0), FSounds.CAST_MEND.get(), 1f, 1.1f);
+        PLANTED.put(p.getUUID(), new Dressing(patient, p.position(), patient.getHealth(), p.getHealth()));
+        CastFx.gather(p.serverLevel(), patient.position().add(0, 1, 0), 0x6BE06B, 1f, 6);
+        CastFx.sound(p.serverLevel(), patient.position().add(0, 1, 0), FSounds.CAST_MEND.get(), 1f, 1.1f);
         return true;
+    }
+
+    /** The hurt body within reach under {@code p}'s crosshair that {@code p} may tend, else {@code p}. */
+    private static LivingEntity patient(ServerPlayer p) {
+        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(REACH));
+        var hit = ProjectileUtil.getEntityHitResult(p.level(), p, eye, end, new AABB(eye, end).inflate(1),
+                e -> e instanceof LivingEntity l && l.isAlive() && !l.isSpectator() && l.getHealth() < l.getMaxHealth() && Allies.tends(p, l));
+        return hit != null && p.hasLineOfSight(hit.getEntity()) ? (LivingEntity) hit.getEntity() : p;
+    }
+
+    private static float price(ServerPlayer p) {
+        return DRAIN * (1 - Stats.of(p, Stat.BANDAGING));
     }
 
     private static boolean tick(ServerPlayer p) {
         Dressing d = PLANTED.get(p.getUUID());
-        // health below what the last tick left means something hurt you since
-        if (d == null || !p.isAlive() || p.getHealth() >= p.getMaxHealth() || p.getHealth() < d.health()
-                || p.position().subtract(d.at()).horizontalDistanceSqr() > STILL) {
+        // health below what the last tick left means something hurt one of you since
+        if (d == null || !p.isAlive() || !d.patient().isAlive() || d.patient().getHealth() >= d.patient().getMaxHealth() || d.patient().getHealth() < d.health()
+                || p.getHealth() < d.mine() || p.position().subtract(d.at()).horizontalDistanceSqr() > STILL
+                || d.patient() != p && d.patient().distanceToSqr(p) > (REACH + 1) * (REACH + 1) || !Stamina.spend(p, price(p))) {
             stop(p);
             return false;
         }
-        p.heal(HEAL_PER_TICK);
-        PLANTED.put(p.getUUID(), new Dressing(d.at(), p.getHealth()));
+        LivingEntity patient = d.patient();
+        patient.heal(patient == p ? HEAL_PER_TICK : HEAL_PER_TICK * (1 + Stats.of(p, Stat.HEALING_GIVEN)));
+        PLANTED.put(p.getUUID(), new Dressing(patient, d.at(), patient.getHealth(), p.getHealth()));
         if (p.level().getGameTime() % 10 == 0) {
-            CastFx.pulse(p.serverLevel(), p.position().add(0, 0.1, 0), Vec3.ZERO, 0x6BE06B, 0.8f, 8);
+            CastFx.pulse(p.serverLevel(), patient.position().add(0, 0.1, 0), Vec3.ZERO, 0x6BE06B, 0.8f, 8);
         }
         return true;
     }

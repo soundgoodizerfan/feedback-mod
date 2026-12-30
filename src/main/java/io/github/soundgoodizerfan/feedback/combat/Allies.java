@@ -4,10 +4,12 @@ package io.github.soundgoodizerfan.feedback.combat;
 
 import java.util.UUID;
 
+import io.github.soundgoodizerfan.feedback.modular.attunement.PackKinds;
 import io.github.soundgoodizerfan.feedback.compat.ftbteams.FtbTeams;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.scores.Team;
 
@@ -45,6 +47,11 @@ public final class Allies {
         if (a != null && b != null)
             return false; // each has a side, and they are not the same one
         return FTB && FtbTeams.allied(mine, theirs, self.level().isClientSide);
+    }
+
+    /** Whether {@code self} may tend {@code other}: an ally, a villager, or a creature that stands with anyone and that nobody owns. The last two are no allies in a fight. */
+    public static boolean tends(Entity self, Entity other) {
+        return of(self, other) || other instanceof AbstractVillager || player(other) == null && other.getType().is(PackKinds.ALLIES);
     }
 
     /** The player {@code e} is or belongs to, or null. */

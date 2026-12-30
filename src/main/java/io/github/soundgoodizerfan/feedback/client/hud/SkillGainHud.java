@@ -7,10 +7,11 @@ import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillPools;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTrees;
+import io.github.soundgoodizerfan.feedback.combat.skill.Style;
+import io.github.soundgoodizerfan.feedback.combat.skill.Styles;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
-import io.github.soundgoodizerfan.feedback.combat.skill.TreeHue;
+import io.github.soundgoodizerfan.feedback.combat.skill.StyleHue;
 import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 
 import net.minecraft.client.DeltaTracker;
@@ -95,16 +96,15 @@ public final class SkillGainHud {
         }
     }
 
-    /** Points over the price of the cheapest node that can be bought next, 0..1; 1 when nothing is left to buy. */
+    /** Points over the price of the cheapest level that can be bought next, 0..1; 1 when nothing is left to buy. */
     private static float progress(SkillPools pools) {
         int cheapest = Integer.MAX_VALUE;
-        for (SkillTree t : SkillTrees.get().trees())
-            for (SkillTree.Node n : t.nodes()) {
-                Skills.Refusal r = Skills.refusal(pools, t, n);
-                if (r == Skills.Refusal.NONE || r == Skills.Refusal.POINTS)
-                    cheapest = Math.min(cheapest, n.cost());
-            }
-        return cheapest == Integer.MAX_VALUE || cheapest <= 0 ? 1f : Math.min(1f, pools.points() / (float) cheapest);
+        for (Style s : Styles.get().styles()) {
+            Skills.Refusal r = Skills.refusal(pools, s);
+            if (r == Skills.Refusal.NONE || r == Skills.Refusal.POINTS)
+                cheapest = Math.min(cheapest, SkillTuning.cost(pools.level(s) + 1));
+        }
+        return cheapest == Integer.MAX_VALUE ? 1f : Math.min(1f, pools.points() / (float) cheapest);
     }
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
@@ -115,7 +115,7 @@ public final class SkillGainHud {
         shownFill += (target - shownFill) * 0.2f; // the arc glides up to its value
         float fade = Math.min(1f, shownTicks / (float) FADE_TICKS);
         float pulse = ClientSettings.reduceMotion() ? 0f : Math.max(0, shownTicks - (SHOW_TICKS - PULSE_TICKS)) / (float) PULSE_TICKS;
-        int rgb = TreeHue.POINTS, cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
+        int rgb = StyleHue.POINTS, cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
         // soft disc of 2 px cells: it swells with the points and flares on a gain, faint at rest
         double r = GLOW_R + 6 * shownFill + 3 * pulse;
         float peak = fade * (0.12f + 0.12f * shownFill + 0.14f * pulse);

@@ -1,0 +1,27 @@
+{
+  "style": "parry",
+  "half": "defence",
+  "order": 3,
+  "levels": [
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "challenge", "rearm": "time"}},
+    {"stat": "guard_wear", "amount": 0.1},
+    {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "riposte", "rearm": "parry", "leaves": ["marked"]}},
+    {"stat": "parry_window", "amount": 1},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "return_fire", "rearm": "time"}},
+    {"stat": "guard_wear", "amount": 0.1},
+    {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "throwback", "rearm": "parry", "leaves": ["staggered"]}},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "staff_guard", "rearm": "time", "needs_feature": "staff"}},
+    {"stat": "guard_wear", "amount": 0.1, "modifier": "reflex"},
+    {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "slip", "rearm": "parry"}},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "answer", "rearm": "strike"}},
+    {"stat": "guard_wear", "amount": 0.1},
+    {"stat": "parry_stagger", "amount": 0.05},
+    {"stat": "parry_window", "amount": 1, "skill": {"id": "bind", "rearm": "time", "leaves": ["pinned"]}},
+    {"stat": "parry_stamina", "amount": 2, "modifier": "banked"},
+    {"stat": "guard_wear", "amount": 0.1},
+    {"stat": "parry_stagger", "amount": 0.05},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "discharge", "rearm": "time", "leaves": ["staggered"]}},
+    {"stat": "guard_wear", "amount": 0.1},
+    {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "reckoning", "rearm": "stagger", "leaves": ["staggered"]}}
+  ]
+}

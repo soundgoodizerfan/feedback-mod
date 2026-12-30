@@ -50,7 +50,7 @@ final class Pace {
             return;
         State s = STATES.computeIfAbsent(p.getUUID(), k -> new State());
         long now = p.level().getGameTime();
-        if ((now + p.getId()) % 20 == 0) // the skill lookup walks every tree: once a second is plenty
+        if ((now + p.getId()) % 20 == 0) // the skill lookup walks every style: once a second is plenty
             s.top = Stats.of(p, Stat.SPRINT);
         if (s.top == 0f && s.applied == 0f)
             return;

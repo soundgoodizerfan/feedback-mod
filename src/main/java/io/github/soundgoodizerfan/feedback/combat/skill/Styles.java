@@ -1,0 +1,107 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.combat.skill;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+
+
+/**
+ * Loads every {@link Style} from {@code data/<ns>/style/*.json}. The loaded list is also what
+ * the client holds after the table sync (the client needs it to predict a roll and to draw
+ * the screen); on a single-player world both sides share this JVM and the same data.
+ */
+public class Styles extends io.github.soundgoodizerfan.feedback.core.DataTable<Style> {
+
+
+    private static final Styles INSTANCE = new Styles();
+
+
+    /** Where a move is taught: the style, the level (from 1) and the skill, found by the move's id. */
+    public record Unlocker(Style style, int level, Style.Skill skill) {
+    }
+
+    /** One level's raise of a stat. */
+    public record Raise(Style style, int level, float amount) {
+    }
+
+    private Map<String, List<Unlocker>> byMove = Map.of();
+    private Map<Stat, List<Raise>> byStat = Map.of();
+
+    private Styles() {
+        super("style", Style.CODEC, Style.CODEC, "styles");
+    }
+
+    public static Styles get() {
+        return INSTANCE;
+    }
+
+    @Override
+    protected boolean mirrored() {
+        return true;
+    }
+
+    @Override
+    protected java.util.Comparator<Style> order() {
+        return Comparator.comparing(Style::half).thenComparingInt(Style::order).thenComparing(Style::style);
+    }
+
+    @Override
+    protected void loaded(List<Style> rows) {
+        index(rows);
+        checkKeys();
+    }
+
+    private void index(List<Style> styles) {
+        Map<String, List<Unlocker>> moves = new java.util.HashMap<>();
+        Map<Stat, List<Raise>> stats = new java.util.EnumMap<>(Stat.class);
+        for (Style s : styles)
+            for (int n = 1; n <= s.levels().size(); n++) {
+                Style.Level l = s.level(n);
+                int level = n;
+                l.skill().ifPresent(k -> moves.computeIfAbsent(k.id(), x -> new ArrayList<>()).add(new Unlocker(s, level, k)));
+                stats.computeIfAbsent(l.stat(), x -> new ArrayList<>()).add(new Raise(s, level, l.amount()));
+            }
+        byMove = Map.copyOf(moves);
+        byStat = Map.copyOf(stats);
+    }
+
+    /** Logs every {@link SkillKey} that no level teaches (and no gear-only list names): a renamed skill would otherwise fail silently. */
+    private void checkKeys() {
+        for (java.lang.reflect.Field field : SkillKey.class.getFields()) {
+            if (field.getType() != String.class)
+                continue;
+            try {
+                String id = (String) field.get(null);
+                if (!byMove.containsKey(id) && !SkillKey.GEAR_ONLY.contains(id))
+                    Feedback.LOGGER.error("SkillKey.{} = \"{}\" is taught by no style", field.getName(), id);
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+    }
+
+    /** The levels that teach {@code move}, cached: asked on every move check. */
+    public List<Unlocker> unlockers(String move) {
+        return byMove.getOrDefault(move, List.of());
+    }
+
+    /** The levels that raise {@code stat}, cached likewise. */
+    public List<Raise> raising(Stat stat) {
+        return byStat.getOrDefault(stat, List.of());
+    }
+
+    public List<Style> styles() {
+        return entries();
+    }
+
+    public Optional<Style> find(String style) {
+        return entries().stream().filter(t -> t.style().equals(style)).findFirst();
+    }
+}

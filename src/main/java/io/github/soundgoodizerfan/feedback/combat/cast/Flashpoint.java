@@ -35,7 +35,7 @@ final class Flashpoint {
                 continue;
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), flash * OTHERS);
-            e.igniteForSeconds(BURN);
+            e.igniteForTicks(Disorder.lasts(p, Math.round(BURN * 20)));
             Disorder.note(p, e, Disorder.Kind.BURNING);
         }
         ServerLevel lv = p.serverLevel();

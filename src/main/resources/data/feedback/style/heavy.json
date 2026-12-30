@@ -1,0 +1,27 @@
+{
+  "style": "heavy",
+  "half": "offence",
+  "order": 1,
+  "levels": [
+    {"stat": "stagger", "amount": 0.06, "skill": {"id": "uppercut", "rearm": "time", "leaves": ["airborne"]}},
+    {"stat": "grip", "amount": 0.04},
+    {"stat": "throw_power", "amount": 0.08, "skill": {"id": "throw", "rearm": "time", "needs": ["pinned", "staggered", "airborne"], "leaves": ["airborne"]}},
+    {"stat": "recovery", "amount": 0.04},
+    {"stat": "stagger", "amount": 0.06, "skill": {"id": "planted", "rearm": "time"}},
+    {"stat": "grip", "amount": 0.04},
+    {"stat": "throw_power", "amount": 0.08},
+    {"stat": "recovery", "amount": 0.04, "skill": {"id": "sunder", "rearm": "stagger"}},
+    {"stat": "stagger", "amount": 0.06, "modifier": "high_ground"},
+    {"stat": "grip", "amount": 0.04},
+    {"stat": "throw_power", "amount": 0.08, "skill": {"id": "point_blank", "rearm": "time", "leaves": ["staggered"]}},
+    {"stat": "recovery", "amount": 0.04},
+    {"stat": "stagger", "amount": 0.06},
+    {"stat": "grip", "amount": 0.04},
+    {"stat": "throw_power", "amount": 0.08, "modifier": "wind_up"},
+    {"stat": "recovery", "amount": 0.04, "skill": {"id": "bowling", "rearm": "time", "leaves": ["staggered"]}},
+    {"stat": "stagger", "amount": 0.06},
+    {"stat": "grip", "amount": 0.04},
+    {"stat": "throw_power", "amount": 0.08},
+    {"stat": "recovery", "amount": 0.04}
+  ]
+}

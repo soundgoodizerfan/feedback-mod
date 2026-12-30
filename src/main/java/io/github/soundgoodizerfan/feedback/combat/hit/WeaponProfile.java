@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
  * What a weapon is good at, derived from the figures it was baked with and stored nowhere. Four shares, 0 to 1,
  * on one scale for every class so a slug gun and a maul compare directly (the way {@link ParryTuning#heaviness}
  * does for mass): <b>burst</b> (work a hit carries), <b>tempo</b> (hits a second), <b>precision</b> (how exactly
- * a hit lands) and <b>stealth</b> (noise and size). The skill trees read these, not a weapon's class or name:
+ * a hit lands) and <b>stealth</b> (noise and size). The styles read these, not a weapon's class or name:
  * a node that empowers big hits serves a maul, a slug gun and a gauntlet alike.
  *
  * <p>Precision, by class: a gun's cone, a bow's flat flight, a melee weapon's lightness, reach and edge, bare hands

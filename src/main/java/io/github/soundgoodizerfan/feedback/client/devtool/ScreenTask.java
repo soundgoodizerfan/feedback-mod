@@ -223,7 +223,7 @@ final class ScreenTask implements DevTask {
             // Some blocks open their screen from the client side of the use; a real click does what a player does, on both sides.
             clientTried = true;
             if ("skills".equals(shot.get("task"))) { // not a block: the skill screen, once the commands have synced (scripts/devtool.sh skills commands='feedback skill grant brute 99|...')
-                io.github.soundgoodizerfan.feedback.client.screen.SkillTreeScreen.open();
+                io.github.soundgoodizerfan.feedback.client.screen.StyleScreen.open();
                 return;
             }
             var pos = mc.player.blockPosition().relative(mc.player.getDirection(), 2);

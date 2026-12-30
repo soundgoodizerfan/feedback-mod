@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.state;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.roll.RollTuning;
@@ -47,7 +49,7 @@ public final class CombatTicker {
             next = switch (s.phase()) {
                 case PARRY_ACTIVE -> new CombatState(CombatPhase.PARRY_RECOVERY, s.then(), 0, frames);
                 case ROLL -> new CombatState(CombatPhase.ROLL_RECOVERY, s.then(), 0, frames);
-                case ROLL_RECOVERY -> new CombatState(CombatPhase.IDLE, RollTuning.COOLDOWN, 0, frames);
+                case ROLL_RECOVERY -> new CombatState(CombatPhase.IDLE, Math.round(RollTuning.COOLDOWN * (1 - Stats.of(who, Stat.ROLL_REST))), 0, frames);
                 case KICK -> new CombatState(CombatPhase.IDLE, s.then(), 0, frames);
                 case PARRY_RECOVERY, STAGGER, IDLE -> new CombatState(CombatPhase.IDLE, 0, 0, frames);
             };
@@ -94,6 +96,7 @@ public final class CombatTicker {
 
     /** A blow worth {@code blow} ticks staggers for {@code ticks}, unless the body is already staggered for longer. @return whether it did. */
     private static boolean hold(LivingEntity who, int blow, int ticks, double slow) {
+        ticks = Math.round(ticks * (1 - Stats.of(who, Stat.FOOTING)));
         CombatState s = CombatState.of(who);
         if (s.phase() == CombatPhase.ROLL || ticks <= 0 || io.github.soundgoodizerfan.feedback.combat.cast.Unmoved.on(who) || io.github.soundgoodizerfan.feedback.combat.skill.Modifiers.shrugs(who, blow))
             return false;

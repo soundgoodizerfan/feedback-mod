@@ -3,9 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -24,8 +22,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * {@code /feedback set skill}: {@code grant <points>} adds to the pool (negative takes away), {@code unlock <tree|all>} owns every node
- * for free and past the cap, {@code reset <tree|all>} takes nodes away ({@code all}: a new player's, no points and no remembered awards).
+ * {@code /feedback set skill}: {@code grant <points>} adds to the pool (negative takes away), {@code unlock <style|all>} climbs to the top
+ * for free and past the cap, {@code reset <style|all>} forgets it ({@code all}: a new player's, no points and no remembered awards).
  * Op test shortcuts, never a survival route.
  */
 public final class SkillCommand {
@@ -38,23 +36,23 @@ public final class SkillCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("skill")
                 .then(Commands.literal("grant").then(FCommands.targets(Commands.argument("points", IntegerArgumentType.integer()), SkillCommand::grant)))
-                .then(Commands.literal("unlock").then(FCommands.targets(tree(), SkillCommand::unlock)))
-                .then(Commands.literal("reset").then(FCommands.targets(tree(), SkillCommand::reset)));
+                .then(Commands.literal("unlock").then(FCommands.targets(style(), SkillCommand::unlock)))
+                .then(Commands.literal("reset").then(FCommands.targets(style(), SkillCommand::reset)));
     }
 
-    private static RequiredArgumentBuilder<CommandSourceStack, String> tree() {
-        return Commands.argument("tree", StringArgumentType.word()).suggests((c, b) -> {
+    private static RequiredArgumentBuilder<CommandSourceStack, String> style() {
+        return Commands.argument("style", StringArgumentType.word()).suggests((c, b) -> {
             b.suggest(ALL);
-            return SharedSuggestionProvider.suggest(SkillTrees.get().trees().stream().map(SkillTree::tree), b);
+            return SharedSuggestionProvider.suggest(Styles.get().styles().stream().map(Style::style), b);
         });
     }
 
-    /** The tree named, or every tree; a name that is neither is refused. */
-    private static List<SkillTree> trees(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        String name = StringArgumentType.getString(c, "tree");
-        List<SkillTree> found = SkillTrees.get().trees().stream().filter(t -> name.equals(ALL) || t.tree().equals(name)).toList();
+    /** The style named, or every style; a name that is neither is refused. */
+    private static List<Style> styles(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String name = StringArgumentType.getString(c, "style");
+        List<Style> found = Styles.get().styles().stream().filter(t -> name.equals(ALL) || t.style().equals(name)).toList();
         if (found.isEmpty())
-            throw new SimpleCommandExceptionType(Component.translatable("commands.feedback.skill.no_tree", name)).create();
+            throw new SimpleCommandExceptionType(Component.translatable("commands.feedback.skill.no_style", name)).create();
         return found;
     }
 
@@ -68,42 +66,27 @@ public final class SkillCommand {
         return players.size();
     }
 
-    /** Owns every node without paying and without the cap, for testing. */
+    /** Climbs to the top without paying and without the cap, for testing. */
     private static int unlock(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) throws CommandSyntaxException {
-        List<SkillTree> trees = trees(c);
+        List<Style> styles = styles(c);
         for (ServerPlayer p : players) {
-            int added = unlock(p, trees);
-            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.unlocked", p.getDisplayName(), added, trees.size()), false);
+            SkillPools next = SkillPools.of(p);
+            for (Style s : styles)
+                next = next.withLevel(s.style(), Style.LEVELS);
+            SkillPools.set(p, next);
+            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.unlocked", p.getDisplayName(), styles.size()), false);
         }
         return players.size();
-    }
-
-    private static int unlock(ServerPlayer p, List<SkillTree> trees) {
-        Set<String> owned = new HashSet<>(SkillPools.of(p).unlocked());
-        int added = 0;
-        for (SkillTree t : trees)
-            for (SkillTree.Node n : t.nodes())
-                if (t.half() != SkillTree.Half.FREE && owned.add(SkillPools.key(t.tree(), n.id())))
-                    added++;
-        SkillPools.set(p, SkillPools.of(p).withUnlocked(owned));
-        return added;
     }
 
     private static int reset(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) throws CommandSyntaxException {
-        List<SkillTree> trees = trees(c);
-        boolean all = StringArgumentType.getString(c, "tree").equals(ALL);
+        List<Style> styles = styles(c);
+        boolean all = StringArgumentType.getString(c, "style").equals(ALL);
         for (ServerPlayer p : players) {
-            SkillPools now = SkillPools.of(p);
-            // "all" also drops what a removed or renamed tree left behind.
-            SkillPools next = all ? SkillPools.EMPTY : without(now, trees.get(0));
-            SkillPools.set(p, next);
-            int lost = now.unlocked().size() - next.unlocked().size();
-            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.reset", p.getDisplayName(), trees.size(), lost), false);
+            // "all" also drops what a removed or renamed style left behind.
+            SkillPools.set(p, all ? SkillPools.EMPTY : SkillPools.of(p).withLevel(styles.get(0).style(), 0));
+            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.reset", p.getDisplayName(), styles.size()), false);
         }
         return players.size();
-    }
-
-    private static SkillPools without(SkillPools pools, SkillTree tree) {
-        return pools.withUnlocked(Set.copyOf(pools.unlocked().stream().filter(k -> !k.startsWith(tree.tree() + "/")).toList()));
     }
 }

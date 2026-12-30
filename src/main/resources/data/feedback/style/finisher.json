@@ -1,0 +1,27 @@
+{
+  "style": "finisher",
+  "half": "offence",
+  "order": 3,
+  "levels": [
+    {"stat": "marked_damage", "amount": 0.03, "skill": {"id": "size_up", "rearm": "time", "leaves": ["marked"]}},
+    {"stat": "mark_time", "amount": 40},
+    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "exploit", "rearm": "strike", "needs": ["marked"], "consumes": true}},
+    {"stat": "marked_damage", "amount": 0.03},
+    {"stat": "mark_time", "amount": 40, "skill": {"id": "quiet_kill", "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true}},
+    {"stat": "bank_share", "amount": 0.04},
+    {"stat": "marked_damage", "amount": 0.03},
+    {"stat": "mark_time", "amount": 40, "skill": {"id": "opening", "rearm": "time"}},
+    {"stat": "bank_share", "amount": 0.04, "modifier": "duelist"},
+    {"stat": "mark_time", "amount": 40},
+    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "coin_flip", "rearm": "strike"}},
+    {"stat": "rebound", "amount": 4},
+    {"stat": "marked_damage", "amount": 0.03},
+    {"stat": "mark_time", "amount": 40},
+    {"stat": "bank_share", "amount": 0.04, "modifier": "cull"},
+    {"stat": "rebound", "amount": 4},
+    {"stat": "marked_damage", "amount": 0.03},
+    {"stat": "mark_time", "amount": 40},
+    {"stat": "bank_share", "amount": 0.04},
+    {"stat": "rebound", "amount": 4, "skill": {"id": "execute", "rearm": "time", "needs": ["pinned"], "consumes": true}}
+  ]
+}

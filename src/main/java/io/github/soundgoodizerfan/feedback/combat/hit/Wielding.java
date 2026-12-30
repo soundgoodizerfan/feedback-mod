@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
+import io.github.soundgoodizerfan.feedback.combat.skill.Stat;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -60,7 +62,7 @@ public final class Wielding {
         if (Stances.bare(player) || !OffhandStrike.strikes(stack))
             return 0f;
         float holds = grip(player, stack) == Stance.Grip.TWO ? TWO_HAND_LOAD : ONE_HAND_LOAD;
-        return Math.max(0f, load(stack) / holds - 1f);
+        return Math.max(0f, load(stack) / (holds * (1f + Stats.of(player, Stat.GRIP))) - 1f);
     }
 
     /** What strain multiplies the swing speed by. */

@@ -9,7 +9,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 
-/** What a fighter's bought attribute nodes add up to. */
+/** What the levels a fighter has climbed add up to. */
+@net.neoforged.fml.common.EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Stats {
 
     private static final Stat[] ALL = Stat.values();
@@ -17,23 +18,30 @@ public final class Stats {
     private Stats() {
     }
 
-    /** The sum of {@code who}'s bought nodes for {@code stat}, 0 for none and for anything but a player. */
+    /** The sum of {@code who}'s levels for {@code stat}, 0 for none and for anything but a player. */
     public static float of(LivingEntity who, Stat stat) {
         if (!(who instanceof Player p))
             return 0f;
         float sum = 0f;
         SkillPools pools = null;
-        for (SkillTrees.Unlocker u : SkillTrees.get().raising(stat)) {
+        for (Styles.Raise r : Styles.get().raising(stat)) {
             if (pools == null)
                 pools = SkillPools.of(p);
-            if (pools.has(u.tree(), u.node().id()))
-                sum += u.node().effect().amount();
+            if (pools.level(r.style()) >= r.level())
+                sum += r.amount();
         }
         return sum;
     }
 
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onHeal(net.neoforged.neoforge.event.entity.living.LivingHealEvent event) {
+        float more = of(event.getEntity(), Stat.HEALING_TAKEN);
+        if (more > 0f)
+            event.setAmount(event.getAmount() * (1 + more));
+    }
+
     /**
-     * Brings the vanilla attributes in line with the bought nodes; run at login and respawn and once a second. The modifiers are saved with the
+     * Brings the vanilla attributes in line with the levels; run at login and respawn and once a second. The modifiers are saved with the
      * player, or the health over the plain twenty would be cut off at every load.
      */
     static void refresh(ServerPlayer p) {

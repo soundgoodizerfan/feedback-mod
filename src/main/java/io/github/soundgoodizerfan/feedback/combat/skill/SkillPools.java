@@ -3,9 +3,9 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,11 +18,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * A player's skill points (one pool, spent in any tree), the nodes bought (as {@code tree/node}), and a small record of
+ * A player's skill points (one pool, spent in any style), how far each style is climbed, and a small record of
  * recent awards for diminishing returns. The attachment {@link FCombat#SKILLS}: persisted, kept on
  * death, synced to the owner only. Immutable; every change builds a new one.
  */
-public record SkillPools(int points, Set<String> unlocked, List<Recent> recent) {
+public record SkillPools(int points, Map<String, Integer> levels, List<Recent> recent) {
 
     /** One recent award: what it was for (the act and its target), how many it has paid lately, and when last. */
     public record Recent(String key, int count, long tick) {
@@ -32,11 +32,11 @@ public record SkillPools(int points, Set<String> unlocked, List<Recent> recent) 
                 Codec.LONG.fieldOf("tick").forGetter(Recent::tick)).apply(i, Recent::new));
     }
 
-    public static final SkillPools EMPTY = new SkillPools(0, Set.of(), List.of());
+    public static final SkillPools EMPTY = new SkillPools(0, Map.of(), List.of());
 
     public static final Codec<SkillPools> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.fieldOf("points").forGetter(SkillPools::points),
-            Codec.STRING.listOf().<Set<String>>xmap(Set::copyOf, List::copyOf).fieldOf("unlocked").forGetter(SkillPools::unlocked),
+            Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("levels").forGetter(SkillPools::levels),
             Recent.CODEC.listOf().fieldOf("recent").forGetter(SkillPools::recent)).apply(i, SkillPools::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SkillPools> STREAM_CODEC =
@@ -50,37 +50,27 @@ public record SkillPools(int points, Set<String> unlocked, List<Recent> recent) 
         player.setData(FCombat.SKILLS, pools);
     }
 
-    public static String key(String tree, String node) {
-        return tree + "/" + node;
-    }
-
-    /** Whether {@code node} of {@code tree} is owned: bought, or in a tree everyone has. */
-    public boolean has(SkillTree tree, String node) {
-        return tree.half() == SkillTree.Half.FREE || unlocked.contains(key(tree.tree(), node));
-    }
-
-    /** How many nodes of {@code tree} are bought. */
-    public int count(SkillTree tree) {
-        int n = 0;
-        for (SkillTree.Node node : tree.nodes())
-            if (unlocked.contains(key(tree.tree(), node.id())))
-                n++;
-        return n;
+    /** How far {@code style} has been climbed, 0 for not begun. */
+    public int level(Style style) {
+        return levels.getOrDefault(style.style(), 0);
     }
 
     public SkillPools withPoints(int amount) {
-        return new SkillPools(Math.max(0, amount), unlocked, recent);
+        return new SkillPools(Math.max(0, amount), levels, recent);
     }
 
-    public SkillPools withUnlocked(Set<String> nodes) {
-        return new SkillPools(points, Set.copyOf(nodes), recent);
+    public SkillPools withLevels(Map<String, Integer> next) {
+        return new SkillPools(points, Map.copyOf(next), recent);
     }
 
-    /** Buys {@code node} of {@code tree} for {@code cost}: the points are taken, the node marked. The caller has checked it can. */
-    public SkillPools bought(String tree, String node, int cost) {
-        Set<String> u = new HashSet<>(unlocked);
-        u.add(key(tree, node));
-        return withPoints(points - cost).withUnlocked(u);
+    /** With {@code style} at {@code level}; 0 forgets it. */
+    public SkillPools withLevel(String style, int level) {
+        Map<String, Integer> next = new HashMap<>(levels);
+        if (level > 0)
+            next.put(style, level);
+        else
+            next.remove(style);
+        return withLevels(next);
     }
 
     /**
@@ -100,6 +90,6 @@ public record SkillPools(int points, Set<String> unlocked, List<Recent> recent) 
         list.add(0, new Recent(key, Math.min(count + 1, SkillTuning.MAX_COUNT), now));
         while (list.size() > SkillTuning.MAX_RECENT)
             list.remove(list.size() - 1);
-        return new SkillPools(points + pay, unlocked, List.copyOf(list));
+        return new SkillPools(points + pay, levels, List.copyOf(list));
     }
 }

@@ -54,7 +54,7 @@ import io.github.soundgoodizerfan.feedback.client.screen.MixerScreen;
 import io.github.soundgoodizerfan.feedback.client.screen.PackKey;
 import io.github.soundgoodizerfan.feedback.client.screen.ProgrammerScreen;
 import io.github.soundgoodizerfan.feedback.client.screen.ReloadingPressScreen;
-import io.github.soundgoodizerfan.feedback.client.screen.SkillTreeScreen;
+import io.github.soundgoodizerfan.feedback.client.screen.StyleScreen;
 import io.github.soundgoodizerfan.feedback.client.screen.ThermalVesselScreen;
 import io.github.soundgoodizerfan.feedback.client.screen.VillagerScreen;
 import io.github.soundgoodizerfan.feedback.client.suit.SuitHud;
@@ -262,10 +262,11 @@ public class FClientSetup {
         for (var k : CombatKeys.CAST)
             event.register(k);
         event.register(CombatKeys.RADIAL);
+        event.register(CombatKeys.SHOVE);
         event.register(GrappleSwing.PAY_OUT);
         event.register(io.github.soundgoodizerfan.feedback.client.combat.WhipClient.WHIP);
         event.register(ItemInfoHud.TOGGLE);
-        event.register(SkillTreeScreen.KEY);
+        event.register(StyleScreen.KEY);
     }
 
     @SubscribeEvent

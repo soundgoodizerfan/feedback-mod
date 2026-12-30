@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * What combat code asks of the skill trees. Only players have pools: any other entity reads as no
+ * What combat code asks of the styles. Only players have pools: any other entity reads as no
  * modifier and nothing unlocked (mobs adopting the kit later go through this same API).
  *
  * <p>{@link #unlocked} is where "bought OR a worn item grants the move" gets decided.
@@ -20,7 +20,7 @@ public final class Skills {
     }
 
     /**
-     * Whether {@code who} has the move {@code move}: a bought unlock node, or worn gear that grants it (plan
+     * Whether {@code who} has the move {@code move}: a level that teaches it, or worn gear that grants it (plan
      * 2.8: the move id as a {@code feedback:} grant, same as {@code feedback:punch_projectiles}). Server-side
      * checks only; it is never a reason to refuse a machine or a recipe.
      */
@@ -28,19 +28,19 @@ public final class Skills {
         return owned(who, move) && gearAllows(who, move);
     }
 
-    /** Whether the node that unlocks {@code move} asks for a feature ({@code needs_feature}) and what {@code who} holds has it. */
+    /** Whether {@code move} asks for a feature ({@code needs_feature}) and what {@code who} holds has it. */
     public static boolean gearAllows(LivingEntity who, String move) {
         var need = needsFeature(move);
         return need.isEmpty() || Features.has(who, need.get());
     }
 
-    /** The feature the node unlocking {@code move} needs, if any. */
+    /** The feature {@code move} needs, if any. */
     public static java.util.Optional<String> needsFeature(String move) {
-        var unlockers = SkillTrees.get().unlockers(move);
-        return unlockers.isEmpty() ? java.util.Optional.empty() : unlockers.get(0).node().needsFeature();
+        var unlockers = Styles.get().unlockers(move);
+        return unlockers.isEmpty() ? java.util.Optional.empty() : unlockers.get(0).skill().needsFeature();
     }
 
-    /** As {@link #unlocked} but ignoring {@code needs_feature}: the player has the skill (bought or granted), whatever is in their hand. */
+    /** As {@link #unlocked} but ignoring {@code needs_feature}: the player has the skill (learned or granted), whatever is in their hand. */
     public static boolean owned(LivingEntity who, String move) {
         if (!(who instanceof Player player))
             return false;
@@ -48,8 +48,8 @@ public final class Skills {
                 .granting(who, io.github.soundgoodizerfan.feedback.Feedback.id(move)).isEmpty())
             return true;
         SkillPools pools = SkillPools.of(player);
-        for (SkillTrees.Unlocker u : SkillTrees.get().unlockers(move))
-            if (pools.has(u.tree(), u.node().id()))
+        for (Styles.Unlocker u : Styles.get().unlockers(move))
+            if (pools.level(u.style()) >= u.level())
                 return true;
         return false;
     }
@@ -67,61 +67,53 @@ public final class Skills {
         return 1f - cut;
     }
 
-    /** Why a node cannot be bought, for the screen; {@code NONE} when it can. */
+    /** Why the next level of a style cannot be bought, for the screen; {@code NONE} when it can. */
     public enum Refusal {
-        NONE, OWNED, REQUIRES, HALF_FULL, MAIN_TAKEN, POINTS
+        NONE, TOP, HALF_FULL, MAIN_TAKEN, POINTS
     }
 
-    /** The tree of {@code half} that has been bought past its first {@link SkillTree#SIDE_DEPTH} nodes, if any: the half's main tree. */
-    public static java.util.Optional<SkillTree> main(SkillPools pools, SkillTree.Half half) {
-        for (SkillTree t : SkillTrees.get().trees())
-            if (t.half() == half)
-                for (SkillTree.Node n : t.nodes())
-                    if (t.deep(n.id()) && pools.has(t, n.id()))
-                        return java.util.Optional.of(t);
-        return java.util.Optional.empty();
+    /** The style of {@code half} that has been climbed past {@link Style#SIDE_LEVEL}, if any: the half's main one. */
+    public static java.util.Optional<Style> main(SkillPools pools, Style.Half half) {
+        return Styles.get().styles().stream().filter(s -> s.half() == half && pools.level(s) > Style.SIDE_LEVEL).findFirst();
     }
 
     /**
-     * Whether {@code node} of {@code tree} can be bought now, asked by the server before a purchase and by the screen for its reason.
-     * The cap: in each half at most {@link SkillTree#TREES_PER_HALF} trees hold bought nodes, and only one goes past its first
-     * {@link SkillTree#SIDE_DEPTH}. No tree is declared the main one; a deep purchase makes it so.
+     * Whether the next level of {@code style} can be bought now, asked by the server before a purchase and by the screen for its reason.
+     * The cap: in each half at most {@link Style#STYLES_PER_HALF} styles are begun, and only one goes past {@link Style#SIDE_LEVEL}.
+     * No style is declared the main one; climbing past there makes it so.
      */
-    public static Refusal refusal(SkillPools pools, SkillTree tree, SkillTree.Node node) {
-        if (pools.has(tree, node.id()))
-            return Refusal.OWNED;
-        if (pools.count(tree) == 0 && SkillTrees.get().trees().stream()
-                .filter(t -> t.half() == tree.half() && pools.count(t) > 0).count() >= SkillTree.TREES_PER_HALF)
+    public static Refusal refusal(SkillPools pools, Style style) {
+        int level = pools.level(style);
+        if (level >= Style.LEVELS)
+            return Refusal.TOP;
+        if (level == 0 && Styles.get().styles().stream().filter(s -> s.half() == style.half() && pools.level(s) > 0).count() >= Style.STYLES_PER_HALF)
             return Refusal.HALF_FULL;
-        if (tree.deep(node.id()) && main(pools, tree.half()).filter(m -> !m.tree().equals(tree.tree())).isPresent())
+        if (level >= Style.SIDE_LEVEL && main(pools, style.half()).filter(m -> !m.style().equals(style.style())).isPresent())
             return Refusal.MAIN_TAKEN;
-        if (!node.requires().stream().allMatch(r -> pools.has(tree, r)))
-            return Refusal.REQUIRES;
-        return pools.points() < node.cost() ? Refusal.POINTS : Refusal.NONE;
+        return pools.points() < SkillTuning.cost(level + 1) ? Refusal.POINTS : Refusal.NONE;
     }
 
-    /** Buys {@code node} of {@code tree} if nothing refuses it ({@link #refusal}). */
-    public static boolean buy(ServerPlayer player, String tree, String node) {
-        var owner = SkillTrees.get().find(tree);
-        var found = owner.flatMap(t -> t.node(node));
+    /** Buys the next level of {@code style} if nothing refuses it ({@link #refusal}). */
+    public static boolean buy(ServerPlayer player, String style) {
+        var found = Styles.get().find(style);
         SkillPools pools = SkillPools.of(player);
-        if (found.isEmpty() || refusal(pools, owner.get(), found.get()) != Refusal.NONE)
+        if (found.isEmpty() || refusal(pools, found.get()) != Refusal.NONE)
             return false;
-        SkillPools.set(player, pools.bought(tree, node, found.get().cost()));
+        int next = pools.level(found.get()) + 1;
+        SkillPools.set(player, pools.withLevel(style, next).withPoints(pools.points() - SkillTuning.cost(next)));
         return true;
     }
 
-    /** Un-buys everything and refunds each node's cost. @return whether anything was owned. */
+    /** Forgets every level and refunds its cost. @return whether there was any. */
     public static boolean respec(ServerPlayer player) {
         SkillPools pools = SkillPools.of(player);
-        if (pools.unlocked().isEmpty())
+        if (pools.levels().isEmpty())
             return false;
         int back = 0;
-        for (SkillTree t : SkillTrees.get().trees())
-            for (SkillTree.Node n : t.nodes())
-                if (pools.unlocked().contains(SkillPools.key(t.tree(), n.id())))
-                    back += n.cost();
-        SkillPools.set(player, pools.withUnlocked(Set.of()).withPoints(pools.points() + back));
+        for (int level : pools.levels().values())
+            for (int n = 1; n <= level; n++)
+                back += SkillTuning.cost(n);
+        SkillPools.set(player, pools.withLevels(java.util.Map.of()).withPoints(pools.points() + back));
         return true;
     }
 }

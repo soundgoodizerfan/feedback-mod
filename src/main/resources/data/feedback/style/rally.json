@@ -1,0 +1,27 @@
+{
+  "style": "rally",
+  "half": "defence",
+  "order": 4,
+  "levels": [
+    {"stat": "bandaging", "amount": 0.05, "skill": {"id": "field_dressing", "rearm": "time"}},
+    {"stat": "healing_taken", "amount": 0.05},
+    {"stat": "loose_time", "amount": 6},
+    {"stat": "healing_given", "amount": 0.05},
+    {"stat": "bandaging", "amount": 0.05, "skill": {"id": "cauterize", "rearm": "time"}},
+    {"stat": "healing_taken", "amount": 0.05},
+    {"stat": "loose_time", "amount": 6},
+    {"stat": "healing_given", "amount": 0.05},
+    {"stat": "bandaging", "amount": 0.05},
+    {"stat": "healing_taken", "amount": 0.05},
+    {"stat": "loose_time", "amount": 6},
+    {"stat": "healing_given", "amount": 0.05},
+    {"stat": "bandaging", "amount": 0.05},
+    {"stat": "healing_taken", "amount": 0.05},
+    {"stat": "loose_time", "amount": 6},
+    {"stat": "healing_given", "amount": 0.05},
+    {"stat": "bandaging", "amount": 0.05},
+    {"stat": "healing_taken", "amount": 0.05},
+    {"stat": "loose_time", "amount": 6},
+    {"stat": "healing_given", "amount": 0.05}
+  ]
+}

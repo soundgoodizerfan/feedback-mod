@@ -16,7 +16,7 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
+import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -408,8 +408,8 @@ public final class Parrying {
         if (source.getDirectEntity() instanceof Projectile projectile)
             turn(defender, projectile, Math.max(0.5f, (float) projectile.getDeltaMovement().length()) * ParryTuning.REDIRECT_SPEED);
         else if (source.getEntity() instanceof LivingEntity caster && caster != defender)
-            CombatTicker.stagger(caster, ParryTuning.staggerTicks(new Work(amount * ParryTuning.WORK_PER_DAMAGE),
-                    ParryTuning.standInMass(caster)), ParryTuning.STAGGER_SLOW);
+            CombatTicker.stagger(caster, Math.round(ParryTuning.staggerTicks(new Work(amount * ParryTuning.WORK_PER_DAMAGE),
+                    ParryTuning.standInMass(caster)) * (1 + Stats.of(defender, Stat.PARRY_STAGGER))), ParryTuning.STAGGER_SLOW);
     }
 
     /** The parry's payout: the attacker staggered, the weapon worn by the excess, the feel, a projectile turned. */
@@ -442,7 +442,7 @@ public final class Parrying {
                     ticks *= 2;
                     Rearms.spend(defender, "throwback");
                 }
-                CombatTicker.stagger(living, ticks, ParryTuning.STAGGER_SLOW);
+                CombatTicker.stagger(living, Math.round(ticks * (1 + Stats.of(defender, Stat.PARRY_STAGGER))), ParryTuning.STAGGER_SLOW);
                 Rearms.on(defender, Rearm.STAGGER);
                 if (stats.knock() > 0)
                     living.knockback(stats.knock(), defender.getX() - living.getX(), defender.getZ() - living.getZ());

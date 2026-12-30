@@ -18,6 +18,12 @@ public final class SkillTuning {
     public static final int FORGET_TICKS = 200;
     /** Highest count a target can build, and how many targets are remembered (oldest dropped). */
     public static final int MAX_COUNT = 8, MAX_RECENT = 12;
+
+    /** STAND-IN: the points level {@code n} of a style costs: a little more each time, 740 for all twenty. */
+    public static int cost(int n) {
+        return 16 + 2 * n;
+    }
+
     private SkillTuning() {
     }
 }

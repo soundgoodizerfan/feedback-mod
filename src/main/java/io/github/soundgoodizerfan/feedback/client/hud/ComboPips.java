@@ -4,7 +4,7 @@ package io.github.soundgoodizerfan.feedback.client.hud;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Combo;
-import io.github.soundgoodizerfan.feedback.combat.skill.TreeHue;
+import io.github.soundgoodizerfan.feedback.combat.skill.StyleHue;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -58,7 +58,7 @@ public final class ComboPips {
         float gone = mc.level.getGameTime() - since + delta.getGameTimeDeltaPartialTick(false);
         float left = held || ticks <= 0 ? 1f : Mth.clamp(1f - gone / ticks, 0f, 1f);
         int alpha = Math.round(255 * (0.25f + 0.75f * left)) << 24;
-        int full = alpha | TreeHue.of("pressure") & 0xFFFFFF, empty = (Math.round(70 * (0.25f + 0.75f * left)) << 24);
+        int full = alpha | StyleHue.of("pressure") & 0xFFFFFF, empty = (Math.round(70 * (0.25f + 0.75f * left)) << 24);
         int x = (g.guiWidth() - Combo.MAX * PIP - (Combo.MAX - 1) * GAP) / 2, y = g.guiHeight() / 2 + BELOW;
         for (int i = 0; i < Combo.MAX; i++, x += PIP + GAP) {
             int tall = i == Combo.INTERRUPT_AT - 1 ? 1 : 0;

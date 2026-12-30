@@ -12,7 +12,6 @@ import io.github.soundgoodizerfan.feedback.suit.SuitTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.AirDensityTable;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -55,7 +54,7 @@ public final class ElytraEvents {
         if (p.level().isClientSide || !p.isFallFlying())
             return;
         float density = Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY);
-        float over = BodyMass.worn(p) / ParryTuning.PLAYER_MASS;
+        float over = BodyMass.worn(p) / BodyMass.of(p);
         ItemStack wing = p.getItemBySlot(EquipmentSlot.CHEST);
         float worn = wing.isDamageableItem() ? wing.getDamageValue() / (float) wing.getMaxDamage() : 0f;
         float sink = VehicleTuning.ELYTRA_THIN_AIR_SINK * (1f - density) + VehicleTuning.ELYTRA_LOAD_SINK * over
