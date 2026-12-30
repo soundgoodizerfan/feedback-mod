@@ -329,6 +329,10 @@
       "required": false
     },
     {
+      "id": "feedback:bitumen_melt_bucket",
+      "required": false
+    },
+    {
       "id": "feedback:black_sand",
       "required": false
     },
@@ -338,6 +342,10 @@
     },
     {
       "id": "feedback:blade",
+      "required": false
+    },
+    {
+      "id": "feedback:blank_music_disc",
       "required": false
     },
     {
@@ -2497,6 +2505,10 @@
       "required": false
     },
     {
+      "id": "feedback:molten_boron_bucket",
+      "required": false
+    },
+    {
       "id": "feedback:molten_borosilicate_glass_bucket",
       "required": false
     },
@@ -3105,6 +3117,14 @@
       "required": false
     },
     {
+      "id": "feedback:music_disc_fixit",
+      "required": false
+    },
+    {
+      "id": "feedback:music_disc_hack",
+      "required": false
+    },
+    {
       "id": "feedback:muzzle_brake",
       "required": false
     },
@@ -3393,6 +3413,10 @@
       "required": false
     },
     {
+      "id": "feedback:polypropylene_melt_bucket",
+      "required": false
+    },
+    {
       "id": "feedback:porous_aggregate",
       "required": false
     },
@@ -3490,6 +3514,10 @@
     },
     {
       "id": "feedback:purified_redstone",
+      "required": false
+    },
+    {
+      "id": "feedback:pvc_melt_bucket",
       "required": false
     },
     {
@@ -3622,6 +3650,10 @@
     },
     {
       "id": "feedback:receiver",
+      "required": false
+    },
+    {
+      "id": "feedback:record_stamper",
       "required": false
     },
     {
@@ -4382,6 +4414,10 @@
     },
     {
       "id": "feedback:synthetic_pearl",
+      "required": false
+    },
+    {
+      "id": "feedback:synthetic_rubber_melt_bucket",
       "required": false
     },
     {

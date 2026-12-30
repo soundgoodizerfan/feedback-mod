@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T20:05:52.234606165	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-29T19:58:34.88698762	Tags for minecraft:item mod id feedback
 803f163a6f8dd15ae63f694358034fec873ad9ed data/c/tags/item/bayonet_dies/bronze.json
 bc53525f995332ff20de75cd6b9e6fbe466e190a data/c/tags/item/bayonet_dies/cermet.json
 7c73b5fb58d2c671dcb934a0b62efa40f29a30ed data/c/tags/item/bayonet_dies/chromium.json
@@ -4506,6 +4506,7 @@ fd834b5bc5093e0f78d215a002ab081e4f6dcc20 data/c/tags/item/mats/polypropylene.jso
 43c51e910bdc1af7b318cf3d7569cae6e6ed3618 data/c/tags/item/mats/polytetrafluoroethylene.json
 a341b11c93c5c3c0fbf8bfaa733b24204d14596e data/c/tags/item/mats/pvc.json
 5ef8f857f9d5f44050f84076af8226137199b674 data/c/tags/item/mats/synthetic_rubber.json
+5b166436633e017f278a9c20303610e03b9372e6 data/c/tags/item/music_discs/pvc.json
 d2a0e815152b95c2b1604b30e5e9ecdb58ef1bbf data/c/tags/item/nuggets/alnico.json
 5a66e26800bb74f7e78f5526044fd32353ed047a data/c/tags/item/nuggets/aluminium.json
 74b69b0ad79a381c5915e8f97499b84cb2de624e data/c/tags/item/nuggets/aluminium_foam.json
@@ -7654,4 +7655,4 @@ cc0b7ddf7973f14c3e062b22d699af55b089d59a data/c/tags/item/wires/witherite.json
 735258e52297b80aee59b27667ba8058ee494be8 data/c/tags/item/wires/woods_metal.json
 fd65f229374100ec0541c65826db9db5b2d93cb7 data/c/tags/item/wires/wrought_iron.json
 a8028ffcf06b85621be895b500f902610e341a28 data/c/tags/item/wires/zinc.json
-db48bddc6dc6f25ef6a7df3cb89886e2df73e675 data/twilightforest/tags/item/banned_uncraftables.json
+4eb816153732b6cda05affcc8d7dc9e758d48130 data/twilightforest/tags/item/banned_uncraftables.json

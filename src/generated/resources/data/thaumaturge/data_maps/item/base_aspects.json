@@ -8344,6 +8344,16 @@
         "aspect": "thaumaturge:fabrico"
       }
     ],
+    "feedback:blank_music_disc": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
     "feedback:blazing_quartz_crystal_plate": [
       {
         "amount": 2,
