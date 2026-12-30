@@ -43,19 +43,26 @@ public final class Finishers {
     private Finishers() {
     }
 
+    /** All that stands between {@code t} and death: a golden apple's hearts are taken first. */
+    private static float left(LivingEntity t) {
+        return t.getHealth() + t.getAbsorptionAmount();
+    }
+
     /** Execute: kills a body with more banked on it than it has health left, and the kill costs no stamina; any other takes a heavy blow. */
     static boolean execute(ServerPlayer p) {
         LivingEntity t = StateMoves.target(p, SkillKey.EXECUTE, REACH);
         if (t == null)
             return false;
-        boolean kill = MarkBank.amount(p, t) >= t.getHealth();
+        float left = left(t);
+        boolean kill = MarkBank.amount(p, t) >= left;
         if (kill)
-            MarkBank.spend(p, t, t.getHealth()); // what is over may still be passed on
+            MarkBank.price(t, left); // paid only if it dies; what is over may still be passed on
         doomed = kill ? t : null;
         try {
             strike(p, t, Casts.blow(p) * EXECUTE);
         } finally {
             doomed = null;
+            MarkBank.price(null, 0f);
         }
         StateMoves.land(p, SkillKey.EXECUTE, t);
         if (!t.isAlive())
@@ -72,7 +79,7 @@ public final class Finishers {
     @SubscribeEvent
     public static void onDamage(LivingDamageEvent.Pre event) {
         if (doomed == event.getEntity() && event.getNewDamage() > 0f)
-            event.setNewDamage(Math.max(event.getNewDamage(), doomed.getHealth()));
+            event.setNewDamage(Math.max(event.getNewDamage(), left(doomed)));
     }
 
     /** Quiet kill: one heavy blow, and whoever near was not already after you stays that way. */

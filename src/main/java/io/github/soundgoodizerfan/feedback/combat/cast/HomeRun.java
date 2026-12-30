@@ -37,7 +37,7 @@ final class HomeRun {
         ServerLevel lv = p.serverLevel();
         p.swing(InteractionHand.MAIN_HAND, true);
         Vec3 c = t.getBoundingBox().getCenter();
-        if (!t.isAlive() || t.level() != lv || t.distanceTo(p) > HeavyTuning.HOME_REACH + 1.5) {
+        if (!t.isAlive() || t.level() != lv || t.getBoundingBox().distanceToSqr(p.getEyePosition()) > (HeavyTuning.HOME_REACH + 1.5) * (HeavyTuning.HOME_REACH + 1.5)) {
             CastFx.sound(lv, p.position(), FSounds.CAST_WHOOSH.get(), 0.8f, 1.1f);
             CombatTicker.hold(p, HeavyTuning.HOME_MISS, ParryTuning.STAGGER_SLOW);
             DoubleDown.missed(p);

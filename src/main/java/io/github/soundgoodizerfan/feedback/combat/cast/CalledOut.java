@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
-import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,8 +21,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /** Called Out (cast): everything hostile near a marked body, every golem and every creature on the fighter's side turns on it for a while. The mirror of {@link Challenge}. */
@@ -33,20 +36,20 @@ final class CalledOut {
     private record Call(UUID owner, LivingEntity on, long until) {
     }
 
-    /** Creatures answering a call, by their own id. */
-    private static final Transient<Call> CALLS = Transient.create();
+    /** Who is answering a call. A creature has one, the last. */
+    private static final Map<Mob, Call> CALLS = new HashMap<>();
 
     private CalledOut() {
     }
 
     private static Call of(LivingEntity m) {
-        Call c = CALLS.size() == 0 ? null : CALLS.get(m.getUUID());
+        Call c = CALLS.isEmpty() ? null : CALLS.get(m);
         return c != null && c.on().isAlive() && c.on().level() == m.level() && m.level().getGameTime() < c.until() ? c : null;
     }
 
     static boolean act(ServerPlayer p) {
         LivingEntity t = Weakness.look(p);
-        if (t == null || !Weakness.marked(p, t.getUUID()) || t instanceof Player foe && !p.canHarmPlayer(foe))
+        if (t == null || !Weakness.marked(p, t.getUUID()) || Allies.of(p, t) || t instanceof Player foe && !p.canHarmPlayer(foe))
             return false;
         int ticks = Casts.span(p, FinisherTuning.CALL_TICKS);
         List<Mob> called = new ArrayList<>();
@@ -56,10 +59,9 @@ final class CalledOut {
         if (called.isEmpty())
             return Casts.refuse(p, "called_out");
         for (Mob m : called) {
-            CALLS.put(m.getUUID(), new Call(p.getUUID(), t, p.level().getGameTime() + ticks));
+            CALLS.put(m, new Call(p.getUUID(), t, p.level().getGameTime() + ticks));
             turn(m, t, ticks);
         }
-        Casts.later(p, ticks, () -> called.forEach(m -> end(m, t)));
         ServerLevel lv = p.serverLevel();
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.pulse(lv, c, Vec3.ZERO, CastFx.CRIMSON, 3f, 12);
@@ -81,8 +83,28 @@ final class CalledOut {
         }
     }
 
+    /** Calls end by their own clock, whatever became of the fighter who made them. */
+    @SubscribeEvent
+    public static void onTick(ServerTickEvent.Post event) {
+        if (CALLS.isEmpty() || event.getServer().getTickCount() % 5 != 0)
+            return;
+        List<Map.Entry<Mob, Call>> over = new ArrayList<>();
+        for (var it = CALLS.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            if (!e.getKey().isRemoved() && of(e.getKey()) != null)
+                continue;
+            over.add(Map.entry(e.getKey(), e.getValue()));
+            it.remove();
+        }
+        over.forEach(e -> end(e.getKey(), e.getValue().on())); // letting go asks the target event, which reads the map
+    }
+
+    @SubscribeEvent
+    public static void onStopped(ServerStoppedEvent event) {
+        CALLS.clear();
+    }
+
     private static void end(Mob m, LivingEntity t) {
-        CALLS.remove(m.getUUID());
         if (!m.isAlive())
             return;
         if (m.getTarget() == t)

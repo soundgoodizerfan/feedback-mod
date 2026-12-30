@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.item.CrossbowItem;
 
 /** Tell (Finisher, always on): whether a creature is about to strike, read off what it does itself: a fuse, a drawn bow, or a blow that is ready with its target in reach. */
 public final class Tell {
@@ -20,6 +21,8 @@ public final class Tell {
             return true;
         if (!(body instanceof Mob m))
             return false;
+        if (m.isHolding(s -> s.getItem() instanceof CrossbowItem)) // drawn first, shot a moment after
+            return m.getTarget() != null && m.isHolding(CrossbowItem::isCharged) && m.hasLineOfSight(m.getTarget());
         if (m.isUsingItem())
             return m.getTicksUsingItem() >= FinisherTuning.TELL_DRAW && !m.isBlocking();
         var brain = m.getBrain();

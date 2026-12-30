@@ -64,7 +64,7 @@ public final class StateMoves {
         LivingEntity best = null;
         double bestDot = 0.3;
         for (LivingEntity e : Casts.near(p, p.position(), reach)) {
-            if (!need.isEmpty() && met(need, e).isEmpty())
+            if (!need.isEmpty() && met(need, e).isEmpty() || e.getBoundingBox().distanceToSqr(eye) > reach * reach || !p.hasLineOfSight(e))
                 continue;
             double dot = e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look);
             if (dot > bestDot) {
