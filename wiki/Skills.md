@@ -17,7 +17,7 @@ Each style has **20 levels**, learned in order.
 
 ### Modifiers
 
-A modifier changes a rule and always carries a downside. A style gives one with level 9 and another with level 15 (Afflict gives none), so modifiers come from a half's main style. A modifier's penalty cuts the whole blow. Modifiers go in three **sockets** at the bottom of the [skill screen](#the-skill-screen): **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A socket holds one modifier, and a modifier cannot be swapped during a fight.
+A modifier changes a rule and always carries a downside. A style gives one with level 9 and another with level 15, so modifiers come from a half's main style. A modifier's penalty cuts the whole blow. Modifiers go in three **sockets** at the bottom of the [skill screen](#the-skill-screen): **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A socket holds one modifier, and a modifier cannot be swapped during a fight.
 
 ## Levels
 
@@ -206,12 +206,12 @@ Healing, winning back lost health and covering allies.
 | 7 | On Your Feet | Cast: end the stagger of the ally, villager or unowned golem you look at within 4 blocks, and tear off a grab or rope that holds them. A player picked up this way cannot be staggered for a second. With nobody in need, it frees you, for 15 more stamina. Rearms on a timer. Costs 15 stamina. |
 | 8 | Share Dose | Cast, with a [potion](Brewing_Stand.md) in either hand: give the whole of it to the ally, villager or unowned golem you look at within 3 blocks. With nobody there, you drink it in one gulp without slowing. A dud is refused. Rearms on a timer. Costs 10 stamina. |
 | 10 | Walk It Off | While nothing that is after you is within twelve blocks, your [loose health](#loose-health) comes back by itself, a heart a second. Get clear before it fades. |
-| 11 | Back to Back | With an ally within two blocks, their mass (armor counts) adds to yours against knockback and for [Brace](#tank), which then holds up to 75% of a blow. With no ally that close, a solid wall at your back counts as your own mass again. |
+| 11 | Back to Back | With an ally within two blocks, their mass (armor counts) adds to yours against knockback and for [Brace](#tank), which then holds up to 75% of a blow. A solid wall at your back counts as your own mass again, on top of an ally's. |
 | 13 | Step In | Cast: dash to the ally, villager or unowned golem you look at within 10 blocks. For three seconds, while you stay within five blocks of them, the next blow meant for them lands on you. You can parry or brace it. It moves you, so [Ironfoot](#tank) bars it. Rearms on a timer. Costs 20 stamina. |
-| 14 | Fastball | Cast: throw the ally you look at within 3 blocks along your look, farther the lighter they are against you. What they fly into is hurt and staggered by their mass (armor counts), and they are not hurt. A player who crouches, someone [Unmoved](#tank) and a rider cannot be thrown. Villagers and golems are not allies for this. Leaves staggered. Rearms on a timer. Costs 25 stamina. |
-| 16 | Scar Tissue | Each blow of the same kind in a row (a bite, an arrow, a blast) hurts 10% less than the last, down to 40% less. A different kind starts again, and so do ten seconds without one. |
+| 14 | Fastball | Cast: throw the ally you look at within 3 blocks along your look, farther the lighter they are against you. What they fly into is hurt and staggered by their mass (armor counts). Neither the flight nor the fall hurts them, and the bodies they knock on pass through your allies. A player who crouches, someone [Unmoved](#tank) and a rider cannot be thrown. Villagers and golems are not allies for this. Leaves staggered. Rearms on a timer. Costs 25 stamina. |
+| 16 | Scar Tissue | Each blow of the same kind in a row (a bite, an arrow, a blast) hurts 10% less than the last, down to 40% less. Only a blow that hurts counts. A different kind starts again, and so do ten seconds without one. |
 | 18 | With Me | [Bounce Back](#loose-health) works for allies within eight blocks of you too. |
-| 20 | Not Today | A killing blow leaves you half a heart. Win back three hearts within five seconds, or you fall to what struck you. A countdown under the crosshair shows the hearts and seconds left. Another killing blow in that time kills you. Logging out does not save you: the countdown goes on when you come back. It does not stop the void or `/kill`. It can save you once every five minutes. |
+| 20 | Not Today | A killing blow leaves you half a heart. Win back three hearts within five seconds, or you fall to what struck you. A countdown under the crosshair shows the hearts and seconds left. Food and Walk It Off heal nothing during it. Another killing blow in that time kills you. Logging out does not save you: the countdown goes on when you come back. It does not stop the void or `/kill`. It can save you once every five minutes. |
 
 | Level | Modifier | Socket | What it does |
 | --- | --- | --- | --- |
@@ -220,7 +220,7 @@ Healing, winning back lost health and covering allies.
 
 #### Loose health
 
-With [Bounce Back](#rally), or within eight blocks of an ally who has With Me, health a creature's or player's blow or shot takes from you stays **loose** for four seconds and can be won back. Falls and fire leave none. It shows as pale hearts over the empty ones it would fill, which fade as the time runs out. A further blow adds to it and starts the time again. Your landed blows win it back, Walk It Off returns it once you are clear, and Not Today makes all your missing health loose for its five seconds.
+With [Bounce Back](#rally), or within eight blocks of an ally who has With Me, health a creature's or player's blow or shot takes from you stays **loose** for four seconds and can be won back. Falls and fire leave none. It shows as pale hearts over the empty ones it would fill, which fade as the time runs out. A further blow adds to it and starts the time again. Your landed blows win it back, Walk It Off returns it once you are clear, and Not Today makes all your missing health loose for its five seconds. Winning it back gives no more than was lost, and health healed another way comes off what is loose.
 
 ### Heavy
 
@@ -266,10 +266,12 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Size Up mark | 15 s | 22.5 s | 7.5 s |
 | Exploit bonus | 150% | 225% | 75% |
 | Hamstring | 4 s | 6 s | 2 s |
+| Undermine hold | 3 s | 4.5 s | 1.5 s |
+| Panic | 3 s | 4.5 s | 1.5 s |
 | Pocket Sand blinding, on sand | 3 s | 4.5 s | 1.5 s |
 | Flurry with a gun or bow | 3 shots | 5 shots | 2 shots |
 
-The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. On Your Feet, Share Dose and Step In work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
+The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. On Your Feet, Share Dose and Step In work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
 
 ### Pressure
 
@@ -354,7 +356,7 @@ Reading a creature and hitting its openings.
 
 ### Afflict
 
-Casts that stagger, blind or burn several bodies.
+Casts that stagger, blind, burn or hold several bodies.
 
 | Attribute | Each time | Levels | At level 20 | What it does |
 | --- | --- | --- | --- | --- |
@@ -366,19 +368,29 @@ Casts that stagger, blind or burn several bodies.
 | Level | Skill | What it does |
 | --- | --- | --- |
 | 1 | Whirl | Cast: one full turn with whatever you hold, three quarters of a full blow to everything within three and a half blocks. Each body it staggers brings the next turn a second sooner, up to four. Leaves staggered. Rearms on a timer. Costs 30 stamina. |
-| 3 | Slam | Cast, on the ground: bring what you hold down. Bare-handed (plated fists count), it works only on a body that is in the air, such as after Uppercut; with a weapon it hits any target. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. In the air (a clear block below you), bare-handed or not: dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
+| 3 | Slam | Cast, on the ground: bring what you hold down. Bare-handed (plated fists count), it works only on a body that is in the air, such as after Uppercut; with a weapon it hits any target. The target takes the blow and a crack runs seven blocks on, staggering by damage and fading with distance. The crack leaves broken ground for four seconds: a foe who steps onto it stumbles once and walks at half speed while on it. In the air (a clear block below you), bare-handed or not: dive at an airborne body, or forward and down. You ride the first body you meet into the ground, and the landing strikes everything within three blocks, harder the further you fell. A body too heavy throws you off. Leaves staggered. Costs 30 stamina. |
 | 5 | Uproot | Cast, on the ground: tear out the block at your feet and hurl it. Light blocks fly far and heavy ones barely, and a harder one hurts more. Soft ground bursts on a body and blinds it; stone or metal staggers it. It comes to rest as a block where you may build, and breaks up where you may not. It has to be a block you could dig, with the tool for it on your hotbar. Leaves staggered or disordered. Rearms on a timer. Costs 25 stamina. |
+| 7 | Drag In | Cast: pull everything in sight within six blocks toward you and off balance. A body heavier than you comes less far. Leaves staggered. Rearms on a timer. Costs 20 stamina. |
 | 8 | Ground Shock | A blow of 5 damage or more, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. At most once every three seconds. Leaves staggered. |
+| 10 | Undermine | Cast: the ground under the body you look at within 10 blocks, and under everyone standing within three blocks of it, gives way and holds their legs for three seconds, less than one for a player. The blocks stay as they are. Leaves pinned. Rearms on a timer. Costs 25 stamina. |
 | 11 | Steam Burst | Strike a wet body with a hot weapon or gun barrel and the water flashes to steam: everyone within three and a half blocks is scalded by its heat and blinded for three seconds. The weapon cools 80 Tu and the body is dry. Leaves disordered. Rearms on a timer. |
 | 13 | Flashpoint | Cast, at something burning within four blocks: a full blow, and the rest of its fire goes off at once: four damage and one more for each second left, up to twelve. The fire goes out, and everything within three and a half blocks takes half the flash and catches. Needs hot and uses it up. Rearms on a timer. Costs 25 stamina. |
+| 14 | Panic | Cast: every creature within eight blocks that is staggered, pinned, on fire or under a harmful effect bolts from you for three seconds. Whatever it runs into is hurt and stumbles. It does not move players. Needs staggered, pinned, disordered, hot or a harmful effect. Rearms on a timer. Costs 25 stamina. |
 | 16 | Quake Leap | Cast: vault forward and up, and land hard. The landing staggers everything in reach by your mass (armor counts) and fall height over each target's mass. Leaves staggered. Costs 25 stamina. |
+| 18 | Spread | A body your casts stagger or disorder passes its fire, harmful effects and stagger to the foes it touches, for as long as each has left. This works for ten seconds after your cast, and a body that catches it can pass it on in that time. |
+| 20 | Walk Away | Cast: turn your back on the afflicted within ten blocks, and all they had left to suffer comes at once: 1 damage for each second of fire, poison or wither (times the poison or wither level) and half that for each second of stagger or another harmful effect, up to 30 damage. The fire, effects and stagger are used up. Only those behind you count. Rearms on a timer. Costs 30 stamina. |
+
+| Level | Modifier | Socket | What it does |
+| --- | --- | --- | --- |
+| 9 | Epicentre | Form | Casts that go off around you reach half again as far: Whirl, Drag In, Undermine, Panic, Walk Away, Quake Leap, the landing of a Slam from the air, [Challenge](#parry) and [Discharge](#parry). Each catches you too and staggers you for under a second. |
+| 15 | Hands Off | Form | What your casts leave on a body lasts half again as long. Your hits and shots deal 25% less damage; casts keep theirs. |
 
 ## Example chains
 
 The [cap](#styles) decides which of these one player can have at once.
 
 - Crouch and cast Uppercut: you rise with the body. Cast Slam in the air to ride it back into the ground.
-- Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring and Bind leave pinned too, as do cobweb, powder snow, berry bushes and honey.
+- Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring, Bind and Undermine leave pinned too, as do cobweb, powder snow, berry bushes and honey.
 - Barge leaves a body staggered and airborne: Throw or Slam in the air can follow.
 - Whirl staggers everything around you, and Throw then works on any of them.
 - Vault or Slip Through leaves the creature unaware of you, so Quiet Kill works at once.

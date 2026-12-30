@@ -161,7 +161,7 @@ A kicked or thrown creature takes further damage when it **hits a wall or anothe
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
 
-An ally thrown with [Fastball](Skills.md#rally) takes no damage from the flight, and what they strike takes the whole impact.
+An ally thrown with [Fastball](Skills.md#rally) takes no damage from the flight or the fall, and what they strike takes the whole impact. The bodies they knock on pass through your allies.
 
 A launched body (kicked or thrown) leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight. The tumble is visual only.
 
