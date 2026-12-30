@@ -5,12 +5,17 @@ package io.github.soundgoodizerfan.feedback.combat.skill;
 import io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile;
 import io.github.soundgoodizerfan.feedback.combat.hit.Wielding;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.suit.ExoSuit;
+import io.github.soundgoodizerfan.feedback.suit.SuitModules;
+import io.github.soundgoodizerfan.feedback.suit.SuitServer;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.GunLayout;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
@@ -34,7 +39,7 @@ public final class Features {
     private Features() {
     }
 
-    /** Whether {@code who} holds something with {@code feature} (a shield in either hand, the rest in the main hand). */
+    /** Whether {@code who} holds or wears something with {@code feature} (a shield in either hand, thrust on the suit, the rest in the main hand). */
     public static boolean has(LivingEntity who, String feature) {
         ItemStack main = who.getMainHandItem();
         return switch (feature) {
@@ -43,11 +48,50 @@ public final class Features {
             case "blade" -> "blade".equals(io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(main)) && !ModularStacks.broken(main);
             case "shield" -> shield(main) || shield(who.getOffhandItem());
             case "staff" -> staff(main);
+            case "thrust" -> who instanceof Player p && thrust(p);
             case "heavy" -> heavy(struck(who));
             case "quick" -> quick(who);
             case "light" -> !struck(who).isEmpty() && quick(who);
             default -> false;
         };
+    }
+
+    /** Whether {@code stack} is what would bring {@code feature}, for a hint on an item nobody has to be holding. */
+    public static boolean carries(ItemStack stack, String feature) {
+        return switch (feature) {
+            case "shield" -> shield(stack);
+            case "thrust" -> thruster(stack);
+            default -> false;
+        };
+    }
+
+    /**
+     * Whether the suit {@code p} wears has a thruster on the chest or the boots, whatever its power and fuel. The server asks this every
+     * tick for a slotted cast, so it reads the running suit's own answer; a client has no run and reads the worn stacks.
+     */
+    private static boolean thrust(Player p) {
+        if (!p.level().isClientSide)
+            return SuitServer.lifts(p);
+        return ExoSuit.hasBay(p.getItemBySlot(EquipmentSlot.CHEST)) && ExoSuit.of(p).lifts();
+    }
+
+    /** A thruster module, or a chestplate or boots with one fitted: a thruster on the legs only dashes. */
+    private static boolean thruster(ItemStack stack) {
+        GearBuild d = ModularStacks.build(stack);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        if (type == null || ModularStacks.broken(stack))
+            return false;
+        ModularFigures f = ModularStacks.figures(stack);
+        if (f == null)
+            return false;
+        if (type.behaviour().equals("held_module"))
+            return Math.round(f.get(Fig.SUIT_ATT_1)) == SuitModules.THRUSTER;
+        if (!type.equip().equals("chest") && !type.equip().equals("feet"))
+            return false;
+        for (int i = 0; i < Fig.ATTACHMENTS; i++)
+            if (Math.round(f.get(Fig.att(i))) == SuitModules.THRUSTER && f.get(Fig.pow(i)) > 0f)
+                return true;
+        return false;
     }
 
     /** STAND-INS: the one line between heavy and quick on {@link Wielding#heaviness} (builds vary: metal swords run up to 0.41, metal axes from 0.38), and the swings a second at or under which a weapon without figures is heavy. */

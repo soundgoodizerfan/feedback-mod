@@ -69,18 +69,21 @@ public record Style(String style, Half half, int order, List<Level> levels) {
      * {@code needs}, {@code leaves}, {@code consumes}: the fight states a move declares: which it needs on its target (any one of them),
      * which it leaves and whether it ends the one it needed; read through {@code combat/cast/StateMoves}.
      * {@code movesYou}: the move carries the fighter (a charge, a leap); what Ironfoot refuses.
+     * {@code opens}: the skills this one opens to whoever knows it and has the gear their {@code needsFeature} asks for. No level
+     * teaches them: each is a skill of its own, owned with this one.
      */
     public record Skill(String id, Rearm rearm, Optional<String> needsFeature, List<FightState> needs, List<FightState> leaves,
-            boolean consumes, boolean movesYou) {
-        static final Codec<Skill> CODEC = RecordCodecBuilder.create(i -> i.group(
+            boolean consumes, boolean movesYou, List<Skill> opens) {
+        static final Codec<Skill> CODEC = Codec.recursive("Skill", self -> RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Skill::id),
                 Rearm.CODEC.fieldOf("rearm").forGetter(Skill::rearm),
                 Codec.STRING.optionalFieldOf("needs_feature").forGetter(Skill::needsFeature),
                 FightState.CODEC.listOf().optionalFieldOf("needs", List.of()).forGetter(Skill::needs),
                 FightState.CODEC.listOf().optionalFieldOf("leaves", List.of()).forGetter(Skill::leaves),
                 Codec.BOOL.optionalFieldOf("consumes", false).forGetter(Skill::consumes),
-                Codec.BOOL.optionalFieldOf("moves_you", false).forGetter(Skill::movesYou)).apply(i, Skill::new));
-        // Seven fields: past StreamCodec.composite's six, so written out.
+                Codec.BOOL.optionalFieldOf("moves_you", false).forGetter(Skill::movesYou),
+                self.listOf().optionalFieldOf("opens", List.of()).forGetter(Skill::opens)).apply(i, Skill::new)));
+        // Eight fields: past StreamCodec.composite's six, so written out.
         static final StreamCodec<ByteBuf, Skill> STREAM = StreamCodec.of(Skill::write, Skill::read);
 
         private static void write(ByteBuf buf, Skill s) {
@@ -91,6 +94,8 @@ public record Style(String style, Half half, int order, List<Level> levels) {
             FightState.STREAM.apply(ByteBufCodecs.list()).encode(buf, s.leaves);
             ByteBufCodecs.BOOL.encode(buf, s.consumes);
             ByteBufCodecs.BOOL.encode(buf, s.movesYou);
+            ByteBufCodecs.VAR_INT.encode(buf, s.opens.size());
+            s.opens.forEach(o -> write(buf, o));
         }
 
         private static Skill read(ByteBuf buf) {
@@ -98,7 +103,15 @@ public record Style(String style, Half half, int order, List<Level> levels) {
                     ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).decode(buf),
                     FightState.STREAM.apply(ByteBufCodecs.list()).decode(buf),
                     FightState.STREAM.apply(ByteBufCodecs.list()).decode(buf),
-                    ByteBufCodecs.BOOL.decode(buf), ByteBufCodecs.BOOL.decode(buf));
+                    ByteBufCodecs.BOOL.decode(buf), ByteBufCodecs.BOOL.decode(buf), readOpens(buf));
+        }
+
+        private static List<Skill> readOpens(ByteBuf buf) {
+            int n = ByteBufCodecs.VAR_INT.decode(buf);
+            List<Skill> opens = new java.util.ArrayList<>(n);
+            for (int i = 0; i < n; i++)
+                opens.add(read(buf));
+            return List.copyOf(opens);
         }
     }
 

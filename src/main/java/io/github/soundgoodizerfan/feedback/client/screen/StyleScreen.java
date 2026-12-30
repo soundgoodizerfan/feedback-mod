@@ -65,7 +65,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * each rung that teaches something. A rung tells all of its level under the pointer. The levels left to spend and the way to the next one stand
  * at the bottom. What the cap has shut is dimmed and says why.
  *
- * <p><b>Equip</b>: all the player has learned, by kind (casts, modifiers, what is always on, casts from worn gear), a panel on the right that
+ * <p><b>Equip</b>: all the player has learned, by kind (casts, modifiers, what is always on, casts from worn gear), with what a known skill
+ * and the gear in use open beside the skill it comes from, a panel on the right that
  * tells all of the picked one, and the five cast slots and three modifier sockets at the bottom. A shape says what goes where: a square is a
  * cast, a diamond a modifier, a circle is always on. Slots fill by click, by the cast keys or by dragging.
  *
@@ -135,7 +136,7 @@ public class StyleScreen extends Screen {
     // what the last layout was made from
     private List<Style> lastStyles = List.of();
     private SkillPools shown = SkillPools.EMPTY;
-    private List<String> worn = List.of(), lastSlots = List.of(), lastMods = List.of();
+    private List<String> worn = List.of(), opened = List.of(), lastSlots = List.of(), lastMods = List.of();
 
     private final List<Climb> climbs = new ArrayList<>();
     private final List<Row> rows = new ArrayList<>();
@@ -220,6 +221,8 @@ public class StyleScreen extends Screen {
         SkillPools pl = pools();
         List<String> out = new ArrayList<>();
         for (Casts.Cast c : Casts.ALL) {
+            if (Styles.get().unlockers(c.id()).stream().anyMatch(u -> u.from().isPresent()))
+                continue; // an opened cast is listed by openedSkills
             boolean bought = false;
             for (Styles.Unlocker u : Styles.get().unlockers(c.id()))
                 bought |= pl.level(u.style()) >= u.level();
@@ -233,6 +236,11 @@ public class StyleScreen extends Screen {
             if (!out.contains(id))
                 out.add(id);
         return out;
+    }
+
+    /** The skills a known one opens whose gear is there now. */
+    private List<String> openedSkills() {
+        return Styles.get().opened().stream().map(u -> u.skill().id()).filter(id -> Skills.unlocked(minecraft.player, id)).distinct().toList();
     }
 
     /** Why the cap has shut level {@code n} of {@code t}, so only a respec opens it; {@code NONE} if it has not. */
@@ -314,6 +322,7 @@ public class StyleScreen extends Screen {
         shown = pools();
         lastStyles = styles();
         worn = wornCasts();
+        opened = openedSkills();
         layClimbs();
         layRows();
         laySlots();
@@ -463,6 +472,7 @@ public class StyleScreen extends Screen {
         int room = width - panelW() - 2 * MARGIN, cols = Math.max(1, room / CELL_W);
         cellW = room / cols;
         List<Row> casts = new ArrayList<>(), mods = new ArrayList<>(), always = new ArrayList<>(), gear = new ArrayList<>();
+        List<String> unplaced = new ArrayList<>(opened);
         for (Style t : styles())
             for (int n = 1; n <= Math.min(Style.LEVELS, shown.level(t)); n++) {
                 Style.Level l = t.level(n);
@@ -474,16 +484,34 @@ public class StyleScreen extends Screen {
                     Style.Skill k = l.skill().get();
                     boolean cast = Casts.find(k.id()) != null;
                     (cast ? casts : always).add(row(t.style() + "/" + n, t, n, k, cast ? k.id() : null, null, moveName(k.id()), k.id(), hue(t)));
+                    layOpened(k, t, n, unplaced, casts, always);
                 }
             }
         for (String id : worn)
             gear.add(row("worn/" + id, null, 0, null, id, null, moveName(id), id, SKIN.accent()));
+        // opened from a skill no climbed level teaches: one that worn gear gives
+        for (Styles.Unlocker u : Styles.get().opened())
+            if (unplaced.remove(u.skill().id()))
+                gear.add(openedRow(u.skill(), null, 0, SKIN.accent()));
         int y = TOP + 6;
         y = group("screen.feedback.skills.group.casts", casts, cols, y);
         y = group("screen.feedback.skills.group.modifiers", mods, cols, y);
         y = group("screen.feedback.skills.group.always", always, cols, y);
         y = group("screen.feedback.skills.worn", gear, cols, y);
         scroll.setMax(Math.max(0, y - (height - BAR_H)));
+    }
+
+    /** Adds what {@code parent} opens, and what that opens in turn, taking each from {@code unplaced}. */
+    private void layOpened(Style.Skill parent, Style t, int level, List<String> unplaced, List<Row> casts, List<Row> always) {
+        for (Style.Skill k : parent.opens()) {
+            if (unplaced.remove(k.id()))
+                (Casts.find(k.id()) != null ? casts : always).add(openedRow(k, t, level, hue(t)));
+            layOpened(k, t, level, unplaced, casts, always);
+        }
+    }
+
+    private Row openedRow(Style.Skill k, Style t, int level, int hue) {
+        return row("opened/" + k.id(), t, level, k, Casts.find(k.id()) != null ? k.id() : null, null, moveName(k.id()), k.id(), hue);
     }
 
     private Row row(String key, Style t, int level, Style.Skill k, String cast, Modifier m, String name, String icon, int hue) {
@@ -588,6 +616,9 @@ public class StyleScreen extends Screen {
                 line(Component.translatable("screen.feedback.skills.equip.in", CombatKeys.castLabel(in)), SKIN.dim(), null, 0);
         }
         if (r.skill() != null)
+            Styles.get().unlockers(r.skill().id()).stream().flatMap(u -> u.from().stream()).findFirst().ifPresent(parent ->
+                    line(Component.translatable("screen.feedback.skills.opened_from", moveName(parent)), SKIN.dim(), null, 0));
+        if (r.skill() != null)
             r.skill().needsFeature().ifPresent(f -> line(Component.translatable("screen.feedback.skills.needs_feature",
                     Component.translatableWithFallback("feature.feedback." + f, f)), SKIN.dim(), null, 0));
         for (int i = 0; i < r.needs().size(); i++)
@@ -686,7 +717,7 @@ public class StyleScreen extends Screen {
                 GuiSkin.play(FSounds.UI_PUNCH.get(), 1f);
                 SKIN.cue(GuiSkin.Cue.FINISH);
             }
-        if (!now.equals(shown) || styles() != lastStyles || !cs.slots().equals(lastSlots) || !cs.modifiers().equals(lastMods) || ++ticks % 10 == 0 && !wornCasts().equals(worn))
+        if (!now.equals(shown) || styles() != lastStyles || !cs.slots().equals(lastSlots) || !cs.modifiers().equals(lastMods) || ++ticks % 10 == 0 && (!wornCasts().equals(worn) || !openedSkills().equals(opened)))
             rebuildWidgets();
     }
 

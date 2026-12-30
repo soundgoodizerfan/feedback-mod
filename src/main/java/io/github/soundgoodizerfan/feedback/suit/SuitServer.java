@@ -67,6 +67,8 @@ public final class SuitServer {
         /** Where the wearer was a second ago, and the ground a prototype suit has carried them over toward its proof. */
         double lastX, lastZ, carried;
         boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel, blade;
+        /** The worn suit has a thruster that lifts ({@link ExoSuit.Rig#lifts}), powered or not. */
+        boolean lifts;
         /** Ticks left before each cast may fire again, by {@link SuitCast} ordinal; how many of its pooled charges are spent; the game time of the last spend. */
         final int[] cool = new int[SuitCast.values().length], used = new int[SuitCast.values().length];
         final long[] usedAt = new long[SuitCast.values().length];
@@ -174,6 +176,12 @@ public final class SuitServer {
         return r != null && r.powered;
     }
 
+    /** Whether the wearer's suit has a thruster that lifts, powered or not ({@link ExoSuit.Rig#lifts}). */
+    public static boolean lifts(net.minecraft.world.entity.player.Player player) {
+        Run r = RUNS.get(player.getUUID());
+        return r != null && r.lifts;
+    }
+
     private static Run run(ServerPlayer p, ExoSuit.Rig rig) {
         return RUNS.computeIfAbsent(p.getUUID(), id -> {
             Run r = new Run();
@@ -213,6 +221,7 @@ public final class SuitServer {
         if (r == null)
             r = run(p, rig);
         r.pas = rig.pas();
+        r.lifts = rig.lifts();
         SuitMounts.tick(p);
         // a prototype suit runs no program: it is worked by hand only
         if (rig.mod() != null && rig.mod()[SuitModules.PROGRAM_FN] > 0f && !prototype(p))

@@ -49,7 +49,8 @@ public final class Skills {
             return true;
         SkillPools pools = SkillPools.of(player);
         for (Styles.Unlocker u : Styles.get().unlockers(move))
-            if (pools.level(u.style()) >= u.level())
+            // an opened skill goes with the one that opens it, however that one is had
+            if (u.from().map(parent -> owned(who, parent)).orElseGet(() -> pools.level(u.style()) >= u.level()))
                 return true;
         return false;
     }

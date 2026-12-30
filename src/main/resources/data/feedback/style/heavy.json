@@ -3,7 +3,7 @@
   "half": "offence",
   "order": 1,
   "levels": [
-    {"stat": "stagger", "amount": 0.06, "skill": {"id": "uppercut", "rearm": "time", "leaves": ["airborne"]}},
+    {"stat": "stagger", "amount": 0.06, "skill": {"id": "uppercut", "rearm": "time", "leaves": ["airborne"], "opens": [{"id": "rocket_uppercut", "rearm": "time", "needs_feature": "thrust", "leaves": ["airborne"], "moves_you": true}]}},
     {"stat": "grip", "amount": 0.04},
     {"stat": "throw_power", "amount": 0.08, "skill": {"id": "throw", "rearm": "time", "needs": ["pinned", "staggered", "airborne"], "leaves": ["airborne"]}},
     {"stat": "recovery", "amount": 0.04},

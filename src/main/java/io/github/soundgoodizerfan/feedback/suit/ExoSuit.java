@@ -45,6 +45,11 @@ public final class ExoSuit {
             return bay;
         }
 
+        /** Whether the suit has a thruster that lifts, a pack on the chest or bells on the boots. A leg thruster only dashes. */
+        public boolean lifts() {
+            return bay && mod != null && mod[SuitModules.PACK] + mod[SuitModules.JET] > 0f;
+        }
+
         /** The share of walking speed the suit's own weight costs a wearer who feels {@code total} Mu of load: what its strength gives back. */
         public float slow(float total) {
             return io.github.soundgoodizerfan.feedback.combat.gear.WornLoad.slowOf(total, mass());

@@ -51,7 +51,9 @@ public final class SkillKey {
     public static final String RETURN_FIRE = "return_fire";
     public static final String RIPOSTE = "riposte";
     public static final String RISING_TEMPO = "rising_tempo";
+    public static final String ROCKET_UPPERCUT = "rocket_uppercut";
     public static final String SHADOW_STEP = "shadow_step";
+    public static final String SHIELD_SURF = "shield_surf";
     public static final String SHIELD_WALL = "shield_wall";
     public static final String SIZE_UP = "size_up";
     public static final String SLAM = "slam";
