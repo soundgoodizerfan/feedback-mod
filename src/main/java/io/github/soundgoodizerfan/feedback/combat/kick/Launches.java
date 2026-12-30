@@ -160,7 +160,7 @@ public final class Launches {
         }
         if (other != null && collide(f, other))
             return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
-        Vec3 blocked = blocked(body, f.velocity);
+        Vec3 blocked = blocked(body, f.velocity, KickTuning.IMPACT_STEP_OVER);
         if (blocked.length() >= KickTuning.IMPACT_MIN_SPEED) {
             if (f.ally)
                 tumble(body, blocked.normalize(), 0f);
@@ -182,17 +182,18 @@ public final class Launches {
                 next = step.normalize().scale(Math.min(step.length(), free.length()));
         } else {
             next = body.getDeltaMovement().multiply(1, 0, 1);
+            // Stopped by something too low to be a wall, its feet on a sill: Through It takes that too.
             if (next.dot(free) <= 0)
-                return false;
+                return !f.ally && through(f, blocked(body, f.velocity, 0)) && f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
         }
         f.velocity = next;
         return true;
     }
 
-    /** The part of {@code velocity} that runs straight into a block {@code body} is against, low steps aside. */
-    private static Vec3 blocked(LivingEntity body, Vec3 velocity) {
+    /** The part of {@code velocity} that runs straight into a block {@code body} is against, what is lower than {@code over} above its feet aside. */
+    private static Vec3 blocked(LivingEntity body, Vec3 velocity, double over) {
         AABB box = body.getBoundingBox();
-        double lift = Math.min(KickTuning.IMPACT_STEP_OVER, box.getYsize() * 0.5);
+        double lift = Math.max(1e-3, Math.min(over, box.getYsize() * 0.5));
         AABB probe = new AABB(box.minX, box.minY + lift, box.minZ, box.maxX, box.maxY, box.maxZ);
         double x = Math.abs(velocity.x) > 1e-3 && touches(body, probe.move(Math.signum(velocity.x) * KickTuning.IMPACT_TOUCH, 0, 0))
                 ? velocity.x : 0;
@@ -274,8 +275,8 @@ public final class Launches {
         if (!Skills.unlocked(p, SkillKey.THROUGH_IT) || !p.mayBuild())
             return false;
         AABB box = body.getBoundingBox();
-        double lift = Math.min(KickTuning.IMPACT_STEP_OVER, box.getYsize() * 0.5);
-        AABB probe = new AABB(box.minX, box.minY + lift, box.minZ, box.maxX, box.maxY - 1e-3, box.maxZ)
+        // The whole body, feet too: a block left at its feet would stop it in the hole it has just made.
+        AABB probe = new AABB(box.minX, box.minY + 1e-3, box.minZ, box.maxX, box.maxY - 1e-3, box.maxZ)
                 .expandTowards(Math.signum(blocked.x) * KickTuning.IMPACT_TOUCH, 0, Math.signum(blocked.z) * KickTuning.IMPACT_TOUCH);
         List<BlockPos> wall = new ArrayList<>();
         float hardness = 0f;
@@ -284,12 +285,15 @@ public final class Launches {
             if (s.getCollisionShape(level, at).isEmpty())
                 continue;
             float h = s.getDestroySpeed(level, at);
-            if (h < 0 || h > HeavyTuning.THROUGH_HARDEST || s.requiresCorrectToolForDrops() || s.hasBlockEntity() || !level.mayInteract(p, at))
+            if (h < 0 || h > HeavyTuning.THROUGH_HARDEST || s.requiresCorrectToolForDrops() || s.hasBlockEntity() || !level.mayInteract(p, at)) {
+                Feedback.LOGGER.info("[kick] not through: {} at {} hardness={}", s, at, h);
                 return false;
+            }
             hardness += h;
             wall.add(at.immutable());
         }
         float work = work(ParryTuning.standInMass(body), f.velocity.length()), spent = hardness * HeavyTuning.THROUGH_WORK.value();
+        Feedback.LOGGER.info("[kick] through? blocks={} speed={} work={} spent={}", wall.size(), f.velocity.length(), work, spent);
         if (wall.isEmpty() || spent >= work)
             return false;
         if (!HandlessBreak.allowed(level, p, wall)) // all of it, or none
@@ -298,7 +302,7 @@ public final class Launches {
             level.destroyBlock(at, true, p);
         strike(p, body, spent, 0);
         f.velocity = f.velocity.scale(Math.sqrt(1 - spent / work));
-        body.setDeltaMovement(f.velocity.x, body.getDeltaMovement().y, f.velocity.z);
+        body.setDeltaMovement(f.velocity.x, Math.max(0, body.getDeltaMovement().y), f.velocity.z); // level: it must not drop onto the row below inside the hole
         body.hurtMarked = true;
         cue(body, FSounds.FEEL_HEAVY.get(), 0.8f);
         return true;

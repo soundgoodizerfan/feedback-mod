@@ -32,7 +32,7 @@ public final class HeavyTuning {
 
     /** Through It: the hardest block that gives way, and the work each point of hardness takes out of the flight. */
     public static final float THROUGH_HARDEST = 2f;
-    public static final Work THROUGH_WORK = new Work(30f);
+    public static final Work THROUGH_WORK = new Work(8f);
 
     /** Pile Driver: reach, the leap (blocks a tick), how far off the body may be while it is drawn in, and the ticks of it, how many times the fighter's mass it lifts, damage per Mu of the body and its armour, and the most of it. */
     public static final double PILE_REACH = 5, PILE_LEAP = 0.95, PILE_GATHER = 8;
