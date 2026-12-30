@@ -38,7 +38,7 @@ public final class CanOpener {
     public static void onDamaged(LivingDamageEvent.Post event) {
         LivingEntity body = event.getEntity();
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p || body == p || DamageResolver.bullet()
-                || body.getAttributeValue(Attributes.ARMOR) <= 0 || event.getOriginalDamage() < Casts.blow(p) * HeavyTuning.DENT_BLOW || !Skills.unlocked(p, SkillKey.CAN_OPENER))
+                || body.getAttributeValue(Attributes.ARMOR) <= 0 || event.getOriginalDamage() < (Casts.acting(p) ? Casts.blow(p) : p.getAttributeValue(Attributes.ATTACK_DAMAGE)) * HeavyTuning.DENT_BLOW || !Skills.unlocked(p, SkillKey.CAN_OPENER))
             return;
         float heavy = p.getMainHandItem().isEmpty() ? 0f : Wielding.heaviness(p.getMainHandItem());
         float share = Math.max(HeavyTuning.DENT + HeavyTuning.DENT_HEAVY * heavy, 1f - left(body));

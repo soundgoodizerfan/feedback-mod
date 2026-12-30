@@ -29,10 +29,8 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -73,7 +71,7 @@ final class Uproot {
         if (!p.onGround() || !liftable(p, level, pos))
             return Casts.refuse(p, "uproot");
         BlockState state = level.getBlockState(pos);
-        if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, p)).isCanceled())
+        if (!io.github.soundgoodizerfan.feedback.core.HandlessBreak.allowed(level, p, java.util.List.of(pos)))
             return Casts.refuse(p, "uproot");
         float hardness = state.getDestroySpeed(level, pos), mass = PistonTuning.massOf(state, level, pos);
         FallingBlockEntity rock = FallingBlockEntity.fall(level, pos, state);

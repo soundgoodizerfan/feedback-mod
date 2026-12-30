@@ -77,8 +77,10 @@ final class Slam {
             LivingEntity t = bare ? caught : ahead(p, REACH, 0.5);
             if (t == null)
                 t = aloft(p);
-            else if (bare && (!t.isAlive() || t.distanceTo(p) > AIR_REACH + 1))
+            else if (bare && (!t.isAlive() || t.distanceTo(p) > AIR_REACH + 1)) {
+                DoubleDown.missed(p);
                 return;
+            }
             if (t != null) {
                 Casts.commit(p, t, damage * SHARE);
                 if (FightStates.has(t, FightState.AIRBORNE)) { // the fall it is thrown into is its own damage
@@ -99,8 +101,6 @@ final class Slam {
             }
             if (!met)
                 DoubleDown.missed(p);
-            else if (t == null)
-                DoubleDown.landed(p);
             BrokenGround.lay(p, start, d, reach);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);
             CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, AfflictTuning.BROKEN_TICKS);

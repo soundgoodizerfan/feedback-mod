@@ -77,7 +77,8 @@ public final class LeaveItIn {
             p.drop(back, false);
         p.swing(InteractionHand.MAIN_HAND, true);
         float dmg = b.blow() * HeavyTuning.RIP_SHARE;
-        if (Casts.commit(p, t, dmg))
+        t.invulnerableTime = 0;
+        if (t.hurt(p.damageSources().playerAttack(p), dmg)) // the second half of a cast already made: no miss of its own
             Casts.stagger(p, t, new Work(dmg * ParryTuning.WORK_PER_DAMAGE));
         Vec3 at = t.getBoundingBox().getCenter();
         CastFx.streak(p.serverLevel(), at, p.getEyePosition().add(0, -0.4, 0), CastFx.CRIMSON, 0.06f, 6);
@@ -88,6 +89,6 @@ public final class LeaveItIn {
 
     /** {@code t} drags {@code slow} of its speed while the weapon is in it (the weapon calls this as it rides). */
     public static void weigh(LivingEntity t, double slow) {
-        Hobble.slow(t, 30, slow);
+        Hobble.slow(t, 11, slow); // a little longer than until the next call
     }
 }

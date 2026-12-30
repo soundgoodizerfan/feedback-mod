@@ -43,7 +43,7 @@ final class Dive {
     private LivingEntity goal, carried;
     private double top;
     private int ticks;
-    private boolean bounced, pile;
+    private boolean bounced, pile, rose;
 
     private Dive(ServerPlayer p) {
         this.p = p;
@@ -123,7 +123,9 @@ final class Dive {
         ticks++;
         p.fallDistance = 0f;
         top = Math.max(top, p.getY());
-        if (p.onGround() && ticks > 2) {
+        rose |= !p.onGround();
+        // a leap from the ground takes a round trip to start on a slow connection
+        if (p.onGround() && ticks > 2 && (rose || !pile || ticks > HeavyTuning.PILE_RISE)) {
             land();
             return;
         }
@@ -180,6 +182,7 @@ final class Dive {
     }
 
     private void drop() {
+        DoubleDown.missed(p);
         if (carried != null && carried.isAlive())
             CombatTicker.stagger(carried, 20, ParryTuning.STAGGER_SLOW);
     }
@@ -190,7 +193,6 @@ final class Dive {
             DoubleDown.missed(p); // it got loose on the way
             return;
         }
-        DoubleDown.landed(p);
         float mass = BodyMass.of(carried) + BodyMass.worn(carried);
         Casts.ownWeight(p, carried, Math.min(HeavyTuning.PILE_MAX, mass * HeavyTuning.PILE_PER_MU + fall));
         if (carried.isAlive())
@@ -203,18 +205,17 @@ final class Dive {
         double radius = pile ? 1.5 : Casts.burst(p, RADIUS) + Stats.of(p, Stat.GROUND_REACH);
         if (pile)
             drive(fall);
-        else if (Casts.near(p, p.position(), radius).isEmpty())
-            DoubleDown.missed(p);
-        else
-            DoubleDown.landed(p);
+        boolean hit = false;
         for (LivingEntity e : pile ? List.<LivingEntity>of() : Casts.near(p, p.position(), radius)) {
             if (e == carried)
                 Casts.ownWeight(p, e, BodyMass.worn(e) * HeavyTuning.OWN_PER_MU);
             e.invulnerableTime = 0;
-            e.hurt(p.damageSources().playerAttack(p), e == carried ? blow * CARRIED_SHARE + fall : (blow + fall) * NEAR_SHARE);
+            hit |= e.hurt(p.damageSources().playerAttack(p), e == carried ? blow * CARRIED_SHARE + fall : (blow + fall) * NEAR_SHARE) || !e.isAlive(); // its own weight may have killed it
             if (Casts.stagger(p, e, work))
                 StateMoves.land(p, "slam", e);
         }
+        if (!pile && !hit)
+            DoubleDown.missed(p); // nobody there, or every blow was guarded
         ServerLevel lv = p.serverLevel();
         Vec3 at = p.position().add(0, 0.2, 0);
         CastFx.smash(lv, at, 500, fell > 5);

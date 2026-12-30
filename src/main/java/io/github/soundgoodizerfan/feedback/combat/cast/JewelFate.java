@@ -93,7 +93,7 @@ final class JewelFate {
         BlockState state = level.getBlockState(pos);
         if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || !JewelEffects.mayChange(c, pos))
             return false;
-        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, pos, state, c.p())).isCanceled())
+        if (!io.github.soundgoodizerfan.feedback.core.HandlessBreak.allowed(level, c.p(), List.of(pos)))
             return false;
         return level.destroyBlock(pos, true, c.p());
     }

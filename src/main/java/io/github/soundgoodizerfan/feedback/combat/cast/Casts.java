@@ -89,7 +89,7 @@ public final class Casts {
     private static final java.util.Map<UUID, Winding> WINDING = new java.util.HashMap<>();
 
     /** The act running now (server thread only): whose it is, the cast, its strength, whether every body it hurts is staggered, and the share Banked adds. Delayed beats carry it ({@link #later}). */
-    private record Act(UUID who, String id, float power, boolean stagger, float bank) {
+    private record Act(UUID who, String id, float power, boolean stagger, float bank, boolean doubled) {
     }
 
     private static Act ACT;
@@ -135,6 +135,11 @@ public final class Casts {
     /** The share Banked adds to the blows of {@code p}'s running cast (0 outside one). */
     public static float bank(net.minecraft.world.entity.player.Player p) {
         return acting(p) ? ACT.bank() : 0f;
+    }
+
+    /** Whether {@code p}'s running cast is the second try of {@link DoubleDown}. */
+    static boolean doubled(ServerPlayer p) {
+        return acting(p) && ACT.doubled();
     }
 
     /** Whether a cast of {@code p} is running (its act or one of its delayed beats): a blow now is a cast's. */
@@ -341,9 +346,7 @@ public final class Casts {
     static boolean commit(ServerPlayer p, LivingEntity t, float damage) {
         t.invulnerableTime = 0;
         boolean hit = t.hurt(p.damageSources().playerAttack(p), damage);
-        if (hit)
-            DoubleDown.landed(p);
-        else
+        if (!hit)
             DoubleDown.missed(p);
         return hit;
     }
@@ -381,19 +384,17 @@ public final class Casts {
     private static boolean complete(ServerPlayer p, Cast c, float power, boolean stagger) {
         boolean followUp = followUp(p, c);
         boolean jewel = JewelCasts.is(c.id());
-        float doubled = followUp ? 1f : DoubleDown.power(p, c.id());
+        Long owed = followUp ? null : DoubleDown.take(p, c.id()); // Double Down: this cast is the second try
         float cost = cost(p, c); // before the act, which may spend the combo that makes it cheaper
         boolean reflex = reflex(p, c);
         refunded = false;
         Act before = ACT;
-        ACT = new Act(p.getUUID(), c.id(), power * doubled, stagger, Modifiers.bankShare(p));
+        ACT = new Act(p.getUUID(), c.id(), owed == null ? power : power * HeavyTuning.DOUBLE_POWER, stagger, Modifiers.bankShare(p), owed != null);
         boolean did;
         float owedBefore = Disorder.open(), back = 0f;
         try {
             pressing = true;
             catches = false;
-            if (!followUp)
-                DoubleDown.start(p, c.id(), doubled);
             did = c.act().test(p);
             if (did && catches)
                 catchSelf(p);
@@ -403,6 +404,7 @@ public final class Casts {
             back = Disorder.settle(owedBefore);
         }
         if (!did) {
+            DoubleDown.giveBack(p, owed);
             List<FightState> needs = StateMoves.needs(p, c.id());
             if (!needs.isEmpty()) // the usual miss: say what it was looking for
                 p.displayClientMessage(Component.translatable("message.feedback.cast_needs", Component.translatable("skill.feedback.move." + c.id()),
@@ -410,6 +412,8 @@ public final class Casts {
                                 s -> Component.translatable("fight_state.feedback." + s.getSerializedName()))), true);
             return false;
         }
+        if (owed != null)
+            CastFx.pulse(p.serverLevel(), p.position().add(0, 1, 0), Vec3.ZERO, CastFx.GOLD, 1.2f, 6);
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/first_cast");
         String style = io.github.soundgoodizerfan.feedback.combat.skill.StyleHue.styleOfTechnique(c.id());
         if (style != null)
@@ -418,9 +422,9 @@ public final class Casts {
             pay(p, cost);
         if (back > 0f)
             Stamina.gain(p, back);
-        if (c.hold() == null && c.cost() > 0f && !reflex)
+        if (c.hold() == null && c.cost() > 0f && !reflex && !followUp)
             Evade.spendFree(p);
-        if (reflex)
+        if (reflex && !followUp)
             Modifiers.answered(p);
         // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
         if (c.rearms() && !followUp && !jewel && !reflex) {

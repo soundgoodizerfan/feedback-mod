@@ -12,6 +12,7 @@ import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
+import io.github.soundgoodizerfan.feedback.core.HandlessBreak;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
@@ -21,8 +22,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.LivingEntity;
@@ -285,14 +284,13 @@ public final class Launches {
             hardness += h;
             wall.add(at.immutable());
         }
-        float work = work(ParryTuning.standInMass(body), f.velocity.length()), spent = hardness * HeavyTuning.THROUGH_WORK;
+        float work = work(ParryTuning.standInMass(body), f.velocity.length()), spent = hardness * HeavyTuning.THROUGH_WORK.value();
         if (wall.isEmpty() || spent >= work)
             return false;
-        for (BlockPos at : wall) {
-            if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, at, level.getBlockState(at), p)).isCanceled())
-                return false;
+        if (!HandlessBreak.allowed(level, p, wall)) // all of it, or none
+            return false;
+        for (BlockPos at : wall)
             level.destroyBlock(at, true, p);
-        }
         strike(p, body, spent, 0);
         f.velocity = f.velocity.scale(Math.sqrt(1 - spent / work));
         body.setDeltaMovement(f.velocity.x, body.getDeltaMovement().y, f.velocity.z);

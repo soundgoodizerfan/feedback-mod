@@ -236,7 +236,7 @@ public class ThrownWeapon extends AbstractArrow {
                     fall();
                     return;
                 }
-                if (host instanceof LivingEntity living && tickCount % 20 == 1)
+                if (host instanceof LivingEntity living && tickCount % 10 == 1)
                     io.github.soundgoodizerfan.feedback.combat.cast.LeaveItIn.weigh(living, drag);
             } else if (!level().isClientSide)
                 reel(owner, host);
