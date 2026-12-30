@@ -358,8 +358,13 @@ public final class Casts {
         boolean did;
         float owedBefore = Disorder.open(), back = 0f;
         try {
+            pressing = true;
+            catches = false;
             did = c.act().test(p);
+            if (did && catches)
+                catchSelf(p);
         } finally {
+            pressing = false;
             ACT = before;
             back = Disorder.settle(owedBefore);
         }
@@ -508,6 +513,13 @@ public final class Casts {
     /** The tick each Epicentre fighter was last caught by their own cast. */
     private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> CAUGHT = io.github.soundgoodizerfan.feedback.core.Transient.create(20);
 
+    /** An act is running and has not said yet whether it happened, and whether Epicentre catches its fighter if it did. */
+    private static boolean pressing, catches;
+
+    private static void catchSelf(ServerPlayer p) {
+        later(p, 1, () -> CombatTicker.stagger(p, AfflictTuning.EPICENTRE_TICKS, ParryTuning.STAGGER_SLOW));
+    }
+
     /** A cast goes off round {@code p}: how far it reaches, for one of {@code radius}. With Epicentre that is further, and it catches {@code p} too, a tick later. */
     static double burst(ServerPlayer p, double radius) {
         double reach = radius * (1 + Stats.of(p, Stat.CAST_REACH));
@@ -516,7 +528,10 @@ public final class Casts {
         long now = p.level().getGameTime();
         if (!Long.valueOf(now).equals(CAUGHT.get(p.getUUID()))) {
             CAUGHT.put(p.getUUID(), now);
-            later(p, 1, () -> CombatTicker.stagger(p, AfflictTuning.EPICENTRE_TICKS, ParryTuning.STAGGER_SLOW));
+            if (pressing)
+                catches = true; // a cast that finds nobody catches nobody: complete() knows whether it happened
+            else
+                catchSelf(p);
         }
         return reach * AfflictTuning.EPICENTRE_REACH;
     }
