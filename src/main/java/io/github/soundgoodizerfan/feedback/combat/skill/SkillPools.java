@@ -18,11 +18,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * A player's skill points (one pool, spent in any style), how far each style is climbed, and a small record of
+ * How far a player is toward the next level, the levels left to spend in any style, how far each style is climbed, and a record of
  * recent awards for diminishing returns. The attachment {@link FCombat#SKILLS}: persisted, kept on
  * death, synced to the owner only. Immutable; every change builds a new one.
  */
-public record SkillPools(int points, Map<String, Integer> levels, List<Recent> recent) {
+public record SkillPools(int progress, int free, Map<String, Integer> levels, List<Recent> recent) {
 
     /** One recent award: what it was for (the act and its target), how many it has paid lately, and when last. */
     public record Recent(String key, int count, long tick) {
@@ -32,10 +32,11 @@ public record SkillPools(int points, Map<String, Integer> levels, List<Recent> r
                 Codec.LONG.fieldOf("tick").forGetter(Recent::tick)).apply(i, Recent::new));
     }
 
-    public static final SkillPools EMPTY = new SkillPools(0, Map.of(), List.of());
+    public static final SkillPools EMPTY = new SkillPools(0, 0, Map.of(), List.of());
 
     public static final Codec<SkillPools> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Codec.INT.fieldOf("points").forGetter(SkillPools::points),
+            Codec.INT.fieldOf("progress").forGetter(SkillPools::progress),
+            Codec.INT.fieldOf("free").forGetter(SkillPools::free),
             Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("levels").forGetter(SkillPools::levels),
             Recent.CODEC.listOf().fieldOf("recent").forGetter(SkillPools::recent)).apply(i, SkillPools::new));
 
@@ -55,12 +56,31 @@ public record SkillPools(int points, Map<String, Integer> levels, List<Recent> r
         return levels.getOrDefault(style.style(), 0);
     }
 
-    public SkillPools withPoints(int amount) {
-        return new SkillPools(Math.max(0, amount), levels, recent);
+    /** Every level ever earned: those left to spend and those spent. */
+    public int earned() {
+        int sum = free;
+        for (int n : levels.values())
+            sum += n;
+        return sum;
+    }
+
+    /** Whether an award has moved this on from {@code before}. */
+    public boolean paidSince(SkillPools before) {
+        return free > before.free || progress > before.progress;
+    }
+
+    /** How far the next level to spend is on its way, 0 to 1; 1 once there is none left to earn. */
+    public float toNext() {
+        int earned = earned();
+        return earned >= SkillTuning.MAX_EARNED ? 1f : Math.min(1f, progress / (float) SkillTuning.toEarn(earned + 1));
+    }
+
+    public SkillPools withFree(int amount) {
+        return new SkillPools(progress, Math.max(0, amount), levels, recent);
     }
 
     public SkillPools withLevels(Map<String, Integer> next) {
-        return new SkillPools(points, Map.copyOf(next), recent);
+        return new SkillPools(progress, free, Map.copyOf(next), recent);
     }
 
     /** With {@code style} at {@code level}; 0 forgets it. */
@@ -90,6 +110,9 @@ public record SkillPools(int points, Map<String, Integer> levels, List<Recent> r
         list.add(0, new Recent(key, Math.min(count + 1, SkillTuning.MAX_COUNT), now));
         while (list.size() > SkillTuning.MAX_RECENT)
             list.remove(list.size() - 1);
-        return new SkillPools(points + pay, levels, List.copyOf(list));
+        int have = earned(), toward = progress + pay, more = 0;
+        while (have + more < SkillTuning.MAX_EARNED && toward >= SkillTuning.toEarn(have + more + 1))
+            toward -= SkillTuning.toEarn(have + ++more);
+        return new SkillPools(have + more < SkillTuning.MAX_EARNED ? toward : 0, free + more, levels, List.copyOf(list));
     }
 }

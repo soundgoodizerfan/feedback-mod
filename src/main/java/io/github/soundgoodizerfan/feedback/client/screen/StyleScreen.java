@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Random;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -34,13 +33,13 @@ import io.github.soundgoodizerfan.feedback.combat.skill.SkillPools;
 import io.github.soundgoodizerfan.feedback.combat.skill.Style;
 import io.github.soundgoodizerfan.feedback.combat.skill.Stats;
 import io.github.soundgoodizerfan.feedback.combat.skill.Styles;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.skill.StyleHue;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.suit.SuitCasts;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -49,9 +48,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
@@ -61,96 +58,88 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The combat skill screen, opened with K: the ladders fill the window, and the rest floats over them: the points and a tab per half (defence and
- * offence) at the top, the five cast slots and three modifier sockets at the bottom. A half's four styles are ladders that climb from one centre
- * at the foot, each in its own hue with its name, level and what it is to the player (main style, side pick, closed) under its first rung; what the
- * cap has shut is dimmed. A rung is a level: a small numbered circle where it raises an attribute alone, larger with an icon where it also teaches
- * something (a cast is a square, a modifier a diamond, a skill that is always on a circle), and the slots that take them have the same shapes. A
- * rung's ring and glyph say its state (* learned, + ready, ! too dear, - locked); the fight states a skill needs are chips on its left, those it
- * leaves are chips on its right. A rung shows its name only under the pointer, with arcs to the skills it feeds and from those that feed it. A
- * click slides a panel in from the right that tells all of it; its button buys the style's next level, whichever rung is picked, or equips a
- * learned modifier. Casts from gear that no style gives sit in a "Worn gear" panel on the left. Slots fill by click, by the cast keys or by
- * dragging. The server decides every purchase and every slot; this only asks and draws what the {@link CastState} says.
+ * The combat styles, opened with K, in two tabs.
+ *
+ * <p><b>Styles</b>: all eight at once, defence on the left and offence on the right, a row each. A row has the style's name and level, a + that
+ * spends one level on it, what that next level gives, and along its foot a ladder of twenty rungs, lit as far as it is climbed, with a mark on
+ * each rung that teaches something. A rung tells all of its level under the pointer. The levels left to spend and the way to the next one stand
+ * at the bottom. What the cap has shut is dimmed and says why.
+ *
+ * <p><b>Equip</b>: all the player has learned, by kind (casts, modifiers, what is always on, casts from worn gear), a panel on the right that
+ * tells all of the picked one, and the five cast slots and three modifier sockets at the bottom. A shape says what goes where: a square is a
+ * cast, a diamond a modifier, a circle is always on. Slots fill by click, by the cast keys or by dragging.
+ *
+ * <p>The server decides every level and every slot; this only asks and draws what the {@link SkillPools} and {@link CastState} say.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
 public class StyleScreen extends Screen {
 
     public static final KeyMapping KEY = new KeyMapping("key.feedback.skills", InputConstants.KEY_K, "key.categories.feedback");
 
-    /** The bands at the top and bottom that float over the ladders: tabs and points, slots and sockets. */
-    private static final int TOP = 26, BAR_H = 46, RH = 24, WORN_W = 116, MARGIN = 10, CHIP = 10, TITLE_H = 14;
-    /**
-     * The widest a style's column, how far a rung stands off its middle (they zigzag), the least and most a rung climbs, the height of the first
-     * rung over the centre (the name plates are in it), how far up a branch bends, and the room over the top rung and under the centre.
-     */
-    private static final int COL_MAX = 110, ZIG = 17, TIER_MIN = 17, TIER_MAX = 30, HUB_TIER = 60, BEND = 44, HEADROOM = TOP + 14, FOOTROOM = BAR_H + 22;
-    /** The details panel: its width, its big icon's, and the space round its text. */
-    private static final int PANEL_W = 190, BIG = 48, PAD = 9;
-    /** The pop-in on a tab switch, in ms: from the first node out to the last, one node's own pop, and the least between two sounds. */
-    private static final int POP_SPREAD = 420, POP_MS = 180, POP_GAP = 40;
-    /** Orb shapes: what a node is, and what a slot takes. */
+    private static final int STYLES = 0, EQUIP = 1;
+    /** The bands over and under the middle: the tabs; the slots; the levels left. */
+    private static final int TOP = 26, BAR_H = 46, FOOT = 34, MARGIN = 10, CHIP = 10;
+    /** A style's row: the most it is high and wide, the gap under it, its + button, and the least and most its ladder is high. */
+    private static final int ROW_MAX = 66, ROW_W = 330, GAP = 3, PLUS = 16, LADDER = 7, LADDER_MAX = 13;
+    /** The details panel: the widest it is, its big icon, and the space round its text. */
+    private static final int PANEL_MAX = 190, BIG = 48, PAD = 9;
+    /** A learned skill's cell on the equip tab, and a group's title. */
+    private static final int CELL_W = 104, CELL_H = 30, TITLE_H = 14;
     private static final int ROUND = 0, SQUARE = 1, DIAMOND = 2;
-    private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, MOD_R = 15, ABOUT_W = 130, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
+    private static final int CAST_W = 26, SOCK_W = 38, SLOT_R = 10, MOD_R = 15, TIP_W = 210, SLOTS = CastState.SLOTS, SOCKETS = Modifier.Slot.values().length;
+    private static final int FLASH_MS = 900;
     private static final GuiSkin SKIN = GuiSkin.GLASS;
 
-    private enum State { OWNED, BUYABLE, SHORT, LOCKED }
-
-    /**
-     * One rung, or one worn cast ({@code style} null, {@code level} 0, {@code key} {@code worn/<cast>}). {@code x} and {@code y} are the orb's
-     * centre in content space and {@code r} its radius; {@code parent} is the row index of the rung under it, or -1; {@code skill} is what it
-     * teaches, or null; {@code label} is a worn cast's name cut to its panel; {@code hue} is its style's accent.
-     */
-    private record Row(String key, Style style, int level, Style.Skill skill, String cast, Modifier mod, Component name, String[] label, int x, int y, int r, int shape,
-            int parent, List<FightState> needs, List<FightState> leaves, ResourceLocation tex, int side, int hue) {
+    /** One line of text at a colour. */
+    private record Text(String text, int colour) {
     }
 
-    /** The name plate under a style's first rung: {@code root} is the root's row, {@code lines} its name and standing, {@code tip} the whole of it. */
-    private record Arm(int root, String[] lines, int w, List<FormattedCharSequence> tip) {
+    /** One style's row on the styles tab: {@code textX} is where what it gives next starts, {@code shut} whether the cap keeps it from its next level. */
+    private record Climb(Style style, int hue, int x, int y, int w, int h, int textX, int level, boolean shut, List<Text> under, List<Text> next, List<FormattedCharSequence> tip) {
+        int ladderY() {
+            return y + h - ladderH() - 4;
+        }
+
+        /** The ladder takes what the text leaves. */
+        int ladderH() {
+            return Mth.clamp(h - 47, LADDER, LADDER_MAX);
+        }
+
+        /** The left edge of rung {@code n}, from 0. */
+        int rungX(int n) {
+            return x + 6 + (w - 12) * n / Style.LEVELS;
+        }
+    }
+
+    /** One learned skill or modifier, or a worn cast ({@code style} null), on the equip tab. {@code x} and {@code y} are its orb's centre in content space. */
+    private record Row(String key, Style style, int level, Style.Skill skill, String cast, Modifier mod, Component name, String[] label, int x, int y, int r, int shape,
+            List<FightState> needs, List<FightState> leaves, ResourceLocation tex, int side, int hue) {
+    }
+
+    /** A group's title on the equip tab. */
+    private record Head(String text, int y) {
     }
 
     /** One line of the details panel, {@code gap} pixels under the last, with a fight state's chip before it or null. */
     private record Line(FormattedCharSequence text, int colour, FightState chip, int gap) {
     }
 
-    /** One mote of a purchase burst, in content coordinates. */
-    private record Spark(float x, float y, float vx, float vy, long born) {
-    }
-
     private final Opening opening = new Opening(SKIN);
-    private final GuiStyle.Scroll scroll = new GuiStyle.Scroll();
+    private final GuiStyle.Scroll scroll = new GuiStyle.Scroll(), infoScroll = new GuiStyle.Scroll();
     private final Map<String, Integer> iconSide = new HashMap<>();
-    private final List<Spark> sparks = new ArrayList<>();
-    private final Random fx = new Random();
+    private int tab = STYLES, ticks;
 
-    /** The half shown, by its ordinal. */
-    private int tab;
-    /** The screen's hue: eased toward the colour of the half's main style, so switching tabs washes from one to the next. */
-    private float[] tint;
-    private int tintGoal = SKIN.accent();
-    private long tintAt;
-
-    // layout: rebuilt only when the tab, the window, the styles or the worn casts change
-    private final List<Row> rows = new ArrayList<>();
-    private final Map<String, Integer> index = new HashMap<>();
-    /** Whether the columns are too narrow for chips beside the orbs: they sit on its lower corners instead. */
-    private boolean tight;
-    private int wornFrom, lastW, lastH, ticks;
-    private boolean layoutDirty = true;
-    /** The next layout opens at the foot of the ladders. */
-    private boolean toRoot = true;
+    // what the last layout was made from
     private List<Style> lastStyles = List.of();
-    private List<String> worn = List.of();
-    /** Per row: the rows it feeds and the rows that feed it, through the fight states. */
-    private int[][] feeds = new int[0][], fedBy = new int[0][];
-    private State[] st = new State[0];
-    /** Per row: whether the cap has shut it, so only a respec opens it. */
-    private boolean[] shut = new boolean[0];
-    private final List<Arm> arms = new ArrayList<>();
-    /** Where the centre the ladders climb from is in content space. */
-    private int hubX, hubY;
-    /** How wide one style's column is, for its name plate. */
-    private int columnW;
     private SkillPools shown = SkillPools.EMPTY;
+    private List<String> worn = List.of(), lastSlots = List.of(), lastMods = List.of();
+
+    private final List<Climb> climbs = new ArrayList<>();
+    private final List<Row> rows = new ArrayList<>();
+    private final List<Head> heads = new ArrayList<>();
+    private int cellW;
+    /** Where the styles tab's block of rows starts, how wide one half of it is, and where the levels left stand under it. */
+    private int blockX, blockY, colW, footY;
 
     // the bar
     private final int[] slotCx = new int[SLOTS + SOCKETS];
@@ -158,44 +147,28 @@ public class StyleScreen extends Screen {
     private final ResourceLocation[] slotTex = new ResourceLocation[SLOTS + SOCKETS];
     private final int[] slotSide = new int[SLOTS + SOCKETS];
     private final Component[] slotTip = new Component[SLOTS + SOCKETS];
-    private List<String> lastSlots = List.of(), lastMods = List.of();
-    /** How many slots show: the modifier sockets only once some style has a modifier to put there. */
-    private int cells = SLOTS;
-    /** The half's rule, wrapped, in the bottom left corner. */
-    private List<FormattedCharSequence> about = List.of();
 
     // the details panel
     private final List<Line> info = new ArrayList<>();
     private List<FormattedCharSequence> infoName = List.of();
     private String infoKind = "";
-    private final GuiStyle.Scroll infoScroll = new GuiStyle.Scroll();
-    /** The panel's one button (Learn, Equip), drawn with it, or null. */
+    /** The panel's one button (Equip), or null. */
     private AbstractWidget act;
-    /** How far out the panel is (0 to 1), and how far the ladders have moved left to keep the picked rung clear of it. */
-    private float slide, shift, shiftTo;
-    private long easedAt;
 
     // picking and dragging
     private String picked;
     private int pickedIdx = -1;
-    /** Whether the pick is an owned cast that the next click on a cast slot puts there. */
+    /** Whether the pick is a cast that the next click on a cast slot puts there. */
     private boolean armed;
     private int pressRow = -1, dragRow = -1;
     private double pressX, pressY;
-    /** The row the panel tells of: the picked one, and the last picked while the panel slides away. */
-    private int infoIdx = -1;
-    private final String[] hoverName = new String[1];
-    private String wornTitle = "";
-    private String flashKey;
+
+    /** The style that was climbed last, and when: its new rung flashes. */
+    private String flashStyle;
     private long flashAt;
-    /** When the last tab switch began to pop its nodes in (0 for none), when the last pop sounded, and how many nodes were out by then. */
-    private long popAt, popSounded;
-    private int popped;
-    /** The pointer in the space the chips being drawn are in (off the screen where they cannot be pointed at), and the chip found under it this frame. */
+    /** The pointer the chips are hit by, off the screen where they cannot be, and the chip found under it this frame. */
     private int chipMx, chipMy;
     private FightState overChip;
-    /** What the chip under the pointer says of its node ("Needs pinned"), or null in the panel, which says it beside the chip. */
-    private Component overChipSays;
 
     private StyleScreen() {
         super(Component.translatable("screen.feedback.skills"));
@@ -219,23 +192,12 @@ public class StyleScreen extends Screen {
         return Styles.get().styles();
     }
 
-    private Style.Half shownHalf() {
-        return Style.Half.values()[tab];
-    }
-
     private SkillPools pools() {
         return SkillPools.of(Minecraft.getInstance().player);
     }
 
     private static Component styleName(String id) {
         return Component.translatableWithFallback("skill.feedback.style." + id, id);
-    }
-
-    /** What a rung is called: what it teaches, else its attribute. */
-    private static Component rungName(Style.Level l) {
-        return l.skill().map(k -> (Component) Component.literal(moveName(k.id())))
-                .or(() -> l.modifier().map(m -> Component.translatable("skill.feedback.modifier." + m.getSerializedName())))
-                .orElseGet(() -> Component.translatable("skill.feedback.stat." + l.stat().getSerializedName()));
     }
 
     private static Component stateName(FightState s) {
@@ -276,58 +238,32 @@ public class StyleScreen extends Screen {
         return n > Style.SIDE_LEVEL && Skills.main(p, t.half()).filter(m -> !m.style().equals(t.style())).isPresent() ? Skills.Refusal.MAIN_TAKEN : Skills.Refusal.NONE;
     }
 
-    private State state(Style t, int n) {
-        int have = pools().level(t);
-        if (n <= have)
-            return State.OWNED;
-        if (n > have + 1 || cap(t, n) != Skills.Refusal.NONE)
-            return State.LOCKED;
-        return Skills.refusal(pools(), t) == Skills.Refusal.NONE ? State.BUYABLE : State.SHORT;
-    }
-
-    /** The marker that says the state without colour: learned, ready, too dear, out of reach. */
-    private static String glyph(State s) {
-        return switch (s) {
-            case OWNED -> "*";
-            case BUYABLE -> "+";
-            case SHORT -> "!";
-            case LOCKED -> "-";
-        };
-    }
-
-    private Component statusText(Style t, int n, State s) {
-        return switch (s) {
-            case OWNED -> Component.translatable("screen.feedback.skills.owned");
-            case LOCKED -> switch (cap(t, n)) {
-                case HALF_FULL -> Component.translatable("screen.feedback.skills.half_full", Style.STYLES_PER_HALF, halfName(t.half()));
-                case MAIN_TAKEN -> Component.translatable("screen.feedback.skills.main_taken", styleName(Skills.main(pools(), t.half()).orElse(t).style()));
-                default -> Component.translatable("screen.feedback.skills.needs", n - 1);
-            };
-            case SHORT -> Component.translatable("screen.feedback.skills.short");
-            case BUYABLE -> Component.translatable("screen.feedback.skills.ready");
-        };
-    }
-
     private static Component halfName(Style.Half half) {
         return Component.translatable("screen.feedback.skills.half." + half.getSerializedName());
     }
 
-    /** What the player has made of {@code t} in one word: {@code main}, {@code side}, {@code closed}, or {@code open} while it may still be any. */
-    private String place(Style t) {
-        if (cap(t, 1) == Skills.Refusal.HALF_FULL)
-            return "closed";
-        return Skills.main(pools(), t.half()).map(m -> m.style().equals(t.style()) ? "main" : "side").orElse("open");
+    private static String modName(Modifier m) {
+        return Component.translatable("skill.feedback.modifier." + m.getSerializedName()).getString();
     }
 
-    /** {@link #place} of {@code t}, told in full. */
-    private Component standing(Style t) {
-        String place = place(t), key = "screen.feedback.skills.standing." + place;
-        return switch (place) {
-            case "closed" -> Component.translatable(key, Style.STYLES_PER_HALF, halfName(t.half()));
-            case "side" -> Component.translatable(key, Style.SIDE_LEVEL);
-            case "open" -> Component.translatable(key, Style.SIDE_LEVEL, halfName(t.half()));
-            default -> Component.translatable(key, halfName(t.half()));
-        };
+    /** What a level teaches besides its attribute, or null. */
+    private static String teaches(Style.Level l) {
+        return l.skill().map(k -> moveName(k.id())).or(() -> l.modifier().map(StyleScreen::modName)).orElse(null);
+    }
+
+    /** What a level's attribute does, in a few words with its amount. */
+    private static String raises(Style.Level l) {
+        return Component.translatable("skill.feedback.stat." + l.stat().getSerializedName() + ".short", l.stat().figure(l.amount())).getString();
+    }
+
+    private static int hue(Style t) {
+        return mix(SKIN.accent(), StyleHue.of(t.style()), 0.85f);
+    }
+
+    /** Why the cap keeps {@code t} from level {@code n}, which it does. */
+    private Component why(Style t, int n) {
+        return cap(t, n) == Skills.Refusal.HALF_FULL ? Component.translatable("screen.feedback.skills.half_full", Style.STYLES_PER_HALF, halfName(t.half()))
+                : Component.translatable("screen.feedback.skills.main_taken", styleName(Skills.main(pools(), t.half()).orElse(t).style()));
     }
 
     // --- layout -----------------------------------------------------------------------------
@@ -367,23 +303,172 @@ public class StyleScreen extends Screen {
         return rest.isEmpty() ? new String[]{fit(top, w)} : new String[]{fit(top, w), fit(rest, w)};
     }
 
-    private static final String[] NO_LABEL = {};
-
+    /** Lays out both tabs from what the player has now. */
     private void relayout() {
-        layoutDirty = false;
-        pressRow = dragRow = infoIdx = -1; // row indices from the old layout
-        toRoot |= width != lastW || height != lastH;
-        lastW = width;
-        lastH = height;
+        pressRow = dragRow = -1; // row indices from the old layout
+        shown = pools();
         lastStyles = styles();
+        worn = wornCasts();
+        layClimbs();
+        layRows();
+        laySlots();
+        pickedIdx = -1;
+        for (int i = 0; i < rows.size(); i++)
+            if (rows.get(i).key().equals(picked))
+                pickedIdx = i;
+        if (pickedIdx < 0)
+            picked = null;
+        armed &= pickedIdx >= 0;
+        refreshSlots();
+        buildInfo();
+    }
+
+    private void layClimbs() {
+        climbs.clear();
+        int nameW = 0;
+        for (Style t : styles())
+            nameW = Math.max(nameW, font.width(styleName(t.style())));
+        for (String place : new String[]{"main", "side", "closed"})
+            nameW = Math.max(nameW, font.width(Component.translatable("screen.feedback.skills.place." + place)));
+        colW = Math.min(ROW_W, (width - 3 * MARGIN) / 2);
+        int pitch = Math.min(ROW_MAX + GAP, (height - FOOT - TOP - 11) / 4), tall = 11 + 4 * pitch + FOOT;
+        blockX = (width - 2 * colW - MARGIN) / 2;
+        blockY = TOP + (height - TOP - tall) / 2;
+        footY = blockY + 11 + 4 * pitch;
+        for (Style.Half half : Style.Half.values()) {
+            List<Style> four = styles().stream().filter(t -> t.half() == half).toList();
+            int x = blockX + half.ordinal() * (colW + MARGIN);
+            for (int i = 0; i < four.size(); i++)
+                climbs.add(climb(four.get(i), x, blockY + 11 + i * pitch, colW, pitch - GAP, x + 6 + nameW + 6 + PLUS + 8));
+        }
+    }
+
+    private Climb climb(Style t, int x, int y, int w, int h, int textX) {
+        int level = shown.level(t), hue = hue(t), room = x + w - 6 - textX, most = Math.max(1, (h - LADDER - 7) / 10);
+        boolean top = level >= Style.LEVELS, shut = !top && cap(t, level + 1) != Skills.Refusal.NONE;
+        List<Text> next = new ArrayList<>(), under = new ArrayList<>();
+        List<Component> whole = new ArrayList<>();
+        if (top)
+            whole.add(Component.translatable("screen.feedback.skills.top"));
+        else if (shut)
+            whole.add(why(t, level + 1));
+        if (!whole.isEmpty()) {
+            for (String s : wrap(whole.get(0).getString(), room, most))
+                next.add(new Text(s, SKIN.dim()));
+        } else {
+            Style.Level l = t.level(level + 1);
+            Component gives = Component.translatable("screen.feedback.skills.gives", level + 1);
+            String skill = teaches(l), stat = raises(l);
+            whole.add(gives);
+            if (skill != null) {
+                next.add(new Text(skill, 0xFF000000 | hue));
+                whole.add(Component.literal(skill));
+            }
+            next.add(new Text(stat, SKIN.ink()));
+            whole.add(Component.literal(stat));
+            for (int n = level + 2; n <= Style.LEVELS && cap(t, n) == Skills.Refusal.NONE; n++)
+                if (teaches(t.level(n)) != null) {
+                    Component then = Component.translatable("screen.feedback.skills.then", teaches(t.level(n)), n);
+                    next.add(new Text(then.getString(), SKIN.dim()));
+                    whole.add(then);
+                    break;
+                }
+            if (next.size() < most) // the first to go where a row is low: the + beside it says as much
+                next.add(0, new Text(gives.getString(), SKIN.dim()));
+            while (next.size() > most)
+                next.remove(next.size() - 1);
+            next.replaceAll(s -> new Text(fit(s.text(), room), s.colour()));
+        }
+        String place = cap(t, 1) == Skills.Refusal.HALF_FULL ? "closed" : Skills.main(shown, t.half()).map(m -> m.style().equals(t.style()) ? "main" : level > 0 ? "side" : "").orElse("");
+        under.add(new Text(styleName(t.style()).getString(), shut && level == 0 ? SKIN.dim() : 0xFF000000 | hue));
+        if (!place.equals("closed"))
+            under.add(new Text(Component.translatable("screen.feedback.skills.at", level).getString(), SKIN.ink()));
+        if (!place.isEmpty() && under.size() < most)
+            under.add(new Text(Component.translatable("screen.feedback.skills.place." + place).getString(), SKIN.dim()));
+        List<FormattedCharSequence> tip = new ArrayList<>(font.split(Component.translatable("skill.feedback.style." + t.style() + ".desc").withStyle(ChatFormatting.GRAY), TIP_W));
+        for (Component c : whole)
+            tip.addAll(font.split(c, TIP_W));
+        if (shut)
+            tip.addAll(font.split(Component.translatable("screen.feedback.skills.unlearn").withStyle(ChatFormatting.GRAY), TIP_W));
+        if (!top && !shut && shown.free() <= 0)
+            tip.addAll(font.split(Component.translatable("screen.feedback.skills.none_left").withStyle(ChatFormatting.GRAY), TIP_W));
+        return new Climb(t, hue, x, y, w, h, textX, level, shut, under, next, tip);
+    }
+
+    /** {@code s} broken between words into at most {@code most} lines of {@code w} pixels, the last cut to fit. */
+    private List<String> wrap(String s, int w, int most) {
+        List<String> out = new ArrayList<>();
+        String line = "";
+        for (String word : s.split(" ")) {
+            String longer = line.isEmpty() ? word : line + " " + word;
+            if (line.isEmpty() || font.width(longer) <= w || out.size() == most - 1)
+                line = longer;
+            else {
+                out.add(line);
+                line = word;
+            }
+        }
+        out.add(line);
+        out.replaceAll(l -> fit(l, w));
+        return out;
+    }
+
+    private int panelW() {
+        return Math.min(PANEL_MAX, width * 2 / 5);
+    }
+
+    private void layRows() {
         rows.clear();
-        index.clear();
-        cells = styles().stream().flatMap(o -> o.levels().stream()).anyMatch(l -> l.modifier().isPresent()) ? SLOTS + SOCKETS : SLOTS;
-        int slotsW = SLOTS * CAST_W + (cells > SLOTS ? 8 + SOCKETS * SOCK_W : 0), slotsLeft = (width - slotsW) / 2;
-        int aboutW = Math.min(ABOUT_W, slotsLeft - 2 * MARGIN); // no room beside the slots: the name plates' tooltips say the rule too
-        about = aboutW < 60 ? List.of() : font.split(Component.translatable("screen.feedback.skills.rule." + shownHalf().getSerializedName()), aboutW);
-        int x = slotsLeft;
-        for (int i = 0; i < cells; i++) {
+        heads.clear();
+        int room = width - panelW() - 2 * MARGIN, cols = Math.max(1, room / CELL_W);
+        cellW = room / cols;
+        List<Row> casts = new ArrayList<>(), mods = new ArrayList<>(), always = new ArrayList<>(), gear = new ArrayList<>();
+        for (Style t : styles())
+            for (int n = 1; n <= Math.min(Style.LEVELS, shown.level(t)); n++) {
+                Style.Level l = t.level(n);
+                if (l.modifier().isPresent()) {
+                    Modifier m = l.modifier().get();
+                    mods.add(row(t.style() + "/" + n, t, n, null, null, m, modName(m), m.getSerializedName(), hue(t)));
+                }
+                if (l.skill().isPresent()) {
+                    Style.Skill k = l.skill().get();
+                    boolean cast = Casts.find(k.id()) != null;
+                    (cast ? casts : always).add(row(t.style() + "/" + n, t, n, k, cast ? k.id() : null, null, moveName(k.id()), k.id(), hue(t)));
+                }
+            }
+        for (String id : worn)
+            gear.add(row("worn/" + id, null, 0, null, id, null, moveName(id), id, SKIN.accent()));
+        int y = TOP + 6;
+        y = group("screen.feedback.skills.group.casts", casts, cols, y);
+        y = group("screen.feedback.skills.group.modifiers", mods, cols, y);
+        y = group("screen.feedback.skills.group.always", always, cols, y);
+        y = group("screen.feedback.skills.worn", gear, cols, y);
+        scroll.setMax(Math.max(0, y - (height - BAR_H)));
+    }
+
+    private Row row(String key, Style t, int level, Style.Skill k, String cast, Modifier m, String name, String icon, int hue) {
+        int r = m != null ? MOD_R - 3 : 10;
+        return new Row(key, t, level, k, cast, m, Component.literal(name), label(name, cellW - 36), 0, 0, r, m != null ? DIAMOND : cast != null ? SQUARE : ROUND,
+                k == null ? List.of() : k.needs(), k == null ? List.of() : k.leaves(), tex(icon), icon(icon), hue);
+    }
+
+    /** Places a group from {@code y} down and adds it to the rows. @return where the next begins. */
+    private int group(String title, List<Row> group, int cols, int y) {
+        if (group.isEmpty())
+            return y;
+        heads.add(new Head(Component.translatable(title).getString(), y));
+        y += TITLE_H;
+        for (int i = 0; i < group.size(); i++) {
+            Row r = group.get(i);
+            rows.add(new Row(r.key(), r.style(), r.level(), r.skill(), r.cast(), r.mod(), r.name(), r.label(), MARGIN + i % cols * cellW + 15, y + i / cols * CELL_H + CELL_H / 2, r.r(), r.shape(),
+                    r.needs(), r.leaves(), r.tex(), r.side(), r.hue()));
+        }
+        return y + (group.size() + cols - 1) / cols * CELL_H + 6;
+    }
+
+    private void laySlots() {
+        int x = (width - SLOTS * CAST_W - 8 - SOCKETS * SOCK_W) / 2;
+        for (int i = 0; i < SLOTS + SOCKETS; i++) {
             if (i == SLOTS)
                 x += 8;
             int cell = i < SLOTS ? CAST_W : SOCK_W;
@@ -391,70 +476,6 @@ public class StyleScreen extends Screen {
             x += cell;
             slotLabel[i] = fit(i < SLOTS ? CombatKeys.castLabel(i).getString() : socketName(Modifier.Slot.values()[i - SLOTS]).getString(), cell - 2);
         }
-        if (styles().isEmpty()) {
-            scroll.setMax(0);
-            return;
-        }
-        List<Style> four = styles().stream().filter(t -> t.half() == shownHalf()).toList();
-        int left = MARGIN + (worn.isEmpty() ? 0 : WORN_W + MARGIN), room = width - left - MARGIN, avail = height - HEADROOM - FOOTROOM;
-        float col = Math.min(COL_MAX, room / (float) Math.max(1, four.size())), step = Mth.clamp((avail - HUB_TIER) / (Style.LEVELS - 1f), TIER_MIN, TIER_MAX);
-        int ladderH = Math.round(HUB_TIER + (Style.LEVELS - 1) * step) + HEADROOM + FOOTROOM, wornH = worn.isEmpty() ? 0 : TOP + TITLE_H + worn.size() * RH + 2 * MARGIN + 6 + BAR_H;
-        int contentH = Math.max(height, Math.max(ladderH, wornH)), ground = contentH - FOOTROOM - Math.max(0, (height - ladderH) / 2);
-        tight = col < 2 * (ZIG + 11 + 2 * CHIP);
-        int zig = Math.min(ZIG, Math.round(col / 4)); // in a narrow column the rungs of neighbours would meet
-        columnW = Math.round(col);
-        hubX = Math.round(left + room / 2f);
-        hubY = ground;
-        for (int k = 0; k < four.size(); k++) {
-            Style t = four.get(k);
-            float mid = left + room / 2f + (k - (four.size() - 1) / 2f) * col;
-            int hue = mix(SKIN.accent(), StyleHue.of(t.style()), 0.85f);
-            for (int n = 1; n <= Style.LEVELS; n++) {
-                Style.Level l = t.level(n);
-                Style.Skill skill = l.skill().orElse(null);
-                Modifier mod = l.modifier().orElse(null);
-                String cast = skill != null && Casts.find(skill.id()) != null ? skill.id() : null, icon = skill != null ? skill.id() : mod != null ? mod.getSerializedName() : "";
-                rows.add(new Row(t.style() + "/" + n, t, n, skill, cast, mod, rungName(l), NO_LABEL,
-                        Math.round(mid + (n % 2 == 0 ? zig : -zig)), Math.round(ground - HUB_TIER - (n - 1) * step),
-                        mod != null ? MOD_R : cast != null ? 10 : skill != null ? 10 : 7, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
-                        n == 1 ? -1 : rows.size() - 1, skill == null ? List.of() : skill.needs(), skill == null ? List.of() : skill.leaves(), icon.isEmpty() ? null : tex(icon), icon.isEmpty() ? 0 : icon(icon), hue));
-            }
-        }
-        wornFrom = rows.size();
-        wornTitle = Component.translatable("screen.feedback.skills.worn").getString();
-        for (int i = 0; i < worn.size(); i++) {
-            String id = worn.get(i);
-            Component name = Component.literal(moveName(id));
-            rows.add(new Row("worn/" + id, null, 0, null, id, null, name, label(name.getString(), WORN_W - 36), MARGIN + 16,
-                    TOP + MARGIN + TITLE_H + 3 + i * RH + RH / 2, 9, SQUARE, -1, List.of(), List.of(), tex(id), icon(id), SKIN.accent()));
-        }
-        for (int i = 0; i < rows.size(); i++)
-            index.put(rows.get(i).key(), i);
-        scroll.setMax(contentH - height);
-        if (toRoot) {
-            scroll.snap(contentH - height);
-            toRoot = false;
-        }
-        // the links: a row feeds every row that needs a state it leaves
-        feeds = new int[rows.size()][];
-        fedBy = new int[rows.size()][];
-        List<Integer> out = new ArrayList<>(), in = new ArrayList<>();
-        for (int i = 0; i < rows.size(); i++) {
-            out.clear();
-            in.clear();
-            for (int j = 0; j < rows.size(); j++) {
-                if (i != j && shared(rows.get(i), rows.get(j)) != null)
-                    out.add(j);
-                if (i != j && shared(rows.get(j), rows.get(i)) != null)
-                    in.add(j);
-            }
-            feeds[i] = out.stream().mapToInt(Integer::intValue).toArray();
-            fedBy[i] = in.stream().mapToInt(Integer::intValue).toArray();
-        }
-        pickedIdx = picked == null ? -1 : index.getOrDefault(picked, -1);
-        infoIdx = pickedIdx;
-        aside();
-        refreshState();
     }
 
     /** The state {@code from} leaves that {@code to} needs, or null. */
@@ -469,40 +490,12 @@ public class StyleScreen extends Screen {
         return Component.translatable("screen.feedback.skills.socket." + slot.name().toLowerCase(Locale.ROOT));
     }
 
-    private void refreshState() {
-        shown = pools();
-        st = new State[rows.size()];
-        shut = new boolean[rows.size()];
-        arms.clear();
-        for (int i = 0; i < st.length; i++) {
-            Row r = rows.get(i);
-            st[i] = r.style() == null ? State.OWNED : state(r.style(), r.level());
-            if (r.style() == null)
-                continue;
-            shut[i] = st[i] != State.OWNED && cap(r.style(), r.level()) != Skills.Refusal.NONE;
-            if (r.parent() >= 0)
-                continue;
-            String name = styleName(r.style().style()).getString(), place = place(r.style());
-            int level = shown.level(r.style());
-            String under = place.equals("open") ? "" : Component.translatable("screen.feedback.skills.place." + place).getString();
-            String[] lines = under.isEmpty() ? new String[]{level == 0 ? name : name + " " + level} : new String[]{level == 0 ? name : name + " " + level, under};
-            for (int k = 0; k < lines.length; k++)
-                lines[k] = fit(lines[k], columnW - 6);
-            List<FormattedCharSequence> tip = new ArrayList<>(font.split(Component.translatableWithFallback("skill.feedback.style." + r.style().style() + ".desc", ""), 200));
-            tip.addAll(font.split(standing(r.style()), 200));
-            arms.add(new Arm(i, lines, Arrays.stream(lines).mapToInt(font::width).max().orElse(0), tip));
-        }
-        refreshSlots();
-        buildInfo();
-        tintGoal = Skills.main(shown, shownHalf()).map(m -> StyleHue.of(m.style())).orElse(SKIN.accent());
-    }
-
     /** What sits in each cast slot and socket, with its icon and tooltip. */
     private void refreshSlots() {
         CastState cs = CastState.of(minecraft.player);
         lastSlots = cs.slots();
         lastMods = cs.modifiers();
-        for (int i = 0; i < cells; i++) {
+        for (int i = 0; i < SLOTS + SOCKETS; i++) {
             boolean sock = i >= SLOTS;
             String what = sock ? cs.modifier(Modifier.Slot.values()[i - SLOTS]) : cs.slots().get(i);
             slotMove[i] = what;
@@ -516,36 +509,32 @@ public class StyleScreen extends Screen {
         }
     }
 
-    // --- info -------------------------------------------------------------------------------
+    // --- the panel --------------------------------------------------------------------------
 
     /** Adds {@code c} to the panel, wrapped, {@code gap} pixels under what is there; {@code chip} stands before its first line. */
     private void line(Component c, int colour, FightState chip, int gap) {
-        for (FormattedCharSequence s : font.split(c, PANEL_W - 2 * PAD - 4 - (chip == null ? 0 : CHIP + 5))) {
+        for (FormattedCharSequence s : font.split(c, panelW() - 2 * PAD - 4 - (chip == null ? 0 : CHIP + 5))) {
             info.add(new Line(s, colour, chip, gap));
             gap = 0;
             chip = null;
         }
     }
 
-    /** The panel's text for the row it tells of: what it is, what it costs, what it needs and leaves, and what it does. */
+    /** The panel's text for the picked row: what it is, what it costs, what it needs and leaves, and what it does. */
     private void buildInfo() {
         info.clear();
-        if (infoIdx < 0 || infoIdx >= rows.size())
+        if (pickedIdx < 0) {
+            infoScroll.setMax(0);
             return;
-        Row r = rows.get(infoIdx);
-        var c = r.cast() == null ? null : Casts.find(r.cast());
-        infoName = font.split(r.name(), PANEL_W - 2 * PAD - BIG - 8);
-        String kind = "screen.feedback.skills.kind." + (r.mod() != null ? "modifier" : r.cast() != null ? "cast" : r.skill() == null ? "stat" : "passive");
-        infoKind = (r.style() == null ? wornTitle : Component.translatable("screen.feedback.skills.level", styleName(r.style().style()), r.level()).getString())
-                + ", " + Component.translatable(kind).getString();
-        Component desc = r.mod() != null ? Component.translatable("skill.feedback.modifier." + r.mod().getSerializedName() + ".desc")
-                : r.cast() != null || r.skill() != null ? Component.translatableWithFallback("skill.feedback.move." + (r.cast() != null ? r.cast() : r.skill().id()) + ".desc", "") : Component.empty();
-        if (r.style() != null) {
-            State s = st[infoIdx];
-            line(statusText(r.style(), r.level(), s), s == State.SHORT || s == State.LOCKED ? SKIN.warn() : r.hue(), null, 0);
-            if (r.mod() != null)
-                line(Component.translatable("screen.feedback.skills.socket", socketName(r.mod().slot)), SKIN.dim(), null, 0);
         }
+        Row r = rows.get(pickedIdx);
+        var c = r.cast() == null ? null : Casts.find(r.cast());
+        infoName = font.split(r.name(), panelW() - 2 * PAD - BIG - 8);
+        String kind = Component.translatable("screen.feedback.skills.kind." + (r.mod() != null ? "modifier" : r.cast() != null ? "cast" : "passive")).getString();
+        infoKind = fit((r.style() == null ? Component.translatable("screen.feedback.skills.worn").getString()
+                : Component.translatable("screen.feedback.skills.level", styleName(r.style().style()), r.level()).getString()) + ", " + kind, panelW() - 2 * PAD - BIG - 8);
+        if (r.mod() != null)
+            line(Component.translatable("screen.feedback.skills.socket", socketName(r.mod().slot)), SKIN.dim(), null, 0);
         if (c != null) {
             if (c.cost() > 0)
                 line(Component.translatable("screen.feedback.skills.equip.stamina", Math.round(c.cost())), SKIN.dim(), null, 0);
@@ -567,18 +556,10 @@ public class StyleScreen extends Screen {
                     SKIN.ink(), r.needs().get(i), i == 0 ? 5 : 2);
         for (int i = 0; i < r.leaves().size(); i++)
             line(Component.translatable("screen.feedback.skills.combo.leaves", stateName(r.leaves().get(i))), SKIN.ink(), r.leaves().get(i), i == 0 ? 5 : 2);
+        Component desc = desc(r.mod(), r.cast() != null ? r.cast() : r.skill() == null ? "" : r.skill().id());
         if (!desc.getString().isEmpty())
             line(desc, SKIN.ink(), null, 7);
-        if (r.style() != null) {
-            Style.Level l = r.style().level(r.level());
-            String stat = "skill.feedback.stat." + l.stat().getSerializedName();
-            float have = Stats.of(minecraft.player, l.stat());
-            if (r.skill() != null || r.mod() != null)
-                line(Component.translatable("screen.feedback.skills.also", Component.translatable(stat)), r.hue(), null, 7);
-            line(Component.translatable(stat + ".desc", l.stat().figure(l.amount())), SKIN.ink(), null, r.skill() != null || r.mod() != null ? 0 : 7);
-            line(Component.translatable("screen.feedback.skills.total", l.stat().figure(have)), SKIN.dim(), null, 2);
-        }
-        if (c != null && st[infoIdx] == State.OWNED)
+        if (c != null)
             line(Component.translatable("screen.feedback.skills.hint"), SKIN.dim(), null, 7);
         int h = 0;
         for (Line l : info)
@@ -586,17 +567,13 @@ public class StyleScreen extends Screen {
         infoScroll.setMax(h - bodyH());
     }
 
-    /** Whether the window has room for a panel of its full height beside the tabs and the slots. */
-    private boolean roomy() {
-        return width - PANEL_W >= width / 2 + 129;
-    }
-
-    private int panelTop() {
-        return roomy() ? 0 : TOP;
+    private static Component desc(Modifier m, String move) {
+        return m != null ? Component.translatable("skill.feedback.modifier." + m.getSerializedName() + ".desc")
+                : Component.translatableWithFallback("skill.feedback.move." + move + ".desc", "");
     }
 
     private int panelH() {
-        return (roomy() ? height : height - BAR_H) - panelTop();
+        return height - BAR_H - TOP;
     }
 
     /** The height of the panel's text: under its head and over its button. */
@@ -605,31 +582,17 @@ public class StyleScreen extends Screen {
     }
 
     private static int bodyTop() {
-        return PAD + BIG + 10;
+        return PAD + BIG + 8;
     }
 
-    /** Opens the panel on row {@code i}, or shuts it with -1. */
+    /** Picks row {@code i}, or nothing with -1. */
     private void pick(int i) {
         pickedIdx = i;
         picked = i < 0 ? null : rows.get(i).key();
-        armed = i >= 0 && rows.get(i).cast() != null && st[i] == State.OWNED;
-        if (i >= 0) {
-            infoIdx = i;
-            buildInfo();
-            infoScroll.snap(0);
-        }
-        aside();
+        armed = i >= 0 && rows.get(i).cast() != null;
+        buildInfo();
+        infoScroll.snap(0);
         rebuildWidgets();
-    }
-
-    /** Moves the ladders as little as keeps the picked rung clear of the panel, and back once nothing is picked. */
-    private void aside() {
-        if (pickedIdx < 0)
-            shiftTo = 0;
-        else if (pickedIdx < wornFrom) {
-            int x = rows.get(pickedIdx).x();
-            shiftTo = Mth.clamp(shiftTo, Math.max(0, x - (width - PANEL_W - 36)), Math.max(0, x - 30));
-        }
     }
 
     // --- widgets ----------------------------------------------------------------------------
@@ -637,54 +600,37 @@ public class StyleScreen extends Screen {
     @Override
     protected void init() {
         opening.start();
-        List<String> wearing = wornCasts();
-        layoutDirty |= !wearing.equals(worn);
-        worn = wearing;
-        if (layoutDirty || width != lastW || height != lastH)
-            relayout();
+        relayout();
         act = null;
         if (styles().isEmpty()) {
             addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.done"), b -> onClose(), width / 2 - 30, height / 2 + 20, 60, 14));
             return;
         }
-        tabs();
-        if (pickedIdx >= 0) {
-            Row r = rows.get(pickedIdx);
-            int bx = width - PANEL_W + PAD, by = panelTop() + panelH() - 22, bw = PANEL_W - 2 * PAD;
-            if (r.mod() != null && st[pickedIdx] == State.OWNED) {
-                boolean in = lastMods.contains(r.mod().getSerializedName());
-                act = GuiStyle.primary(SKIN, Component.translatable(in ? "screen.feedback.skills.unequip" : "screen.feedback.skills.equip_button"),
-                        b -> PacketDistributor.sendToServer(new CastPayloads.Equip(r.mod().slot.ordinal(), in ? "" : r.mod().getSerializedName())),
-                        bx, by, bw, 14, FSounds.UI_STAMP);
-            } else if (r.style() != null && pools().level(r.style()) < Style.LEVELS) {
-                int next = pools().level(r.style()) + 1; // whichever rung is picked, the one that can be bought is the next
-                act = GuiStyle.primary(SKIN, Component.translatable("screen.feedback.skills.buy", next, SkillTuning.cost(next)),
-                        b -> PacketDistributor.sendToServer(new SkillBuyPayload(r.style().style(), next)), bx, by, bw, 14, FSounds.UI_STAMP);
-                act.active = Skills.refusal(pools(), r.style()) == Skills.Refusal.NONE;
+        int w = Math.min(width - 24, 200);
+        addRenderableWidget(GuiStyle.tabs(SKIN, (width - w) / 2, 6, w, 14, List.of(Component.translatable("screen.feedback.skills.tab.styles"), Component.translatable("screen.feedback.skills.tab.equip")),
+                () -> tab, this::show));
+        if (tab == STYLES) {
+            for (Climb c : climbs) {
+                if (c.level() >= Style.LEVELS || c.shut())
+                    continue;
+                int next = c.level() + 1;
+                AbstractWidget plus = GuiStyle.primary(SKIN, Component.literal("+"), b -> PacketDistributor.sendToServer(new SkillBuyPayload(c.style().style(), next)),
+                        c.textX() - 8 - PLUS, c.y() + (c.h() - c.ladderH() - 4 - PLUS) / 2, PLUS, PLUS, FSounds.UI_STAMP);
+                plus.active = shown.free() > 0;
+                addRenderableWidget(plus);
             }
-            if (act != null)
-                addWidget(act); // the panel draws it
+        } else if (pickedIdx >= 0 && rows.get(pickedIdx).mod() != null) {
+            Modifier m = rows.get(pickedIdx).mod();
+            boolean in = lastMods.contains(m.getSerializedName());
+            act = addRenderableWidget(GuiStyle.primary(SKIN, Component.translatable(in ? "screen.feedback.skills.unequip" : "screen.feedback.skills.equip_button"),
+                    b -> PacketDistributor.sendToServer(new CastPayloads.Equip(m.slot.ordinal(), in ? "" : m.getSerializedName())),
+                    width - panelW() + PAD, TOP + panelH() - 22, panelW() - 2 * PAD, 14, FSounds.UI_STAMP));
         }
     }
 
-    /** A tab per half; one with learned levels shows how many. */
-    private void tabs() {
-        List<Component> labels = new ArrayList<>();
-        for (Style.Half half : Style.Half.values()) {
-            int n = styles().stream().filter(t -> t.half() == half).mapToInt(t -> pools().level(t)).sum();
-            labels.add(n == 0 ? halfName(half) : Component.empty().append(halfName(half)).append(" " + n));
-        }
-        int w = Math.min(width - 24, 250);
-        addRenderableWidget(GuiStyle.tabs(SKIN, (width - w) / 2, 6, w, 14, labels, () -> tab, i -> {
-            tab = i;
-            picked = null;
-            pickedIdx = -1;
-            armed = false;
-            layoutDirty = toRoot = true;
-            popAt = ClientSettings.reduceMotion() ? 0 : Util.getMillis();
-            popped = 0;
-            rebuildWidgets();
-        }));
+    private void show(int next) {
+        tab = next;
+        rebuildWidgets();
     }
 
     @Override
@@ -692,43 +638,16 @@ public class StyleScreen extends Screen {
         if (minecraft.player == null)
             return;
         var cs = CastState.of(minecraft.player);
-        if (!cs.slots().equals(lastSlots) || !cs.modifiers().equals(lastMods)) {
-            refreshSlots();
-            buildInfo();
-            rebuildWidgets();
-        }
-        if (++ticks % 10 == 0 && !wornCasts().equals(worn)) {
-            layoutDirty = true;
-            rebuildWidgets();
-            return;
-        }
-        if (styles() != lastStyles) {
-            layoutDirty = true;
-            rebuildWidgets();
-            return;
-        }
         SkillPools now = pools();
-        if (!now.equals(shown)) {
-            for (Style t : styles()) {
-                Integer rung = now.level(t) > shown.level(t) ? index.get(t.style() + "/" + now.level(t)) : null;
-                if (rung == null)
-                    continue;
-                Row r = rows.get(rung);
-                flashKey = r.key();
+        for (Style t : lastStyles)
+            if (now.level(t) > shown.level(t)) {
+                flashStyle = t.style();
                 flashAt = Util.getMillis();
-                if (rung == pickedIdx)
-                    armed = r.cast() != null;
                 GuiSkin.play(FSounds.UI_PUNCH.get(), 1f);
                 SKIN.cue(GuiSkin.Cue.FINISH);
-                if (!ClientSettings.reduceMotion())
-                    for (int i = 0; i < 40; i++) {
-                        double a = fx.nextDouble() * Math.PI * 2, sp = 25 + fx.nextDouble() * 100;
-                        sparks.add(new Spark(r.x(), r.y(), (float) (Math.cos(a) * sp), (float) (Math.sin(a) * sp), flashAt));
-                    }
             }
-            refreshState();
+        if (!now.equals(shown) || styles() != lastStyles || !cs.slots().equals(lastSlots) || !cs.modifiers().equals(lastMods) || ++ticks % 10 == 0 && !wornCasts().equals(worn))
             rebuildWidgets();
-        }
     }
 
     // --- drawing helpers --------------------------------------------------------------------
@@ -804,7 +723,7 @@ public class StyleScreen extends Screen {
     /** Slow aurora bands, drifting dust at three depths that shifts with the scroll, and a glow under the cursor. */
     private void ambience(GuiGraphics g, int vy, int vh, long now, int mouseX, int mouseY, int off) {
         float t = now / 1000f;
-        int acc = accent();
+        int acc = SKIN.accent();
         for (int b = 0; b < 2; b++) {
             int cy = vy + (int) (vh * (0.35f + 0.25f * b + 0.18f * Mth.sin(t * (0.25f + 0.1f * b) + b * 2f)));
             int hh = 44, tint = mix(acc, 0xA070FF, b * 0.7f);
@@ -825,176 +744,45 @@ public class StyleScreen extends Screen {
             } else
                 g.fill(sx, sy, sx + 1, sy + 1, argb(al, col));
         }
-        if (inMiddle(mouseX, mouseY))
+        if (mouseY >= TOP && mouseY < height - FOOT)
             for (int r = 30; r > 0; r -= 6)
                 g.fill(mouseX - r, mouseY - r, mouseX + r, mouseY + r, argb(5, acc));
     }
 
-    /** The edges fade to dark: the sides a little, the top and bottom over the whole bands the tabs and slots float in. */
-    private void vignette(GuiGraphics g) {
-        int e = 18;
-        g.fillGradient(0, 0, width, TOP + 4, 0xF0000000, 0);
-        g.fillGradient(0, height - BAR_H, width, height, 0, 0xF0000000);
-        for (int i = 0; i < e; i++) {
-            int al = (int) (0xB0 * (1 - i / (float) e) * (1 - i / (float) e));
-            g.fill(i, 0, i + 1, height, argb(al, 0));
-            g.fill(width - i - 1, 0, width - i, height, argb(al, 0));
-        }
-    }
-
-    /** Ease the tint toward its goal; frame-rate independent, about a third of a second. */
-    private int tint(long now) {
-        int goal = tintGoal;
-        float[] to = {goal >> 16 & 0xFF, goal >> 8 & 0xFF, goal & 0xFF};
-        if (tint == null) {
-            tint = to;
-        } else {
-            float k = 1f - (float) Math.exp(-Math.min(100, now - tintAt) / 90.0);
-            for (int i = 0; i < 3; i++)
-                tint[i] += (to[i] - tint[i]) * k;
-        }
-        tintAt = now;
-        return Math.round(tint[0]) << 16 | Math.round(tint[1]) << 8 | Math.round(tint[2]);
-    }
-
-    /** The accent, pulled toward the tab's colour. */
-    private int accent() {
-        return tint == null ? SKIN.accent() : mix(SKIN.accent(), Math.round(tint[0]) << 16 | Math.round(tint[1]) << 8 | Math.round(tint[2]), 0.85f);
-    }
-
-    /** One orb at a screen point: glow, body, ring, icon (or the first letter), and the state's tone. */
-    private void orb(GuiGraphics g, int cx, int cy, int shape, int r, State s, boolean sel, boolean hot, float beat, ResourceLocation tex, int side, String letter, int acc) {
-        int tone = s == State.SHORT ? SKIN.warn() : s == State.LOCKED ? mix(SKIN.dim(), acc, 0.45f) : acc; // a locked arm still shows whose it is
+    /** One orb at a screen point: glow, body, ring, and an icon or the first letter; dim if {@code full} is not. */
+    private void orb(GuiGraphics g, int cx, int cy, int shape, int r, boolean full, boolean sel, boolean hot, ResourceLocation tex, int side, String letter, int acc) {
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
-        if (hot || sel || s == State.BUYABLE || s == State.OWNED) {
-            float pulse = hot || sel ? 1f : s == State.BUYABLE ? 0.4f + 0.6f * beat : 0.45f;
+        if (full || hot || sel)
             for (int k = 6; k >= 2; k -= 2)
-                disc(g, shape, r + k, argb((int) (34 * pulse), tone));
-        }
+                disc(g, shape, r + k, argb(hot || sel ? 34 : 15, acc));
         disc(g, shape, r, 0xFF05070C);
-        disc(g, shape, r - 2, s == State.OWNED ? argb(0xFF, mix(0x0A0C10, acc, 0.22f)) : 0xFF10151C);
-        ring(g, shape, r, 2, s == State.BUYABLE ? argb(0xFF, mix(acc, 0xFFFFFF, beat * 0.5f)) : argb(0xFF, tone));
+        disc(g, shape, r - 2, full ? argb(0xFF, mix(0x0A0C10, acc, 0.22f)) : 0xFF10151C);
+        ring(g, shape, r, 2, argb(0xFF, full ? acc : mix(SKIN.dim(), acc, 0.45f)));
         if (sel)
             ring(g, shape, r + 3, 1, argb(0xFF, SKIN.ink()));
         int icon = shape == DIAMOND ? 16 : r * 3 / 2; // modifier icons are drawn for the diamond, pixel for pixel
         if (tex != null && side > 0) {
             RenderSystem.enableBlend();
-            g.setColor(1f, 1f, 1f, s == State.LOCKED ? 0.35f : 1f);
             if (icon % 2 == 0)
                 g.pose().translate(0.5f, 0.5f, 0); // the box is 2r+1 wide, so its middle is half a pixel in
             g.blit(tex, -icon / 2, -icon / 2, icon, icon, 0, 0, side, side, side, side);
-            g.setColor(1f, 1f, 1f, 1f);
         } else if (!letter.isEmpty()) {
-            String ch = letter.toUpperCase(Locale.ROOT);
-            // width counts a trailing blank pixel
-            g.drawString(font, ch, -(font.width(ch) - 1) / 2, -3, s == State.LOCKED ? SKIN.dim() : SKIN.ink(), false);
+            String ch = letter.substring(0, 1).toUpperCase(Locale.ROOT);
+            g.drawString(font, ch, -(font.width(ch) - 1) / 2, -3, full ? SKIN.ink() : SKIN.dim(), false); // width counts a trailing blank pixel
         }
         g.pose().popPose();
     }
 
-    /** The state glyph in a small disc on the orb's upper right. */
-    private void badge(GuiGraphics g, int cx, int cy, int r, State s, int acc) {
-        int tone = s == State.SHORT ? SKIN.warn() : s == State.LOCKED ? SKIN.dim() : acc;
-        g.pose().pushPose();
-        int out = Math.max(7, r * 3 / 4); // clear of the letter on a small attribute node
-        g.pose().translate(cx + out, cy - out, 10);
-        disc(g, ROUND, 4, 0xFF05070C);
-        disc(g, ROUND, 3, argb(0xFF, tone));
-        g.pose().scale(0.75f, 0.75f, 1f);
-        String gl = glyph(s);
-        g.drawString(font, gl, -font.width(gl) / 2, s == State.OWNED ? -2 : -4, 0xFF05070C, false); // the asterisk sits high in its cell
-        g.pose().popPose();
-    }
-
-    /** {@code lines} centred on {@code x}, ending at {@code bottom}, on a dark plate that keeps them off the links. */
-    private void name(GuiGraphics g, String[] lines, int x, int bottom, int colour, int plate) {
-        for (int i = 0; i < lines.length; i++) {
-            int w = font.width(lines[i]), y = bottom - (lines.length - i) * 9;
-            g.fill(x - w / 2 - 1, y - 1, x - w / 2 + w + 1, y + 8, plate);
-            g.drawString(font, lines[i], x - w / 2, y, colour, false);
-        }
-    }
-
-    /** The branch from ({@code ax}, {@code ay}) up to {@code b}: it bends over the first stretch and then climbs straight, lit and travelled by light once what it leaves is learned, faint if {@code b} is shut. */
-    private void branch(GuiGraphics g, int ax, int ay, Row b, boolean lit, boolean ready, boolean faint, int sy, int seed, long now) {
-        int acc = b.hue(), y0 = ay - sy, y1 = b.y() - sy, bend = Math.min(BEND, y0 - y1), col = lit ? argb(0xFF, acc) : faint ? argb(0x40, SKIN.dim()) : argb(0xA0, mix(SKIN.dim(), acc, 0.45f));
-        int steps = Math.max(8, (Math.abs(b.x() - ax) * 3 / 2 + bend) / 2);
-        for (int i = 0; i <= steps; i++) {
-            float u = i / (float) steps, ease = u * u * (3 - 2 * u);
-            int x = Math.round(Mth.lerp(ease, ax, b.x())), y = Math.round(y0 - bend * u);
-            if (lit)
-                g.fill(x - 2, y - 2, x + 3, y + 3, argb(0x1C, acc));
-            g.fill(x - 1, y - 1, x + 1, y + 1, col);
-        }
-        g.fill(b.x() - 1, y1, b.x() + 1, y0 - bend, col);
-        if (!lit || ClientSettings.reduceMotion())
-            return;
-        float head = Mth.positiveModulo(now / (ready ? 1400f : 2600f) + rnd(seed, 9), 1f) * (y0 - y1), u = Math.min(1f, head / bend), ease = u * u * (3 - 2 * u);
-        int x = Math.round(Mth.lerp(ease, ax, b.x())), y = Math.round(y0 - head);
-        g.fill(x - 3, y - 3, x + 3, y + 3, argb(0x50, acc));
-        g.fill(x - 1, y - 1, x + 1, y + 1, 0xFFFFFFFF);
-    }
-
-    /** @return whether the pointer is on it */
-    private boolean chip(GuiGraphics g, int x, int y, FightState s) {
-        boolean over = chipMx >= x - 1 && chipMx <= x + CHIP && chipMy >= y - 1 && chipMy <= y + CHIP;
-        if (over) {
+    /** A fight state's icon on a dark plate. */
+    private void chip(GuiGraphics g, int x, int y, FightState s) {
+        if (chipMx >= x - 1 && chipMx <= x + CHIP && chipMy >= y - 1 && chipMy <= y + CHIP)
             overChip = s;
-            overChipSays = null;
-        }
         g.fill(x - 1, y - 1, x + CHIP + 1, y + CHIP + 1, 0xFF05070C);
         FightPips.icon(g, s, x + 1, y + 1);
-        return over;
-    }
-
-    /** From here on chips are hit by a pointer at ({@code mx}, {@code my}), or by none. */
-    private void chipPointer(boolean on, int mx, int my) {
-        chipMx = on ? mx : Integer.MIN_VALUE;
-        chipMy = my;
     }
 
     // --- render -----------------------------------------------------------------------------
-
-    private boolean inMiddle(double mx, double my) {
-        return mx >= 0 && mx < width && my >= TOP && my < height - BAR_H && !overPanel(mx, my);
-    }
-
-    private boolean overPanel(double mx, double my) {
-        return pickedIdx >= 0 && mx >= width - PANEL_W && my >= panelTop() && my < panelTop() + panelH();
-    }
-
-    private int rowAt(double mx, double my) {
-        if (!inMiddle(mx, my))
-            return -1;
-        double cy = my + scroll.px(), tx = mx + Math.round(shift);
-        int near = -1;
-        double best = Double.MAX_VALUE;
-        for (int i = rows.size() - 1; i >= 0; i--) { // the worn panel lies over the ladders
-            Row r = rows.get(i);
-            if (i >= wornFrom) {
-                if (mx >= r.x() - 12 && mx < r.x() + WORN_W - 20 && Math.abs(cy - r.y()) < RH / 2)
-                    return i;
-                continue;
-            }
-            double dx = Math.abs(tx - r.x()), dy = Math.abs(cy - r.y()), far = dx * dx + dy * dy;
-            if (dx <= r.r() + 3 && dy <= r.r() + 3 && far < best) { // close rungs overlap at their edges: the nearer one is meant
-                best = far;
-                near = i;
-            }
-        }
-        return near;
-    }
-
-    /** The cast slot (0..4) or socket (5..7) under the pointer, else -1. */
-    private int slotAt(double mx, double my) {
-        if (my < height - BAR_H + 4 || my > height - 2)
-            return -1;
-        for (int i = 0; i < cells; i++)
-            if (Math.abs(mx - slotCx[i]) <= (i < SLOTS ? CAST_W : SOCK_W) / 2)
-                return i;
-        return -1;
-    }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
@@ -1002,222 +790,206 @@ public class StyleScreen extends Screen {
             super.onClose();
             return;
         }
-        opening.render(g, width, height, 0, 0, width, height, 0.3f, () -> {
-            // The hue goes down first: the body, panels, text and widgets all draw over it.
-            g.fill(0, 0, width, height, argb(34, tint(Util.getMillis())));
-            renderBody(g, mouseX, mouseY, partialTick);
-        });
+        opening.render(g, width, height, 0, 0, width, height, 0.3f, () -> renderBody(g, mouseX, mouseY, partialTick));
     }
 
     private void renderBody(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         long now = Util.getMillis();
+        g.fill(0, 0, width, height, 0x9005070C); // translucent: the world shows through
+        SKIN.backdrop(g, 0, 0, width, height, now);
         if (lastStyles.isEmpty()) {
-            g.fill(0, 0, width, height, 0x7005070C);
             g.drawCenteredString(font, Component.translatable("screen.feedback.skills.empty"), width / 2, height / 2 - 10, SKIN.dim());
             super.render(g, mouseX, mouseY, partialTick);
             return;
         }
-        float beat = 0.5f + 0.5f * Mth.sin(now / 420f);
-        scroll.update();
-        infoScroll.update();
-        float k = ClientSettings.reduceMotion() ? 1f : 1f - (float) Math.exp(-Math.min(100, now - easedAt) / 70.0);
-        easedAt = now;
-        slide += ((pickedIdx >= 0 ? 1 : 0) - slide) * k;
-        shift += (shiftTo - shift) * k;
-        int sy = scroll.px(), aside = Math.round(shift);
-        int hover = opening.settled() && dragRow < 0 ? rowAt(mouseX, mouseY) : -1;
-        boolean point = opening.settled() && dragRow < 0;
+        ambience(g, 0, height, now, mouseX, mouseY, 0);
         overChip = null;
-        chipPointer(point && inMiddle(mouseX, mouseY), mouseX + aside, mouseY);
-        int acc = accent();
-        g.fill(0, 0, width, height, 0x7005070C); // translucent: the world shows through
-        SKIN.backdrop(g, 0, 0, width, height, now);
-        ambience(g, 0, height, now, mouseX, mouseY, sy);
-        g.pose().pushPose();
-        g.pose().translate(-aside, 0, 0);
-        for (int i = 0; i < wornFrom; i++) {
-            Row r = rows.get(i);
-            if (pop(i, now) <= 0)
-                continue;
-            boolean lit = !shut[i] && (r.parent() < 0 || st[r.parent()] == State.OWNED);
-            Row from = r.parent() < 0 ? null : rows.get(r.parent());
-            branch(g, from == null ? hubX : from.x(), from == null ? hubY : from.y(), r, lit, lit && st[i] != State.OWNED, shut[i], sy, i, now);
-        }
-        hub(g, hubX, hubY - sy, acc);
-        popSounds(now);
-        for (int i = 0; i < wornFrom; i++) {
-            float size = pop(i, now);
-            if (size <= 0)
-                continue;
-            Row r = rows.get(i);
-            g.pose().pushPose();
-            g.pose().translate(r.x(), r.y() - sy, 0);
-            g.pose().scale(size, size, 1f);
-            g.pose().translate(-r.x(), sy - r.y(), 0);
-            node(g, i, hover, beat, sy, now);
-            g.pose().popPose();
-        }
-        for (Arm a : arms) {
-            Row r = rows.get(a.root());
-            boolean closed = shut[a.root()];
-            if (pop(a.root(), now) <= 0)
-                continue;
-            for (int i = 0; i < a.lines().length; i++) {
-                int w = font.width(a.lines()[i]), y = armTop(r) + i * 10 - sy;
-                g.fill(r.x() - w / 2 - 2, y - 1, r.x() - w / 2 + w + 1, y + 9, 0xE005070C);
-                g.drawString(font, a.lines()[i], r.x() - w / 2, y, closed || i > 0 ? SKIN.dim() : 0xFF000000 | r.hue(), false);
-            }
-        }
-        sparks.removeIf(sp -> now - sp.born() > 1100);
-        for (int i = 0; i < sparks.size(); i++) {
-            Spark sp = sparks.get(i);
-            float age = (now - sp.born()) / 1000f, travel = (1 - (float) Math.exp(-3.2 * age)) / 3.2f;
-            int sx = Math.round(sp.x() + sp.vx() * travel), py = Math.round(sp.y() + sp.vy() * travel + 14 * age * age) - sy;
-            int al = (int) (255 * Math.max(0f, 1f - age / 1.1f));
-            g.fill(sx - 1, py - 1, sx + 2, py + 2, argb(al / 3, acc));
-            g.fill(sx, py, sx + 1, py + 1, argb(al, 0xFFFFFF));
-        }
-        if (hover >= 0) {
-            for (int j : feeds[hover])
-                arc(g, rows.get(hover), rows.get(j), shared(rows.get(hover), rows.get(j)).colour, sy);
-            for (int j : fedBy[hover])
-                arc(g, rows.get(j), rows.get(hover), shared(rows.get(j), rows.get(hover)).colour, sy);
-            if (hover < wornFrom) {
-                Row r = rows.get(hover);
-                hoverName[0] = r.level() + ". " + r.name().getString();
-                int half = font.width(hoverName[0]) / 2 + 2;
-                int right = width - (pickedIdx >= 0 ? PANEL_W : 0);
-                name(g, hoverName, Mth.clamp(r.x(), half + aside, right - half + aside), Math.max(TOP + 10, r.y() - sy - r.r() - 2), 0xFFFFFFFF, 0xF005070C);
-            }
-        }
-        g.pose().popPose();
-
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 200); // over the centre's item, which draws at 150
-        vignette(g);
-        chipPointer(point && inMiddle(mouseX, mouseY), mouseX, mouseY);
-        if (wornFrom < rows.size()) {
-            int py = TOP + MARGIN - sy;
-            SKIN.plaque(g, MARGIN, py, WORN_W, TITLE_H + (rows.size() - wornFrom) * RH + 6);
-            g.drawString(font, wornTitle, MARGIN + 6, py + 5, acc, false);
-            for (int i = wornFrom; i < rows.size(); i++)
-                node(g, i, hover, beat, sy, now);
-        }
-        for (int i = 0; i < about.size(); i++) {
-            int y = height - 6 - (about.size() - i) * 10;
-            g.fill(MARGIN - 2, y - 1, MARGIN + font.width(about.get(i)) + 1, y + 9, 0x9005070C);
-            g.drawString(font, about.get(i), MARGIN, y, SKIN.ink(), false);
-        }
-        SKIN.scrollbar(g, width - 5, TOP, height - TOP - BAR_H, height + Math.round(scroll.max()), height, sy);
-        Component pool = Component.translatable("screen.feedback.skills.pool", pools().points());
-        g.fill(MARGIN - 2, 7, MARGIN + font.width(pool) + 2, 19, 0xE005070C); // a scrolled ladder passes under it
-        g.drawString(font, pool, MARGIN, 9, acc, false);
-        bar(g, mouseX, mouseY, beat);
+        if (tab == STYLES)
+            styles(g, mouseX, mouseY, now);
+        else
+            equip(g, mouseX, mouseY, now);
         super.render(g, mouseX, mouseY, partialTick);
-        g.pose().translate(0, 0, 100);
-        details(g, mouseX, mouseY, partialTick);
-        g.pose().popPose();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
         if (dragRow >= 0) {
             Row r = rows.get(dragRow);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 400);
-            orb(g, mouseX, mouseY, r.shape(), r.r(), State.OWNED, true, true, beat, r.tex(), r.side(), r.name().getString().substring(0, 1), r.hue());
-            g.pose().popPose();
+            orb(g, mouseX, mouseY, r.shape(), r.r(), true, true, true, r.tex(), r.side(), r.name().getString(), r.hue());
+        } else if (opening.settled())
+            tips(g, mouseX, mouseY);
+        g.pose().popPose();
+    }
+
+    // --- the styles tab ---------------------------------------------------------------------
+
+    private void styles(GuiGraphics g, int mouseX, int mouseY, long now) {
+        for (Style.Half half : Style.Half.values())
+            g.drawString(font, halfName(half), blockX + half.ordinal() * (colW + MARGIN) + 2, blockY, SKIN.accent(), false);
+        for (Climb c : climbs)
+            climb(g, c, mouseX, mouseY, now);
+        int top = footY + 3, w = Math.min(160, width - 2 * MARGIN);
+        g.fillGradient(0, height - FOOT - 10, width, height, 0, 0xE0000000); // the hotbar shows through the glass here
+        g.drawCenteredString(font, Component.translatable("screen.feedback.skills.left", shown.free()), width / 2, top, shown.free() > 0 ? 0xFF000000 | StyleHue.POINTS : SKIN.ink());
+        SKIN.bar(g, (width - w) / 2, top + 12, w, 3, shown.toNext(), -1);
+        Component rule = Component.translatable("screen.feedback.skills.rule", Style.LEVELS, Style.SIDE_LEVEL);
+        g.drawCenteredString(font, fit(rule.getString(), width - 2 * MARGIN), width / 2, top + 21, SKIN.dim());
+    }
+
+    private void climb(GuiGraphics g, Climb c, int mouseX, int mouseY, long now) {
+        SKIN.plaque(g, c.x(), c.y(), c.w(), c.h());
+        if (over(c, mouseX, mouseY))
+            SKIN.row(g, c.x(), c.y(), c.w(), c.h(), false, true);
+        int mid = c.y() + (c.h() - c.ladderH() - 4) / 2 + 1, y = mid - c.under().size() * 5;
+        for (Text t : c.under()) {
+            g.drawString(font, t.text(), c.x() + 6, y, t.colour(), false);
+            y += 10;
         }
-        tips(g, mouseX, mouseY);
-    }
-
-    /** How big the rung in row {@code i} is drawn: 1, but after a tab switch nothing until its turn, from the centre outward, then a pop past full size. */
-    private float pop(int i, long now) {
-        if (popAt == 0 || i >= wornFrom)
-            return 1f;
-        Row r = rows.get(i);
-        float far = (hubY - r.y()) / (float) Math.max(1, hubY - HEADROOM);
-        float t = Mth.clamp((now - popAt - far * POP_SPREAD - rnd(i, 11) * 50) / POP_MS, 0f, 1f) - 1;
-        return t <= -1 ? 0f : 1 + 2.7f * t * t * t + 1.7f * t * t;
-    }
-
-    /** The pops' sound: a rising run of ticks, at most one every {@code POP_GAP} however many nodes come out together. */
-    private void popSounds(long now) {
-        if (popAt == 0)
-            return;
-        int out = 0;
-        for (int i = 0; i < wornFrom; i++)
-            out += pop(i, now) > 0 ? 1 : 0;
-        if (out > popped && now - popSounded >= POP_GAP) {
-            GuiSkin.play(SoundEvents.ITEM_PICKUP, 0.8f + 0.9f * out / wornFrom, 0.3f);
-            popSounded = now;
-            popped = out;
+        y = mid - c.next().size() * 5;
+        for (Text t : c.next()) {
+            g.drawString(font, t.text(), c.textX(), y, t.colour(), false);
+            y += 10;
         }
-        if (now - popAt > 2 * POP_SPREAD)
-            popAt = 0;
+        ladder(g, c, rungAt(c, mouseX, mouseY), now);
     }
 
-    /** Row {@code i}: its orb, its chips and badge, and a worn cast's name beside it. */
-    private void node(GuiGraphics g, int i, int hover, float beat, int sy, long now) {
-        Row r = rows.get(i);
-        int cy = r.y() - sy, cx = r.x();
-        if (cy < -16 || cy > height + 16)
-            return;
-        State s = st[i];
-        boolean plain = r.style() != null && r.skill() == null && r.mod() == null;
-        orb(g, cx, cy, r.shape(), r.r(), s, i == pickedIdx, i == hover, beat, r.tex(), r.side(), plain ? Integer.toString(r.level()) : r.name().getString().substring(0, 1), r.hue());
-        if (shut[i] && i != hover && i != pickedIdx) { // out of reach short of a respec: a shadow, no chips
-            g.pose().pushPose();
-            g.pose().translate(cx, cy, 0);
-            disc(g, r.shape(), r.r(), 0xA005070C);
-            g.pose().popPose();
+    /** The style's ladder lying along the foot of its row: two rails and a rung a level, lit as far as it is climbed. */
+    private void ladder(GuiGraphics g, Climb c, int hover, long now) {
+        int y = c.ladderY(), high = c.ladderH(), x0 = c.rungX(0), x1 = c.rungX(Style.LEVELS), climbed = c.rungX(c.level());
+        int off = argb(0x70, SKIN.dim()), on = argb(0xFF, c.hue());
+        float f = c.style().style().equals(flashStyle) ? 1 - (now - flashAt) / (float) FLASH_MS : 0;
+        float beat = ClientSettings.reduceMotion() ? 0.5f : 0.5f + 0.5f * Mth.sin(now / 420f);
+        for (int n = 1; n <= Style.LEVELS; n++) {
+            int a = c.rungX(n - 1) + 1, b = c.rungX(n);
+            boolean have = n <= c.level(), closed = !have && cap(c.style(), n) != Skills.Refusal.NONE;
+            if (have)
+                g.fill(a, y + 1, b, y + high - 1, argb(0x60, c.hue()));
+            else if (n == c.level() + 1 && !c.shut() && shown.free() > 0)
+                g.fill(a, y + 1, b, y + high - 1, argb((int) (0x20 + 0x50 * beat), c.hue()));
+            if (n == c.level() && f > 0)
+                g.fill(a, y, b, y + high, argb((int) (0xFF * f), 0xFFFFFF));
+            if (n == hover)
+                g.fill(a, y + 1, b, y + high - 1, 0x50FFFFFF);
+            if (teaches(c.style().level(n)) != null) { // something to learn here
+                int cx = (a + b) / 2, colour = have ? 0xFFFFFFFF : closed ? off : argb(0xFF, mix(SKIN.dim(), c.hue(), 0.6f));
+                g.fill(cx - 1, y + high / 2 - 1, cx + 2, y + high / 2 + 2, colour);
+            }
+            g.fill(b, y, b + 1, y + high, have ? on : off);
+        }
+        g.fill(x0, y, x0 + 1, y + high, c.level() > 0 ? on : off);
+        for (int rail : new int[]{y, y + high - 1}) {
+            g.fill(x0, rail, climbed, rail + 1, on);
+            g.fill(climbed, rail, x1 + 1, rail + 1, off);
+        }
+    }
+
+    private static boolean over(Climb c, double mx, double my) {
+        return mx >= c.x() && mx < c.x() + c.w() && my >= c.y() && my < c.y() + c.h();
+    }
+
+    /** The level whose rung is under the pointer, or 0. */
+    private static int rungAt(Climb c, double mx, double my) {
+        if (my < c.ladderY() - 2 || my >= c.ladderY() + c.ladderH() + 3)
+            return 0;
+        for (int n = 1; n <= Style.LEVELS; n++)
+            if (mx > c.rungX(n - 1) && mx <= c.rungX(n))
+                return n;
+        return 0;
+    }
+
+    /** All that level {@code n} of {@code t} gives. */
+    private List<FormattedCharSequence> rungTip(Style t, int n) {
+        Style.Level l = t.level(n);
+        List<FormattedCharSequence> tip = new ArrayList<>(font.split(Component.translatable("screen.feedback.skills.level", styleName(t.style()), n).withColor(hue(t)), TIP_W));
+        if (n <= shown.level(t))
+            tip.addAll(font.split(Component.translatable("screen.feedback.skills.owned").withStyle(ChatFormatting.GRAY), TIP_W));
+        else if (cap(t, n) != Skills.Refusal.NONE)
+            tip.addAll(font.split(((net.minecraft.network.chat.MutableComponent) why(t, n)).withStyle(ChatFormatting.GRAY), TIP_W));
+        String teaches = teaches(l);
+        if (teaches != null) {
+            String kind = l.modifier().isPresent() ? "modifier" : Casts.find(l.skill().get().id()) != null ? "cast" : "passive";
+            tip.addAll(font.split(Component.literal(teaches + ", ").append(Component.translatable("screen.feedback.skills.kind." + kind)), TIP_W));
+            tip.addAll(font.split(((net.minecraft.network.chat.MutableComponent) desc(l.modifier().orElse(null), l.skill().map(Style.Skill::id).orElse(""))).withStyle(ChatFormatting.GRAY), TIP_W));
+        }
+        String stat = "skill.feedback.stat." + l.stat().getSerializedName();
+        tip.addAll(font.split(Component.translatable(stat), TIP_W));
+        tip.addAll(font.split(Component.translatable(stat + ".desc", l.stat().figure(l.amount())).withStyle(ChatFormatting.GRAY), TIP_W));
+        float have = Stats.of(minecraft.player, l.stat());
+        if (have > 0)
+            tip.addAll(font.split(Component.translatable("screen.feedback.skills.total", Component.translatable(stat + ".short", l.stat().figure(have))).withStyle(ChatFormatting.DARK_GRAY), TIP_W));
+        return tip;
+    }
+
+    // --- the equip tab ----------------------------------------------------------------------
+
+    private void equip(GuiGraphics g, int mouseX, int mouseY, long now) {
+        scroll.update();
+        infoScroll.update();
+        float beat = 0.5f + 0.5f * Mth.sin(now / 420f);
+        int sy = scroll.px(), split = width - panelW(), hover = opening.settled() && dragRow < 0 ? rowAt(mouseX, mouseY) : -1;
+        if (rows.isEmpty())
+            g.drawCenteredString(font, fit(Component.translatable("screen.feedback.skills.nothing").getString(), split - 2 * MARGIN), split / 2, (TOP + height - BAR_H) / 2 - 4, SKIN.dim());
+        g.enableScissor(0, TOP, split, height - BAR_H);
+        for (Head h : heads)
+            g.drawString(font, h.text(), MARGIN, h.y() - sy + 2, SKIN.accent(), false);
+        for (int i = 0; i < rows.size(); i++) {
+            Row r = rows.get(i);
+            int cy = r.y() - sy;
+            if (cy < TOP - CELL_H || cy > height - BAR_H + CELL_H)
+                continue;
+            orb(g, r.x(), cy, r.shape(), r.r(), true, i == pickedIdx, i == hover, r.tex(), r.side(), r.name().getString(), r.hue());
+            FightState link = hover < 0 || hover == i ? null : shared(rows.get(hover), r) != null ? shared(rows.get(hover), r) : shared(r, rows.get(hover));
+            if (link != null) { // one sets the other up, through this state
+                g.pose().pushPose();
+                g.pose().translate(r.x(), cy, 0);
+                ring(g, r.shape(), r.r() + 3, 1, argb(0xFF, link.colour));
+                g.pose().popPose();
+            }
+            for (int k = 0; k < r.label().length; k++)
+                g.drawString(font, r.label()[k], r.x() + 18, cy - r.label().length * 9 / 2 + k * 9 + 1, i == pickedIdx || i == hover ? 0xFF000000 | r.hue() : SKIN.ink(), false);
+        }
+        g.disableScissor();
+        SKIN.scrollbar(g, split - 6, TOP, height - TOP - BAR_H, height - TOP - BAR_H + Math.round(scroll.max()), height - TOP - BAR_H, sy);
+        details(g, mouseX, mouseY);
+        bar(g, mouseX, mouseY, beat);
+    }
+
+    /** The panel that tells all of the picked row. */
+    private void details(GuiGraphics g, int mouseX, int mouseY) {
+        int w = panelW(), x = width - w, mid = PAD + BIG / 2;
+        g.fill(x, TOP, width, TOP + panelH(), 0xB005070C); // the glass alone lets the world show through the text
+        SKIN.panel(g, x, TOP, w, panelH());
+        if (pickedIdx < 0) {
+            int y = TOP + PAD;
+            for (FormattedCharSequence s : font.split(Component.translatable("screen.feedback.skills.pick"), w - 2 * PAD)) {
+                g.drawString(font, s, x + PAD, y, SKIN.dim(), false);
+                y += 10;
+            }
             return;
         }
-        int chipY = tight ? cy + r.r() - 5 : cy - CHIP / 2;
-        for (int k = 0; k < r.needs().size(); k++)
-            if (chip(g, cx - r.r() - (tight ? 4 : CHIP + 1), chipY + k * (CHIP + 1), r.needs().get(k))) // any one of them will do, so it names them all
-                overChipSays = Component.translatable(r.skill().consumes() ? "screen.feedback.skills.combo.uses" : "screen.feedback.skills.combo.needs",
-                        ComponentUtils.formatList(r.needs(), Component.translatable("screen.feedback.skills.combo.or"), StyleScreen::stateName));
-        for (int k = 0; k < r.leaves().size(); k++)
-            if (chip(g, cx + r.r() + (tight ? 4 - CHIP : 2), chipY + k * (CHIP + 1), r.leaves().get(k)))
-                overChipSays = Component.translatable("screen.feedback.skills.combo.leaves", stateName(r.leaves().get(k)));
-        if (!plain || s == State.BUYABLE || s == State.SHORT)
-            badge(g, cx, cy, r.r(), s, r.hue());
-        for (int k = 0; k < r.label().length; k++)
-            g.drawString(font, r.label()[k], cx + 16, cy - r.label().length * 9 / 2 + k * 9 + 1, SKIN.ink(), false);
-        if (r.key().equals(flashKey))
-            flash(g, r, cx, cy, now, r.hue());
-    }
-
-    /** The panel that tells all of the picked rung, as far out as {@link #slide}. */
-    private void details(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        int x = Math.round(width - PANEL_W * slide), top = panelTop(), mid = PAD + BIG / 2;
-        if (infoIdx < 0 || x >= width)
-            return;
-        Row r = rows.get(infoIdx);
-        g.fill(x, top, width, top + panelH(), 0xE005070C); // the glass alone lets the ladders show through the text
-        SKIN.panel(g, x, top, PANEL_W, panelH());
+        Row r = rows.get(pickedIdx);
         g.pose().pushPose();
-        g.pose().translate(x + mid, top + mid, 0);
+        g.pose().translate(x + mid, TOP + mid, 0);
         disc(g, SQUARE, BIG / 2 + 2, 0xFF05070C);
         ring(g, SQUARE, BIG / 2 + 2, 1, argb(0xFF, r.hue()));
+        g.pose().translate(0.5f, 0.5f, 0); // BIG is even, its box odd
         if (r.tex() != null && r.side() > 0) {
             RenderSystem.enableBlend();
-            g.pose().translate(0.5f, 0.5f, 0); // BIG is even, its box odd
             g.blit(r.tex(), -BIG / 2, -BIG / 2, BIG, BIG, 0, 0, r.side(), r.side(), r.side(), r.side());
         } else {
             String ch = r.name().getString().substring(0, 1).toUpperCase(Locale.ROOT);
-            g.pose().translate(0.5f, 0.5f, 0);
             g.pose().scale(4f, 4f, 1f);
             g.pose().translate(-(font.width(ch) - 1) / 2f, -3.5f, 0); // the glyph is 7 tall; width counts a blank pixel
             g.drawString(font, ch, 0, 0, SKIN.ink(), false);
         }
         g.pose().popPose();
-        int tx = x + PAD + BIG + 8, y = top + mid - (infoName.size() * 10 + 11) / 2;
+        int tx = x + PAD + BIG + 8, y = TOP + mid - (infoName.size() * 10 + 11) / 2;
         for (FormattedCharSequence s : infoName) {
             g.drawString(font, s, tx, y, 0xFF000000 | r.hue(), false);
             y += 10;
         }
         g.drawString(font, infoKind, tx, y + 2, SKIN.dim(), false);
-
-        int by = top + bodyTop(), bh = bodyH();
-        chipPointer(opening.settled() && dragRow < 0 && mouseY >= by && mouseY < by + bh, mouseX, mouseY);
+        int by = TOP + bodyTop(), bh = bodyH();
+        chipMx = opening.settled() && dragRow < 0 && mouseY >= by && mouseY < by + bh ? mouseX : Integer.MIN_VALUE;
+        chipMy = mouseY;
         g.enableScissor(x, by, width, by + bh);
         y = by - infoScroll.px();
         for (Line l : info) {
@@ -1229,122 +1001,45 @@ public class StyleScreen extends Screen {
         }
         g.disableScissor();
         if (infoScroll.max() > 0)
-            SKIN.scrollbar(g, x + PANEL_W - 6, by, bh, bh + Math.round(infoScroll.max()), bh, infoScroll.px());
-        if (act != null) {
-            act.setX(x + PAD);
-            act.render(g, mouseX, mouseY, partialTick);
-        }
-    }
-
-    /** The rings and flash a purchase sends out from its orb. */
-    private void flash(GuiGraphics g, Row r, int cx, int cy, long now, int acc) {
-        float f = (now - flashAt) / 900f;
-        if (f >= 1)
-            return;
-        g.pose().pushPose();
-        g.pose().translate(cx, cy, 0);
-        for (int rg = 0; rg < 3; rg++) {
-            float rf = Mth.clamp(f * 1.4f - rg * 0.18f, 0f, 1f);
-            if (rf > 0 && rf < 1)
-                ring(g, r.shape(), r.r() + Math.round(rf * (18 + rg * 12)), 2, argb((int) ((1 - rf) * 0xFF), mix(acc, 0xFFFFFF, 1 - rf)));
-        }
-        disc(g, r.shape(), r.r(), argb((int) ((1 - f) * (1 - f) * 0xB0), 0xFFFFFF));
-        g.pose().popPose();
-    }
-
-    /** A link from {@code f} to the node {@code t} it feeds, in the shared state's colour: an arc over the branches, a bead on the fed end. */
-    private void arc(GuiGraphics g, Row f, Row t, int rgb, int sy) {
-        float dx = t.x() - f.x(), dy = t.y() - f.y(), len = Math.max(1f, Mth.sqrt(dx * dx + dy * dy)), lift = 16 + len * 0.18f;
-        float mx = (f.x() + t.x()) / 2f, my = (f.y() + t.y()) / 2f - sy - 2 * lift;
-        int steps = Mth.clamp((int) (len / 2), 10, 220), col = argb(0xFF, rgb);
-        int x = t.x(), y = t.y() - sy;
-        for (int pass = 0; pass < 2; pass++)
-            for (int i = 0; i <= steps; i++) {
-                float u = i / (float) steps, v = 1 - u;
-                int ax = Math.round(v * v * f.x() + 2 * v * u * mx + u * u * t.x()), ay = Math.round(v * v * (f.y() - sy) + 2 * v * u * my + u * u * (t.y() - sy));
-                if (Math.max(Math.abs(ax - f.x()), Math.abs(ay - f.y() + sy)) < f.r() + 3 || Math.max(Math.abs(ax - t.x()), Math.abs(ay - t.y() + sy)) < t.r() + 5)
-                    continue; // clear of both orbs
-                x = ax;
-                y = ay;
-                if (pass == 0)
-                    g.fill(x - 2, y - 2, x + 2, y + 2, 0xA0000000);
-                else
-                    g.fill(x - 1, y - 1, x + 1, y + 1, col);
-            }
-        g.fill(x - 4, y - 4, x + 4, y + 4, 0xFF000000);
-        g.fill(x - 3, y - 3, x + 3, y + 3, col);
-        g.fill(x - 1, y - 1, x + 1, y + 1, 0xFFFFFFFF);
+            SKIN.scrollbar(g, width - 6, by, bh, bh + Math.round(infoScroll.max()), bh, infoScroll.px());
     }
 
     /** The cast slots and modifier sockets, with their key and socket names beneath. */
     private void bar(GuiGraphics g, int mouseX, int mouseY, float beat) {
-        int top = height - BAR_H, cy = top + 17, over = opening.settled() ? slotAt(mouseX, mouseY) : -1;
-        Row dragged = dragRow < 0 ? null : rows.get(dragRow);
-        String pickedCast = armed && pickedIdx >= 0 ? rows.get(pickedIdx).cast() : null;
-        Modifier pickedMod = pickedIdx >= 0 && st[pickedIdx] == State.OWNED ? rows.get(pickedIdx).mod() : null;
-        int left = slotCx[0] - CAST_W / 2 - 4, right = slotCx[cells - 1] + (cells > SLOTS ? SOCK_W : CAST_W) / 2 + 4;
-        SKIN.plaque(g, left, top + 1, right - left, BAR_H - 3);
-        if (cells > SLOTS) {
-            int divide = (slotCx[SLOTS - 1] + CAST_W / 2 + slotCx[SLOTS] - SOCK_W / 2) / 2;
-            g.fill(divide, top + 6, divide + 1, top + BAR_H - 6, argb(0x80, SKIN.dim()));
-        }
-        for (int i = 0; i < cells; i++) {
+        int top = height - BAR_H, cy = top + 17, over = opening.settled() ? slotAt(mouseX, mouseY) : -1, last = SLOTS + SOCKETS - 1;
+        Row take = dragRow >= 0 ? rows.get(dragRow) : pickedIdx >= 0 ? rows.get(pickedIdx) : null;
+        SKIN.plaque(g, slotCx[0] - CAST_W / 2 - 4, top + 1, slotCx[last] - slotCx[0] + (CAST_W + SOCK_W) / 2 + 8, BAR_H - 3);
+        int divide = (slotCx[SLOTS - 1] + CAST_W / 2 + slotCx[SLOTS] - SOCK_W / 2) / 2;
+        g.fill(divide, top + 6, divide + 1, top + BAR_H - 6, argb(0x80, SKIN.dim()));
+        for (int i = 0; i <= last; i++) {
             boolean sock = i >= SLOTS, full = !slotMove[i].isEmpty();
-            boolean target = dragged != null && (sock ? dragged.mod() != null && dragged.mod().slot.ordinal() == i - SLOTS : dragged.cast() != null && !sock);
-            boolean hot = i == over && (dragged == null || target);
-            g.pose().pushPose();
-            g.pose().translate(slotCx[i], cy, 0);
-            if (target || (sock ? pickedMod != null && pickedMod.slot.ordinal() == i - SLOTS : pickedCast != null))
-                ring(g, sock ? DIAMOND : SQUARE, sock ? MOD_R + 2 : SLOT_R + 3, 1, argb((int) (0x60 + 0xA0 * beat), accent()));
-            g.pose().popPose();
-            orb(g, slotCx[i], cy, sock ? DIAMOND : SQUARE, sock ? MOD_R : SLOT_R, full ? State.OWNED : State.LOCKED, pickedCast != null && slotMove[i].equals(pickedCast), hot, beat, slotTex[i], slotSide[i],
-                full ? slotMove[i].substring(0, 1) : "", accent());
+            boolean target = take != null && (sock ? take.mod() != null && take.mod().slot.ordinal() == i - SLOTS : take.cast() != null && (dragRow >= 0 || armed));
+            if (target) {
+                g.pose().pushPose();
+                g.pose().translate(slotCx[i], cy, 0);
+                ring(g, sock ? DIAMOND : SQUARE, sock ? MOD_R + 2 : SLOT_R + 3, 1, argb((int) (0x60 + 0xA0 * beat), SKIN.accent()));
+                g.pose().popPose();
+            }
+            orb(g, slotCx[i], cy, sock ? DIAMOND : SQUARE, sock ? MOD_R : SLOT_R, full, false, i == over && (dragRow < 0 || target), slotTex[i], slotSide[i], slotMove[i], SKIN.accent());
             g.drawCenteredString(font, slotLabel[i], slotCx[i], top + 33, full ? SKIN.ink() : SKIN.dim());
         }
     }
 
     private void tips(GuiGraphics g, int mouseX, int mouseY) {
-        if (!opening.settled() || dragRow >= 0)
-            return;
-        if (overChip != null) {
-            List<FormattedCharSequence> tip = new ArrayList<>();
-            if (overChipSays != null)
-                tip.addAll(font.split(overChipSays, PANEL_W));
-            tip.addAll(font.split(Component.translatable("fight_state.feedback." + overChip.getSerializedName() + ".tip").withStyle(net.minecraft.ChatFormatting.GRAY), PANEL_W));
-            g.renderTooltip(font, tip, mouseX, mouseY);
+        if (tab == STYLES) {
+            for (Climb c : climbs)
+                if (over(c, mouseX, mouseY)) {
+                    int n = rungAt(c, mouseX, mouseY);
+                    g.renderTooltip(font, n > 0 ? rungTip(c.style(), n) : c.tip(), mouseX, mouseY);
+                }
             return;
         }
         int slot = slotAt(mouseX, mouseY);
-        if (slot >= 0)
+        if (overChip != null)
+            g.renderTooltip(font, font.split(Component.translatable("fight_state.feedback." + overChip.getSerializedName() + ".tip").withStyle(ChatFormatting.GRAY), TIP_W), mouseX, mouseY);
+        else if (slot >= 0)
             g.renderTooltip(font, slotTip[slot], mouseX, mouseY);
-        else if (inMiddle(mouseX, mouseY))
-            for (Arm a : arms) {
-                Row r = rows.get(a.root());
-                int y = mouseY + scroll.px() - armTop(r);
-                if (Math.abs(mouseX + Math.round(shift) - r.x()) <= a.w() / 2 + 2 && y >= 0 && y < a.lines().length * 10)
-                    g.renderTooltip(font, a.tip(), mouseX, mouseY);
-            }
     }
-
-    /** Where the plate under the root {@code r} starts, in content space. */
-    private static int armTop(Row r) {
-        return r.y() + r.r() + 5;
-    }
-
-    /** The centre a half's ladders climb from: a shield or crossed swords in a ring, nothing to buy. */
-    private void hub(GuiGraphics g, int cx, int cy, int acc) {
-        g.pose().pushPose();
-        g.pose().translate(cx, cy, 0);
-        for (int k = 6; k >= 2; k -= 2)
-            disc(g, ROUND, 13 + k, argb(20, acc));
-        disc(g, ROUND, 13, 0xFF05070C);
-        ring(g, ROUND, 13, 1, argb(0xFF, acc));
-        g.pose().popPose();
-        g.blit(shownHalf() == Style.Half.DEFENCE ? HUB_DEFENCE : HUB_OFFENCE, cx - 8, cy - 8, 0, 0, 16, 16, 16, 16);
-    }
-
-    private static final ResourceLocation HUB_DEFENCE = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/gui/skill/hub_defence.png"),
-            HUB_OFFENCE = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "textures/gui/skill/hub_offence.png");
 
     /** The dimming is the opening's. */
     @Override
@@ -1358,33 +1053,44 @@ public class StyleScreen extends Screen {
 
     // --- input ------------------------------------------------------------------------------
 
-    private boolean draggable(int row) {
-        Row r = rows.get(row);
-        return st[row] == State.OWNED && (r.cast() != null || r.mod() != null);
+    /** The learned skill under the pointer on the equip tab, or -1. */
+    private int rowAt(double mx, double my) {
+        if (tab != EQUIP || my < TOP || my >= height - BAR_H || mx >= width - panelW())
+            return -1;
+        for (int i = 0; i < rows.size(); i++) {
+            Row r = rows.get(i);
+            if (mx >= r.x() - 15 && mx < r.x() - 15 + cellW && Math.abs(my + scroll.px() - r.y()) < CELL_H / 2)
+                return i;
+        }
+        return -1;
     }
 
-    private void clickRow(int i) {
-        GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
-        pick(i == pickedIdx ? -1 : i);
+    /** The cast slot (0..4) or socket (5..7) under the pointer on the equip tab, else -1. */
+    private int slotAt(double mx, double my) {
+        if (tab != EQUIP || my < height - BAR_H + 4 || my > height - 2)
+            return -1;
+        for (int i = 0; i < SLOTS + SOCKETS; i++)
+            if (Math.abs(mx - slotCx[i]) <= (i < SLOTS ? CAST_W : SOCK_W) / 2)
+                return i;
+        return -1;
     }
 
     private void clickSlot(int s) {
-        String cast = armed && pickedIdx >= 0 ? rows.get(pickedIdx).cast() : null;
-        Modifier mod = pickedIdx >= 0 && st[pickedIdx] == State.OWNED ? rows.get(pickedIdx).mod() : null;
+        Row r = pickedIdx < 0 ? null : rows.get(pickedIdx);
         if (s < SLOTS) {
-            if (cast != null) {
-                PacketDistributor.sendToServer(new CastPayloads.Slot(s, slotMove[s].equals(cast) ? "" : cast));
+            if (armed && r != null && r.cast() != null) {
+                PacketDistributor.sendToServer(new CastPayloads.Slot(s, slotMove[s].equals(r.cast()) ? "" : r.cast()));
                 SKIN.cue(GuiSkin.Cue.SEAT);
             } else if (!slotMove[s].isEmpty())
                 PacketDistributor.sendToServer(new CastPayloads.Slot(s, ""));
             armed = false;
-        } else if (mod != null && mod.slot.ordinal() == s - SLOTS && !slotMove[s].equals(mod.getSerializedName())) {
-            PacketDistributor.sendToServer(new CastPayloads.Equip(s - SLOTS, mod.getSerializedName()));
-            GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
-        } else if (!slotMove[s].isEmpty()) {
-            PacketDistributor.sendToServer(new CastPayloads.Equip(s - SLOTS, ""));
-            GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
+            return;
         }
+        boolean fits = r != null && r.mod() != null && r.mod().slot.ordinal() == s - SLOTS && !slotMove[s].equals(r.mod().getSerializedName());
+        if (!fits && slotMove[s].isEmpty())
+            return;
+        PacketDistributor.sendToServer(new CastPayloads.Equip(s - SLOTS, fits ? r.mod().getSerializedName() : ""));
+        GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
     }
 
     @Override
@@ -1395,6 +1101,20 @@ public class StyleScreen extends Screen {
             return true;
         if (button != 0)
             return false;
+        if (tab == STYLES) {
+            for (Climb c : climbs) {
+                int n = over(c, mouseX, mouseY) ? rungAt(c, mouseX, mouseY) : 0;
+                if (n > 0 && n <= c.level() && teaches(c.style().level(n)) != null) { // learned: on to where it is equipped
+                    GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
+                    picked = c.style().style() + "/" + n;
+                    armed = c.style().level(n).skill().filter(k -> Casts.find(k.id()) != null).isPresent();
+                    infoScroll.snap(0);
+                    show(EQUIP);
+                    return true;
+                }
+            }
+            return true;
+        }
         int s = slotAt(mouseX, mouseY);
         if (s >= 0) {
             clickSlot(s);
@@ -1404,8 +1124,6 @@ public class StyleScreen extends Screen {
         pressX = mouseX;
         pressY = mouseY;
         dragRow = -1;
-        if (pressRow < 0 && pickedIdx >= 0 && inMiddle(mouseX, mouseY))
-            pick(-1);
         return true;
     }
 
@@ -1413,7 +1131,8 @@ public class StyleScreen extends Screen {
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dx, double dy) {
         if (pressRow < 0)
             return super.mouseDragged(mouseX, mouseY, button, dx, dy);
-        if (dragRow < 0 && Math.abs(mouseX - pressX) + Math.abs(mouseY - pressY) > 3 && draggable(pressRow))
+        Row r = rows.get(pressRow);
+        if (dragRow < 0 && Math.abs(mouseX - pressX) + Math.abs(mouseY - pressY) > 3 && (r.cast() != null || r.mod() != null))
             dragRow = pressRow;
         return true;
     }
@@ -1434,8 +1153,10 @@ public class StyleScreen extends Screen {
                     PacketDistributor.sendToServer(new CastPayloads.Equip(s - SLOTS, r.mod().getSerializedName()));
                     GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
                 }
-            } else if (rowAt(mouseX, mouseY) == pressed)
-                clickRow(pressed);
+            } else if (rowAt(mouseX, mouseY) == pressed) {
+                GuiSkin.play(FSounds.UI_DETENT.get(), 1f);
+                pick(pressed == pickedIdx ? -1 : pressed);
+            }
             return true;
         }
         return super.mouseReleased(mouseX, mouseY, button);
@@ -1443,13 +1164,9 @@ public class StyleScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (overPanel(mouseX, mouseY)) {
-            infoScroll.by((float) -scrollY * 20);
-            return true;
-        }
-        if (!inMiddle(mouseX, mouseY))
+        if (tab != EQUIP)
             return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
-        scroll.by((float) -scrollY * BEND);
+        (mouseX >= width - panelW() ? infoScroll : scroll).by((float) -scrollY * 20);
         return true;
     }
 
@@ -1460,7 +1177,7 @@ public class StyleScreen extends Screen {
             return true;
         }
         Row r = pickedIdx < 0 ? null : rows.get(pickedIdx);
-        if (r != null && r.cast() != null && st[pickedIdx] == State.OWNED && opening.settled())
+        if (tab == EQUIP && r != null && r.cast() != null && opening.settled())
             for (int i = 0; i < CombatKeys.CAST.length; i++)
                 if (CombatKeys.CAST[i].matches(key, scan)) {
                     PacketDistributor.sendToServer(new CastPayloads.Slot(i, r.cast()));

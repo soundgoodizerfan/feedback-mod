@@ -22,8 +22,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * {@code /feedback set skill}: {@code grant <points>} adds to the pool (negative takes away), {@code unlock <style|all>} climbs to the top
- * for free and past the cap, {@code reset <style|all>} forgets it ({@code all}: a new player's, no points and no remembered awards).
+ * {@code /feedback set skill}: {@code grant <levels>} adds levels to spend (negative takes away), {@code unlock <style|all>} climbs to the top
+ * for free and past the cap, {@code reset <style|all>} forgets it ({@code all}: a new player's, no levels and no remembered awards).
  * Op test shortcuts, never a survival route.
  */
 public final class SkillCommand {
@@ -35,7 +35,7 @@ public final class SkillCommand {
 
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("skill")
-                .then(Commands.literal("grant").then(FCommands.targets(Commands.argument("points", IntegerArgumentType.integer()), SkillCommand::grant)))
+                .then(Commands.literal("grant").then(FCommands.targets(Commands.argument("levels", IntegerArgumentType.integer()), SkillCommand::grant)))
                 .then(Commands.literal("unlock").then(FCommands.targets(style(), SkillCommand::unlock)))
                 .then(Commands.literal("reset").then(FCommands.targets(style(), SkillCommand::reset)));
     }
@@ -57,11 +57,11 @@ public final class SkillCommand {
     }
 
     private static int grant(CommandContext<CommandSourceStack> c, Collection<ServerPlayer> players) throws CommandSyntaxException {
-        int points = IntegerArgumentType.getInteger(c, "points");
+        int levels = IntegerArgumentType.getInteger(c, "levels");
         for (ServerPlayer p : players) {
-            SkillPools.set(p, SkillPools.of(p).withPoints(SkillPools.of(p).points() + points));
-            int now = SkillPools.of(p).points();
-            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.points", p.getDisplayName(), now), false);
+            SkillPools.set(p, SkillPools.of(p).withFree(SkillPools.of(p).free() + levels));
+            int now = SkillPools.of(p).free();
+            c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.skill.free", p.getDisplayName(), now), false);
         }
         return players.size();
     }

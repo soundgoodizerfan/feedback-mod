@@ -58,9 +58,9 @@ public final class SkillEarning {
                 && (source.getDirectEntity() != player || !source.is(DamageTypes.PLAYER_ATTACK)))
             return;
         Rearms.on(player, Style.Rearm.STRIKE);
-        int before = SkillPools.of(player).points();
+        SkillPools before = SkillPools.of(player);
         hit(player, event.getEntity());
-        if (event.getEntity().isDeadOrDying() && SkillPools.of(player).points() > before)
+        if (event.getEntity().isDeadOrDying() && SkillPools.of(player).paidSince(before))
             wisp(player, event.getEntity());
     }
 
@@ -101,7 +101,7 @@ public final class SkillEarning {
         SkillPools before = SkillPools.of(player), next = before.awarded(act, target, base, player.level().getGameTime());
         SkillPools.set(player, next);
         // Only the earner hears the chime (the client's HUD shows the gain, and a kill sends a wisp).
-        if (next.points() > before.points())
+        if (next.paidSince(before))
             player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.35f, 1.1f);
     }
 }

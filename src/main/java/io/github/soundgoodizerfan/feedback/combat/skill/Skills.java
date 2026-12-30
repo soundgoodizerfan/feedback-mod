@@ -69,7 +69,7 @@ public final class Skills {
 
     /** Why the next level of a style cannot be bought, for the screen; {@code NONE} when it can. */
     public enum Refusal {
-        NONE, TOP, HALF_FULL, MAIN_TAKEN, POINTS
+        NONE, TOP, HALF_FULL, MAIN_TAKEN, NONE_LEFT
     }
 
     /** The style of {@code half} that has been climbed past {@link Style#SIDE_LEVEL}, if any: the half's main one. */
@@ -90,29 +90,25 @@ public final class Skills {
             return Refusal.HALF_FULL;
         if (level >= Style.SIDE_LEVEL && main(pools, style.half()).filter(m -> !m.style().equals(style.style())).isPresent())
             return Refusal.MAIN_TAKEN;
-        return pools.points() < SkillTuning.cost(level + 1) ? Refusal.POINTS : Refusal.NONE;
+        return pools.free() <= 0 ? Refusal.NONE_LEFT : Refusal.NONE;
     }
 
-    /** Buys {@code level} of {@code style} if it is the next one and nothing refuses it ({@link #refusal}). */
+    /** Spends a level on {@code level} of {@code style} if it is the next one and nothing refuses it ({@link #refusal}). */
     public static boolean buy(ServerPlayer player, String style, int level) {
         var found = Styles.get().find(style);
         SkillPools pools = SkillPools.of(player);
         if (found.isEmpty() || level != pools.level(found.get()) + 1 || refusal(pools, found.get()) != Refusal.NONE)
             return false;
-        SkillPools.set(player, pools.withLevel(style, level).withPoints(pools.points() - SkillTuning.cost(level)));
+        SkillPools.set(player, pools.withLevel(style, level).withFree(pools.free() - 1));
         return true;
     }
 
-    /** Forgets every level and refunds its cost. @return whether there was any. */
+    /** Forgets every level and gives them all back to spend. @return whether there was any. */
     public static boolean respec(ServerPlayer player) {
         SkillPools pools = SkillPools.of(player);
         if (pools.levels().isEmpty())
             return false;
-        int back = 0;
-        for (int level : pools.levels().values())
-            for (int n = 1; n <= level; n++)
-                back += SkillTuning.cost(n);
-        SkillPools.set(player, pools.withLevels(java.util.Map.of()).withPoints(pools.points() + back));
+        SkillPools.set(player, pools.withFree(pools.earned()).withLevels(java.util.Map.of()));
         return true;
     }
 }

@@ -216,14 +216,23 @@ public final class Weakness {
         if (t == null)
             return false;
         int ticks = Math.round((READ_TICKS + Stats.of(p, Stat.MARK_TIME)) * Casts.power(p));
-        READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
-        FightStates.put(t, FightState.MARKED, ticks, p);
+        mark(p, t, ticks);
         EventTrigger.fire(p, "progress/combat/size_up");
-        push(p);
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.SPYGLASS_USE, SoundSource.PLAYERS, 0.8f, 1.3f);
         level.sendParticles(ParticleTypes.ENCHANT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 14, 0.3, 0.4, 0.3, 0.6);
         return true;
+    }
+
+    /** The mark a coin's rebound leaves on the body it was sent to: as long as Size Up's. */
+    public static void coinMark(ServerPlayer p, LivingEntity t) {
+        mark(p, t, Math.round(READ_TICKS + Stats.of(p, Stat.MARK_TIME)));
+    }
+
+    private static void mark(ServerPlayer p, LivingEntity t, int ticks) {
+        READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
+        FightStates.put(t, FightState.MARKED, ticks, p);
+        push(p);
     }
 
     /** Exploit: the next hit within three seconds on the marked creature under the crosshair spends the mark and lands far harder. */

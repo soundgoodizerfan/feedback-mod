@@ -5,12 +5,11 @@ package io.github.soundgoodizerfan.feedback.client.hud;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import io.github.soundgoodizerfan.feedback.client.screen.StyleScreen;
+import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillPools;
-import io.github.soundgoodizerfan.feedback.combat.skill.Style;
-import io.github.soundgoodizerfan.feedback.combat.skill.Styles;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTuning;
-import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.skill.StyleHue;
 import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 
@@ -27,7 +26,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import org.joml.Vector3f;
 
 /**
- * How a skill point gain shows: a faint gold glow around the crosshair that swells with the points and flares on a gain, fading a few seconds after the last one, nothing in the world per hit. The gain is read off the synced {@link SkillPools}, so no
+ * How progress toward the next level shows: a faint gold glow around the crosshair that swells toward the level and flares on a gain, fading a few seconds after the last one, nothing in the world per hit. A level earned says so under the crosshair, with a sound. The gain is read off the synced {@link SkillPools}, so no
  * packet is needed for it. A kill that paid sends one wisp ({@code SkillWispPayload}) that drifts from the fallen to the
  * player; {@link ClientSettings#gainWisp()} turns it off live.
  */
@@ -36,8 +35,10 @@ public final class SkillGainHud {
 
     private static final int SHOW_TICKS = 70, WISP_TICKS = 14, FADE_TICKS = 20, PULSE_TICKS = 6, GLOW_R = 8;
 
-    /** The last points seen (-1 for none yet), to tell a gain from a purchase (points falling). */
-    private static int seen = -1;
+    /** The levels earned (-1 for none seen yet) and the progress to the next one last tick, to tell a gain. */
+    private static int seen = -1, seenProgress;
+    /** The ticks left of the line that says a level was earned. */
+    private static int levelTicks;
     /** The ticks left on show. */
     private static int shownTicks;
     private static float shownFill;
@@ -65,16 +66,25 @@ public final class SkillGainHud {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) {
             seen = -1;
+            levelTicks = 0;
             WISPS.clear();
             shownTicks = 0;
             return;
         }
-        int now = SkillPools.of(mc.player).points();
-        if (seen >= 0 && now > seen)
+        SkillPools pools = SkillPools.of(mc.player);
+        int now = pools.earned();
+        if (levelTicks > 0)
+            levelTicks--;
+        if (seen >= 0 && now > seen) {
+            levelTicks = SHOW_TICKS;
+            GuiSkin.play(FSounds.UI_STAMP.get(), 1.3f);
+        }
+        if (seen >= 0 && (now > seen || now == seen && pools.progress() > seenProgress))
             shownTicks = SHOW_TICKS;
         else if (shownTicks > 0)
             shownTicks--;
         seen = now;
+        seenProgress = pools.progress();
         tickWisps(mc);
     }
 
@@ -96,27 +106,22 @@ public final class SkillGainHud {
         }
     }
 
-    /** Points over the price of the cheapest level that can be bought next, 0..1; 1 when nothing is left to buy. */
-    private static float progress(SkillPools pools) {
-        int cheapest = Integer.MAX_VALUE;
-        for (Style s : Styles.get().styles()) {
-            Skills.Refusal r = Skills.refusal(pools, s);
-            if (r == Skills.Refusal.NONE || r == Skills.Refusal.POINTS)
-                cheapest = Math.min(cheapest, SkillTuning.cost(pools.level(s) + 1));
-        }
-        return cheapest == Integer.MAX_VALUE ? 1f : Math.min(1f, pools.points() / (float) cheapest);
-    }
-
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (shownTicks <= 0 || mc.player == null || mc.options.hideGui || mc.screen != null)
             return;
-        float target = progress(SkillPools.of(mc.player));
+        if (levelTicks > 0) {
+            var says = net.minecraft.network.chat.Component.translatable("hud.feedback.level_earned", StyleScreen.KEY.getTranslatedKeyMessage());
+            int alpha = (int) (255 * Math.min(1f, levelTicks / (float) FADE_TICKS));
+            if (alpha > 8) // the font draws a nearly clear colour solid
+                g.drawCenteredString(mc.font, says, g.guiWidth() / 2, g.guiHeight() / 2 + 18, alpha << 24 | StyleHue.POINTS);
+        }
+        float target = SkillPools.of(mc.player).toNext();
         shownFill += (target - shownFill) * 0.2f; // the arc glides up to its value
         float fade = Math.min(1f, shownTicks / (float) FADE_TICKS);
         float pulse = ClientSettings.reduceMotion() ? 0f : Math.max(0, shownTicks - (SHOW_TICKS - PULSE_TICKS)) / (float) PULSE_TICKS;
         int rgb = StyleHue.POINTS, cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
-        // soft disc of 2 px cells: it swells with the points and flares on a gain, faint at rest
+        // soft disc of 2 px cells: it swells toward the next level and flares on a gain, faint at rest
         double r = GLOW_R + 6 * shownFill + 3 * pulse;
         float peak = fade * (0.12f + 0.12f * shownFill + 0.14f * pulse);
         int n = (int) Math.ceil(r / 2);

@@ -320,8 +320,34 @@ public final class CoinShot {
             Vec3 to = centre.subtract(point);
             if (to.lengthSqr() < 1e-6 || to.length() > range || !clear(level, point, centre))
                 continue;
+            // a body already marked gets no new mark, or a coin would pay for one Exploit after another
+            if (shooter instanceof ServerPlayer && !FightStates.has(e, FightState.MARKED))
+                SENT.put(shooter.getUUID(), new Sent(e.getUUID(), now + SENT_TICKS));
+            else
+                SENT.remove(shooter.getUUID());
             return to.normalize();
         }
         return null;
+    }
+
+    /** The unmarked body a rebound was sent to, and the tick by which it must arrive. */
+    private record Sent(UUID body, long until) {
+    }
+
+    /** STAND-IN: the longest a rebound flies. */
+    private static final int SENT_TICKS = 40;
+    private static final io.github.soundgoodizerfan.feedback.core.Transient<Sent> SENT = io.github.soundgoodizerfan.feedback.core.Transient.create();
+
+    /** A rebound that lands marks the body it was sent to. */
+    @SubscribeEvent
+    public static void onLanded(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getNewDamage() <= 0f)
+            return;
+        Sent sent = SENT.get(p.getUUID());
+        if (sent == null || !sent.body().equals(event.getEntity().getUUID()))
+            return;
+        SENT.remove(p.getUUID());
+        if (event.getEntity().isAlive() && p.level().getGameTime() <= sent.until())
+            io.github.soundgoodizerfan.feedback.combat.skill.Weakness.coinMark(p, event.getEntity());
     }
 }

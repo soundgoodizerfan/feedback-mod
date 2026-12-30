@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 /**
- * Skill point awards and their diminishing returns. All placeholder figures, tuned by playing.
+ * What fighting pays toward the next level, and their diminishing returns. All placeholder figures, tuned by playing.
  * An award is {@code base * DECAY^c}, rounded, where {@code c} is how many recent awards the same
  * target (or parried attacker) already paid; one recent count is forgotten every
  * {@link #FORGET_TICKS}, so a dummy stops paying but a fresh enemy pays in full.
@@ -19,9 +19,12 @@ public final class SkillTuning {
     /** Highest count a target can build, and how many targets are remembered (oldest dropped). */
     public static final int MAX_COUNT = 8, MAX_RECENT = 12;
 
-    /** STAND-IN: the points level {@code n} of a style costs: a little more each time, 740 for all twenty. */
-    public static int cost(int n) {
-        return 16 + 2 * n;
+    /** The most levels anyone earns: all that the cap lets them spend, one style to the top and one to the side level in each half. */
+    public static final int MAX_EARNED = Style.Half.values().length * (Style.LEVELS + Style.SIDE_LEVEL);
+
+    /** STAND-IN: the pay it takes to earn the {@code n}th level, counted over all styles: a little more each time. */
+    public static int toEarn(int n) {
+        return 8 + n;
     }
 
     private SkillTuning() {

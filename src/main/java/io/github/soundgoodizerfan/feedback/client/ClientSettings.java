@@ -26,7 +26,7 @@ public final class ClientSettings {
             .define("gunArms", true);
 
     private static final ModConfigSpec.BooleanValue GAIN_WISP = B
-            .comment("A killing blow that earns skill points sends one small wisp in the tree's colour from the fallen creature to you. Applies at once, no restart.")
+            .comment("A killing blow that pays toward a level sends one small wisp in the style's colour from the fallen creature to you. Applies at once, no restart.")
             .define("gainWisp", true);
 
     private static final ModConfigSpec.BooleanValue BLOOD = B

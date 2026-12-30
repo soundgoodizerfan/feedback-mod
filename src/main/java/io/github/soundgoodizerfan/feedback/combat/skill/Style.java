@@ -19,7 +19,7 @@ import net.minecraft.util.StringRepresentable;
 /**
  * One fighting style, from {@code data/<ns>/style/*.json}: {@code {"style": id, "half": h, "order": n, "levels": [{stat, amount, skill?,
  * modifier?}]}}, a ladder of {@link #LEVELS} levels climbed in order. Every level raises one {@link Stat}; some also give a {@link Skill} or a
- * {@link Modifier}. Nothing in a style is bought by itself, only the next level, at {@link SkillTuning#cost}.
+ * {@link Modifier}. Nothing in a style is bought by itself, only the next level, for one level earned by fighting ({@link SkillPools#free}).
  * Skills gate the player's own combat moves only, never a machine or a recipe (plan 0.1's guard).
  */
 public record Style(String style, Half half, int order, List<Level> levels) {

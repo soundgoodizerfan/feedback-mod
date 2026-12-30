@@ -13,7 +13,7 @@
     {"stat": "mark_time", "amount": 40, "skill": {"id": "opening", "rearm": "time"}},
     {"stat": "bank_share", "amount": 0.04, "modifier": "duelist"},
     {"stat": "mark_time", "amount": 40},
-    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "coin_flip", "rearm": "strike"}},
+    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "coin_flip", "rearm": "strike", "leaves": ["marked"]}},
     {"stat": "rebound", "amount": 4},
     {"stat": "marked_damage", "amount": 0.03},
     {"stat": "mark_time", "amount": 40},

@@ -4,7 +4,9 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-29
 
-- Skill trees are now eight styles of twenty levels, four for defence (Tank, Dodge, Parry, Rally) and four for offence (Heavy, Pressure, Finisher, Afflict). Every level raises an attribute, and many also teach a skill or give a modifier. In each half one style goes to level 20 and a second to level 6 (see Skills).
+- Skill trees are now eight styles of twenty levels, four for defence (Tank, Dodge, Parry, Rally) and four for offence (Heavy, Pressure, Finisher, Afflict). Every level raises an attribute, and many also teach a skill or give a modifier. In each half one style goes to level 20 and a second to level 6. Fighting earns whole levels, and each one is spent on any style (see Skills).
+- The style screen (K) has two tabs: all eight styles on one, what you have learned and your cast slots on the other.
+- A Coin Flip rebound marks the body it hits.
 - Rally and Afflict are new. Field Dressing and Cauterize are in Rally; Slam, Whirl, Uproot, Ground Shock, Quake Leap, Steam Burst and Flashpoint are in Afflict. Sunder is in Heavy and Staff Guard in Parry.
 - Field Dressing also binds the wounds of a hurt ally, villager or golem you look at.
 - Shove is no longer a skill: anyone can use it, on its own key (O by default).
