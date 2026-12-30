@@ -137,7 +137,7 @@ Press **Left Alt** to roll in the direction you are moving (forward if you aren'
 - For the roll and its recovery your body is low: the hitbox drops to crawl height (0.6 blocks) at the same width, and the camera drops with it. You roll under a one-block gap, and shots aimed at your head pass over. When the recovery ends you stand again if there is headroom, and stay low until there is.
 - Afterwards you're open for **12 ticks** of recovery, then there is a **30 tick cooldown** before you can roll, kick *or* parry again.
 
-A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow earns [skill points](Skills.md#points).
+A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow counts toward a [style level](Skills.md#levels).
 
 ### Wall Kick
 

@@ -19,11 +19,11 @@ Each style has **20 levels**, learned in order.
 
 A modifier changes a rule and always carries a downside. A style gives one with level 9 and another with level 15 (Rally and Afflict give none), so modifiers come from a half's main style. A modifier's penalty cuts the whole blow. Modifiers go in three **sockets** at the bottom of the [skill screen](#the-skill-screen): **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A socket holds one modifier, and a modifier cannot be swapped during a fight.
 
-## Points
+## Levels
 
-All styles share **one pool of points**. Level 1 costs **18 points** and each level after it costs 2 more, up to 56 for level 20. The first 6 levels of a style cost 138 points and all 20 cost 740. Points and learned levels survive death.
+Fighting fills a bar toward your next level. Each level you earn is spent on one level of any [style](#styles), and each takes a little more fighting than the one before. You can earn **52** levels, enough for one style at 20 and one at 6 in each half. Earned and spent levels survive death.
 
-Points come only from fighting:
+The bar fills only from fighting:
 
 - Landing a [parry](Combat.md#parry), per attacker.
 - A [roll](Combat.md#roll) that dodged a blow struck by something, per attacker. Fire and other damage with no source do not count.
@@ -35,31 +35,31 @@ Cooking, forging, hazards, salvage and pushing vehicles pay nothing.
 
 **Repeats pay less.** An act pays 60% of its previous payout from the same target, and one repeat is forgotten every 10 seconds. A dummy stops paying; a fresh enemy pays in full. Both hands share one record per target, so striking one dummy with two weapons does not pay twice over.
 
-**Feedback.** A payout plays a soft chime that only you hear and brightens a faint gold glow around the crosshair. A killing blow that paid also sends one small wisp from the fallen creature to you; only you see it, and the "Skill kill wisp" client setting turns it off (Reduce motion also hides it).
+**Feedback.** A payout plays a soft chime that only you hear and brightens a faint gold glow around the crosshair. The glow swells as the bar fills. When you earn a level, a line under the crosshair says so, with a sound. A killing blow that paid also sends one small wisp from the fallen creature to you; only you see it, and the "Skill kill wisp" client setting turns it off (Reduce motion also hides it).
 
 ## The skill screen
 
-**K** opens the **Combat skills** screen; **Esc** or **K** closes it. Your points are at the top left, a tab for each half, **Defense** and **Offense**, at the top center with its count of learned levels, and the cast slots and modifier sockets at the bottom. On a small window the screen scrolls vertically.
+**K** opens the **Combat Styles** screen; **Esc** or **K** closes it. It has two tabs, **Styles** and **Equip**. The cast HUD is hidden while the screen is open.
 
-A tab shows its half's four styles as ladders climbing from one center. Each has its own color, and its name, level and standing sit under its first level: **Main style**, **Side pick** or **Closed**. Pointing at the name shows what the style is for and how far it can go. Levels the cap has shut are dimmed.
+### Styles tab
 
-Each rung is a level. A small numbered circle raises an attribute alone. A larger rung with an icon also teaches something, and its shape says what:
+All eight styles are listed at once, a row each, **Defense** on the left and **Offense** on the right. A row shows:
 
-- **Square:** a cast, for one of the five cast slots.
-- **Diamond:** a [modifier](#modifiers), for a socket.
-- **Circle:** a skill that works by itself once learned.
+- The style's name and level, and **Main style** or **Side pick** once that applies.
+- What the next level gives, and the next skill after it. A low window leaves out some of these lines; point at the row to read them.
+- A **+** button that spends a level on that style. It is grayed while you have none to spend.
+- A ladder of twenty rungs, lit as far as you have climbed. A dot marks a rung that teaches a skill or gives a modifier. Levels the cap has shut are gray.
 
-A small mark shows a level's state: `*` learned, `+` ready to learn, `!` too few points, `-` locked.
+A style that cannot go higher has no **+**, and its row says why. Pointing at a rung tells everything that level gives. Clicking a learned rung with a dot opens that skill on the Equip tab. **Levels left** and the bar for the next level are at the bottom.
 
-Icon chips show [fight states](#fight-states): on the left of a skill the states it needs, on the right the states it leaves. The icons are those of the state pips over bodies. Pointing at a chip explains the state. The cast HUD is hidden while the screen is open.
+### Equip tab
 
-Pointing at a rung shows its level and name and draws arcs to the skills it feeds and from the skills that feed it, running between styles of the same half.
+Everything you have learned is listed by kind: **Casts**, **Modifiers**, **Always on** and **Worn gear** (casts granted by rings, bangles and exo modules while worn). A cast has a square icon, a modifier a diamond and an always-on skill a circle. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
 
-Clicking a rung slides a panel in from the right with its icon, name, style and level, kind (cast, always on, modifier or attribute), whether it is learned, stamina and rearm, the fight states it needs and leaves, its description (scroll wheel when long), and what the level raises with your total so far. A locked level says why. The panel's button learns the style's **next** level, whichever rung is picked, and shows its cost; on a learned modifier it is **Equip** or **Unequip**. Clicking the rung again or empty space closes the panel.
+Clicking an entry describes it in a panel on the right: its style and level, kind, stamina and rearm, socket, the [fight states](#fight-states) it needs and leaves, and its description. Pointing at a state's icon explains it. Pointing at an entry rings the ones it sets up or is set up by.
 
-- **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it.
+- **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it. Worn gear casts are slotted the same way.
 - **Modifiers:** equip a learned modifier with the panel's **Equip** button, by clicking its socket while it is picked, or by dragging it onto the socket.
-- **Worn gear:** casts granted by worn gear (rings, bangles, exo modules) are listed in a **Worn gear** panel at the top left while the gear is worn, and are slotted the same way.
 
 ## Casts, keys and stamina
 
@@ -80,7 +80,7 @@ World sources:
 - A fall of two blocks or more, such as a knock off a ledge, makes a body airborne.
 - Fire, lava, magma blocks and other fire damage make it hot.
 - A solid block at your back braces you.
-- A read from [Size Up](#finisher) marks a creature.
+- A read from [Size Up](#finisher) or a [Coin Flip](#finisher) rebound marks a creature.
 - A mob with no target is unaware.
 
 **State pips.** Each state shows as a small icon: a gold star for staggered, a brown pushpin for pinned, two light blue upward chevrons for airborne, a magenta X for marked, a green question mark for unaware, a blue boot for braced, a flame for hot and a purple spiral for disordered. Bodies within 16 blocks carry a row of pips above their heads for their states. Your own states show under the stamina bar.
@@ -315,7 +315,7 @@ Reading a creature and hitting its openings.
 | Attribute | Each time | Levels | At level 20 | What it does |
 | --- | --- | --- | --- | --- |
 | Known Quarry | 3% | 1, 4, 7, 13, 17 | 15% | Your blows and shots land harder on anything marked. |
-| Long Memory | 2 s | 2, 5, 8, 10, 14, 18 | 12 s | Size Up holds its mark longer. |
+| Long Memory | 2 s | 2, 5, 8, 10, 14, 18 | 12 s | The marks you leave with Size Up and Coin Flip hold longer. |
 | True Ring | 4 blocks | 12, 16, 20 | 12 blocks | A coin's rebound finds a body further off. |
 
 | Level | Skill | What it does |
@@ -324,7 +324,7 @@ Reading a creature and hitting its openings.
 | 3 | Exploit | Cast, at something marked, in sight: for three seconds your next other hit on it lands two and a half times as hard. Execute, Quiet Kill and Flashpoint gain nothing from it and leave it standing. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
 | 5 | Quiet Kill | Cast, at something unaware or disordered within four blocks: one blow three times as hard as a full one, or twice on a disordered target, even one with no target. Nobody near who was not already after you notices, and it does not end Vanish. Needs unaware or disordered and uses it up. Rearms on a timer. Costs 25 stamina. |
 | 8 | Opening | Your blows and shots land harder for each setup on the target: nearly dead 20%, burning 20%, wet 10%, blinded 20%, staggered 30%, pinned 20%, unaware 25%, facing away 25%, marked 10%. Up to 80% together. |
-| 11 | Coin Flip | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. See [Lathe](Lathe.md) for coins. |
+| 11 | Coin Flip | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. A rebound that lands on an unmarked body marks it for fifteen seconds. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. Leaves marked. See [Lathe](Lathe.md) for coins. |
 | 20 | Execute | Cast, at something pinned within four blocks: a blow twice as hard as a full one, and death to anything under 30% health. A kill costs no stamina. Bosses only take the blow. Needs pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
 
 | Level | Modifier | Socket | What it does |
@@ -362,7 +362,7 @@ The [cap](#styles) decides which of these one player can have at once.
 - Barge leaves a body staggered and airborne: Throw or Slam in the air can follow.
 - Whirl staggers everything around you, and Throw then works on any of them.
 - Vault or Slip Through leaves the creature unaware of you, so Quiet Kill works at once.
-- Size Up marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
+- Size Up or a Coin Flip rebound marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
 - A hot weapon on a wet body triggers Steam Burst, which blinds everything nearby and leaves it disordered, so Quiet Kill works on it.
 - Flashpoint needs a burning body: fire, lava or a hot weapon sets it up.
 - Flurry or Kick staggers a body, which Throw can then pick up.
@@ -371,7 +371,7 @@ The [cap](#styles) decides which of these one player can have at once.
 
 ## Respeccing
 
-An **Unlearning Token** takes back every level of every style and returns the points. It isn't used up if you hadn't learned anything.
+An **Unlearning Token** takes back every level of every style and gives them all back to spend. It isn't used up if you hadn't learned anything.
 
 ```recipe
 feedback:unlearning_token
