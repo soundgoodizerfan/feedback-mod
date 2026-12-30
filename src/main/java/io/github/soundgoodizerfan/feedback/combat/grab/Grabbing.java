@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.grab;
 
+import io.github.soundgoodizerfan.feedback.combat.kick.WallPins;
+import java.util.ArrayList;
+import java.util.List;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
@@ -55,12 +58,21 @@ import java.util.UUID;
  * hit of {@link GrabTuning#BREAK_DAMAGE}. A body much heavier than the grabber cannot be held at all:
  * the rope takes the grabber instead. Server only; the rope is drawn by {@code TetherRopes} unchanged.
  * One hold per grabber; the tether's source id is the grabber's uuid.
+ * <p>Sticky hands hold longer and are harder to knock loose, but let go late ({@link #slow}), and stick the grabber to a body too heavy
+ * to lift.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Grabbing {
 
-    private record Hold(UUID target, int ticks) {
+    /** A hold; {@code then} is what sticky hands have been asked to do with the body, done in {@code delay} ticks, or null. */
+    private record Hold(UUID target, int ticks, boolean sticky, int delay, Runnable then) {
     }
+
+    /** Sticky hands on a body too heavy to lift: the grabber goes where it goes. */
+    private record Cling(UUID target, int ticks) {
+    }
+
+    private static final Map<UUID, Cling> CLINGS = new HashMap<>();
 
     private static final Map<UUID, Hold> HOLDS = new HashMap<>();
 
@@ -71,8 +83,9 @@ public final class Grabbing {
     private static final Transient<Boolean> LET_GO = Transient.create(GrabTuning.AGAIN_TICKS);
 
     /** How long a hold on {@code target} lasts: the base and a glove's better purchase; a player is never held for long. */
-    private static int holdTicks(Player player, LivingEntity target) {
-        return target instanceof Player ? GrabTuning.PLAYER_TICKS : GrabTuning.MAX_TICKS + (gloved(player) ? GrabTuning.GLOVE_HOLD : 0);
+    private static int holdTicks(Player player, LivingEntity target, boolean sticky) {
+        return target instanceof Player ? GrabTuning.PLAYER_TICKS
+                : GrabTuning.MAX_TICKS + (gloved(player) ? GrabTuning.GLOVE_HOLD : 0) + (sticky ? GrabTuning.STICK_HOLD : 0);
     }
 
     /** Whether {@code player} wears a glove: it improves the grab (longer hold, heavier targets), but the {@code grab} skill is what allows it. */
@@ -92,6 +105,21 @@ public final class Grabbing {
         return h == null ? null : find(player.server, h.target());
     }
 
+    /** Whether {@code player} holds something with sticky hands (server). */
+    public static boolean sticky(Player player) {
+        Hold h = HOLDS.get(player.getUUID());
+        return h != null && h.sticky();
+    }
+
+    /** Sticky hands do {@code then} with the held body late, if the hold lasts that long. False if they are already letting go. */
+    public static boolean slow(ServerPlayer player, Runnable then) {
+        Hold h = HOLDS.get(player.getUUID());
+        if (h == null || h.then() != null)
+            return false;
+        HOLDS.put(player.getUUID(), new Hold(h.target(), h.ticks(), h.sticky(), GrabTuning.STICK_LET_GO_TICKS, then));
+        return true;
+    }
+
     /** Lets go of whatever {@code player} holds, without a throw; returns the body that was held, or null. */
     public static LivingEntity drop(ServerPlayer player) {
         LivingEntity held = held(player);
@@ -109,12 +137,17 @@ public final class Grabbing {
         return BodyMass.of(target) <= BodyMass.of(player) * more * GrabTuning.MASS_RATIO * (gloved(player) ? GrabTuning.GLOVE_MASS : 1f);
     }
 
-    /** A grab press: lets go if holding, otherwise tries to take hold. */
+    /** A grab press: lets go if holding, otherwise tries to take hold. Nothing frees hands stuck to a body too heavy to lift. */
     public static void press(ServerPlayer player) {
         if (HOLDS.containsKey(player.getUUID())) {
-            release(player.server, player.getUUID());
+            if (sticky(player))
+                slow(player, () -> release(player.server, player.getUUID()));
+            else
+                release(player.server, player.getUUID());
             return;
         }
+        if (CLINGS.containsKey(player.getUUID()))
+            return;
         if (!Skills.unlocked(player, SkillKey.GRAB) || !CombatState.of(player).ready() || player.isPassenger() || player.isSpectator()) {
             denied(player);
             return;
@@ -131,6 +164,13 @@ public final class Grabbing {
             return;
         }
         if (!canLift(player, target)) {
+            Touch hands = Touch.hands(player);
+            if (hands.sticky() && !Allies.of(player, target)) {
+                CLINGS.put(player.getUUID(), new Cling(target.getUUID(), 0));
+                hands.spend(player);
+                CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 0.7f);
+                return;
+            }
             Vec3 toward = target.position().subtract(player.position()).multiply(1, 0, 1).normalize();
             player.setDeltaMovement(toward.scale(GrabTuning.YANK).add(0, 0.1, 0));
             player.hurtMarked = true;
@@ -143,9 +183,14 @@ public final class Grabbing {
 
     /** {@code player} now holds {@code target}, by {@code move}. */
     public static void hold(ServerPlayer player, LivingEntity target, String move) {
+        WallPins.free(target);
+        Touch hands = Touch.hands(player);
+        boolean sticky = hands.sticky() && !Allies.of(player, target) && !(target instanceof Player && justLetGo(target));
+        if (sticky)
+            hands.spend(player);
         Tethers.add(target, new Tether(player.getUUID(), new Tether.Anchor.OnEntity(player.getId()), GrabTuning.ROPE, 0f,
-                GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player, target))));
-        HOLDS.put(player.getUUID(), new Hold(target.getUUID(), 0));
+                GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player, target, sticky))));
+        HOLDS.put(player.getUUID(), new Hold(target.getUUID(), 0, sticky, 0, null));
         io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, move, target);
     }
 
@@ -186,15 +231,19 @@ public final class Grabbing {
 
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
+        MinecraftServer server = event.getServer();
+        if (!CLINGS.isEmpty())
+            cling(server);
         if (HOLDS.isEmpty())
             return;
-        MinecraftServer server = event.getServer();
+        // Run after the walk: each ends or changes a hold.
+        List<Runnable> due = new ArrayList<>();
         for (Iterator<Map.Entry<UUID, Hold>> it = HOLDS.entrySet().iterator(); it.hasNext(); ) {
             var entry = it.next();
             Hold h = entry.getValue();
             ServerPlayer grabber = server.getPlayerList().getPlayer(entry.getKey());
             LivingEntity target = grabber == null ? null : grabber.serverLevel().getEntity(h.target()) instanceof LivingEntity l ? l : null;
-            if (target == null || !target.isAlive() || !grabber.isAlive() || h.ticks() >= holdTicks(grabber, target) || Unmoved.on(target)
+            if (target == null || !target.isAlive() || !grabber.isAlive() || h.ticks() >= holdTicks(grabber, target, h.sticky()) || Unmoved.on(target)
                     || grabber.distanceTo(target) > GrabTuning.BREAK_DISTANCE) {
                 it.remove();
                 LivingEntity held = target != null ? target : find(server, h.target());
@@ -202,10 +251,37 @@ public final class Grabbing {
                     letGo(held, entry.getKey());
                 continue;
             }
-            entry.setValue(new Hold(h.target(), h.ticks() + 1));
+            entry.setValue(new Hold(h.target(), h.ticks() + 1, h.sticky(), h.delay() - 1, h.then()));
+            if (h.then() != null && h.delay() <= 1)
+                due.add(h.then());
             hold(grabber, target);
             if (h.ticks() % GrabTuning.SEAR_EVERY == 0)
                 glove(grabber, target);
+        }
+        due.forEach(Runnable::run);
+    }
+
+    /** Draws each grabber stuck to a body back within the rope of it, until the hand comes loose. */
+    private static void cling(MinecraftServer server) {
+        for (Iterator<Map.Entry<UUID, Cling>> it = CLINGS.entrySet().iterator(); it.hasNext(); ) {
+            var entry = it.next();
+            Cling c = entry.getValue();
+            ServerPlayer grabber = server.getPlayerList().getPlayer(entry.getKey());
+            LivingEntity target = grabber == null ? null : grabber.serverLevel().getEntity(c.target()) instanceof LivingEntity l ? l : null;
+            if (target == null || !target.isAlive() || !grabber.isAlive() || c.ticks() >= GrabTuning.CLING_TICKS
+                    || grabber.distanceTo(target) > GrabTuning.CLING_SNAP) {
+                it.remove();
+                continue;
+            }
+            entry.setValue(new Cling(c.target(), c.ticks() + 1));
+            Vec3 offset = target.position().add(0, target.getBbHeight() * 0.5, 0)
+                    .subtract(grabber.position().add(0, grabber.getBbHeight() * 0.5, 0));
+            double dist = offset.length();
+            if (dist <= GrabTuning.ROPE || Unmoved.on(grabber))
+                continue;
+            Vec3 pull = offset.scale(Math.min(GrabTuning.CLING_PULL, dist - GrabTuning.ROPE) / dist);
+            grabber.setDeltaMovement(pull.x, offset.y > GrabTuning.ROPE ? pull.y : grabber.getDeltaMovement().y, pull.z);
+            grabber.hurtMarked = true;
         }
     }
 
@@ -257,12 +333,14 @@ public final class Grabbing {
 
     @SubscribeEvent
     public static void onDamaged(LivingDamageEvent.Post event) {
-        if (event.getNewDamage() >= GrabTuning.BREAK_DAMAGE && event.getEntity() instanceof ServerPlayer p && HOLDS.containsKey(p.getUUID()))
+        if (event.getEntity() instanceof ServerPlayer p && HOLDS.containsKey(p.getUUID())
+                && event.getNewDamage() >= GrabTuning.BREAK_DAMAGE * (sticky(p) ? GrabTuning.STICK_BREAK : 1f))
             release(p.server, p.getUUID());
     }
 
     @SubscribeEvent
     public static void onStopped(ServerStoppedEvent event) {
         HOLDS.clear();
+        CLINGS.clear();
     }
 }

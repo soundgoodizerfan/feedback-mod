@@ -432,6 +432,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(FItems.ROBOT_TETHER.get(), Component.translatable("feedback.jei.info.robot_tether"));
         for (var piece : List.of(FModular.HELMET, FModular.CHESTPLATE, FModular.LEGGINGS, FModular.BOOTS))
             registration.addIngredientInfo(piece.get(), Component.translatable("feedback.jei.info.armor"));
+        for (var smeared : List.of(FModular.HAFTED_TOOL, FModular.GLOVE, FModular.EXO_GLOVES, FModular.BOOTS, FModular.EXO_BOOTS, FModular.SHIELD))
+            registration.addIngredientInfo(smeared.get(), Component.translatable("feedback.jei.info.contact"));
+        for (var stuff : List.of(net.minecraft.world.item.Items.HONEY_BOTTLE, net.minecraft.world.item.Items.SLIME_BALL))
+            registration.addIngredientInfo(stuff, Component.translatable("feedback.jei.info.contact"));
         registration.addIngredientInfo(FModular.SHIELD.get(), Component.translatable("feedback.jei.info.shield"));
         for (var piece : List.of(FModular.EXO_HELM, FModular.EXO_CHEST, FModular.EXO_LEGS, FModular.EXO_BOOTS))
             registration.addIngredientInfo(piece.get(), Component.translatable("feedback.jei.info.exo"));

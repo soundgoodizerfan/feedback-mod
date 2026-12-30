@@ -86,6 +86,22 @@ public final class KickTuning {
     /** A launched body takes its collision this many times over from a wall. */
     public static final float WALL_MULT = 1.5f;
 
+    /** Something both sticky and springy sticks to what it meets under this speed, blocks per tick, and bounces at or over it. */
+    public static final double CONTACT_BOUNCE_SPEED = 1.0;
+    /** A springy hit does this share of its damage. */
+    public static final float SPRING_DAMAGE = 0.5f;
+    /** A springy thrown body off a wall: the share of its speed into the wall it comes back with, and the most bounces in one flight. */
+    public static final double WALL_BOUNCE_KEEP = 0.7;
+    public static final int WALL_BOUNCES = 3;
+    /** A sticky thrown body on a wall: ticks it stays there (a player less), and blocks it can be moved by something else before it is off. */
+    public static final int WALL_PIN_TICKS = 60;
+    public static final double WALL_PIN_DRIFT = 1.0;
+    /** Share of the way back to its spot a pinned body is drawn each tick. */
+    public static final double WALL_PIN_DRAW = 0.5;
+    /** Sticky boots: blocks in front of the kicker the kicked body is drawn back to, ticks the draw lasts, its blocks per tick, and the least stagger. */
+    public static final double STICK_KICK_GAP = 1.2, STICK_KICK_PULL = 0.5;
+    public static final int STICK_KICK_TICKS = 6, STICK_KICK_STAGGER = 10;
+
     private KickTuning() {
     }
 }

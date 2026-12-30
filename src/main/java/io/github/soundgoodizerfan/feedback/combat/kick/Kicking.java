@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.kick;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
+import io.github.soundgoodizerfan.feedback.combat.cast.Hook;
+import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
+import io.github.soundgoodizerfan.feedback.combat.cast.Unmoved;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
@@ -45,7 +49,8 @@ import java.util.Optional;
  * only if the shove is large against the target's mass. The same impact over mass reads both ways,
  * the same stand-in mass the parry's stagger uses, so a heavy target resists the kick as it resists
  * a blow. A few steps of a combo ({@link KickTuning#FLOOR_STEPS}) go into it and knock any body down for the longest stagger
- * there is. There is no sprint kick (user ruling). The plain kick is instant.
+ * there is. There is no sprint kick (user ruling). The plain kick is instant. Sticky boots draw the kicked
+ * body back to the kicker instead of sending it away.
  * Server only; the client sends the press.
  */
 public final class Kicking {
@@ -138,23 +143,36 @@ public final class Kicking {
                 struck.z - dir.z * target.getBbWidth() / 2), dir, impact, null);
         float knock = Mth.clamp(impact / mass * KickTuning.KNOCK_PER_SPECIFIC_IMPACT, KickTuning.KNOCK_MIN,
                 KickTuning.KNOCK_MAX);
-        target.knockback(knock, -dir.x, -dir.z);
+        float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
+        Touch feet = Touch.feet(player);
+        // A body too heavy to shove is too heavy to draw.
+        boolean stuck = feet.sticky() && !Launches.bounces(true, feet.springy(), knock) && ratio < KickTuning.RECOIL_MASS_RATIO
+                && !Unmoved.on(target) && !Allies.of(player, target) && !(target instanceof Player && Grabbing.justLetGo(target));
+        if (!stuck)
+            target.knockback(knock, -dir.x, -dir.z);
+        else // the blow's own shove goes too
+            target.setDeltaMovement(0, target.getDeltaMovement().y, 0);
         target.hurtMarked = true;
-        if (floor)
-            stagger(target, ParryTuning.STAGGER_MAX, ParryTuning.STAGGER_SLOW);
-        else if (guard)
-            stagger(target, Math.max(KickTuning.GUARD_STAGGER_MIN, ParryTuning.staggerTicks(new Work(impact), mass)), ParryTuning.STAGGER_SLOW);
-        else if (ParryTuning.rawStaggerTicks(impact, mass) >= KickTuning.STAGGER_MIN_RAW)
-            stagger(target, ParryTuning.staggerTicks(new Work(impact), mass), ParryTuning.STAGGER_SLOW);
+        int ticks = floor ? ParryTuning.STAGGER_MAX
+                : guard ? Math.max(KickTuning.GUARD_STAGGER_MIN, ParryTuning.staggerTicks(new Work(impact), mass))
+                : ParryTuning.rawStaggerTicks(impact, mass) >= KickTuning.STAGGER_MIN_RAW ? ParryTuning.staggerTicks(new Work(impact), mass) : 0;
+        if (stuck)
+            ticks = Math.max(ticks, KickTuning.STICK_KICK_STAGGER);
+        if (ticks > 0)
+            stagger(target, ticks, ParryTuning.STAGGER_SLOW);
         Rearms.on(player, Rearm.STAGGER);
         // Rowelled spurs cut what the heel meets.
         io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.worn(player).stream().filter(w -> w.id().equals("rowel")).findFirst()
                 .ifPresent(w -> io.github.soundgoodizerfan.feedback.modular.trait.Billhook.open(target, player,
                         w.params().get("bleed_seconds", 4f), w.params().get("bleed_damage", 1f)));
-        // What the body hits on its way, it takes then.
-        Launches.launch(player, target, true);
+        if (stuck) {
+            Hook.drag(player, target, KickTuning.STICK_KICK_GAP, KickTuning.STICK_KICK_PULL, KickTuning.STICK_KICK_TICKS);
+            feet.spend(player);
+        } else {
+            // What the body hits on its way, it takes then.
+            Launches.launch(player, target, true);
+        }
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
-        float ratio = (BodyMass.of(target) + BodyMass.worn(target)) / (BodyMass.of(player) + BodyMass.worn(player));
         if (ratio >= KickTuning.RECOIL_MASS_RATIO)
             recoil(player, dir, ratio / (1 + ratio));
         (guard || floor ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());

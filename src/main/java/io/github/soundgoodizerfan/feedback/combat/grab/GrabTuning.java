@@ -44,6 +44,18 @@ public final class GrabTuning {
     /** Seconds a body burns at least when thrown from hot hands, and what a burning thrown body sets whoever it strikes alight for. */
     public static final int LIGHT_SECONDS = 3;
 
+    /** Sticky hands: ticks of hold they add on anything but a player, and how many times harder the grabber must be hit to lose it. */
+    public static final int STICK_HOLD = 40;
+    public static final float STICK_BREAK = 2f;
+    /** Sticky hands are slow to let go: ticks between asking to drop or throw a held body and it happening. */
+    public static final int STICK_LET_GO_TICKS = 10;
+    /**
+     * Sticky hands on a body too heavy to lift: ticks the grabber is stuck to it, the most blocks per tick it drags them, and the distance
+     * past which the two have been parted by something no hand survives (a teleport).
+     */
+    public static final int CLING_TICKS = 20;
+    public static final double CLING_PULL = 1.0, CLING_SNAP = 8;
+
     private GrabTuning() {
     }
 }

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.kick;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.Bowling;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -48,7 +49,8 @@ import java.util.UUID;
  * Bodies a kick or a throw has launched, watched until they hit something. A launched body takes its impact when it
  * really meets a block or another creature, by its speed and mass there; a second creature it strikes takes
  * a share, is shoved on and is watched in turn. Wall Smash adds the struck body's armour to the stagger of a
- * wall impact. The floor is left to fall damage. Server only.
+ * wall impact. A body thrown from sticky hands stays on the wall it meets ({@link WallPins}); one thrown from
+ * springy hands comes off it again. The floor is left to fall damage. Server only.
  *
  * <p>A mob's velocity is the server's own, read after each tick for the next. A player moves on their own
  * client, so their speed is what their position did, never more than it was the tick before.
@@ -76,6 +78,10 @@ public final class Launches {
         boolean thrown;
         /** The share of its impacts' work that hurts: less for a body thrown or batted, and for all it knocks on. */
         float hurts = 1f;
+        /** What the hands that threw it left on it: whether it stays on a wall, and whether it comes off one. */
+        boolean sticky, springy;
+        /** Walls it has bounced off. */
+        int bounces;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
         Vec3 velocity;
         Vec3 last;
@@ -104,10 +110,34 @@ public final class Launches {
 
     /** {@link #launch} for a body thrown or batted, which its own armour hurts when it lands against something. */
     public static void launchThrown(ServerPlayer thrower, LivingEntity body, boolean bodies) {
+        launchThrown(thrower, body, bodies, false, false);
+    }
+
+    /** {@link #launchThrown} from hands that are {@code sticky} or {@code springy}, which decides what a wall does with the body. */
+    public static void launchThrown(ServerPlayer thrower, LivingEntity body, boolean bodies, boolean sticky, boolean springy) {
+        Flight f = thrown(thrower, body, bodies);
+        f.sticky = sticky;
+        f.springy = springy;
+        start(f);
+    }
+
+    /** Watches {@code body}, which springy hands have just sent back the way it came. */
+    public static void launchBack(ServerPlayer catcher, LivingEntity body) {
+        Flight f = thrown(catcher, body, true);
+        f.hurts *= KickTuning.SPRING_DAMAGE;
+        start(f);
+    }
+
+    private static Flight thrown(ServerPlayer thrower, LivingEntity body, boolean bodies) {
         Flight f = new Flight(thrower, body, new HashSet<>(List.of(thrower.getUUID())), bodies);
         f.thrown = true;
         f.hurts = KickTuning.THROWN_DAMAGE;
-        start(f);
+        return f;
+    }
+
+    /** Whether something {@code sticky} and/or {@code springy} bounces what meets it at {@code speed} blocks per tick. */
+    public static boolean bounces(boolean sticky, boolean springy, double speed) {
+        return springy && (!sticky || speed >= KickTuning.CONTACT_BOUNCE_SPEED);
     }
 
     /** Watches {@code ally}, whom {@code thrower} has just thrown: what it meets is hurt by its whole mass, and it is not. */
@@ -119,6 +149,7 @@ public final class Launches {
     }
 
     private static void start(Flight f) {
+        WallPins.free(f.body);
         if (!f.body.isAlive() || f.velocity.length() < KickTuning.IMPACT_MIN_SPEED)
             return;
         FLIGHTS.put(f.body.getUUID(), f);
@@ -159,8 +190,9 @@ public final class Launches {
             return false;
         KickFx.trail((ServerLevel) body.level(), body, work(ParryTuning.standInMass(body), f.velocity.length()));
         LivingEntity other = f.bodies ? met(f, step) : null;
-        if (other instanceof ServerPlayer catcher && Catching.take(catcher, body)) {
-            tumble(body, f.velocity.normalize(), 0f);
+        if (other instanceof ServerPlayer catcher && Catching.take(catcher, body, f.velocity)) {
+            if (FLIGHTS.get(body.getUUID()) == f) // not sent back on a flight of its own
+                tumble(body, f.velocity.normalize(), 0f);
             return false;
         }
         if (other != null && collide(f, other))
@@ -171,8 +203,17 @@ public final class Launches {
                 tumble(body, blocked.normalize(), 0f);
             else if (through(f, blocked))
                 return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
-            else
-                wall(f, blocked);
+            else if (f.springy && f.bounces < KickTuning.WALL_BOUNCES && bounces(f.sticky, true, blocked.length())) {
+                wall(f, blocked, KickTuning.SPRING_DAMAGE);
+                bounce(f, blocked);
+                return true;
+            } else {
+                wall(f, blocked, 1f);
+                if (f.sticky && !(f.springy && blocked.length() >= KickTuning.CONTACT_BOUNCE_SPEED)) {
+                    WallPins.pin(f.kicker, body);
+                    Bowling.stuck(f.kicker, body);
+                }
+            }
             return false;
         }
         // A glance off a side wall: that part of the motion is gone.
@@ -317,8 +358,21 @@ public final class Launches {
         return true;
     }
 
-    /** The flying body meets a block with {@code blocked} of its velocity: all of that energy goes into the body. */
-    private static void wall(Flight f, Vec3 blocked) {
+    /** The flight goes on off the wall: the part of it that ran into the block comes back, slower. */
+    private static void bounce(Flight f, Vec3 blocked) {
+        LivingEntity body = f.body;
+        f.bounces++;
+        f.velocity = f.velocity.subtract(blocked).subtract(blocked.scale(KickTuning.WALL_BOUNCE_KEEP));
+        body.setDeltaMovement(f.velocity.x, body.getDeltaMovement().y, f.velocity.z);
+        body.hurtMarked = true;
+        double speed = f.velocity.length();
+        if (speed >= KickTuning.TUMBLE_MIN_SPEED)
+            tumble(body, f.velocity.scale(1 / speed), KickTuning.TUMBLE_MIN_DEG);
+        Bowling.bounced(f.kicker, body);
+    }
+
+    /** The flying body meets a block with {@code blocked} of its velocity: all of that energy goes into the body, {@code share} of it hurting. */
+    private static void wall(Flight f, Vec3 blocked, float share) {
         LivingEntity body = f.body;
         float mass = ParryTuning.standInMass(body);
         float work = work(mass, blocked.length());
@@ -328,7 +382,7 @@ public final class Launches {
         body.setDeltaMovement(blocked.x != 0 ? 0 : delta.x, delta.y, blocked.z != 0 ? 0 : delta.z);
         // The wall is the second hit, half again as hard; the armour the target carries goes into it with the body.
         float own = f.thrown ? 1f + BodyMass.worn(body) / mass : 1f; // squared: the armour already slowed the flight by its root
-        strike(f, body, work * KickTuning.WALL_MULT * own * own, -1);
+        strike(f, body, work * KickTuning.WALL_MULT * own * own * share, -1);
         Kicking.stagger(body, ParryTuning.staggerTicks(new Work(work + armour), mass), ParryTuning.STAGGER_SLOW);
         Rearms.on(f.kicker, Rearm.STAGGER);
         FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());

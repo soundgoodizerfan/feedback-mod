@@ -11,6 +11,9 @@ public final class HeavyTuning {
     private HeavyTuning() {
     }
 
+    /** A sticky hook: how many times as long anything but a player stays pinned, and the ticks of recovery it costs the hooker. */
+    static final int STICK_HOOK_PIN = 2, STICK_HOOK_RECOVERY = 10;
+
     /** Leave It In: reach, how far off it can still be ripped out, ticks it stays in (a player's body a quarter), the second hit over the first, and the speed a light weapon takes and a heavy one adds. */
     public static final double LEAVE_REACH = 3.5, RIP_REACH = 5;
     public static final int LEAVE_TICKS = 200;

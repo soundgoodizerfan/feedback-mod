@@ -19,6 +19,14 @@ public final class DefenceTuning {
     public static final double CATCH_SPEED = 0.25;
     public static final float CATCH_CONE = 60f, CATCH_MASS = 2f;
     public static final int CATCH_EVERY = 160;
+    /** Springy hands: the share of its speed a caught body is sent back with. */
+    public static final double CATCH_BACK = 0.8;
+    /**
+     * Springy guard: the least and most blocks per tick a striker is thrown off a braced fighter, what their own closing speed is multiplied by
+     * in between, the lift, and the share of the stagger still given.
+     */
+    static final double BRACE_BOUNCE_MIN = 0.5, BRACE_BOUNCE_MAX = 1.5, BRACE_BOUNCE_OF_CLOSING = 1.5, BRACE_BOUNCE_LIFT = 0.25;
+    static final float BRACE_BOUNCE_STAGGER = 0.5f;
     /** What the ground, and the air, leave of a creature's speed at the end of a tick. */
     public static final double GROUND_KEEP = 0.546, AIR_KEEP = 0.91;
 

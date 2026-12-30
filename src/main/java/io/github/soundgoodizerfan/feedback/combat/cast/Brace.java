@@ -32,7 +32,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 
-/** Brace, always on once owned (a stance, not a cast): while crouched, knockback cannot move you and every blow from in front is held by your mass (armour counts) against the attacker's; the held share goes into the attacker as stagger and the held weapon wears for it. */
+/** Brace, always on once owned (a stance, not a cast): while crouched, knockback cannot move you and every blow from in front is held by your mass (armour counts) against the attacker's; the held share goes into the attacker as stagger and the held weapon wears for it. A springy guard also throws whoever strikes it by hand back off it, and staggers them less. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Brace {
 
@@ -50,7 +50,13 @@ public final class Brace {
         mine += with;
         float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, with > 0f ? RallyTuning.BACKED_HOLD : 0.6f);
         event.setAmount(event.getAmount() - held);
-        stagger(p, foe, new Work(held * ParryTuning.WORK_PER_DAMAGE));
+        Touch guard = event.getSource().getDirectEntity() == foe && !Allies.of(p, foe) ? Touch.guard(p) : null;
+        boolean sprung = guard != null && guard.springy();
+        stagger(p, foe, new Work(held * ParryTuning.WORK_PER_DAMAGE * (sprung ? DefenceTuning.BRACE_BOUNCE_STAGGER : 1f)));
+        if (sprung) {
+            bounce(p, foe, Math.min(1f, mine / theirs));
+            guard.spend(p);
+        }
         ItemStack weapon = p.getMainHandItem();
         if (weapon.isDamageableItem())
             weapon.hurtAndBreak(Math.max(1, (int) (held / 4)), p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
@@ -59,6 +65,15 @@ public final class Brace {
         CastFx.shards(lv, clash, 0xFFFFFF, 1.1f, 6);
         CastFx.pulse(lv, clash, foe.position().subtract(p.position()).multiply(1, 0, 1), CastFx.STEEL, 1.2f, 7);
         CastFx.sound(lv, clash, FSounds.CAST_GUARD.get(), 1f, 0.8f);
+    }
+
+    /** Throws {@code foe} off along the line between the two, the faster they came the harder, the heavier they are the less. */
+    private static void bounce(ServerPlayer p, LivingEntity foe, float mass) {
+        Vec3 away = foe.position().subtract(p.position()).multiply(1, 0, 1).normalize();
+        double closing = Math.max(0, -foe.getDeltaMovement().dot(away));
+        double v = Mth.clamp(closing * DefenceTuning.BRACE_BOUNCE_OF_CLOSING, DefenceTuning.BRACE_BOUNCE_MIN, DefenceTuning.BRACE_BOUNCE_MAX) * mass;
+        // A tick on: the attacker's own blow slows them after this one is judged.
+        Casts.later(p, 1, () -> Casts.fling(foe, away.x * v, DefenceTuning.BRACE_BOUNCE_LIFT * mass, away.z * v));
     }
 
     /** Braced is crouching with the skill: the player's own stance, so there is no window or key. */

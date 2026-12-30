@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.roll;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Map;
 import java.util.UUID;
 
@@ -27,7 +30,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * fighter off it, up and back; against a wall beside them it runs them along it. The client sends the press ({@link WallKickPayload}); the server decides.
  * It needs momentum: the fighter was sprinting or rolling on the ground (or is mid-roll) within
  * {@link WallKickTuning#MOMENTUM_TICKS}, and a kick spends it, so a wall cannot be climbed by kicking
- * again and again without touching the ground to build speed anew. Direction assumes the fighter faces
+ * again and again without touching the ground to build speed anew. Springy boots give one kick more off a faced wall before landing,
+ * with no momentum asked. Direction assumes the fighter faces
  * the wall: straight back from the horizontal look.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -36,6 +40,9 @@ public final class WallKicking {
     /** Game tick each player last had momentum (sprinting on the ground, or rolling). */
     private static final Map<UUID, Long> MOMENTUM = new HashMap<>();
 
+    /** Who has kicked off a wall since they last stood, and who has had the springy boots' extra kick since then. */
+    private static final Set<UUID> KICKED = new HashSet<>(), SPRUNG = new HashSet<>();
+
     private WallKicking() {
     }
 
@@ -43,6 +50,10 @@ public final class WallKicking {
     public static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
+        if (p.onGround()) {
+            KICKED.remove(p.getUUID());
+            SPRUNG.remove(p.getUUID());
+        }
         CombatPhase phase = CombatState.of(p).phase();
         if (p.isSprinting() && p.onGround() || phase == CombatPhase.ROLL || phase == CombatPhase.ROLL_RECOVERY)
             MOMENTUM.put(p.getUUID(), p.level().getGameTime());
@@ -60,12 +71,21 @@ public final class WallKicking {
     /** The tap: a wall faced is kicked off, one beside you is run along ({@link WallRun}). Either spends the momentum and some hunger. */
     public static void kick(ServerPlayer player) {
         Long last = MOMENTUM.get(player.getUUID());
-        if (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS
-                || player.onGround() || player.isSpectator() || player.isPassenger() || !Skills.unlocked(player, SkillKey.WALL_KICK))
+        if (player.onGround() || player.isSpectator() || player.isPassenger() || !Skills.unlocked(player, SkillKey.WALL_KICK))
             return;
         boolean faced = facingWall(player);
-        if (!faced && !WallRun.act(player))
+        if (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS) {
+            if (!faced || !KICKED.contains(player.getUUID()) || SPRUNG.contains(player.getUUID()))
+                return;
+            Touch boots = Touch.feet(player);
+            if (!boots.springy())
+                return;
+            SPRUNG.add(player.getUUID());
+            boots.spend(player);
+        } else if (!faced && !WallRun.act(player))
             return;
+        if (faced)
+            KICKED.add(player.getUUID());
         MOMENTUM.remove(player.getUUID());
         player.causeFoodExhaustion(WallKickTuning.EXHAUSTION);
         player.fallDistance = 0f;
