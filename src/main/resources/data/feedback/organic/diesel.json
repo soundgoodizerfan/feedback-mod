@@ -1,0 +1,22 @@
+{
+  "cracks": [
+    {
+      "in_mb": 100,
+      "out": [
+        {
+          "fluid": "feedback:propylene",
+          "mb": 35
+        },
+        {
+          "fluid": "feedback:butadiene",
+          "mb": 20
+        }
+      ],
+      "min": 680,
+      "at": 760,
+      "max": 840,
+      "heat": -10,
+      "spoil": 1100
+    }
+  ]
+}

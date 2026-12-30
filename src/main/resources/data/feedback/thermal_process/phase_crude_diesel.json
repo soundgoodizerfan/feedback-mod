@@ -13,6 +13,7 @@
     "liquid_fluid": "feedback:diesel",
     "gas_fluid": "feedback:diesel_vapour",
     "material": "feedback:diesel",
-    "light_share": 0.8
+    "light_share": 0.8,
+    "residue": "feedback:heavy_oil"
   }
 }

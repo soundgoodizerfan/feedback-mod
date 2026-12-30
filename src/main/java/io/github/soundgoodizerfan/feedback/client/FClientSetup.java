@@ -339,6 +339,13 @@ public class FClientSetup {
         event.registerFluidType(waterTinted(0xFFE6E6D8), FFluidTypes.type("polyethylene_melt").get());
         event.registerFluidType(waterTinted(0xFF4A9A9A), FFluidTypes.type("soul_resin_melt").get());
         event.registerFluidType(waterTinted(0x66DDE8EE), FFluidTypes.type("ethylene").get());
+        event.registerFluidType(waterTinted(0x55E8E4DC), FFluidTypes.type("propylene").get());
+        event.registerFluidType(waterTinted(0x55E4DCC4), FFluidTypes.type("butadiene").get());
+        event.registerFluidType(waterTinted(0x66DCE8D4), FFluidTypes.type("vinyl_chloride").get());
+        event.registerFluidType(waterTinted(0xFFE4E8EA), FFluidTypes.type("polypropylene_melt").get());
+        event.registerFluidType(waterTinted(0xFFD8D4C4), FFluidTypes.type("pvc_melt").get());
+        event.registerFluidType(waterTinted(0xFF4A443E), FFluidTypes.type("synthetic_rubber_melt").get());
+        event.registerFluidType(waterTinted(0xFF17130F), FFluidTypes.type("bitumen_melt").get());
         event.registerFluidType(waterTinted(0xFFEAEAD0), FFluidTypes.type("xylene").get());
         event.registerFluidType(waterTinted(0xFFF0EEE6), FFluidTypes.type("terephthalic_acid").get());
         event.registerFluidType(waterTinted(0x44E8F0F4), FFluidTypes.type("ethylene_oxide").get());

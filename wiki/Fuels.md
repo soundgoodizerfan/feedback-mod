@@ -15,10 +15,13 @@ A fuel's material sets how it burns. Anything that burns has a **flame temperatu
 | [Nitroglycerin](Chemicals.md#glycerol-nitroglycerin-and-dynamite) | 1700 Tu | 210 Tu | flashes at 200 Tu |
 | Soul Oil | 1050 Tu | 260 Tu | carries oxygen of its own (see below) |
 | Ethylene | 1300 Tu | 450 Tu | gas |
+| [Propylene](Chemicals.md#propylene-and-butadiene) | 1300 Tu | 455 Tu | gas; flashes at -108 Tu |
+| [Butadiene](Chemicals.md#propylene-and-butadiene) | 1300 Tu | 420 Tu | gas; flashes at -76 Tu |
+| [Vinyl Chloride](Chemicals.md#vinyl-chloride) | 1300 Tu | 472 Tu | gas, toxic; flashes at -78 Tu |
 | Wisp Gas | 1050 Tu | 1000 Tu | gas |
 | [Hydrogen](Chemicals.md#hydrogen) | 2200 Tu | | gas |
 
-Where the cuts come from: [Oil](Oil.md) is split in a [Fractionating Column](Fractionating_Column.md); heavy oil cracks in a [Reactor](Reactor.md); [soul oil and wisp gas](Oil.md#soul-oil) come from the reactor's soul retort.
+Where the cuts come from: [Oil](Oil.md) is split in a [Fractionating Column](Fractionating_Column.md); [heavy oil](Oil.md#heavy-oil) cracks in a [Reactor](Reactor.md); [soul oil and wisp gas](Oil.md#soul-oil) come from the reactor's soul retort.
 
 ## What the figures do
 

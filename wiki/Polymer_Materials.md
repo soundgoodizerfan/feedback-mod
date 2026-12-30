@@ -29,8 +29,14 @@ A polymer starts as a **melt**, a hot fluid.
 - **Soul Resin Melt** is the Nether's plastic, tougher than polyethylene. It comes from the Reactor too: [soul oil](Oil.md#soul-oil) polymerized over a catalyst at 180 to 300 Tu and a little pressure (100 mB gives 20 mB).
 
 - **Polyester Melt** comes from the Reactor: terephthalic acid and ethylene glycol condensed at 260 to 300 Tu, no pressure needed ([Chemicals](Chemicals.md#polyester-chain)).
+- **Polypropylene Melt** is [propylene](Chemicals.md#propylene-and-butadiene) polymerized in the Reactor over a catalyst. It is the polymer in fiberglass, carbon fiber and basalt fiber ([Composite Materials](Composite_Materials.md)).
+- **Synthetic Rubber Melt** is [butadiene](Chemicals.md#propylene-and-butadiene) polymerized with water in the Reactor.
+- **PVC Melt** is [vinyl chloride](Chemicals.md#vinyl-chloride) polymerized with water in the Reactor under pressure.
+- **Bitumen Melt** is [heavy oil](Oil.md#heavy-oil) blown with air in the Reactor.
 
-Pour a melt into a mold pressed from an ingot, from a [crucible or ladle](Casting.md) and it sets into an **ingot** (polyethylene at 100 Tu, soul resin at 150, polyester at 255). From the ingot the other forms follow:
+Windows and amounts for each are in the [Reactor](Reactor.md#the-reactions) table.
+
+Pour a melt into a mold pressed from an ingot, from a [crucible or ladle](Casting.md) and it sets into an **ingot** once it cools to the polymer's *Melts at* figure. PVC and synthetic rubber form cooler than that, so they set as soon as they are poured. From the ingot the other forms follow:
 
 | Form | Made by |
 | --- | --- |

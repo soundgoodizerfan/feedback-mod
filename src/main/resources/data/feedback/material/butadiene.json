@@ -1,0 +1,32 @@
+{
+  "kind": "fluid",
+  "traits": [
+    "flammable"
+  ],
+  "hardness": 1,
+  "density": 0.0023,
+  "thermal": {
+    "cooling_rate": 1,
+    "conductivity": 3.99e-06,
+    "oxidation_temperature": 420,
+    "melting_point": -109,
+    "boiling_point": -4,
+    "specific_heat": 1.47,
+    "latent_heat_fusion": 148,
+    "latent_heat_vaporisation": 418
+  },
+  "combustion": {
+    "flame_temperature": 1300,
+    "burn_ticks": 300,
+    "spread": 0.05,
+    "flash_point": -76
+  },
+  "molten": {
+    "viscosity": 0.0075
+  },
+  "toxicity": 0.4,
+  "separation": {
+    "reflectivity": 0.02
+  },
+  "corrosion_resistance": 1.0
+}

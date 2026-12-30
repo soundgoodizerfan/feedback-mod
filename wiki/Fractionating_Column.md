@@ -18,7 +18,7 @@ The base of the column. Like a [Boiler](Boiler.md) it takes heat from **below**:
 
 - **Feed it** with a bucket (right-click), a [Pipe](Pipe.md), or a [Pump](Pump.md). It also reaches for crude from any neighbor at its sides and underneath, the way a [Steam Engine](Steam_Engine.md) reaches for steam. It accepts only crude; water is boiled in a [Boiler](Boiler.md).
 - **Steam cleans the trays.** Steam pumped into the reboiler is spent on cleaning: while the reboiler is under **420 Tu** it lifts coke off every tray.
-- The heavy bottoms stay in the reboiler while it still has lights to boil; only the light cuts leave. Once the lights are boiled off, the spent bottoms drain out of the reboiler through a pipe.
+- The heavy bottoms stay in the reboiler while it still has lights to boil; only the light cuts leave. Once the lights are boiled off, a pipe drains what is left as [Heavy Oil](Oil.md#heavy-oil).
 - Each cut starts boiling once the reboiler passes its boiling point: **naphtha 100 Tu, kerosene 180 Tu, diesel 300 Tu**. A hotter reboiler makes every tray hotter, so every cut moves heavier.
 
 The feed's grade matters. A crude with more light fraction gives more of every cut. As the lights are boiled off, the feed left in the reboiler holds less of them. See [grades](Oil.md#grades).
@@ -63,7 +63,7 @@ A tray hotter than **420 Tu** cokes up, faster for a heavier feed and faster the
 
 ## Echo crude
 
-The reboiler takes [echo crude](Oil.md#echo-crude) like any crude and distils it through the same cuts, with a smaller share of them. The stored experience stays behind and concentrates in the heavy bottoms. Drain the bottoms into a vessel and heat it above about **200 Tu**: the bottoms release their experience into the vessel's bank. A [Smelter Tap](Experience.md#taps) on the vessel drains the bank into an XP run; a full bank spills as orbs.
+The reboiler takes [echo crude](Oil.md#echo-crude) like any crude and distils it through the same cuts, with a smaller share of them. The stored experience stays behind and concentrates in the heavy oil. Drain it into a vessel and heat it above about **200 Tu**: the oil releases its experience into the vessel's bank. A [Smelter Tap](Experience.md#taps) on the vessel drains the bank into an XP run; a full bank spills as orbs.
 
 ## The top of the column
 

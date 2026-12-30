@@ -1,0 +1,24 @@
+{
+  "polymerises": {
+    "in_mb": 100,
+    "with": [
+      {
+        "fluid": "minecraft:water",
+        "mb": 100
+      }
+    ],
+    "out": [
+      {
+        "fluid": "feedback:synthetic_rubber_melt",
+        "mb": 20
+      }
+    ],
+    "min": 30,
+    "at": 50,
+    "max": 80,
+    "tpu": 300,
+    "spoil": 300,
+    "pu": 1,
+    "heat": 8
+  }
+}

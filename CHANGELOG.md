@@ -4,6 +4,10 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-29
 
+- Polypropylene, PVC, synthetic rubber, bitumen and boron can be made, and with them fiberglass, carbon fiber, basalt fiber, carbon-carbon and blank music discs (see Polymer Materials, Chemicals).
+- A Fractionating Column drains Heavy Oil once a crude's light cuts are boiled off (see Fractionating Column).
+- Liquid diesel cracks into propylene and butadiene, and ethylene takes chlorine to vinyl chloride, in the Reactor.
+- The Rolling Mill grinds coal, sulfur, saltpeter, salt, sand, clay balls, brick and plain rock to dust (see Rolling Mill).
 - Fixing the design clears four of one color touching in any shape; bolts drop, solder runs into gaps, welds hold on, the drawing shows the prototype's parts, and a test run shakes loose fixes down (see Treatise, Writing up a proven prototype).
 - Fixing the design has its own music, which builds up as you fix bodges and falls apart as the pile climbs; the mod's client settings can turn it off.
 - Researching a blob has its own music, which builds up as you narrow the words down and thins out as the tries run low; the mod's client settings can turn it off (see Research Table, Blobs).

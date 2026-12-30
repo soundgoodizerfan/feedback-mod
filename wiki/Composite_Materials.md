@@ -1,6 +1,6 @@
 # Composite Materials
 
-A **composite** is two materials mixed into one plate: light and tough. Each is a mixture of two materials in the stated shares, and comes out as a plate.
+A **composite** is two materials mixed into one plate: light and tough. Each is a mixture of two materials in the stated shares, and comes out as a plate. The polypropylene in three of them is cast from [Polypropylene Melt](Polymer_Materials.md#making-polymers).
 
 ## Mixed composites
 

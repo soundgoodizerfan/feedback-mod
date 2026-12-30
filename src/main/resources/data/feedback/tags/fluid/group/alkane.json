@@ -3,6 +3,7 @@
     "feedback:methane",
     "feedback:naphtha",
     "feedback:naphtha_vapour",
-    "feedback:heavy_oil"
+    "feedback:heavy_oil",
+    "feedback:diesel"
   ]
 }

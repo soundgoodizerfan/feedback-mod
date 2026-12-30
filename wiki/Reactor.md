@@ -1,6 +1,6 @@
 # Reactor
 
-A steel pressure vessel that holds a mixture hot, under pressure, over a catalyst, and runs whichever reaction its contents match (each has a JEI *reaction* page). (The nuclear machine is the [Fission Reactor](Fission_Reactor.md).) Heavy oil from a [Fractionating Column](Fractionating_Column.md) cracks into diesel and naphtha here; ethylene polymerizes into plastic; soul sand cooks into [soul oil](Oil.md#soul-oil).
+A steel pressure vessel that holds a mixture hot, under pressure, over a catalyst, and runs whichever reaction its contents match (each has a JEI *reaction* page). (The nuclear machine is the [Fission Reactor](Fission_Reactor.md).) Heavy oil from a [Fractionating Column](Fractionating_Column.md) cracks into diesel and naphtha here; gases polymerize into [plastics and rubber](Polymer_Materials.md); soul sand cooks into [soul oil](Oil.md#soul-oil).
 
 **A reactor holds its gas under pressure, and it can burst** ([Pressure](#pressure)).
 
@@ -45,6 +45,10 @@ Some reactions give off heat, which warms the reactor.
 | --- | --- | --- | --- |
 | **Polycondensation** | 50 mB terephthalic acid, 50 mB ethylene glycol | 20 mB polyester melt and 30 mB water; held past 300 Tu, 10 mB melt and 10 mB [acetaldehyde](Chemicals.md#polyester-chain) instead | 260 to 300 Tu, best 280 |
 | **Polymerization** | 100 mB ethylene, a catalyst bed, **1 Pu** at least (best from 2 Pu) | 10 mB polyethylene melt, and some heat | 120 to 220 Tu, best 160 |
+| **Propylene polymerization** | 100 mB propylene, a catalyst bed, **1 Pu** at least (best from 2 Pu) | 10 mB polypropylene melt, and some heat | 165 to 240 Tu, best 190 |
+| **Butadiene polymerization** | 100 mB butadiene, 100 mB water, **1 Pu** at least (best from 2 Pu) | 20 mB synthetic rubber melt, and some heat | 30 to 80 Tu, best 50 |
+| **Vinyl chloride polymerization** | 100 mB vinyl chloride, 100 mB water, **2 Pu** at least (best from 4 Pu) | 20 mB PVC melt, and some heat | 40 to 80 Tu, best 58 |
+| **Bitumen** | 100 mB [heavy oil](Oil.md#heavy-oil), 100 mB air | 90 mB bitumen melt, and some heat | 200 to 300 Tu, best 250 |
 | **Soul polymerization** | 100 mB soul oil, a catalyst bed, **1 Pu** at least (best from 2 Pu) | 20 mB soul resin melt | 180 to 300 Tu, best 220 |
 | **Soul retort** | one Soul Sand or Soul Soil in the hopper | 60 mB soul oil, 20 mB wisp gas and a **Husk Sand** | 300 to 600 Tu, best 420 |
 | **Magma settling** | 1000 mB [Magma Melt](Magma_Drill.md#settling-the-melt) | 500 mB molten iron, 60 mB molten nickel, 20 mB molten cobalt and 300 mB molten slag | 1550 Tu or more, best 1700 |
@@ -103,11 +107,11 @@ Porous Aggregate, left by the End stone row, is a very light rock that barely co
 
 **Leach rows.** Every ore that bears a metal has a leach row in sulfuric, hydrochloric or nitric acid, and every ore concentrate has one that dissolves its metal into a liquor, with a reagent (sulfuric acid, lye, or brine and hypochlorite) and a window of its own, and a row that precipitates a dissolved metal out with hydrogen. They are laid out ore by ore in [Ore Processing](Ore_Processing.md#leaching-and-winning) and listed in JEI.
 
-The cold rows need no catalyst bed. Their temperatures are set by the Cryocooler against the reactor. A toxic gas the output tanks have no room for escapes as a [fume cloud](Hazards.md#fume-clouds). JEI shows every row. Polymerization, soul polymerization and polycondensation make the melts that become [Polymers](Polymer_Materials.md); soul oil and wisp gas are fuels ([Soul Oil](Oil.md#soul-oil), [Fuels](Fuels.md)).
+The cold rows need no catalyst bed. Their temperatures are set by the Cryocooler against the reactor. A toxic gas the output tanks have no room for escapes as a [fume cloud](Hazards.md#fume-clouds). JEI shows every row. The polymerizations, polycondensation and bitumen blowing make the melts that become [Polymers](Polymer_Materials.md); soul oil and wisp gas are fuels ([Soul Oil](Oil.md#soul-oil), [Fuels](Fuels.md)).
 
 ## Catalysts
 
-A catalyst speeds a reaction up without being used up. The bed is a single item, and each reaction that needs one accepts particular items. A **catalyst bed** in the table above (cracking, both polymerizations, sulfuric acid, methane) is a brick or blaze powder; nitrogen separation takes a **molecular sieve** bed, which is charcoal; the other rows name their ingots.
+A catalyst speeds a reaction up without being used up. The bed is a single item, and each reaction that needs one accepts particular items. A **catalyst bed** in the table above (cracking; ethylene, propylene and soul polymerization; sulfuric acid; methane) is a brick or blaze powder; nitrogen separation takes a **molecular sieve** bed, which is charcoal; the other rows name their ingots.
 
 | Bed | Speed | Sulfur tolerance | Burn it clean at | Sinters at |
 | --- | --- | --- | --- | --- |

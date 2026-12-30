@@ -1,0 +1,13 @@
+{
+  "from": "ball",
+  "to": "dust",
+  "operation": "roll",
+  "base": 3,
+  "slope": 1.0,
+  "kinds": [
+    "granular"
+  ],
+  "without": [
+    "crushed"
+  ]
+}

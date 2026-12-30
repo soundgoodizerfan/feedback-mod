@@ -38,7 +38,7 @@ Deep under the Overworld, in the Deep Dark below **y -20**, lie rare **echo crud
 - A [Survey Meter](Instruments.md#survey-meter) lists **Echo crude basin** with a rough size and a bearing, as for crude.
 - A derrick and wellhead draw it like any crude ([Getting oil out of the ground](#getting-oil-out-of-the-ground)).
 
-Echo crude is dense (**0.97**) with a small light fraction, so it gives less naphtha, kerosene and diesel than a typical crude. It carries **stored experience** in the fluid itself. The [column](Fractionating_Column.md#echo-crude) leaves the experience in the heavy bottoms, and heating the bottoms releases it into the vessel's bank for a [Smelter Tap](Experience.md#taps) to drain.
+Echo crude is dense (**0.97**) with a small light fraction, so it gives less naphtha, kerosene and diesel than a typical crude. It carries **stored experience** in the fluid itself. The [column](Fractionating_Column.md#echo-crude) leaves the experience in the heavy oil, and heating that oil releases it into the vessel's bank for a [Smelter Tap](Experience.md#taps) to drain.
 
 #### Echo crude strain
 
@@ -60,7 +60,13 @@ A [Fractionating Column](Fractionating_Column.md) boils crude into three cuts, e
 | Kerosene | 180 Tu | 70 Tu | |
 | Diesel | 300 Tu | none | does not give off vapor on its own |
 
-Crude oil itself flashes at 15 Tu. Heavy Oil is a fluid of its own, near black; a Reactor cracks it into diesel and naphtha. Naphtha Vapor steam-cracks in a Reactor into [ethylene](Chemicals.md#ethylene) and methane, or reforms into [xylene](Chemicals.md#polyester-chain) for polyester. Naphtha Vapor, Kerosene Vapor and Diesel Vapor are the gases the column makes before the cuts are condensed. All of them can be piped ([Pipe](Pipe.md)), pumped ([Pump](Pump.md)) and stored in tanks. Fluids are tinted on the water texture: crude and heavy oil near black, naphtha pale straw, kerosene gold, diesel amber, vapors translucent. How the cuts burn is on [Fuels](Fuels.md).
+Crude oil itself flashes at 15 Tu. Naphtha Vapor steam-cracks in a Reactor into [ethylene](Chemicals.md#ethylene) and methane, or reforms into [xylene](Chemicals.md#polyester-chain) for polyester. Naphtha Vapor, Kerosene Vapor and Diesel Vapor are the gases the column makes before the cuts are condensed. All of them can be piped ([Pipe](Pipe.md)), pumped ([Pump](Pump.md)) and stored in tanks. Fluids are tinted on the water texture: crude and heavy oil near black, naphtha pale straw, kerosene gold, diesel amber, vapors translucent. How the cuts burn is on [Fuels](Fuels.md).
+
+A [Reactor](Reactor.md) cracks liquid diesel into [propylene and butadiene](Chemicals.md#propylene-and-butadiene).
+
+### Heavy Oil
+
+**Heavy Oil** is the near-black residue of crude whose light fraction is boiled off. It drains from a column's [reboiler](Fractionating_Column.md#reboiler), and crude boiled down in an ordinary vessel turns into it too. It keeps the crude's grade: its sulfur, and echo crude's stored experience. A [Reactor](Reactor.md#the-reactions) cracks it into diesel and naphtha, or blows it with air into [bitumen](Polymer_Materials.md#making-polymers).
 
 ### Fire
 

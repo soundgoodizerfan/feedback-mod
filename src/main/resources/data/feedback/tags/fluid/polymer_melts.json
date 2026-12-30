@@ -2,6 +2,10 @@
   "values": [
     "feedback:polyethylene_melt",
     "feedback:soul_resin_melt",
-    "feedback:polyester_melt"
+    "feedback:polyester_melt",
+    "feedback:polypropylene_melt",
+    "feedback:pvc_melt",
+    "feedback:synthetic_rubber_melt",
+    "feedback:bitumen_melt"
   ]
 }

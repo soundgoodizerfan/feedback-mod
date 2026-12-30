@@ -1,6 +1,9 @@
 {
   "values": [
     "feedback:ethylene",
-    "feedback:tetrafluoroethylene"
+    "feedback:tetrafluoroethylene",
+    "feedback:propylene",
+    "feedback:butadiene",
+    "feedback:vinyl_chloride"
   ]
 }

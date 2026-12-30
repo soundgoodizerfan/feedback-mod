@@ -86,7 +86,7 @@ public class FormTable extends SimpleJsonResourceReloadListener {
         List<Removal> removed = new ArrayList<>();
         Map<ResourceLocation, FormStep> ordered = new TreeMap<>(steps);
         MaterialTable.get().materials().forEach((materialId, material) -> ordered.forEach((stepId, step) -> {
-            if (!step.appliesTo(material))
+            if (!step.appliesTo(material) || step.ruledOut(materialId, material))
                 return;
             Map<String, Item> items = material.items(materialId);
             Ingredient from = material.ingredient(materialId, step.from()).orElse(null);

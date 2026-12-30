@@ -1,6 +1,6 @@
 # Chemicals
 
-The gases and liquids of the chemical chain: hydrogen and oxygen from the [Electrolyser](Electrolyser.md), brine, lye, battery electrolyte, acids, carbon dioxide, leach liquors, liquid teleportant, heavy water, fluorine compounds, bleach, nitrogen, argon, helium, ammonia, ethylene, nitric acid, nitrocellulose, glycerol, nitroglycerin, dynamite, creeper oil, the polyester chain and the molten cryolite bath. Gases are stored in a [Gas Tank](Gas_Tank.md), carried by a [Pipe](Pipe.md) and compressed by a [Gas Compressor](Gas_Compressor.md). Most are made in the [Reactor](Reactor.md).
+The gases and liquids of the chemical chain: hydrogen and oxygen from the [Electrolyser](Electrolyser.md), brine, lye, battery electrolyte, acids, carbon dioxide, leach liquors, liquid teleportant, heavy water, fluorine compounds, bleach, nitrogen, argon, helium, ammonia, ethylene, propylene, butadiene, vinyl chloride, nitric acid, nitrocellulose, glycerol, nitroglycerin, dynamite, creeper oil, the polyester chain and the molten cryolite bath. Gases are stored in a [Gas Tank](Gas_Tank.md), carried by a [Pipe](Pipe.md) and compressed by a [Gas Compressor](Gas_Compressor.md). Most are made in the [Reactor](Reactor.md).
 
 ## Hydrogen
 
@@ -149,7 +149,15 @@ PTFE does not flow when heated: it is sintered from powder, like cermet. Windows
 
 ## Ethylene
 
-A flammable gas ([Fuels](Fuels.md)). Steam-crack naphtha vapor from the [Fractionating Column](Fractionating_Column.md) in a [Reactor](Reactor.md#the-reactions) and it gives ethylene with methane. It is the feed for polyethylene and for ethylene oxide.
+A flammable gas ([Fuels](Fuels.md)). Steam-crack naphtha vapor from the [Fractionating Column](Fractionating_Column.md) in a [Reactor](Reactor.md#the-reactions) and it gives ethylene with methane. It is the feed for polyethylene, ethylene oxide and [vinyl chloride](#vinyl-chloride).
+
+## Propylene and butadiene
+
+Two flammable gases ([Fuels](Fuels.md)), cracked together from liquid diesel in a [Reactor](Reactor.md) with no catalyst: 100 mB of diesel gives 35 mB of **Propylene** and 20 mB of **Butadiene** at **680 to 840 Tu** (best 760). The cracking takes heat from the reactor. Propylene is the feed for [polypropylene](Polymer_Materials.md#making-polymers) and butadiene for synthetic rubber.
+
+## Vinyl chloride
+
+A toxic, flammable gas. In a Reactor, 100 mB of ethylene and 100 mB of [chlorine](#chlorine) at **380 to 520 Tu** (best 450) give 100 mB of **Vinyl Chloride** and 100 mB of [hydrochloric acid](#acids). It is the feed for [PVC](Polymer_Materials.md#making-polymers).
 
 ## Polyester chain
 

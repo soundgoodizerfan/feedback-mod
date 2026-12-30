@@ -60,7 +60,7 @@ The compression axis of the **cylinder head** decides which fuels the engine can
 | Medium | 340 Tu | 240 Tu |
 | High | none | 280 Tu |
 
-- **Misfire.** The fuel fails to light. The engine makes **no power** and the fuel still goes through. Diesel (320 Tu) and heavy oil (330 Tu) misfire at low compression; ethylene and wisp gas misfire at medium.
+- **Misfire.** The fuel fails to light. The engine makes **no power** and the fuel still goes through. Diesel (320 Tu) and heavy oil (330 Tu) misfire at low compression; ethylene, propylene, butadiene, vinyl chloride and wisp gas misfire at medium.
 - **Knock.** The fuel lights before the spark. The engine still runs, but it **wears**: its condition falls (a clank sounds), down to a floor of 20% of its original power. A worn engine is weaker in proportion. **Ward** on the block, pistons, crankshaft or cylinder head slows the wear ([Enchanting Table](Enchanting_Table.md#on-a-machine)). Naphtha (250 Tu) and soul oil (260 Tu) knock at high compression.
 - **Medium** burns every liquid cut without trouble. Choose low or high only for a fuel the middle does not suit.
 

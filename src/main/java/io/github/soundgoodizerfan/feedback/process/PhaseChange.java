@@ -28,13 +28,14 @@ import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
  * @param latent       Work per mB of the change.
  * @param lightShare   for a crude's cut: the share of the feed's light fraction this cut carries. Present
  *                     marks the boil as a distillation cut rather than a pure liquid's.
+ * @param residue      for a crude's cut: the fluid the feed is once its lights are gone ({@link #bottoms}); one cut of a crude names it.
  */
 public record PhaseChange(FluidIngredient liquid, FluidIngredient gas, ResourceLocation liquidFluid,
-                          ResourceLocation gasFluid, Tu boil, float latent, Optional<Float> lightShare) {
+                          ResourceLocation gasFluid, Tu boil, float latent, Optional<Float> lightShare, Optional<ResourceLocation> residue) {
 
     /** The {@code phase} block of a thermal process row: what boils, what it becomes, the Work per mB, and a distillation share. */
     public record Phase(FluidIngredient liquid, FluidIngredient gas, ResourceLocation liquidFluid, ResourceLocation gasFluid,
-                        Optional<ResourceLocation> material, Optional<Float> latent, Optional<Float> lightShare) {
+                        Optional<ResourceLocation> material, Optional<Float> latent, Optional<Float> lightShare, Optional<ResourceLocation> residue) {
         public static final Codec<Phase> CODEC = RecordCodecBuilder.create(i -> i.group(
                 FluidIngredient.CODEC.fieldOf("liquid").forGetter(Phase::liquid),
                 FluidIngredient.CODEC.fieldOf("gas").forGetter(Phase::gas),
@@ -42,7 +43,8 @@ public record PhaseChange(FluidIngredient liquid, FluidIngredient gas, ResourceL
                 ResourceLocation.CODEC.fieldOf("gas_fluid").forGetter(Phase::gasFluid),
                 ResourceLocation.CODEC.optionalFieldOf("material").forGetter(Phase::material),
                 Codec.FLOAT.optionalFieldOf("latent").forGetter(Phase::latent),
-                Codec.FLOAT.optionalFieldOf("light_share").forGetter(Phase::lightShare)
+                Codec.FLOAT.optionalFieldOf("light_share").forGetter(Phase::lightShare),
+                ResourceLocation.CODEC.optionalFieldOf("residue").forGetter(Phase::residue)
         ).apply(i, Phase::new));
     }
 
@@ -56,7 +58,7 @@ public record PhaseChange(FluidIngredient liquid, FluidIngredient gas, ResourceL
         float latent = p.material().map(materials::get).flatMap(m -> m.thermal().latentHeatVaporisation().map(h ->
                 h.workPerMu() * m.density().muPerMb() * io.github.soundgoodizerfan.feedback.core.FTuning.BOIL_LATENT_SCALE))
                 .orElse(p.latent().orElse(0f));
-        return new PhaseChange(p.liquid(), p.gas(), p.liquidFluid(), p.gasFluid(), row.minTemperature(), latent, p.lightShare());
+        return new PhaseChange(p.liquid(), p.gas(), p.liquidFluid(), p.gasFluid(), row.minTemperature(), latent, p.lightShare(), p.residue());
     }
 
     public static final Codec<PhaseChange> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -66,8 +68,17 @@ public record PhaseChange(FluidIngredient liquid, FluidIngredient gas, ResourceL
             ResourceLocation.CODEC.fieldOf("gas_fluid").forGetter(PhaseChange::gasFluid),
             Units.codec(Tu::new).fieldOf("boil").forGetter(PhaseChange::boil),
             Codec.FLOAT.fieldOf("latent").forGetter(PhaseChange::latent),
-            Codec.FLOAT.optionalFieldOf("light_share").forGetter(PhaseChange::lightShare)
+            Codec.FLOAT.optionalFieldOf("light_share").forGetter(PhaseChange::lightShare),
+            ResourceLocation.CODEC.optionalFieldOf("residue").forGetter(PhaseChange::residue)
     ).apply(i, PhaseChange::new));
+
+    /** {@code spent} (a crude whose lights are drawn off) as the residue its cuts name, grade and heat kept; itself when none names one (a slurry). */
+    public static FluidStack bottoms(FluidStack spent) {
+        return ThermalProcessTable.get().phases().stream().filter(cut -> cut.residue().isPresent() && cut.boils(spent)).findFirst()
+                .flatMap(cut -> net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(cut.residue().get()))
+                .map(fluid -> new FluidStack(fluid.builtInRegistryHolder(), spent.getAmount(), spent.getComponentsPatch()))
+                .orElse(spent);
+    }
 
     public boolean boils(FluidStack stack) {
         return liquid.test(stack);

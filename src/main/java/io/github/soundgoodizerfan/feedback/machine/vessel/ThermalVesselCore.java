@@ -1043,6 +1043,10 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             // The lights drawn off are no longer in the feed.
             if (cut.lightShare().isPresent() && !tank.isEmpty() && before > amount)
                 tank.getFluid().set(FDataComponents.CRUDE_GRADE.get(), grade.withLightsDrawn(light, before, amount));
+            // A crude boiled down past its last light cut is the same residue a column leaves.
+            if (cut.lightShare().isPresent() && !tank.isEmpty()
+                    && CrudeGrade.of(tank.getFluid()).lightFraction() < io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning.COLUMN_SPENT_LIGHTS)
+                tank.setFluid(PhaseChange.bottoms(tank.getFluid()));
             vent(cut, amount, at);
             return;
         }

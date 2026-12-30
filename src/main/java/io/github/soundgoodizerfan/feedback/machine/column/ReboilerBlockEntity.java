@@ -107,7 +107,7 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
 
         @Override
         public FluidStack getFluidInTank(int tank) {
-            return feed.getFluid();
+            return spent() ? PhaseChange.bottoms(feed.getFluid()) : feed.getFluid();
         }
 
         @Override
@@ -133,16 +133,16 @@ public class ReboilerBlockEntity extends io.github.soundgoodizerfan.feedback.mac
 
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
-            return spent() && FluidStack.isSameFluid(resource, feed.getFluid()) ? feed.drain(resource.getAmount(), action) : FluidStack.EMPTY;
+            return spent() && FluidStack.isSameFluid(resource, PhaseChange.bottoms(feed.getFluid())) ? drain(resource.getAmount(), action) : FluidStack.EMPTY;
         }
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            return spent() ? feed.drain(maxDrain, action) : FluidStack.EMPTY;
+            return spent() ? PhaseChange.bottoms(feed.drain(maxDrain, action)) : FluidStack.EMPTY;
         }
     };
 
-    /** Whether the feed has nothing left to boil (its light fraction is drawn off): the bottoms may then be drained, which is how a column is emptied of its pomace or heavy residue. */
+    /** Whether the feed has nothing left to boil (its light fraction is drawn off): the bottoms may then be drained, as the residue its cuts name ({@link PhaseChange#bottoms}: a crude's heavy oil), which is how a column is emptied. */
     private boolean spent() {
         return !feed.isEmpty() && CrudeGrade.of(feed.getFluid()).lightFraction() < PetrochemTuning.COLUMN_SPENT_LIGHTS;
     }

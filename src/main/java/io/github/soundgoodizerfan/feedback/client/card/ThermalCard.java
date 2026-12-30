@@ -174,6 +174,7 @@ public final class ThermalCard {
                 in.fluid(gases[0].getFluid(), FTuning.BUCKET_MB);
             out.fluid(phase.gasFluid(), FTuning.BUCKET_MB);
             out.fluid(phase.liquidFluid(), FTuning.BUCKET_MB);
+            phase.residue().ifPresent(residue -> out.fluid(residue, FTuning.BUCKET_MB));
             return;
         }
         for (Ingredient input : p.inputs())

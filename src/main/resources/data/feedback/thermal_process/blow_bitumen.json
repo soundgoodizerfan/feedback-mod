@@ -1,0 +1,27 @@
+{
+  "exception": "air blowing: oxygen thickens a mixed residue into bitumen, which is no single organic with a group",
+  "inputs": [],
+  "min_temperature": 200,
+  "optimal_temperature": 250,
+  "max_temperature": 300,
+  "required_tpu": 300,
+  "reaction": {
+    "fluid_inputs": [
+      {
+        "fluid": "feedback:heavy_oil",
+        "mb": 100
+      },
+      {
+        "fluid": "feedback:air",
+        "mb": 100
+      }
+    ],
+    "fluid_outputs": [
+      {
+        "fluid": "feedback:bitumen_melt",
+        "mb": 90
+      }
+    ],
+    "heat": 4
+  }
+}

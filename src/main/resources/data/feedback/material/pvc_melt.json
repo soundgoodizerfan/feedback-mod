@@ -1,0 +1,23 @@
+{
+  "kind": "fluid",
+  "hardness": 1,
+  "density": 1.26,
+  "thermal": {
+    "melting_point": 180,
+    "cooling_rate": 1,
+    "conductivity": 4.24e-05,
+    "service_temperature": 60,
+    "boiling_point": 400,
+    "specific_heat": 1.5,
+    "latent_heat_fusion": 100,
+    "latent_heat_vaporisation": 500
+  },
+  "molten": {
+    "viscosity": 100000.0
+  },
+  "toxicity": 0,
+  "separation": {
+    "reflectivity": 0.02
+  },
+  "corrosion_resistance": 1.0
+}

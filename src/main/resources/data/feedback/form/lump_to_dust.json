@@ -1,0 +1,13 @@
+{
+  "from": "lump",
+  "to": "dust",
+  "operation": "roll",
+  "base": 4,
+  "slope": 1.0,
+  "kinds": [
+    "mineral"
+  ],
+  "without": [
+    "crushed"
+  ]
+}

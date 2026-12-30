@@ -19,5 +19,15 @@
     "pu": 1,
     "catalyst": "feedback:cracking_catalysts",
     "heat": 8
+  },
+  "halogenates": {
+    "with": "feedback:chlorine",
+    "to": "feedback:vinyl_chloride",
+    "gives": "feedback:hydrochloric_acid",
+    "steps": 1,
+    "min": 380,
+    "at": 450,
+    "max": 520,
+    "heat": 8
   }
 }

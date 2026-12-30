@@ -192,9 +192,9 @@ public final class OrganicRules {
                 reaction(List.of(new Amount(o.id(), UNIT_MB), fluid("nitric_acid", UNIT_MB)), made, Optional.empty(), Optional.empty(), Optional.empty(), List.of(), 0, medium, 0)));
     }
 
-    /** A halogen replaces hydrogens on an alkane or a halide; the halogen's acid comes off. */
+    /** A halogen replaces hydrogens on an alkane, an alkene (ethylene to vinyl chloride) or a halide; the halogen's acid comes off. */
     private static void halogenation(Organic o, List<ThermalProcess> out) {
-        if (o.halogenates().isEmpty() || !(inFluidGroup(o.id(), "alkane") || inFluidGroup(o.id(), "halide")))
+        if (o.halogenates().isEmpty() || !(inFluidGroup(o.id(), "alkane") || inFluidGroup(o.id(), "alkene") || inFluidGroup(o.id(), "halide")))
             return;
         Organic.Halogenation h = o.halogenates().get();
         int mb = UNIT_MB * h.steps();

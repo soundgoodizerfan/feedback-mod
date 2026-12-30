@@ -85,7 +85,7 @@ Each tap has a **lever** on it. Right-click the tap with an empty hand to open o
 
 The lever leans one way when the draw is open and the other when it is shut. A tap's front plate shows its sensing part: amethyst on the Ore Tap, emerald on the Trade Tap, a sculk catalyst on the Catalyst Tap, a hopper on the Smelter Tap.
 
-Echo crude bottoms heated in a vessel add their experience to the same bank ([Echo crude](Fractionating_Column.md#echo-crude)), and a Smelter Tap drains it the same way.
+Heavy oil from echo crude, heated in a vessel, adds its experience to the same bank ([Echo crude](Fractionating_Column.md#echo-crude)), and a Smelter Tap drains it the same way.
 
 A vessel with no Smelter Tap keeps what it earned, up to a cap, and spills it as orbs when it is broken. Smelting, smoking and blasting recipes, vanilla or from other mods, earn XP. Steel, ceramics and alloys earn none.
 

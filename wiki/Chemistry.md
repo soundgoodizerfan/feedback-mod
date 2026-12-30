@@ -40,7 +40,7 @@ Each rule has a window of temperature, and a JEI card for the pair shows it. Ord
 - **Esters.** Any acid with any alcohol, with sulfuric acid present, makes an ester.
 - **Hydrolysis.** An ester with lye gives the alcohol back. Fat (the ester of stearic acid and glycerol) with lye gives soap and glycerol. A pork chop heated in water renders into stearic acid.
 - **Nitration.** Glycerol and paper (cellulose) with nitric and sulfuric acid give [nitroglycerin](Chemicals.md#glycerol-nitroglycerin-and-dynamite) and nitrocellulose.
-- **Chlorination, cracking, epoxidation and hydration** make the ethylene, polyester and fluorine chains in [Chemicals](Chemicals.md).
+- **Chlorination, cracking, epoxidation and hydration** make the ethylene, propylene, butadiene, vinyl chloride, polyester and fluorine chains in [Chemicals](Chemicals.md).
 - **Fermentation.** Sugar and wheat in warm water make ethanol (wheat also acetone).
 
 ## Glass and slag
