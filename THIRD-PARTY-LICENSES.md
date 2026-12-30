@@ -872,7 +872,7 @@ MIT notice (Silent Gear): (The MIT License) Copyright (c) 2018 SilentChaos512. P
 
 ### Exception: cleannrooster/forg-cleannrooster-assets (MIT)
 
-The 114 skill-tree node icons `textures/gui/skill/*.png` are unmodified copies from that repository's `spell/` folders; the per-file tables and the animation clip are in the two cleannrooster sections further down. Credit: cleannrooster.
+The 114 skill-tree node icons `textures/gui/skill/*.png` are copies from that repository's `spell/` folders, unmodified except for the 45 that stand on the style ladders, which are tinted into their style's hue; the per-file tables and the animation clip are in the two cleannrooster sections further down. Credit: cleannrooster.
 
 ### Exception: Minecraft's own textures (Mojang)
 
