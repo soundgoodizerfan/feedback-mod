@@ -80,7 +80,7 @@ World sources:
 - A fall of two blocks or more, such as a knock off a ledge, makes a body airborne.
 - Fire, lava, magma blocks and other fire damage make it hot.
 - A solid block at your back braces you.
-- A read from [Size Up](#finisher) or a [Coin Flip](#finisher) rebound marks a creature.
+- A read from [Size Up](#finisher), a [Coin Flip](#finisher) rebound or a bank moved by Pass It On marks a creature.
 - A mob with no target is unaware.
 
 **State pips.** Each state shows as a small icon: a gold star for staggered, a brown pushpin for pinned, two light blue upward chevrons for airborne, a magenta X for marked, a green question mark for unaware, a blue boot for braced, a flame for hot and a purple spiral for disordered. Bodies within 16 blocks carry a row of pips above their heads for their states. Your own states show under the stamina bar.
@@ -243,10 +243,10 @@ Launching, throwing and staggering bodies.
 | 10 | Double Down | When Uppercut, Slam, Home Run, Leave It In or Pile Driver misses or is blocked, the next of them within two seconds is half again as strong. If that one fails too, you are staggered. |
 | 11 | Point Blank | A bullet, arrow or bolt that lands within four blocks staggers the target by its own force over the target's mass, so a heavy bore shoves hard. Rearms on a timer. Leaves staggered. |
 | 13 | Can Opener | A melee blow at close to full strength dents the armor it lands on. For five seconds that armor counts for 15% less, up to 40% less with the heaviest weapons. Dents do not add up; the deepest counts. |
-| 14 | Home Run | Cast: bat an airborne body away along your look. It flies faster the lighter it is against you and the heavier your weapon, and hurts itself and what it hits as [launched bodies](Combat.md#launched-bodies) do. If it gets out of reach before the swing lands, you are staggered. Needs airborne. Leaves airborne. Rearms on a timer. Costs 25 stamina. |
+| 14 | Home Run | Cast: bat an airborne body within five blocks away along your look. It hangs in the air while you wind up the swing, so it can follow an Uppercut. It flies faster the lighter it is against you and the heavier your weapon, and hurts itself and what it hits as [launched bodies](Combat.md#launched-bodies) do. If it gets out of reach before the swing lands, you are staggered. Needs airborne. Leaves airborne. Rearms on a timer. Costs 25 stamina. |
 | 16 | Bowling | A body you throw flies as a ball: every creature it strikes is staggered by its mass (armor counts), and the body takes the knocks and the walls it hits. A high lob counts as a ball when it lands. Leaves staggered. |
 | 18 | Through It | A body you kick, throw or bat away goes on through soft blocks, such as glass and planks, if it flies hard enough. Each block breaks, slows it and hurts it. A wall stops it if it is harder than planks, needs a tool, is a block that holds things (a chest, a furnace) or is one you may not break. |
-| 20 | Pile Driver | Cast: seize a staggered or airborne body, jump, and land on it headfirst. Its own mass, worn armor included, hurts it, more the heavier it is and the farther you fall, and its armor does not reduce this. You can lift up to three times your own mass (armor counts on both sides). Needs staggered or airborne. Rearms on a timer. Costs 35 stamina. |
+| 20 | Pile Driver | Cast: seize a staggered or airborne body within five blocks, jump, and land on it headfirst. Its own mass, worn armor included, hurts it, more the heavier it is and the farther you fall, and its armor does not reduce this. You can lift up to three times your own mass (armor counts on both sides). Needs staggered or airborne. Rearms on a timer. Costs 35 stamina. |
 
 | Level | Modifier | Socket | What it does |
 | --- | --- | --- | --- |
@@ -271,6 +271,7 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Frenzy, per combo step | 1 s | 1.5 s | 0.5 s |
 | Size Up mark | 15 s | 22.5 s | 7.5 s |
 | Exploit bonus | 150% | 225% | 75% |
+| Called Out | 8 s | 12 s | 4 s |
 | Hamstring | 4 s | 6 s | 2 s |
 | Undermine hold | 3 s | 4.5 s | 1.5 s |
 | Panic | 3 s | 4.5 s | 1.5 s |
@@ -344,21 +345,34 @@ Reading a creature and hitting its openings.
 | --- | --- | --- | --- | --- |
 | Known Quarry | 3% | 1, 4, 7, 13, 17 | 15% | Your blows and shots land harder on anything marked. |
 | Long Memory | 2 s | 2, 5, 8, 10, 14, 18 | 12 s | The marks you leave with Size Up and Coin Flip hold longer. |
+| Interest | 4% | 3, 6, 9, 11, 15, 19 | 24% | More of the damage you deal a marked body is [banked](#banked-damage). |
 | True Ring | 4 blocks | 12, 16, 20 | 12 blocks | A coin's rebound finds a body further off. |
 
 | Level | Skill | What it does |
 | --- | --- | --- |
-| 1 | Size Up | Cast: read the creature under your crosshair (24 blocks, in sight) for fifteen seconds: armor, toughness, health and what it gives away at that moment. Leaves marked. Costs 15 stamina. |
-| 3 | Exploit | Cast, at something marked, in sight: for three seconds your next other hit on it lands two and a half times as hard. Execute, Quiet Kill and Flashpoint gain nothing from it and leave it standing. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
+| 1 | Size Up | Cast: read the creature under your crosshair (24 blocks, in sight) for fifteen seconds: armor, toughness, health and what it gives away at that moment. It marks the creature and opens a [bank](#banked-damage) on it. Leaves marked. Costs 15 stamina. |
+| 3 | Exploit | Cast, at something marked, in sight: for three seconds your next other hit on it lands two and a half times as hard and adds your whole [bank](#banked-damage) on the body, past armor. Execute, Quiet Kill and Flashpoint gain nothing from it and leave it standing. Needs marked and uses it up. Rearms on a landed blow. Costs 30 stamina. |
 | 5 | Quiet Kill | Cast, at something unaware or disordered within four blocks: one blow three times as hard as a full one, or twice on a disordered target, even one with no target. Nobody near who was not already after you notices, and it does not end Vanish. Needs unaware or disordered and uses it up. Rearms on a timer. Costs 25 stamina. |
+| 7 | Weak Point | The body that holds your bank shows a small gold diamond. A hit aimed there banks double. It turns with the body and is hidden while it is on the far side. |
 | 8 | Opening | Your blows and shots land harder for each setup on the target: nearly dead 20%, burning 20%, wet 10%, blinded 20%, staggered 30%, pinned 20%, unaware 25%, facing away 25%, marked 10%. Up to 80% together. |
-| 11 | Coin Flip | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. A rebound that lands on an unmarked body marks it for fifteen seconds. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. Leaves marked. See [Lathe](Lathe.md) for coins. |
-| 20 | Execute | Cast, at something pinned within four blocks: a blow twice as hard as a full one, and death to anything under 30% health. A kill costs no stamina. Bosses only take the blow. Needs pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
+| 10 | Tell | The bracket around a marked creature turns white and doubles just before it strikes, looses a bow or blows up. |
+| 11 | Coin Flip | Cast: toss a coin and hit it with a bullet, an arrow or a thrown weapon. A harder coin than what strikes it rebounds the shot to a marked body within 24 blocks, or the nearest one; a softer one is punched through. A rebound that lands on an unmarked body marks it for fifteen seconds, and opens a bank there if you have room for one. Cast again while it is up for a second coin, and the shot goes from coin to coin. Uses up a stamped coin and 15 stamina; a coin nothing strikes comes back. Rearms on a landed blow, or 30 s out of a fight. Leaves marked. See [Lathe](Lathe.md) for coins. |
+| 13 | Let It Ride | Every second, a bank grows by 5% of what you put into it, up to double that. It is lost with the mark. |
+| 14 | Pass It On | When a marked body dies, half of what is left in its bank goes to the nearest enemy within twelve blocks and marks it. |
+| 16 | Called Out | Cast, at something you marked, in sight: every hostile creature and golem within fourteen blocks of it, and every creature on your side there, turns on it for eight seconds. A quarter of the damage they do to it goes in your bank. Needs marked. Rearms on a timer. Costs 30 stamina. |
+| 18 | Double Booked | Two marked bodies can each hold a bank. |
+| 20 | Execute | Cast, at something pinned within four blocks: a blow twice as hard as a full one, and death to anything with less health left than you have banked on it, bosses included. A kill costs no stamina and takes that much from the bank. Needs pinned and uses it up. Rearms on a timer. Costs 30 stamina. |
 
 | Level | Modifier | Socket | What it does |
 | --- | --- | --- | --- |
 | 9 | Duelist | Flow | Your first hit on a fresh target lands half again as hard. Each hit after it on the same one is 10% weaker, down to half. Ten seconds apart makes it fresh again. |
 | 15 | Cull | Flow | While you fight something under half health, casts on a timer rearm twice as fast. They rearm at half speed while it has more. |
+
+#### Banked damage
+
+A mark holds a **bank**: **30%** of the damage you deal the marked body, plus your Interest. The number is shown under the bracket around the body, and reads **Execute** beside it once the bank covers the health the body has left. [Exploit](#finisher) and [Execute](#finisher) draw on it. The bank is lost when the mark runs out.
+
+One body holds a bank at a time (two with Double Booked), and other bodies can be marked without one. Sizing up another body drops the oldest bank to make room. A mark from a Coin Flip rebound opens a bank only where there is room. Sizing up a body that already holds your bank keeps what is in it.
 
 ### Afflict
 
@@ -396,11 +410,11 @@ Casts that stagger, blind, burn or hold several bodies.
 The [cap](#styles) decides which of these one player can have at once.
 
 - Crouch and cast Uppercut: you rise with the body. Cast Slam in the air to ride it back into the ground.
-- Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute finishes a pinned body. Hamstring, Bind and Undermine leave pinned too, as do cobweb, powder snow, berry bushes and honey.
+- Hook drags a body to you and leaves it pinned, so Throw or, with a free hand, Grab can follow, and Execute can follow on a pinned body. Hamstring, Bind and Undermine leave pinned too, as do cobweb, powder snow, berry bushes and honey.
 - Barge leaves a body staggered and airborne: Throw, Home Run, Pile Driver or Slam in the air can follow.
 - Whirl staggers everything around you, and Throw then works on any of them.
 - Vault or Slip Through leaves the creature unaware of you, so Quiet Kill works at once.
-- Size Up or a Coin Flip rebound marks a creature; Exploit then makes your next other hit on it two and a half times as hard.
+- Size Up a creature and hit it to fill the bank, then cast Exploit: your next other hit lands two and a half times as hard and cashes the bank.
 - A hot weapon on a wet body triggers Steam Burst, which blinds everything nearby and leaves it disordered, so Quiet Kill works on it.
 - Flashpoint needs a burning body: fire, lava or a hot weapon sets it up.
 - Flurry or Kick staggers a body, which Throw can then pick up.
