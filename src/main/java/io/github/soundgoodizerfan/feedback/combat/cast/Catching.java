@@ -93,6 +93,8 @@ public final class Catching {
         body.setOnGround(false);
         body.setLastHurtByPlayer(p);
         StateMoves.land(p, SkillKey.CATCH, body);
+        // Nobody is holding it.
+        io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(body, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
         Launches.launchBack(p, body);
     }
 }
