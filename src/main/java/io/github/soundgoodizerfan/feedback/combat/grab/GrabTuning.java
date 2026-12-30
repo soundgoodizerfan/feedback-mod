@@ -38,6 +38,12 @@ public final class GrabTuning {
     /** Blocks a Throw reaches to take hold of a staggered or airborne body. */
     public static final double THROW_REACH = 3.5;
 
+    /** A hot glove on a held body: ticks between burns, and the Tu each one takes out of the glove. */
+    public static final int SEAR_EVERY = 20;
+    public static final float SEAR_SPENT = 100f;
+    /** Seconds a body burns at least when thrown from hot hands, and what a burning thrown body sets whoever it strikes alight for. */
+    public static final int LIGHT_SECONDS = 3;
+
     private GrabTuning() {
     }
 }

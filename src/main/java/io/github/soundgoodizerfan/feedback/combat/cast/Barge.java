@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.Transient;
+import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
@@ -77,6 +78,13 @@ public final class Barge {
         later(p, 1, () -> run(p, way, held, met, left - 1, false));
     }
 
+    /** A hot shield or chestplate burns the body it meets. */
+    private static void shoulder(ServerPlayer p, LivingEntity t) {
+        Touch body = Touch.body(p);
+        if (body.band(p.level()) != HotContact.Band.NONE && Grabbing.sear(p, t, body.heat(p.level())))
+            body.cool(p.level(), Cauterize.SPENT);
+    }
+
     private static void strike(ServerPlayer p, LivingEntity t, LivingEntity ram, Vec3 way) {
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(t) + BodyMass.worn(t);
         if (ram != null) {
@@ -88,6 +96,8 @@ public final class Barge {
         }
         if (stagger(p, t, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2)))
             StateMoves.land(p, "barge", t);
+        if (ram == null)
+            shoulder(p, t);
         double v = Mth.clamp(mine / Math.max(1f, theirs) * SPEED_PER_RATIO, 1f, MAX_SPEED) / FTuning.TICKS_PER_SECOND * Casts.power(p);
         Casts.fling(t, way.x * v, Math.min(0.5, v * 0.5), way.z * v);
         ServerLevel lv = p.serverLevel();

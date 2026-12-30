@@ -4,7 +4,10 @@ package io.github.soundgoodizerfan.feedback.combat.grab;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Bowling;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
+import io.github.soundgoodizerfan.feedback.combat.cast.Cauterize;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
+import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
+import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -55,10 +58,22 @@ public final class Throwing {
         Launches.launchThrown(p, target, !bowling);
         if (bowling)
             Bowling.launch(p, target);
+        hot(p, target);
         CombatState s = CombatState.of(p);
         CombatState.set(p, new CombatState(CombatPhase.PARRY_RECOVERY, GrabTuning.THROW_RECOVERY, 0, s.iFrames()));
         CombatCues.everyone(p, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 1.1f);
         FeelTuning.HEAVY.fire(p, target.getBoundingBox().getCenter());
         return true;
+    }
+
+    /** Hot hands burn what they throw, and from a burn up it leaves them alight. */
+    private static void hot(ServerPlayer p, LivingEntity body) {
+        Touch hands = Touch.hands(p);
+        HotContact.Band band = hands.band(p.level());
+        if (band == HotContact.Band.NONE || !Grabbing.sear(p, body, hands.heat(p.level())))
+            return;
+        if (band != HotContact.Band.SCALD)
+            body.igniteForSeconds(Math.max(GrabTuning.LIGHT_SECONDS, band.igniteSeconds));
+        hands.cool(p.level(), Cauterize.SPENT);
     }
 }

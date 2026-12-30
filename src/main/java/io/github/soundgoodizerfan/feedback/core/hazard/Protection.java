@@ -26,13 +26,19 @@ public final class Protection {
     /** The hottest thing this player may hold or touch unhurt right now. */
     public static float handlesUpToTu(Player player) {
         Level level = player.level();
+        float best = skinUpToTu(player);
+        for (ItemStack stack : carried(player))
+            if (stack.getItem() instanceof Insulator in)
+                best = Math.max(best, in.handlesUpToTu(stack, level));
+        return best;
+    }
+
+    /** The hottest thing the bare skin of {@code player} stands. */
+    static float skinUpToTu(Player player) {
         float best = ThermalTuning.CONTACT_PAIN_TU.value();
         // Smelter's blood (potion): a ceiling raise on bare skin only; a hotter piece still burns.
         if (player.hasEffect(io.github.soundgoodizerfan.feedback.registry.FEffects.SMELTERS_BLOOD))
             best += io.github.soundgoodizerfan.feedback.potion.PotionTuning.SMELTERS_BLOOD_TU;
-        for (ItemStack stack : carried(player))
-            if (stack.getItem() instanceof Insulator in)
-                best = Math.max(best, in.handlesUpToTu(stack, level));
         return best;
     }
 

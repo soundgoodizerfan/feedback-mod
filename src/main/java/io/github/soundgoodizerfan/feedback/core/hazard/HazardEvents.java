@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -69,6 +71,11 @@ public final class HazardEvents {
             }
         }
         burnFor(player, player.containerMenu.getCarried(), safe);
+        // A hot worn glove burns the hand inside it unless what lines it keeps that heat off.
+        ItemStack worn = Touch.hands(player).piece();
+        if (!worn.isEmpty())
+            burnFor(player, worn, Math.max(Protection.skinUpToTu(player),
+                    worn.getItem() instanceof ModularGlove glove ? glove.linedUpToTu(worn, player.level()) : 0f));
     }
 
     private static void burnFor(Player player, ItemStack held, float safe) {

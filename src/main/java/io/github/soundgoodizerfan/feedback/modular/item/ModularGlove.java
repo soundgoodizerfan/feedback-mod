@@ -124,15 +124,22 @@ public class ModularGlove extends ModularItem implements Insulator {
         ModularFigures figures = ModularStacks.figures(stack);
         float leak = figures == null || figures.get(Fig.HEAT_LEAK) <= 0f ? 1f : figures.get(Fig.HEAT_LEAK);
         float alone = Grip.safeUpTo(level, body, Math.min(1f, FTuning.GLOVE_EXPOSURE * leak));
+        return Math.max(alone, linedUpToTu(stack, level));
+    }
+
+    /** What the lining alone keeps off the hand, 0 without one that insulates: all that stands between the hand and a glove that is hot itself. */
+    public float linedUpToTu(ItemStack stack, Level level) {
         ResourceLocation lining = material(stack, "lining");
-        if (lining == null || Grip.material(level, lining).filter(Grip::insulates).isEmpty())
-            return alone;
+        if (lining == null || ModularStacks.broken(stack) || Grip.material(level, lining).filter(Grip::insulates).isEmpty())
+            return 0f;
+        ModularFigures figures = ModularStacks.figures(stack);
+        float leak = figures == null || figures.get(Fig.HEAT_LEAK) <= 0f ? 1f : figures.get(Fig.HEAT_LEAK);
         // The lining's own conductivity sets what reaches the hand through it: the reference lining leaves GLOVE_LINING_SHARE of the
         // glove's exposure, a better insulator less, a poorer one more (a figure-less organic is taken as the reference).
         float conductivity = Grip.material(level, lining).flatMap(m -> m.thermal().conductivity()).map(c -> c.workPerTickPerTu())
                 .orElse(ModularTuning.LINING_REF_CONDUCTIVITY);
         float exposure = Math.min(1f, FTuning.GLOVE_EXPOSURE * leak * ModularTuning.GLOVE_LINING_SHARE * conductivity / ModularTuning.LINING_REF_CONDUCTIVITY);
-        return Math.max(alone, Grip.safeUpTo(level, lining, exposure));
+        return Grip.safeUpTo(level, lining, exposure);
     }
 
     /**

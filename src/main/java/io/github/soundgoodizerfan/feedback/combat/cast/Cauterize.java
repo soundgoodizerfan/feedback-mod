@@ -20,12 +20,12 @@ import net.minecraft.world.phys.Vec3;
  * mid-fight, priced in a forge you had to run and a fire you have to put out (fire resistance answers it).
  * Main hand first. Refused at full health or with nothing hot enough to burn.
  */
-final class Cauterize {
+public final class Cauterize {
 
     /** STAND-IN: health restored at the burn and sear bands, before the burn is paid; to be felt in play. */
     static final float HEAL_BURN = 6f, HEAL_SEAR = 12f;
-    /** STAND-IN: Tu the piece loses into the wound. */
-    static final float SPENT = 200f;
+    /** STAND-IN: Tu the piece loses into the wound, and into whatever else a cast's hot piece burns. */
+    public static final float SPENT = 200f;
 
     private Cauterize() {
     }

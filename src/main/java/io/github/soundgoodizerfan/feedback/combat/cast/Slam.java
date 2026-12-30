@@ -3,6 +3,8 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.combat.skill.Features;
+import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
@@ -107,7 +109,11 @@ final class Slam {
             CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.7f);
             if (!cracks)
                 return;
-            BrokenGround.lay(p, start, d, reach);
+            Touch weapon = Touch.weapon(p);
+            Tu heat = weapon.band(lv) == HotContact.Band.NONE ? null : weapon.heat(lv);
+            BrokenGround.lay(p, start, d, reach, heat);
+            if (heat != null)
+                weapon.cool(lv, Cauterize.SPENT);
             CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, AfflictTuning.BROKEN_TICKS);
             CastFx.debris(lv, start, 20, 0.6);
             CastFx.sound(lv, start, FSounds.CAST_CRACK.get(), 1f, 1f);

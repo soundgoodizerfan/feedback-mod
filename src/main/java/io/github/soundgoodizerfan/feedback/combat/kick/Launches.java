@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.kick;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
+import io.github.soundgoodizerfan.feedback.combat.grab.GrabTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.cast.Catching;
 import io.github.soundgoodizerfan.feedback.combat.cast.HeavyTuning;
@@ -253,6 +254,9 @@ public final class Launches {
         body.hurtMarked = true;
         other.setDeltaMovement(on.x, Math.max(other.getDeltaMovement().y, KickTuning.BODY_POP), on.z);
         other.hurtMarked = true;
+        // A burning thrown body lights whoever it strikes.
+        if (f.thrown && body.isOnFire() && !Allies.of(f.kicker, other) && !(other instanceof Player foe && !f.kicker.canHarmPlayer(foe)))
+            other.igniteForSeconds(GrabTuning.LIGHT_SECONDS);
         if (!f.ally)
             strike(f, body, work / 2, 0);
         // The bystander's loot and experience are the kicker's, as the kicked body's already are.

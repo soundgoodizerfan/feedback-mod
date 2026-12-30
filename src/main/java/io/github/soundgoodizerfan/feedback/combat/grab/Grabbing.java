@@ -4,6 +4,10 @@ package io.github.soundgoodizerfan.feedback.combat.grab;
 
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
+import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
+import io.github.soundgoodizerfan.feedback.core.hazard.HotContact;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -200,7 +204,37 @@ public final class Grabbing {
             }
             entry.setValue(new Hold(h.target(), h.ticks() + 1));
             hold(grabber, target);
+            if (h.ticks() % GrabTuning.SEAR_EVERY == 0)
+                glove(grabber, target);
         }
+    }
+
+    /** A hot glove burns the body it holds, and gives up heat doing it. */
+    private static void glove(ServerPlayer grabber, LivingEntity target) {
+        Touch hands = Touch.hands(grabber);
+        Tu heat = hands.heat(grabber.level());
+        if (hands.band(grabber.level()) != HotContact.Band.NONE && sear(grabber, target, heat))
+            hands.cool(grabber.level(), GrabTuning.SEAR_SPENT);
+    }
+
+    /**
+     * A hot piece in {@code by}'s cast burns {@code body}, through its invulnerability frames and without moving it; a kill is {@code by}'s.
+     * False, and nothing done, for an ally or a player {@code by} may not harm.
+     */
+    public static boolean sear(ServerPlayer by, LivingEntity body, Tu heat) {
+        if (Allies.of(by, body) || body instanceof Player other && !by.canHarmPlayer(other))
+            return false;
+        Vec3 keep = body.getDeltaMovement();
+        boolean marked = body.hurtMarked;
+        body.invulnerableTime = 0;
+        body.setLastHurtByPlayer(by);
+        body.setLastHurtByMob(by);
+        HotContact.burn(body, heat);
+        body.setDeltaMovement(keep);
+        // A player moves on their own client: the hurt must not send them the server's stale speed.
+        if (body instanceof Player)
+            body.hurtMarked = marked;
+        return true;
     }
 
     /** Pins {@code target} within the rope of {@code grabber} and keeps it from acting. */

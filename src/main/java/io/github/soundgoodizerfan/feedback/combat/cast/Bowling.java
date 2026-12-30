@@ -7,6 +7,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.grab.GrabTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import java.util.HashSet;
 import java.util.Set;
@@ -76,6 +77,8 @@ public final class Bowling {
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), 4f * b.power());
             body.hurt(p.damageSources().playerAttack(p), 2f);
+            if (body.isOnFire())
+                e.igniteForSeconds(GrabTuning.LIGHT_SECONDS);
             if (stagger(p, e, new Work(mass * FTuning.GRAVITY_BLOCKS_PER_S2 * 1.5f * b.power())))
                 StateMoves.land(p, "bowling", e);
             Vec3 c = e.getBoundingBox().getCenter();
