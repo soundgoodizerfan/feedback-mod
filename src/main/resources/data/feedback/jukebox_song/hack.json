@@ -1,0 +1,8 @@
+{
+  "comparator_output": 10,
+  "description": {
+    "translate": "jukebox_song.feedback.hack"
+  },
+  "length_in_seconds": 205.05,
+  "sound_event": "feedback:music_disc.hack"
+}

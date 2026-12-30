@@ -7,7 +7,7 @@ import com.mojang.blaze3d.audio.Channel;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-/** The OpenAL source of a channel, so that {@code PuzzleMusic} can start the parts of a tune on the same sample. */
+/** The OpenAL source of a channel, so that {@code StemTune} can start the parts of a tune on the same sample. */
 @Mixin(Channel.class)
 public interface ChannelAccessor {
 

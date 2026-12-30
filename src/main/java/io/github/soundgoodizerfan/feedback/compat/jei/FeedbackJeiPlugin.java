@@ -720,6 +720,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.COLOUR_SCREEN.get(), "colour_screen");
         info(registration, FItems.FLOPPY_DISK.get(), "floppy_disk");
         info(registration, FItems.USB_DRIVE.get(), "usb_drive");
+        info(registration, FItems.MUSIC_DISC_FIXIT.get(), "music_disc_fixit");
+        info(registration, FItems.MUSIC_DISC_HACK.get(), "music_disc_hack");
         info(registration, FItems.FUNCTION_CARD.get(), "function_card");
         info(registration, FItems.LIBRARY_RACK.get(), "library_rack");
         info(registration, FModular.GAS_CENTRIFUGE.get(), "gas_centrifuge");

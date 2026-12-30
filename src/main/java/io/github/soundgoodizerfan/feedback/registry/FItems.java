@@ -121,6 +121,15 @@ public class FItems {
     /** End medium: a USB drive, erased and written again by the Programmer. */
     public static final DeferredItem<Item> USB_DRIVE =
             ITEMS.registerItem("usb_drive", Item::new, new Item.Properties());
+    /** Music discs of the minigames' tunes at full length; the songs are {@code data/feedback/jukebox_song}. */
+    public static final DeferredItem<Item> MUSIC_DISC_FIXIT = musicDisc("fixit");
+    public static final DeferredItem<Item> MUSIC_DISC_HACK = musicDisc("hack");
+
+    private static DeferredItem<Item> musicDisc(String song) {
+        return ITEMS.registerItem("music_disc_" + song, Item::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)
+                .jukeboxPlayable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, Feedback.id(song))));
+    }
+
     /** A saved selection of cards: stamped into a Programmer's working copy as plain cards. Carries a program graph, never runs. */
     public static final DeferredItem<Item> FUNCTION_CARD =
             ITEMS.registerItem("function_card", Item::new, new Item.Properties().stacksTo(1));

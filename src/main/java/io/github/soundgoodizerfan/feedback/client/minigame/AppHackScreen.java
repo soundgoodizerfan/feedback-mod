@@ -116,8 +116,10 @@ final class AppHackScreen extends Screen {
         clearWidgets();
         if (game.over())
             addRenderableWidget(GuiStyle.primary(SKIN, Component.translatable("gui.feedback.research.app.finish"), b -> finish(), px + STATUS_X, py + H - 52, STATUS_W, 18, null));
-        else
+        else {
             addRenderableWidget(tutorial.button(SKIN, px + W - 30, py + 6));
+            HackMusic.start();
+        }
     }
 
     /** Queues a line for the terminal to type out. */
@@ -247,6 +249,7 @@ final class AppHackScreen extends Screen {
     private void afterMove() {
         if (game.over()) {
             endedAt = System.currentTimeMillis();
+            HackMusic.end();
             rebuildWidgets();
         }
     }
@@ -261,6 +264,7 @@ final class AppHackScreen extends Screen {
 
     @Override
     public void tick() {
+        HackMusic.tick(game);
         specks.tick(0.05f);
         juice.tick();
         if (typing == null && !pending.isEmpty()) {
@@ -439,5 +443,11 @@ final class AppHackScreen extends Screen {
     @Override
     public void onClose() {
         opening.close();
+    }
+
+    @Override
+    public void removed() {
+        HackMusic.end();
+        super.removed();
     }
 }

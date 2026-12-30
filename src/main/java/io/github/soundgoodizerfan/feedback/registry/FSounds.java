@@ -320,16 +320,24 @@ public class FSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> COOKING_FANFARE_FAIL = ui("cooking.fanfare_fail");
     /** A perfect forging rhythm: every note clean (spec 4.1). */
     public static final DeferredHolder<SoundEvent, SoundEvent> FORGE_FANFARE = ui("forge.fanfare");
-    /** The parts of the fix-the-design puzzle's tune ({@code music.fixit.<part>}, a bad take ending in {@code _bad}): the same eight bars each. */
-    private static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> FIXIT = new java.util.HashMap<>();
+    /** The parts of the minigames' tunes ({@code music.<tune>.<part>}, a bad take ending in {@code _bad}): in one tune all the same length or a whole fraction of it, but for the one-bar intro. */
+    private static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> MUSIC = new java.util.HashMap<>();
 
     static {
-        for (String part : new String[] {"bass", "bass_bad", "chords", "chords_bad", "drums", "drums_bad", "melody", "melody_bad", "crashes", "crashes_bad", "thunk"})
-            FIXIT.put(part, ui("music.fixit." + part));
+        tune("fixit", "bass", "bass_bad", "chords", "chords_bad", "drums", "drums_bad", "melody", "melody_bad", "crashes", "crashes_bad", "thunk", "intro");
+        tune("hack", "bass", "organ", "kick", "arp", "drums", "guitar", "octave");
     }
 
-    public static SoundEvent fixit(String part) {
-        return FIXIT.get(part).get();
+    private static void tune(String tune, String... parts) {
+        for (String part : parts)
+            MUSIC.put(tune + "." + part, ui("music." + tune + "." + part));
+    }
+
+    /** The tunes at full length, for the music discs; only {@code data/feedback/jukebox_song} names them. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DISC_FIXIT = ui("music_disc.fixit"), MUSIC_DISC_HACK = ui("music_disc.hack");
+
+    public static SoundEvent music(String tune, String part) {
+        return MUSIC.get(tune + "." + part).get();
     }
 
     /** A ruined forging: the worst flaw (spec 4.1). */

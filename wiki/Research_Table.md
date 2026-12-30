@@ -65,6 +65,8 @@ A three-step guide shows over the terminal the first time you play it in a game 
 
 Keys, a low buzz on a denied word, a rising tone on a hack and the long tone on success sound as you play.
 
+The music gains players as you narrow the words down and loses them as the tries run low. A bracket pair that refills the tries brings them back. A [Music Disc](Music_Discs.md) plays it at full length.
+
 ### Blank Rite
 
 ```recipe

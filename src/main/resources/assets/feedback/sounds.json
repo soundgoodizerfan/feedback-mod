@@ -41,6 +41,14 @@
       }
     ]
   },
+  "music.fixit.intro": {
+    "sounds": [
+      {
+        "name": "feedback:music/fixit/intro",
+        "preload": true
+      }
+    ]
+  },
   "music.fixit.bass": {
     "sounds": [
       {
@@ -126,6 +134,78 @@
       {
         "name": "feedback:music/fixit/thunk",
         "preload": true
+      }
+    ]
+  },
+  "music.hack.bass": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/bass",
+        "preload": true
+      }
+    ]
+  },
+  "music.hack.organ": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/organ",
+        "preload": true
+      }
+    ]
+  },
+  "music.hack.kick": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/kick",
+        "preload": true
+      }
+    ]
+  },
+  "music.hack.arp": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/arp",
+        "preload": true
+      }
+    ]
+  },
+  "music.hack.drums": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/drums",
+        "preload": true
+      }
+    ]
+  },
+  "music.hack.guitar": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/guitar",
+        "preload": true
+      }
+    ]
+  },
+  "music.hack.octave": {
+    "sounds": [
+      {
+        "name": "feedback:music/hack/octave",
+        "preload": true
+      }
+    ]
+  },
+  "music_disc.fixit": {
+    "sounds": [
+      {
+        "name": "feedback:music/disc/fixit",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.hack": {
+    "sounds": [
+      {
+        "name": "feedback:music/disc/hack",
+        "stream": true
       }
     ]
   },
