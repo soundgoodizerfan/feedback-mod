@@ -18,6 +18,8 @@ There are three bands:
 
 You'll see *"Too hot to hold."*
 
+The head of a [hafted tool](Hafted_Tool.md) reaches your hand through its haft. A haft that insulates keeps the heat off as a [tongs](#tongs) grip does (a wooden one up to 1320 Tu); a metal haft does nothing.
+
 A [Smelter's blood](Brewing_Stand.md) draft raises what a bare hand holds by 150 Tu for a while. It raises the bands for bare skin only; a piece hotter than the raised ceiling burns as usual.
 
 ### Touching a hot block
@@ -44,6 +46,8 @@ Wear them in the **hands** slot (from Curios).
 A glove sits against your palm, so you feel a **quarter** of how much hotter a piece is than the room. Wool stands 100 Tu, so in wool gloves you can hold things up to **about 340 Tu**, warm work below a red glow. Over that, the gloves give no protection.
 
 A glove is rated to a band by its body and lining materials, the better of the two: dry wool and leather stop **LV** shocks only, while a rubber body or lining stops up to **HV**. See [Shock](#shock).
+
+A glove that is hot itself burns the hand inside it from 100 Tu, by the bands above. Only an insulating [lining](Accessories.md#glove) raises that.
 
 Gloves don't wear out. A glove in the hands slot is also what lets you [grab](Combat.md#grab) something, and a [blaze rod](Material_Perks.md) weapon burns a bare hand like any hot piece.
 

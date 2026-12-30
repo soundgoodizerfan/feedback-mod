@@ -43,7 +43,7 @@ Sprayed, each body in the stream gets the potion's effect for the share of the b
 
 A tool can be soaked in a potion so that its blows carry the potion's effect for a while. Hold the tool in one hand and the potion in the other and sneak and use: the bottle is spent and the tool takes a **soak**. Any [hafted tool](Hafted_Tool.md) takes one, and only potions of an elemental effect do it: poison, fire and frost.
 
-Each blow you land lays the effect on the creature you hit and spends one of the soak's hits: twelve for fire and frost, twenty-four for poison, which clings to the blade longer (fewer if the potion had faded). A soak does not run out over time. The effect it lays is weaker and shorter than the potion itself: half the level, a fifth of the length, at most eight seconds. The tool's tooltip shows the soak and the hits left. Soaking again replaces the old soak.
+Each blow you land lays the effect on the creature you hit and spends one of the soak's hits: twelve for fire and frost, twenty-four for poison, which clings to the blade longer (fewer if the potion had faded). A soak does not run out over time. The effect it lays is weaker and shorter than the potion itself: half the level, a fifth of the length, at most eight seconds. The tool's tooltip shows the soak and the hits left. Soaking again replaces the old soak. A soak and a [smear](Combat.md#sticky-and-springy-materials) replace each other.
 
 ## Fired from a gun
 

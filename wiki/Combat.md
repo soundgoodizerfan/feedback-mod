@@ -150,6 +150,59 @@ Ten casts have their own look and sound:
 
 Spending stamina on anything (casts, held casts, kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death. The stamina level itself, the held stance and gun strain start fresh after death or logging out.
 
+## Sticky, springy and hot gear
+
+Some casts act through the piece of gear that does the touching, and take on what that piece is: sticky, springy or hot.
+
+| Casts | What touches |
+| --- | --- |
+| [Grab](#grab), [Throw](Skills.md#heavy), [Catch](Skills.md#tank) | the worn glove or [Exo Gloves](Exosuit.md#exo-gloves) |
+| [Kick](#kick), [Wall Kick](#wall-kick) | the boots |
+| [Slam](Skills.md#afflict), [Hook](Skills.md#tank) | the weapon |
+| [Brace](Skills.md#tank) | the shield, or the weapon with no shield |
+| [Barge](Skills.md#tank) | the shield, or the chestplate with no shield |
+
+### Sticky and springy materials
+
+| Materials | Nature |
+| --- | --- |
+| Slime, natural rubber, synthetic rubber | sticky and springy |
+| Honey, magma cream, collagen, coated cloth, mud, red mud | sticky |
+
+A piece has a material's nature when its striking or covering part is made of it: a tool's head, a glove's body, a boot's plate, an exo frame or a shield's face.
+
+You can also smear a material on a [hafted tool](Hafted_Tool.md), glove, Exo Gloves, boots, exo boots or shield. Hold the gear in one hand and the material (a honey bottle or slime ball, say) in the other, then sneak and use. One item is used up, and a honey bottle leaves its glass bottle. A smear takes the place of the gear's own material for these casts and lasts **12 uses**; the tooltip shows the material and the uses left. A use is spent when a cast sticks or bounces something. Smearing again replaces the smear. A smear and a [potion soak](Thrown_and_Imbued_Potions.md#imbuing) replace each other. Using the gear on a water source washes the smear off.
+
+Every springy material is also sticky. For a thrown body, a caught body and a kick, a piece of both natures sticks to what moves slower than about **20 blocks a second** and throws back what is that fast or faster. Brace and Wall Kick are springy at any speed.
+
+### What sticky gear does
+
+- **Grab** holds a creature 2 seconds longer, and it takes a hit of 8 or more damage to break the hold. Letting go or [throwing](Skills.md#heavy) happens half a second after you ask.
+- Grabbing something too heavy to hold sticks your hand to it, and it drags you along for a second.
+- A **thrown** body hangs on the wall it hits for 3 seconds, staggered and pinned. A player hangs for 1 second and cannot be stuck again for 5 seconds.
+- A **kick** pulls the body back in front of your foot and staggers it for at least half a second. A body 1.5 times your mass or more is kicked as usual.
+- **Hook** pins a creature twice as long, and leaves you recovering for half a second.
+
+Sticky gear does not stick to [allies](#allies). Hook's longer pin does not apply to players.
+
+### What springy gear does
+
+- A fast **thrown** body bounces off walls, up to 3 times, and a slower one hangs there. Each bounce does half damage, and so does every hit a [bowled](Skills.md#heavy) body from springy gloves makes on a creature.
+- **Catch** sends a fast body back the way it came, where it does half a thrown body's damage. A slower one is caught and held.
+- **Brace** throws whoever strikes you by hand back off you, harder the faster they came and less the heavier they are. It staggers them half as much.
+- **Wall Kick** gives one more kick off a wall you face before you land, without sprinting again.
+
+### What hot gear does
+
+A piece at 100 Tu or more burns by its [temperature band](Hazards.md#holding-a-hot-piece). Each burn takes heat out of the piece. Allies are not burned.
+
+- **Slam:** the crack of a [heavy weapon](Skills.md#heavy-and-light-weapons) struck from the ground burns whoever stands on it, once a second. Slam from the air opens no crack.
+- **Grab:** hot gloves burn the held body once a second.
+- **Throw:** hot gloves burn the body once. At 300 Tu or more it is set alight, and it lights what it strikes.
+- **Barge:** a hot shield or chestplate burns the body it meets, unless you are ramming with a held one.
+
+Hot gear can burn you too: see [hot gloves](Hazards.md#gloves) and [hot tool heads](Hazards.md#holding-a-hot-piece).
+
 ## Roll
 
 Press **Left Alt** to roll in the direction you are moving (forward if you aren't).
@@ -165,7 +218,7 @@ The [Slide](Skills.md#dodge) skill adds a low slide, started by crouching out of
 
 ### Wall Kick
 
-A skill of the [Dodge style](Skills.md#dodge). Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs some hunger and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall. With the wall beside you instead, the same tap runs you along it for most of a second.
+A skill of the [Dodge style](Skills.md#dodge). Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs some hunger and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall ([springy boots](#what-springy-gear-does) give one kick more). With the wall beside you instead, the same tap runs you along it for most of a second.
 
 ## Kick
 
@@ -175,11 +228,12 @@ A skill ([Pressure style](Skills.md#pressure)) you slot into a cast slot. It kic
 - It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. A very heavy target, such as an iron golem under a plain kick, is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder) and 6 for every Mu of your boots, plus 20 for the foot.
 - A target with a **raised shield loses its guard**: the shield goes on cooldown (1 to 5 seconds, longer the lighter the target) and the target staggers at least half a second.
 - A kick costs 10 stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
+- [Sticky boots](#what-sticky-gear-does) pull the body back to you.
 - A ring of dust bursts from the point of contact, bigger and faster the harder the hit. A struck block throws chips of itself into it.
 
 ### Launched bodies
 
-A kicked, thrown or batted ([Home Run](Skills.md#heavy)) creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. Worn armor makes a thrown or batted creature fly less far, and adds to the damage it takes from a wall. With [Through It](Skills.md#heavy), it can break through soft blocks. A hit that is large for its mass also staggers it. For a thrown or batted body, and any body it knocks on, these impacts do much less damage than a kicked body's at the same speed, and stagger just as hard. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
+A kicked, thrown or batted ([Home Run](Skills.md#heavy)) creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. Worn armor makes a thrown or batted creature fly less far, and adds to the damage it takes from a wall. With [Through It](Skills.md#heavy), it can break through soft blocks. A hit that is large for its mass also staggers it. For a thrown or batted body, and any body it knocks on, these impacts do much less damage than a kicked body's at the same speed, and stagger just as hard. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage. [Sticky and springy gloves](#sticky-springy-and-hot-gear) change what a wall does to a thrown body.
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
 
@@ -211,7 +265,7 @@ A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't p
 - you take a single hit of 4 or more damage,
 - either of you dies or leaves.
 
-**A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times. A body let go of cannot be grabbed again for 5 seconds, and someone [Unmoved](Skills.md#tank) cannot be grabbed.
+**A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times. A body let go of cannot be grabbed again for 5 seconds, and someone [Unmoved](Skills.md#tank) cannot be grabbed. [Sticky and hot gloves](#sticky-springy-and-hot-gear) change the hold.
 
 With the [Catch](Skills.md#tank) skill, crouching in the path of a charging or thrown body puts it in your grip.
 

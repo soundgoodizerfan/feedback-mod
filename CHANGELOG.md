@@ -4,6 +4,8 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-30
 
+- Sticky, springy and hot gear: smear honey, slime, rubber and the like on a tool, glove, boots or shield, or heat the piece, and casts such as Grab, Throw, Kick, Slam and Brace change with it (see Combat, Sticky, springy and hot gear).
+- A hot hafted tool is safe to hold by an insulating haft, and a hot worn glove burns an unlined hand (see Hazards).
 - Rocket Uppercut: with Uppercut and thrusters on the Exosuit's chest or boots, carry the body you strike up with you (see Skills, Casts opened by gear).
 - Shield Surf: with Slide and a shield, ride the shield, steer by looking and ram whoever is in the way (see Combat, Shield Surf).
 - Rally has all twenty levels: Bounce Back, On Your Feet, Share Dose, Walk It Off, Back to Back, Step In, Fastball, Scar Tissue, With Me and Not Today, and the modifiers Blood Price and Lifeline (see Skills, Rally).

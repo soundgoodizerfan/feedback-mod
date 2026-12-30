@@ -81,6 +81,8 @@ Many skills unlock a **cast**: a technique you slot into one of five **cast slot
 - **Rearm.** A cast that fires is *spent* until its rearm happens: a timer, a landed blow, a landed parry or staggering something.
 - A skill that needs something in your hand does nothing without it; the skill screen reads "Needs" and names it. Casting it without that says so above the hotbar.
 
+Some casts act through your glove, boots, weapon or shield, and change when that piece is [sticky, springy or hot](Combat.md#sticky-springy-and-hot-gear).
+
 ## Casts opened by gear
 
 Two casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars both. Without the skill, the gear's tooltip carries a hint.
