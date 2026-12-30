@@ -23,6 +23,7 @@ public final class SkillKey {
     public static final String CHALLENGE = "challenge";
     public static final String COIN_FLIP = "coin_flip";
     public static final String DISCHARGE = "discharge";
+    public static final String DOUBLE_BOOKED = "double_booked";
     public static final String DOUBLE_DOWN = "double_down";
     public static final String EXECUTE = "execute";
     public static final String EXPLOIT = "exploit";
@@ -35,8 +36,10 @@ public final class SkillKey {
     public static final String GROUND_SHOCK = "ground_shock";
     public static final String HUMAN_SHIELD = "human_shield";
     public static final String KICK = "kick";
+    public static final String LET_IT_RIDE = "let_it_ride";
     public static final String NO_BREATHING_ROOM = "no_breathing_room";
     public static final String OPENING = "opening";
+    public static final String PASS_IT_ON = "pass_it_on";
     public static final String PASSING_CUT = "passing_cut";
     public static final String PLANTED = "planted";
     public static final String POCKET_SAND = "pocket_sand";
@@ -58,6 +61,7 @@ public final class SkillKey {
     public static final String SPREAD = "spread";
     public static final String STAFF_GUARD = "staff_guard";
     public static final String STEAM_BURST = "steam_burst";
+    public static final String TELL = "tell";
     public static final String THROUGH_IT = "through_it";
     public static final String THROW = "throw";
     public static final String THROWBACK = "throwback";
@@ -66,6 +70,7 @@ public final class SkillKey {
     public static final String VANISH = "vanish";
     public static final String WALKING_FIRE = "walking_fire";
     public static final String DEAD_TO_RIGHTS = "dead_to_rights";
+    public static final String WEAK_POINT = "weak_point";
     public static final String WALL_KICK = "wall_kick";
     public static final String BACK_TO_BACK = "back_to_back";
     public static final String BOUNCE_BACK = "bounce_back";

@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.hud;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.cast.MarkBank;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.net.SizeUpPayload;
 import io.github.soundgoodizerfan.feedback.client.ClientSettings;
@@ -145,15 +146,44 @@ public final class SizeUpHud {
             if (left < 40 && !calm && (now / 150) % 2 == 0)
                 continue;
             boolean armed = s.entry.armed();
-            int colour = armed ? SKIN.warn() : SKIN.accent();
+            int colour = s.entry.tell() ? 0xFFFFFFFF : armed ? SKIN.warn() : SKIN.accent();
             float pulse = armed && !calm ? 0.65f + 0.35f * Mth.sin(now / 90f) : 1f;
             int c = (Math.round(255 * Mth.clamp(snap, 0f, 1f) * pulse) << 24) | colour & 0xFFFFFF;
             int bx0 = Math.round(x0 - out - 3), by0 = Math.round(y0 - out - 3), bx1 = Math.round(x1 + out + 3), by1 = Math.round(y1 + out + 3);
             bracket(g, bx0, by0, bx1, by1, c);
+            if (s.entry.tell()) // about to strike: the bracket doubles, so it reads without the colour
+                bracket(g, bx0 - 2, by0 - 2, bx1 + 2, by1 + 2, c);
+            spot(g, t, s.entry, pt, cam);
             // The read's timer, a thin line under the bracket.
             int tw = Math.round((bx1 - bx0) * Mth.clamp(left / s.total, 0f, 1f));
             g.fill(bx0, by1 + 2, bx0 + tw, by1 + 3, c);
+            if (s.entry.bank() >= 0f) {
+                boolean enough = s.entry.bank() >= t.getHealth(); // Execute would kill it
+                g.drawString(mc.font, Component.translatable(enough ? "hud.feedback.size_up.bank_enough" : "hud.feedback.size_up.bank", Mth.floor(s.entry.bank())),
+                        bx0, by1 + 5, 0xFF000000 | (enough ? SKIN.warn() : SKIN.accent()) & 0xFFFFFF, true);
+            }
             card(g, mc, t, s, bx1 + 6, by0, snap);
+        }
+    }
+
+    /** The weak spot, a small diamond on the body; not drawn while it is on the far side. */
+    private static void spot(GuiGraphics g, LivingEntity t, SizeUpPayload.Entry e, float pt, Vec3 cam) {
+        if (e.height() < 0f)
+            return;
+        Vec3 feet = t.getPosition(pt);
+        Vec3 at = MarkBank.at(feet, Mth.rotLerp(pt, t.yBodyRotO, t.yBodyRot), t.getBbWidth(), t.getBbHeight(), e.height(), e.bearing());
+        Vec3 out = at.subtract(feet).multiply(1, 0, 1);
+        if (out.dot(cam.subtract(feet)) <= 0)
+            return;
+        float[] p = project(at, cam, g.guiWidth(), g.guiHeight());
+        if (p == null)
+            return;
+        int x = Math.round(p[0]), y = Math.round(p[1]);
+        for (int i = -3; i <= 3; i++) {
+            int w = 3 - Math.abs(i);
+            g.fill(x - w - 1, y + i, x + w + 2, y + i + 1, 0xFF101010);
+            if (w > 0)
+                g.fill(x - w + 1, y + i, x + w, y + i + 1, 0xFF000000 | SKIN.warn() & 0xFFFFFF);
         }
     }
 

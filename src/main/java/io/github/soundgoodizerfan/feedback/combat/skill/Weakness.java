@@ -4,6 +4,8 @@ package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
+import io.github.soundgoodizerfan.feedback.combat.cast.MarkBank;
+import io.github.soundgoodizerfan.feedback.combat.cast.Tell;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
 import io.github.soundgoodizerfan.feedback.combat.cast.SteamBurst;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
@@ -112,7 +114,7 @@ public final class Weakness {
         SOAKED.remove(t.getUUID());
     }
 
-    /** Whether {@code t} is weak enough for Execute to kill. */
+    /** Whether {@code t} has little health left. */
     public static boolean nearlyDead(LivingEntity t) {
         return t.getHealth() < t.getMaxHealth() * WOUNDED;
     }
@@ -195,7 +197,7 @@ public final class Weakness {
     // --- casts -----------------------------------------------------------------------------------
 
     /** The nearest living thing under {@code p}'s crosshair, in sight. */
-    private static LivingEntity look(ServerPlayer p) {
+    public static LivingEntity look(ServerPlayer p) {
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         LivingEntity best = null;
         double bestD = REACH * REACH;
@@ -216,7 +218,7 @@ public final class Weakness {
         if (t == null)
             return false;
         int ticks = Math.round((READ_TICKS + Stats.of(p, Stat.MARK_TIME)) * Casts.power(p));
-        mark(p, t, ticks);
+        mark(p, t, ticks, true);
         EventTrigger.fire(p, "progress/combat/size_up");
         ServerLevel level = p.serverLevel();
         level.playSound(null, p.getX(), p.getEyeY(), p.getZ(), SoundEvents.SPYGLASS_USE, SoundSource.PLAYERS, 0.8f, 1.3f);
@@ -226,12 +228,26 @@ public final class Weakness {
 
     /** The mark a coin's rebound leaves on the body it was sent to: as long as Size Up's. */
     public static void coinMark(ServerPlayer p, LivingEntity t) {
-        mark(p, t, Math.round(READ_TICKS + Stats.of(p, Stat.MARK_TIME)));
+        mark(p, t, Math.round(READ_TICKS + Stats.of(p, Stat.MARK_TIME)), false);
     }
 
-    private static void mark(ServerPlayer p, LivingEntity t, int ticks) {
+    /** The mark a bank takes with it to the next body (Pass It On). */
+    public static void passMark(ServerPlayer p, LivingEntity t) {
+        mark(p, t, Math.round(READ_TICKS + Stats.of(p, Stat.MARK_TIME)), false);
+    }
+
+    /** Whether the body {@code id} carries a mark of {@code p}'s own. */
+    public static boolean marked(ServerPlayer p, UUID id) {
+        Map<UUID, Long> mine = READ.get(p.getUUID());
+        Long until = mine == null ? null : mine.get(id);
+        return until != null && until > p.level().getGameTime();
+    }
+
+    private static void mark(ServerPlayer p, LivingEntity t, int ticks, boolean deliberate) {
+        boolean live = marked(p, t.getUUID());
         READ.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(t.getUUID(), p.level().getGameTime() + ticks);
         FightStates.put(t, FightState.MARKED, ticks, p);
+        MarkBank.open(p, t, live, deliberate);
         push(p);
     }
 
@@ -264,9 +280,13 @@ public final class Weakness {
         live.sort(Comparator.comparingDouble(t -> t.distanceToSqr(p)));
         Armed armed = ARMED.get(p.getUUID());
         List<SizeUpPayload.Entry> out = new ArrayList<>();
-        for (LivingEntity t : live.subList(0, Math.min(8, live.size())))
+        boolean tells = Skills.unlocked(p, SkillKey.TELL);
+        for (LivingEntity t : live.subList(0, Math.min(8, live.size()))) {
+            float[] spot = MarkBank.spot(p, t);
             out.add(new SizeUpPayload.Entry(t.getId(), (int) Math.max(0, mine.get(t.getUUID()) - now), setups(p, t),
-                    armed != null && armed.until() > now && armed.target().equals(t.getUUID())));
+                    armed != null && armed.until() > now && armed.target().equals(t.getUUID()),
+                    MarkBank.holds(p, t) ? MarkBank.amount(p, t) : -1f, spot == null ? -1f : spot[0], spot == null ? 0f : spot[1], tells && Tell.striking(t)));
+        }
         if (!out.isEmpty())
             SENT.add(p.getUUID());
         SizeUpPayload.send(p, out);
@@ -274,7 +294,8 @@ public final class Weakness {
 
     @SubscribeEvent
     static void onTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer p && p.tickCount % 5 == 0 && (READ.containsKey(p.getUUID()) || SENT.contains(p.getUUID())))
+        if (event.getEntity() instanceof ServerPlayer p && (READ.containsKey(p.getUUID()) || SENT.contains(p.getUUID()))
+                && (p.tickCount % 5 == 0 || p.tickCount % 2 == 0 && Skills.unlocked(p, SkillKey.TELL))) // a warning is no use late
             push(p);
     }
 
@@ -290,6 +311,7 @@ public final class Weakness {
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity t = event.getEntity();
         behindVictim = null;
+        MarkBank.clearCash();
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || p == t
                 || event.getSource().getDirectEntity() != p && !(event.getSource().getDirectEntity() instanceof Projectile))
             return;
@@ -320,6 +342,7 @@ public final class Weakness {
     /** Exploit lands: the mark is used up, and nothing else. */
     private static void spendMark(ServerPlayer p, LivingEntity t) {
         ARMED.remove(p.getUUID());
+        MarkBank.cash(p, t);
         StateMoves.land(p, SkillKey.EXPLOIT, t);
         Map<UUID, Long> mine = READ.get(p.getUUID());
         if (mine != null)

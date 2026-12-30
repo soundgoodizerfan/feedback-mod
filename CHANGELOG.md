@@ -8,6 +8,8 @@ Newest first. Player-facing changes only.
 - Health you can still win back shows as pale hearts.
 - Afflict has all twenty levels: Drag In, Undermine, Panic, Spread and Walk Away, and the modifiers Epicentre and Hands Off (see Skills, Afflict).
 - Slam's crack leaves broken ground for a few seconds, where foes stumble and slow down.
+- Finisher has all twenty levels: Weak Point, Tell, Let It Ride, Pass It On, Called Out and Double Booked (see Skills, Finisher).
+- Damage you deal a marked body is banked on the mark. Exploit cashes the bank, and Execute kills anything with less health left than its bank, bosses included, instead of anything under 30% health.
 - Heavy has all twenty levels: Leave It In, Double Down, Can Opener, Home Run, Through It and Pile Driver (see Skills, Heavy).
 - Armor weighs a body down when it is slammed or thrown: it flies less far and lands harder.
 

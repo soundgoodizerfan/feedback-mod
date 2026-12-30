@@ -14,12 +14,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
-import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
-import net.neoforged.neoforge.common.Tags;
 
 /** The finishers struck by hand, each on a body in its own state: Execute on one that cannot move, Quiet kill on one that has not seen it coming. */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -45,12 +43,14 @@ public final class Finishers {
     private Finishers() {
     }
 
-    /** Execute: kills a body already nearly dead, and the kill costs no stamina; a healthier one, or a boss, takes a heavy blow. */
+    /** Execute: kills a body with more banked on it than it has health left, and the kill costs no stamina; any other takes a heavy blow. */
     static boolean execute(ServerPlayer p) {
         LivingEntity t = StateMoves.target(p, SkillKey.EXECUTE, REACH);
         if (t == null)
             return false;
-        boolean kill = Weakness.nearlyDead(t) && !t.getType().is(Tags.EntityTypes.BOSSES);
+        boolean kill = MarkBank.amount(p, t) >= t.getHealth();
+        if (kill)
+            MarkBank.spend(p, t, t.getHealth()); // what is over may still be passed on
         doomed = kill ? t : null;
         try {
             strike(p, t, Casts.blow(p) * EXECUTE);

@@ -202,6 +202,7 @@ public final class Casts {
             new Cast("size_up", 15, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::sizeUp),
             new Cast("coin_flip", 15, CoinShot::flip),
             new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit),
+            new Cast("called_out", 30, CalledOut::act),
             new Cast("quiet_kill", 25, Finishers::quietKill),
             new Cast("flashpoint", 25, Flashpoint::act),
             new Cast("execute", 30, Finishers::execute));
