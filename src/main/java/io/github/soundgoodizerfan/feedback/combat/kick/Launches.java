@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.combat.cast.Catching;
 import io.github.soundgoodizerfan.feedback.combat.cast.HeavyTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
@@ -153,6 +154,10 @@ public final class Launches {
             return false;
         KickFx.trail((ServerLevel) body.level(), body, work(ParryTuning.standInMass(body), f.velocity.length()));
         LivingEntity other = f.bodies ? met(f, step) : null;
+        if (other instanceof ServerPlayer catcher && Catching.take(catcher, body)) {
+            tumble(body, f.velocity.normalize(), 0f);
+            return false;
+        }
         if (other != null && collide(f, other))
             return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
         Vec3 blocked = blocked(body, f.velocity);

@@ -46,7 +46,7 @@ import java.util.Map;
 
 /**
  * The combo (Rising tempo): landed hits counted to {@link #MAX}, each step swinging you faster. A different {@link Kind} of hit from the last counts
- * double, and the last few kinds are kept for Medley to play back. It drops {@link #WINDOW} after the last hit, but holds while the body you hit is staggered or blinded. The player
+ * one more, a different body one more again, and the last few kinds are kept for Medley to play back. It drops {@link #WINDOW} after the last hit, but holds while the body you hit is staggered or blinded. The player
  * decides when to spend it (Kick a few steps, Passing cut and Frenzy all of it); Quick switch, Medley and No breathing room read it. The owner's screen is told only when it changes.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -209,7 +209,7 @@ public final class Combo {
         Run r = RUNS.computeIfAbsent(p.getUUID(), k -> new Run());
         if (r.hitAt == now)
             return; // one swing or one load of shot through several bodies is one hit
-        r.count = Math.min(MAX, r.count + (r.last != null && r.last != kind ? 2 : 1));
+        r.count = Math.min(MAX, r.count + 1 + (r.last != null && r.last != kind ? 1 : 0) + (r.target != null && r.target != event.getEntity() ? 1 : 0));
         r.last = kind;
         r.kinds.remove(kind);
         r.kinds.add(kind);

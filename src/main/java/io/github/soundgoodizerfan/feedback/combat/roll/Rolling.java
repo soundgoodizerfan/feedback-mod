@@ -74,6 +74,8 @@ public final class Rolling {
                 && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             event.setCanceled(true);
             io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.dodged(who, event.getSource());
+            if (who instanceof ServerPlayer p)
+                io.github.soundgoodizerfan.feedback.combat.cast.FriendlyFire.dodged(p, event.getSource(), event.getAmount());
             if (who instanceof ServerPlayer p && event.getSource().getEntity() instanceof LivingEntity attacker)
                 io.github.soundgoodizerfan.feedback.combat.cast.Evade.rolledThrough(p, attacker);
         }

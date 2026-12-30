@@ -15,5 +15,7 @@ public enum CombatPhase {
     /** The foot is out: a kick's short swing, then the cooldown ({@code then}). Shown as the leg pose. */
     KICK,
     /** Knocked off a swing by an impact against the fighter's mass. */
-    STAGGER
+    STAGGER,
+    /** Sliding low out of a sprint: no i-frames, see {@code combat/roll/Sliding}. */
+    SLIDE
 }

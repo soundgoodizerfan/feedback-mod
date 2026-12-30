@@ -68,6 +68,8 @@ public final class Barge {
         for (LivingEntity e : near(p, front, REACH)) {
             if (e == held && ram || !met.add(e.getUUID()))
                 continue;
+            if (!ram && e instanceof ServerPlayer catcher && Catching.take(catcher, p))
+                return;
             strike(p, e, ram ? held : null, way);
             if (!ram)
                 return;

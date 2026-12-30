@@ -76,6 +76,17 @@ final class Hobble {
             put(t, ticks, slow, false);
     }
 
+    /** {@code t} shakes off whatever holds its legs. @return whether anything did. */
+    static boolean shake(LivingEntity t) {
+        Held h = HELD.get(t.getUUID());
+        if (h == null)
+            return false;
+        free(h);
+        if (h.jumpless())
+            FightStates.put(t, FightState.PINNED, 0, null);
+        return true;
+    }
+
     /** Ends {@code h} early, unless it is null, over, or a later hold took its place. */
     static void free(Held h) {
         if (h == null || HELD.get(h.body().getUUID()) != h)

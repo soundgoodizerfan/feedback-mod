@@ -31,12 +31,12 @@ public final class RollHitbox {
     private RollHitbox() {
     }
 
-    /** Whether the roll (its dodge or its recovery) is still on {@code player}. */
+    /** Whether the roll (its dodge or its recovery) or a slide is still on {@code player}. */
     private static boolean rolling(Player player) {
         if (!player.hasData(FCombat.STATE))
             return false;
         CombatPhase phase = CombatState.of(player).phase();
-        return phase == CombatPhase.ROLL || phase == CombatPhase.ROLL_RECOVERY;
+        return phase == CombatPhase.ROLL || phase == CombatPhase.ROLL_RECOVERY || phase == CombatPhase.SLIDE;
     }
 
     /** Whether a standing person fits where {@code player} is. */

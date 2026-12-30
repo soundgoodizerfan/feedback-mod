@@ -13,14 +13,14 @@
     {"stat": "footing", "amount": 0.05, "skill": {"id": "break_free", "rearm": "time"}},
     {"stat": "health", "amount": 1, "modifier": "ironfoot"},
     {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "barge", "rearm": "time", "leaves": ["staggered", "airborne"], "moves_you": true}},
-    {"stat": "carry", "amount": 8},
+    {"stat": "carry", "amount": 8, "skill": {"id": "pick_on_me", "rearm": "time"}},
     {"stat": "footing", "amount": 0.05},
     {"stat": "health", "amount": 1, "skill": {"id": "shield_wall", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "hook", "rearm": "time", "needs_feature": "hook", "leaves": ["pinned"]}},
     {"stat": "carry", "amount": 8, "modifier": "mailed"},
-    {"stat": "footing", "amount": 0.05},
+    {"stat": "footing", "amount": 0.05, "skill": {"id": "shake_it_off", "rearm": "time"}},
     {"stat": "health", "amount": 1},
-    {"stat": "knockback_resistance", "amount": 0.05},
+    {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "catch", "rearm": "time", "leaves": ["pinned"]}},
     {"stat": "carry", "amount": 8},
     {"stat": "footing", "amount": 0.05, "skill": {"id": "unmoved", "rearm": "time", "leaves": ["staggered"]}}
   ]

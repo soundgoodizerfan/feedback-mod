@@ -8,10 +8,12 @@ import io.github.soundgoodizerfan.feedback.combat.cast.Planted;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Bind;
 import io.github.soundgoodizerfan.feedback.combat.cast.Brace;
+import io.github.soundgoodizerfan.feedback.combat.cast.Catching;
 import io.github.soundgoodizerfan.feedback.combat.cast.GritTeeth;
 import io.github.soundgoodizerfan.feedback.combat.cast.HumanShield;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelCharms;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelStates;
+import io.github.soundgoodizerfan.feedback.combat.cast.PickOnMe;
 import io.github.soundgoodizerfan.feedback.combat.cast.ScarTissue;
 import io.github.soundgoodizerfan.feedback.combat.cast.StaffGuard;
 import io.github.soundgoodizerfan.feedback.combat.cast.StepIn;
@@ -19,6 +21,7 @@ import io.github.soundgoodizerfan.feedback.combat.hit.FistStances;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
 import io.github.soundgoodizerfan.feedback.combat.roll.Rolling;
+import io.github.soundgoodizerfan.feedback.combat.roll.Sliding;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
 import io.github.soundgoodizerfan.feedback.machine.creeper.CreeperEvents;
@@ -63,7 +66,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * contributors in the order of its list. A cancelled event ends the run (the bus would not deliver it to the next subscriber either). Add a contributor by
  * adding it to its phase's list; do not subscribe to the event from combat code.
  * <p>
- * The phases, in order: {@link Phase#AVOID} (the blow is cancelled: roll, bind, staff guard, charm, parry), {@link Phase#REDIRECT} (the blow is moved or
+ * The phases, in order: {@link Phase#AVOID} (the blow is cancelled: roll, slide, bind, staff guard, parry, catch, charm), {@link Phase#REDIRECT} (the blow is moved or
  * absorbed: shields, braces, the parry's answer), {@link Phase#BLOW} (the attacker's flats, then the attacker's multipliers and armour-through, then the defender's side),
  * {@link Phase#AFTER} (jewel states) and {@link Phase#LAST} (what must see the final amount). The non-combat contributors (modular traits, attunements,
  * perks, potions, suit modules, buffs, the creeper carrier) are in the same lists after the combat ones, in the phase of the priority they had; {@code ArmourCurve}
@@ -83,7 +86,8 @@ public final class DamageResolver {
         }
     }
 
-    private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Parrying::onIncoming,
+    private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Sliding::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Parrying::onIncoming,
+            Catching::onIncoming,
             JewelCharms::onHurt);
     private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(StepIn::onIncoming, HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
             Unmoved::onIncoming, Parrying::onAnswer);
@@ -111,7 +115,7 @@ public final class DamageResolver {
             BuffEvents::onDamage,
             Hammer::onIncoming,
             // the defender's side
-            Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming, ScarTissue::onIncoming,
+            PickOnMe::onIncoming, Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming, ScarTissue::onIncoming,
             CreeperEvents::onCarrierHurt,
             BlendKinds::onRub,
             ConductKinds::onDamage,

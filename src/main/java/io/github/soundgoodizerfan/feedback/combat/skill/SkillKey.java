@@ -79,6 +79,13 @@ public final class SkillKey {
     public static final String WALK_IT_OFF = "walk_it_off";
     public static final String WITH_ME = "with_me";
 
+    public static final String CATCH = "catch";
+    public static final String FRIENDLY_FIRE = "friendly_fire";
+    public static final String PASS_ALONG = "pass_along";
+    public static final String PICK_ON_ME = "pick_on_me";
+    public static final String SLIDE = "slide";
+    public static final String STARE_DOWN = "stare_down";
+
     /** Ids that only worn gear grants, so no style teaches them. */
     public static final java.util.Set<String> GEAR_ONLY = java.util.Set.of();
 }

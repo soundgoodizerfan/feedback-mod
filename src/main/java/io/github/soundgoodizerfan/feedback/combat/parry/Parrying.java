@@ -334,7 +334,7 @@ public final class Parrying {
     }
 
     /** Melee, projectile and thrown, and a mod's solid spell projectiles ({@link #PARRYABLE}). Not fire, magic, explosion or a fall: those are not struck at the guard. */
-    static boolean parryable(DamageSource source) {
+    public static boolean parryable(DamageSource source) {
         if (source.is(PARRYABLE))
             return true;
         if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_EXPLOSION))
@@ -344,7 +344,7 @@ public final class Parrying {
     }
 
     /** Whether {@code from} lies within {@code halfDeg} of where {@code who} looks, measured flat. */
-    static boolean inCone(LivingEntity who, Vec3 from, float halfDeg) {
+    public static boolean inCone(LivingEntity who, Vec3 from, float halfDeg) {
         Vec3 to = from.subtract(who.position()).multiply(1, 0, 1);
         Vec3 look = who.getViewVector(1f).multiply(1, 0, 1);
         if (to.lengthSqr() < 1.0E-6 || look.lengthSqr() < 1.0E-6)
@@ -446,6 +446,8 @@ public final class Parrying {
                 Rearms.on(defender, Rearm.STAGGER);
                 if (stats.knock() > 0)
                     living.knockback(stats.knock(), defender.getX() - living.getX(), defender.getZ() - living.getZ());
+                if (defender instanceof ServerPlayer p)
+                    io.github.soundgoodizerfan.feedback.combat.cast.PassAlong.on(p, living, amount, impact);
             }
         }
         // Slip: caught on the very last tick, the parrier also steps through to behind the attacker, and the whiffed blow costs the weapon nothing.

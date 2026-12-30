@@ -51,7 +51,7 @@ public final class CombatTicker {
                 case ROLL -> new CombatState(CombatPhase.ROLL_RECOVERY, s.then(), 0, frames);
                 case ROLL_RECOVERY -> new CombatState(CombatPhase.IDLE, Math.round(RollTuning.COOLDOWN * (1 - Stats.of(who, Stat.ROLL_REST))), 0, frames);
                 case KICK -> new CombatState(CombatPhase.IDLE, s.then(), 0, frames);
-                case PARRY_RECOVERY, STAGGER, IDLE -> new CombatState(CombatPhase.IDLE, 0, 0, frames);
+                case PARRY_RECOVERY, STAGGER, SLIDE, IDLE -> new CombatState(CombatPhase.IDLE, 0, 0, frames);
             };
         if (s.phase() == CombatPhase.STAGGER && next.phase() != CombatPhase.STAGGER)
             who.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(STAGGER_ID);

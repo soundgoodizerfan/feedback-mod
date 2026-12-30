@@ -97,7 +97,12 @@ public final class Grabbing {
 
     /** Whether {@code target} is light enough for {@code player} to grab (mass against the player's, a glove helping). */
     public static boolean canLift(Player player, LivingEntity target) {
-        return BodyMass.of(target) <= BodyMass.of(player) * GrabTuning.MASS_RATIO * (gloved(player) ? GrabTuning.GLOVE_MASS : 1f);
+        return canLift(player, target, 1f);
+    }
+
+    /** {@link #canLift(Player, LivingEntity)} for a hold that takes {@code more} times the mass. */
+    public static boolean canLift(Player player, LivingEntity target, float more) {
+        return BodyMass.of(target) <= BodyMass.of(player) * more * GrabTuning.MASS_RATIO * (gloved(player) ? GrabTuning.GLOVE_MASS : 1f);
     }
 
     /** A grab press: lets go if holding, otherwise tries to take hold. */
@@ -128,11 +133,16 @@ public final class Grabbing {
             CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 0.7f);
             return;
         }
+        hold(player, target, "grab");
+        CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.3f);
+    }
+
+    /** {@code player} now holds {@code target}, by {@code move}. */
+    public static void hold(ServerPlayer player, LivingEntity target, String move) {
         Tethers.add(target, new Tether(player.getUUID(), new Tether.Anchor.OnEntity(player.getId()), GrabTuning.ROPE, 0f,
                 GrabTuning.VULNERABILITY, new Tether.Release(0, holdTicks(player, target))));
         HOLDS.put(player.getUUID(), new Hold(target.getUUID(), 0));
-        io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, "grab", target);
-        CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.3f);
+        io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, move, target);
     }
 
     private static void denied(ServerPlayer player) {

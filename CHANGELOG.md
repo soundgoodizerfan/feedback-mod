@@ -5,6 +5,8 @@ Newest first. Player-facing changes only.
 ## 2026-12-30
 
 - Rally has all twenty levels: Bounce Back, On Your Feet, Share Dose, Walk It Off, Back to Back, Step In, Fastball, Scar Tissue, With Me and Not Today, and the modifiers Blood Price and Lifeline (see Skills, Rally).
+- Tank, Dodge and Parry have all twenty levels: Pick on Me, Shake It Off and Catch; Slide and Friendly Fire; Pass Along and Stare Down (see Skills). Every style is now complete.
+- Rising Tempo: hitting a different body builds the combo faster.
 - Health you can still win back shows as pale hearts.
 - Afflict has all twenty levels: Drag In, Undermine, Panic, Spread and Walk Away, and the modifiers Epicentre and Hands Off (see Skills, Afflict).
 - Slam's crack leaves broken ground for a few seconds, where foes stumble and slow down.

@@ -170,6 +170,7 @@ public final class Casts {
             new Cast("unmoved", 30, Unmoved::act),
             new Cast("barge", 25, Barge::act),
             new Cast("hook", 20, Hook::act),
+            new Cast("shake_it_off", DefenceTuning.SHAKE_COST, ShakeItOff::act),
             new Cast("shadow_step", 25, ShadowStep::act),
             new Cast("vault", 20, Vault::act),
             new Cast("hamstring", 20, Hamstring::act),
@@ -724,12 +725,13 @@ public final class Casts {
         }
     }
 
-    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Bind can hold it, Reflex answers it, and it may give breath back. */
+    /** A parry has just landed on {@code defender} for {@code amount} of damage (Parrying calls this): Reckoning banks it, Bind can hold it, Stare Down holds the others, Reflex answers it, and it may give breath back. */
     public static void parried(LivingEntity defender, net.minecraft.world.damagesource.DamageSource source, float amount) {
         if (!(defender instanceof ServerPlayer p))
             return;
         Reckoning.bank(p, amount);
         Bind.parried(p, source);
+        StareDown.parried(p, source.getEntity());
         Modifiers.provoked(p);
         float back = Stats.of(p, Stat.PARRY_STAMINA);
         if (back > 0f)
