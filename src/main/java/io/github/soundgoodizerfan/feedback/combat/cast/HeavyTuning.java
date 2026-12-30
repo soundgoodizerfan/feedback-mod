@@ -25,8 +25,8 @@ public final class HeavyTuning {
     public static final int DENT_TICKS = 100;
     public static final float DENT_BLOW = 0.85f, DENT = 0.15f, DENT_HEAVY = 0.25f;
 
-    /** Home Run: reach (enough for a body an Uppercut has just sent up), the speed at which that body hangs while the swing winds up, windup ticks, the blow's share, the speed (blocks a tick) between equals, its limits, the most with every bonus, and the least and most it goes up. */
-    public static final double HOME_REACH = 5, HOME_HANG = 0.25, HOME_SPEED = 2.6, HOME_MIN = 0.8, HOME_MAX = 4.4, HOME_TOP = 6, HOME_LIFT = 0.7, HOME_LIFT_MAX = 1.25;
+    /** Home Run: reach (enough for a body an Uppercut has just sent up), the speed at which that body hangs while the swing winds up, windup ticks, the blow's share, the speed (blocks a tick) between equals, its limits, the most with every bonus, the least it goes up (a slow, heavy body only that share of its speed) and the most. */
+    public static final double HOME_REACH = 5, HOME_HANG = 0.25, HOME_SPEED = 2.6, HOME_MIN = 0.25, HOME_MAX = 4.4, HOME_TOP = 6, HOME_LIFT = 0.7, HOME_LIFT_SHARE = 0.3, HOME_LIFT_MAX = 1.25;
     public static final int HOME_WINDUP = 5, HOME_MISS = 15;
     public static final float HOME_SHARE = 0.4f;
 
