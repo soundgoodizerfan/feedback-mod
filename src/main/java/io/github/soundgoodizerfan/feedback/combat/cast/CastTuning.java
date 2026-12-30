@@ -70,6 +70,9 @@ public final class CastTuning {
     /** Fade and Cull: ticks a foe is remembered, and what a second on the clock loses or gains. */
     public static final int FOE_TICKS = 100, CLOCK_SLOW = 10, CLOCK_FAST = 20;
 
+    /** Uses one smear of a sticky or springy stuff lasts on a piece of gear. */
+    public static final int SMEAR_USES = 12;
+
     private CastTuning() {
     }
 }

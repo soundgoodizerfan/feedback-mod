@@ -67,7 +67,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * dropped ingot in water. This is deliberately the first crude, hands-on way to *add* heat to
  * something without any machine at all -- philosophy 8's manual route, arriving somewhere it was
  * never installed (§5's own test): unreliable (no rate control, no holding at a temperature) and
- * a little dangerous, exactly what "possible but not economical" should feel like.
+ * a little dangerous, exactly what "possible but not economical" should feel like. Water also washes a smear off the item.
  *
  * <h2>An item that cannot stand the bath is scorched</h2>
  * A made part or workpiece ({@code GearBuild.Fill}) dipped past its material's service temperature takes a
@@ -135,6 +135,8 @@ public class Dipping {
         else
             return false;
 
+        if (state.is(FluidTags.WATER))
+            held.remove(FDataComponents.SMEAR.get());
         float before = ItemHeat.get(held, level).value();
         ItemHeat.set(held, tu, level);
         scorch(held, tu);

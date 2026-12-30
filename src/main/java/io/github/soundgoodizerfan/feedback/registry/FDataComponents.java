@@ -674,6 +674,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.potion.Imbue.STREAM_CODEC)
                     .build());
 
+    /** A sticky or springy stuff spread on gear -- see {@code potion/Smear}. Absent is none. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.potion.Smear>> SMEAR =
+            COMPONENTS.register("smear", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.potion.Smear>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.potion.Smear.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.potion.Smear.STREAM_CODEC)
+                    .build());
+
     /** A potion laced into a meal or dish -- see {@code potion/Lacing}. Absent is none. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.potion.Lacing>> LACING =
             COMPONENTS.register("lacing", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.potion.Lacing>builder()
