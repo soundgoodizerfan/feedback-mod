@@ -87,6 +87,7 @@ A successful parry shows a ring in front of the parrier and a burst of shards, w
 **Parry bonuses**
 
 - **Riposte** (a [Parry skill](Skills.md#parry)): after a weapon parry, your next melee hit within 1.5 seconds does half again as much damage. This adds to other skill bonuses.
+- **Pass Along** and **Stare Down** ([Parry skills](Skills.md#parry)): a parried blow goes on into the body you look at, and the others around you hesitate.
 - A worn [bracer](Accessories.md#bracer) widens the window by up to 2 ticks.
 
 A bar under the crosshair shows the window and the recovery.
@@ -139,7 +140,9 @@ Press **Left Alt** to roll in the direction you are moving (forward if you aren'
 - For the roll and its recovery your body is low: the hitbox drops to crawl height (0.6 blocks) at the same width, and the camera drops with it. You roll under a one-block gap, and shots aimed at your head pass over. When the recovery ends you stand again if there is headroom, and stay low until there is.
 - Afterwards you're open for **12 ticks** of recovery, then there is a **30 tick cooldown** before you can roll, kick *or* parry again.
 
-A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow counts toward a [style level](Skills.md#levels).
+A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recovery. Dodging a real blow counts toward a [style level](Skills.md#levels). With [Friendly Fire](Skills.md#dodge), a melee blow or shot you dodge goes on into whoever is behind you.
+
+The [Slide](Skills.md#dodge) skill adds a low slide, started by crouching out of a sprint.
 
 ### Wall Kick
 
@@ -190,6 +193,8 @@ A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't p
 - either of you dies or leaves.
 
 **A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times. A body let go of cannot be grabbed again for 5 seconds, and someone [Unmoved](Skills.md#tank) cannot be grabbed.
+
+With the [Catch](Skills.md#tank) skill, crouching in the path of a charging or thrown body puts it in your grip.
 
 Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. Looking up lobs it high, up to about the height of an Uppercut; level or downward aim gives a small hop. A thrown body hurts itself and what it hits like a kicked one ([Launched bodies](#launched-bodies)). It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball: creatures it strikes are staggered by its mass, a wall hurts it, and a high lob counts as a ball when it lands. *Human Shield* is a [Tank](Skills.md#tank) skill that needs a hold.
 

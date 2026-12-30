@@ -26,7 +26,7 @@ Fighting fills a bar toward your next level. Each level you earn is spent on one
 The bar fills only from fighting:
 
 - Landing a [parry](Combat.md#parry), per attacker.
-- A [roll](Combat.md#roll) that dodged a blow struck by something, per attacker. Fire and other damage with no source do not count.
+- A [roll](Combat.md#roll) or [slide](#dodge) that dodged a blow struck by something, per attacker. Fire and other damage with no source do not count.
 - Landing a blow, bullet or arrow on a creature.
 - Leaving a kind of disorder on a creature that it did not already have (burning, blinded, pinned, bleeding and the like), once per kind per creature.
 - Holding your footing against a [grapple](Grapple.md) line's pull.
@@ -120,8 +120,11 @@ Holding, bracing and absorbing blows.
 | 7 | Grit Teeth | Every blow an attacker lands on you is lighter by a share read off worn armor (15% bare, up to 55% in full plate), for 10 stamina a blow. With less in the bar it lands whole. Falls and fire are not blows. |
 | 8 | Break Free | Crouching into a Brace snaps any rope or grab someone else has on you and staggers the holder by their mass. Your own grapple is left alone. |
 | 10 | Barge | Cast: lower a shoulder and charge up to seven blocks. The first body you meet is staggered by your mass (armor counts) and sent flying, faster the more you outweigh it. Holding someone, you ram with them: both masses count, and the charge goes through everyone in the way, hurting them and the one you hold. Leaves staggered and airborne. Costs 25 stamina. |
+| 11 | Pick on Me | Every creature or player you hurt deals 40% less damage to everyone but you for six seconds. Each further hit starts the time again. With several fighters on one body, it counts for whoever hit it last. |
 | 13 | Shield Wall | Cast, with a shield or blocking item: for three seconds, anything moving at you inside the front cone is turned back and staggered once, by its mass and speed. Leaves staggered. Costs 25 stamina. |
 | 14 | Hook | Cast, with a hooked edge (a bearded axe, a war pick, a barbed point): catch the body ahead within five blocks, tear its guard down and drag it to you. It stays pinned for two seconds, half a second for a player. A heavier body drags slower. Leaves pinned. Costs 20 stamina. |
+| 16 | Shake It Off | Cast: throw off fire, frost, poison, slowness and a skill's hold on your legs (such as Hamstring, Hook or Undermine), all at once. Cobweb, ropes and grabs stay. It does not fire with nothing to throw off. Rearms on a timer. Costs 20 stamina. |
+| 18 | Catch | Crouch facing a charging or thrown body to stop it and hold it, as with [Grab](Combat.md#grab); a charging creature's blow does not land. A creature must be coming at about 5 blocks a second or faster. You can catch twice the weight you can grab. It does not work while you are staggered or already holding something, or against someone [Unmoved](#tank). Once every eight seconds. Leaves pinned. |
 | 20 | Unmoved | Cast: for four seconds nothing moves or staggers you, and whoever strikes you up close is staggered by your mass (armor counts) over theirs. You still take the damage. No skill moves you while it lasts. Its wait starts when it ends. Leaves staggered. Costs 30 stamina. |
 
 | Level | Modifier | Socket | What it does |
@@ -145,10 +148,12 @@ Sidesteps, blinding, wall movement and going unseen.
 | 1 | Shadow Step | Cast: a fast flanking sidestep of three or four blocks toward the blind side of the nearest thing in front, within nine blocks. A wall stops it short; a blow or bump ends it. Costs 25 stamina. |
 | 3 | Slip Through | Roll through a blow and whoever struck it loses you for three seconds. Leaves unaware. |
 | 5 | Pocket Sand | Cast: throw the ground at the eyes of a cone. Loose sand blinds three seconds, dirt one and a half, bare stone nothing. Targets lose you and flinch. Leaves disordered. Costs 15 stamina. |
+| 7 | Slide | Crouch out of a sprint on the ground to slide about five blocks, as low as a [roll](Combat.md#roll). Shots aimed above you pass over, and hand blows from anything standing well above you miss. It has no invulnerability: low attackers, explosions and fire still hurt. Letting go of crouch, leaving the ground or hitting a wall ends it. Once every two seconds. Costs 10 stamina. |
 | 8 | Vault | Cast: spring over the body in front, up to three blocks tall, and land behind it, facing its back. A creature loses you for three seconds, or until you hurt it. Leaves unaware. Costs 20 stamina. |
 | 10 | Hamstring | Cast: a low cut for half a full blow that takes the legs. For four seconds the body crawls and cannot jump or leap; a player gets one second. Its wait starts when that is over. Leaves pinned. Costs 20 stamina. |
 | 11 | Follow-Through | Roll through a blow and your next cast within three seconds costs no stamina. Once every ten seconds. |
 | 13 | Wall Kick | Tap jump in the air facing a wall, within 1.2 s of sprinting or rolling, to kick off it up and back. With the wall beside you instead, the same tap runs you along it for most of a second. Both cost hunger and reset fall distance. See [Wall Kick](Combat.md#wall-kick). |
+| 14 | Friendly Fire | A blow you roll or slide away from lands on whoever is behind you, up to three and a half blocks back, or eight for a shot you roll through. Allies are passed over. The one hit blames whoever struck the blow, and its drops count as yours. |
 | 16 | Smoke Step | Every roll that swallows a blow kicks up a puff of the ground's own dust or snow. For two seconds anything inside loses you and is blinded, unless at your elbow. Loose ground throws more than stone. Leaves unaware. |
 | 18 | Afterimage | Roll through a blow and you leave a copy of yourself standing there. Whatever was after you goes for the copy for two and a half seconds. Leaves unaware. Rearms on a timer. |
 | 20 | Vanish | Held cast: true invisibility in low light while you keep still or walk crouched. Faster movement, light or a blow you land ends it. Costs 5 stamina to start and a little each second. |
@@ -178,7 +183,9 @@ Answering a parried blow. The [parry](Combat.md#parry) itself is open to everyon
 | 8 | Staff Guard | Held cast, with a [staff](Staff.md#staff-guard): spin the staff before you. Blows, arrows and thrown things from the front count as parried, and a staff with a focus turns spells too. Bullets get through. Costs stamina while held and more for each blow it stops. You walk slowly and cannot strike while it spins. |
 | 10 | Slip | A parry on the window's last tick becomes a step-through: you end up behind the attacker, and the blow costs your weapon nothing. Riposte, the mark and the stagger still happen on that parry. Rearms on a landed parry. |
 | 11 | Answer | The first blow after a clean parry is blocked outright. The guard rearms only when you land a blow. |
+| 13 | Pass Along | Parry a blow struck by hand while you look at another body within twelve blocks, and the blow's damage lands on that body and can stagger it. The attacker is staggered as usual. Allies are passed over. Leaves staggered. |
 | 14 | Bind | Cast, within two seconds of parrying a blow struck by hand: lock weapons with whoever struck it. For three seconds you both stand fast and their blows do nothing; a player is held under a second. Your next cast breaks it. Leaves pinned. Rearms on a timer. Costs 20 stamina. |
+| 16 | Stare Down | After a parry, the others after you within six blocks and in sight hold their hand-to-hand blows for a second and a half. A drawn bow is lowered, and a player loses their swing charge. The one you parried is not affected, and creepers do not wait. Rearms on a timer. |
 | 18 | Discharge | Cast, on the ground: the energy of the last blow you parried, within five seconds, goes into the earth and staggers everyone within five blocks by twice that. A quarter of it hurts them. Reckoning draws on the same blow, so one cast uses it up for both. Leaves staggered. Rearms on a timer. Costs 25 stamina. |
 | 20 | Reckoning | Cast: the energy of the last blow you parried, within five seconds, returns through your weapon on top of a full blow at what you face, staggering it by twice that energy. Leaves staggered. Rearms on a stagger. Costs 30 stamina. |
 
@@ -278,7 +285,7 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Pocket Sand blinding, on sand | 3 s | 4.5 s | 1.5 s |
 | Flurry with a gun or bow | 3 shots | 5 shots | 2 shots |
 
-The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. On Your Feet, Share Dose and Step In work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
+The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. Shake It Off, On Your Feet, Share Dose and Step In work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
 
 ### Pressure
 
@@ -296,7 +303,7 @@ A combo tells six **kinds of hit** apart: cut, pierce, blunt, fist, kick and sho
 | Level | Skill | What it does |
 | --- | --- | --- |
 | 1 | Flurry | Cast, with bare hands or any melee weapon: six quick blows on whoever you face, each a quarter of a full one, the last one a stagger. With bare hands a plated glove counts once toward the whole cast. Leaves staggered. Costs 30 stamina. |
-| 3 | Rising Tempo | Hits build a combo, up to eight. Each step swings you 5% faster. A different kind of hit from the last counts double. It drops 1.5 s after your last hit, but holds while the one you hit is staggered or blinded. |
+| 3 | Rising Tempo | Hits build a combo, up to eight. Each step swings you 5% faster. A different kind of hit from the last counts one more step, and so does hitting a different body. It drops 1.5 s after your last hit, but holds while the one you hit is staggered or blinded. |
 | 5 | Kick | Cast: drive a kick into what is in front, a stagger from your mass (armor counts) against the target's. With three combo steps or more it spends three: any guard breaks and the body goes down for two seconds, whatever it weighs. A body it launches takes damage from what it hits, half again as much from a wall. Kick a wall, or something much heavier than you, and it shoves you back. Your boots shape the blow. Leaves staggered. Costs 10 stamina. See [Kick](Combat.md#kick). |
 | 7 | Quick Switch | While a combo runs, swapping to a weapon that strikes another way readies its swing at once; that rearms on a timer. Throw your weapon and the next weapon on the hotbar is in your hand, ready to swing. Hit the body the thrown weapon struck and it flies back. |
 | 8 | Walking Fire | Flurry works with a gun or bow in hand: three quick shots, each at the next target in front. Rounds, arrows and barrel heat are spent as usual. |
