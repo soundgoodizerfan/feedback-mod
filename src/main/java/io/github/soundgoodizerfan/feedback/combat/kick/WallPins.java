@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.combat.kick;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Unmoved;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.combat.grab.GrabTuning;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
@@ -48,13 +49,16 @@ public final class WallPins {
 
     private static final Map<UUID, Pin> PINS = new HashMap<>();
 
+    /** Players lately on a wall. Their own count, not the grab's: whoever is thrown has just been let go of. */
+    private static final Transient<Boolean> LATELY = Transient.create(GrabTuning.AGAIN_TICKS);
+
     private WallPins() {
     }
 
     /** Sticks {@code body}, which {@code by} threw, where it is now. A player hangs briefly and not again straight after. */
     static void pin(ServerPlayer by, LivingEntity body) {
         boolean player = body instanceof Player;
-        if (!body.isAlive() || Unmoved.on(body) || player && Grabbing.justLetGo(body))
+        if (!body.isAlive() || Unmoved.on(body) || player && LATELY.get(body.getUUID()) != null)
             return;
         int ticks = player ? GrabTuning.PLAYER_TICKS : KickTuning.WALL_PIN_TICKS;
         for (Holder<Attribute> held : HELD) {
@@ -79,6 +83,7 @@ public final class WallPins {
             body.getAttribute(held).removeModifier(ID);
         FightStates.put(body, FightState.PINNED, 0, null);
         if (body instanceof Player) {
+            LATELY.put(body.getUUID(), true);
             Grabbing.markLetGo(body);
             CombatTicker.steady(body);
         }

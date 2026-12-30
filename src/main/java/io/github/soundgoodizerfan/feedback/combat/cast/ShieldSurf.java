@@ -274,7 +274,7 @@ public final class ShieldSurf {
         for (LivingEntity e : Casts.near(p, mid, (reach + r.speed) / 2 + 0.3)) {
             if (e == p.getVehicle() || e.getVehicle() == p || !r.met.add(e.getUUID()))
                 continue;
-            if (e instanceof ServerPlayer catcher && Catching.take(catcher, p)) {
+            if (e instanceof ServerPlayer catcher && Catching.take(catcher, p, way.scale(r.speed))) {
                 end(p, "caught");
                 return true;
             }

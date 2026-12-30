@@ -4,9 +4,8 @@ package io.github.soundgoodizerfan.feedback.combat.roll;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.Map;
 import java.util.UUID;
 
@@ -41,7 +40,7 @@ public final class WallKicking {
     private static final Map<UUID, Long> MOMENTUM = new HashMap<>();
 
     /** Who has kicked off a wall since they last stood, and who has had the springy boots' extra kick since then. */
-    private static final Set<UUID> KICKED = new HashSet<>(), SPRUNG = new HashSet<>();
+    private static final Transient<Boolean> KICKED = Transient.create(), SPRUNG = Transient.create();
 
     private WallKicking() {
     }
@@ -75,17 +74,17 @@ public final class WallKicking {
             return;
         boolean faced = facingWall(player);
         if (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS) {
-            if (!faced || !KICKED.contains(player.getUUID()) || SPRUNG.contains(player.getUUID()))
+            if (!faced || KICKED.get(player.getUUID()) == null || SPRUNG.get(player.getUUID()) != null)
                 return;
             Touch boots = Touch.feet(player);
             if (!boots.springy())
                 return;
-            SPRUNG.add(player.getUUID());
+            SPRUNG.put(player.getUUID(), true);
             boots.spend(player);
         } else if (!faced && !WallRun.act(player))
             return;
         if (faced)
-            KICKED.add(player.getUUID());
+            KICKED.put(player.getUUID(), true);
         MOMENTUM.remove(player.getUUID());
         player.causeFoodExhaustion(WallKickTuning.EXHAUSTION);
         player.fallDistance = 0f;

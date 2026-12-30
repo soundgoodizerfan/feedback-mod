@@ -35,9 +35,14 @@ public record Touch(ItemStack piece, boolean sticky, boolean springy) {
 
     /** The glove worn in the Curios {@code hands} slot, else the bare hand. */
     public static Touch hands(Player player) {
-        return of(CuriosApi.getCuriosInventory(player)
+        return of(glove(player));
+    }
+
+    /** The worn glove itself, empty for bare hands. */
+    public static ItemStack glove(Player player) {
+        return CuriosApi.getCuriosInventory(player)
                 .flatMap(inv -> inv.findFirstCurio(s -> s.getItem() instanceof ModularGlove))
-                .map(found -> found.stack()).orElse(ItemStack.EMPTY));
+                .map(found -> found.stack()).orElse(ItemStack.EMPTY);
     }
 
     /** What the player strikes with. */

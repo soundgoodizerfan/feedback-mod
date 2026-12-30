@@ -246,6 +246,9 @@ public final class Grabbing {
             if (target == null || !target.isAlive() || !grabber.isAlive() || h.ticks() >= holdTicks(grabber, target, h.sticky()) || Unmoved.on(target)
                     || grabber.distanceTo(target) > GrabTuning.BREAK_DISTANCE) {
                 it.remove();
+                // Time ran out on hands already letting go: what they were asked to do is done, only sooner.
+                if (h.then() != null && target != null && target.isAlive() && grabber.isAlive() && h.ticks() >= holdTicks(grabber, target, h.sticky()))
+                    due.add(h.then());
                 LivingEntity held = target != null ? target : find(server, h.target());
                 if (held != null)
                     letGo(held, entry.getKey());

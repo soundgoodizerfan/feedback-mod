@@ -72,7 +72,7 @@ public final class HazardEvents {
         }
         burnFor(player, player.containerMenu.getCarried(), safe);
         // A hot worn glove burns the hand inside it unless what lines it keeps that heat off.
-        ItemStack worn = Touch.hands(player).piece();
+        ItemStack worn = Touch.glove(player);
         if (!worn.isEmpty())
             burnFor(player, worn, Math.max(Protection.skinUpToTu(player),
                     worn.getItem() instanceof ModularGlove glove ? glove.linedUpToTu(worn, player.level()) : 0f));

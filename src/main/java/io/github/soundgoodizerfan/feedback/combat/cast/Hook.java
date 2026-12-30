@@ -7,6 +7,7 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import net.minecraft.world.entity.player.Player;
 import io.github.soundgoodizerfan.feedback.combat.kick.Kicking;
+import io.github.soundgoodizerfan.feedback.combat.kick.WallPins;
 import io.github.soundgoodizerfan.feedback.combat.kick.KickTuning;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -63,6 +64,7 @@ public final class Hook {
         if (left <= 0 || gap <= 0 || !t.isAlive() || t.level() != p.level())
             return;
         way = way.normalize().scale(Math.min(pull, gap));
+        WallPins.free(t);
         t.setDeltaMovement(way.x, t.getDeltaMovement().y, way.z);
         t.hurtMarked = true;
         later(p, 1, () -> drag(p, t, near, pull, left - 1));

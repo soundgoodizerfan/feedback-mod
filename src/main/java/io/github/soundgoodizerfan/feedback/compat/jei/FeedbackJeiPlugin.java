@@ -434,8 +434,13 @@ public class FeedbackJeiPlugin implements IModPlugin {
             registration.addIngredientInfo(piece.get(), Component.translatable("feedback.jei.info.armor"));
         for (var smeared : List.of(FModular.HAFTED_TOOL, FModular.GLOVE, FModular.EXO_GLOVES, FModular.BOOTS, FModular.EXO_BOOTS, FModular.SHIELD))
             registration.addIngredientInfo(smeared.get(), Component.translatable("feedback.jei.info.contact"));
-        for (var stuff : List.of(net.minecraft.world.item.Items.HONEY_BOTTLE, net.minecraft.world.item.Items.SLIME_BALL))
-            registration.addIngredientInfo(stuff, Component.translatable("feedback.jei.info.contact"));
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        var smears = net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i -> i != net.minecraft.world.item.Items.AIR)
+                .filter(i -> io.github.soundgoodizerfan.feedback.process.Material.find(materials, i)
+                        .filter(at -> io.github.soundgoodizerfan.feedback.potion.Smear.sticky(at.material()) || io.github.soundgoodizerfan.feedback.potion.Smear.springy(at.material())).isPresent())
+                .map(net.minecraft.world.item.ItemStack::new).toList();
+        if (!smears.isEmpty())
+            registration.addIngredientInfo(smears, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Component.translatable("feedback.jei.info.contact"));
         registration.addIngredientInfo(FModular.SHIELD.get(), Component.translatable("feedback.jei.info.shield"));
         for (var piece : List.of(FModular.EXO_HELM, FModular.EXO_CHEST, FModular.EXO_LEGS, FModular.EXO_BOOTS))
             registration.addIngredientInfo(piece.get(), Component.translatable("feedback.jei.info.exo"));

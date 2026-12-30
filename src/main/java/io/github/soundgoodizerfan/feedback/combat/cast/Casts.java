@@ -607,6 +607,7 @@ public final class Casts {
     public static void fling(LivingEntity e, double x, double y, double z) {
         if (Unmoved.on(e))
             return;
+        io.github.soundgoodizerfan.feedback.combat.kick.WallPins.free(e);
         e.setDeltaMovement(x, y, z);
         e.hurtMarked = true;
     }
@@ -615,6 +616,7 @@ public final class Casts {
     static void push(LivingEntity e, double x, double y, double z) {
         if (Unmoved.on(e))
             return;
+        io.github.soundgoodizerfan.feedback.combat.kick.WallPins.free(e);
         e.push(x, y, z);
         e.hurtMarked = true;
     }

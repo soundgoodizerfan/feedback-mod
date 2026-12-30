@@ -72,10 +72,11 @@ import net.neoforged.neoforge.common.ItemAbility;
  *       axe, hoe and shovel code (the instances below are used only for that, never registered).</li>
  *   <li>A hammer face <b>smashes</b> ({@link Hammer}); a point <b>charges</b> ({@link BladeCharge}) or, sneaking, is <b>thrown</b>.</li>
  *   <li><b>Is a hand tool</b> ({@link HandTool}) when a face is a hammer's: the grid's blow, its remainder one point worse.</li>
+ *   <li><b>Is held by the haft</b>: a hot head reaches the hand only through it ({@link #holdsUpToTu}).</li>
  *   <li><b>Wears face by face</b> ({@link #damageItem}).</li>
  * </ul>
  */
-public class ModularHafted extends MaceItem implements Modular, HandTool {
+public class ModularHafted extends MaceItem implements Modular, HandTool, io.github.soundgoodizerfan.feedback.core.hazard.Handled {
 
     /** Vanilla's own use code for what a face does to a block, in three registered but hidden items that nobody holds ({@code FModular.items} leaves them out). */
     public static Item axe() {
@@ -95,6 +96,14 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     }
 
     // --- what it is -----------------------------------------------------------------------------
+
+    /** The haft holds the hand as far off a hot head as tongs' arms do, if what it is made of insulates: a wooden one does, a steel one does not. */
+    @Override
+    public float holdsUpToTu(ItemStack stack, Level level) {
+        var design = ModularStacks.build(stack);
+        var haft = design == null ? null : design.fill("haft");
+        return haft == null ? 0f : io.github.soundgoodizerfan.feedback.core.hazard.Grip.safeUpTo(level, haft.material(), io.github.soundgoodizerfan.feedback.core.FTuning.TONGS_EXPOSURE);
+    }
 
     @Override
     public Component getName(ItemStack stack) {
