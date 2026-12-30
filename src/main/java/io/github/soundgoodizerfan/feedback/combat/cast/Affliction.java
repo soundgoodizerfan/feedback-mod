@@ -127,7 +127,7 @@ final class Affliction {
 
     // --- Panic ----------------------------------------------------------------------------------
 
-    /** Every afflicted creature near bolts from the fighter, and hurts what it runs into. A player keeps their feet. */
+    /** Every afflicted creature near that walks bolts from the fighter, and hurts what it runs into. A player keeps their feet. */
     static boolean panic(ServerPlayer p) {
         double reach = Casts.burst(p, AfflictTuning.PANIC_REACH);
         List<LivingEntity> all = Casts.near(p, p.position().add(0, 1, 0), reach);
@@ -135,11 +135,12 @@ final class Affliction {
         if (all.isEmpty())
             return false;
         int ticks = Disorder.lasts(p, Casts.span(p, AfflictTuning.PANIC_TICKS));
+        Set<UUID> met = new HashSet<>(); // one for the whole crowd: a body is run into once, however many bolt past it
         for (LivingEntity e : all) {
             CombatTicker.rise(e); // a body on its knees cannot run
             Evade.lose((Mob) e, p, ticks);
             StateMoves.land(p, "panic", e);
-            bolt(p, (PathfinderMob) e, ticks, new HashSet<>());
+            bolt(p, (PathfinderMob) e, ticks, met);
         }
         Vec3 at = p.position().add(0, 1, 0);
         CastFx.pulse(p.serverLevel(), at, Vec3.ZERO, CastFx.SHADOW, (float) reach, 10);
@@ -158,7 +159,10 @@ final class Affliction {
         for (LivingEntity e : Casts.near(p, m.getBoundingBox().getCenter(), m.getBbWidth() / 2 + 2))
             if (e != m && e.getBoundingBox().intersects(m.getBoundingBox().inflate(0.2)) && met.add(e.getUUID())) {
                 e.invulnerableTime = 0;
+                boolean lost = e instanceof Mob other && Evade.lost(other, p);
                 e.hurt(p.damageSources().playerAttack(p), AfflictTuning.PANIC_HURT);
+                if (lost && e.isAlive())
+                    Evade.lose((Mob) e, p, left); // it was run into, not struck: that does not give the fighter away
                 CombatTicker.stagger(e, AfflictTuning.TRIP_TICKS, ParryTuning.STAGGER_SLOW);
             }
         Casts.later(p, AfflictTuning.PANIC_STEP, () -> bolt(p, m, left - AfflictTuning.PANIC_STEP, met));
@@ -182,9 +186,10 @@ final class Affliction {
     static boolean walkAway(ServerPlayer p) {
         Vec3 look = p.getLookAngle().multiply(1, 0, 1);
         boolean any = false;
-        for (LivingEntity e : Casts.near(p, p.position().add(0, 1, 0), Casts.burst(p, AfflictTuning.WALK_REACH))) {
+        double reach = Casts.burst(p, AfflictTuning.WALK_REACH);
+        for (LivingEntity e : Casts.near(p, p.position().add(0, 1, 0), reach)) {
             float owed = owed(e);
-            if (owed <= 0f || look.dot(e.position().subtract(p.position())) >= 0)
+            if (owed <= 0f || e.distanceTo(p) > reach || !p.hasLineOfSight(e) || look.dot(e.position().subtract(p.position())) >= 0)
                 continue;
             any = true;
             e.clearFire();

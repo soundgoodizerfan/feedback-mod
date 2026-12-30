@@ -39,7 +39,7 @@ final class PocketSand {
             if (e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) < 0.5)
                 continue;
             e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, Disorder.lasts(p, Casts.span(p, blind))));
-            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Disorder.lasts(p, 40), 1));
             if (e instanceof Mob m)
                 m.setTarget(null);
             stagger(p, e, new Work(40f));

@@ -80,6 +80,12 @@ public final class Evade {
         FightStates.put(m, FightState.UNAWARE, ticks, p);
     }
 
+    /** Whether {@code m} has lost {@code p} now. */
+    static boolean lost(Mob m, ServerPlayer p) {
+        Lost l = LOST.get(m.getUUID());
+        return l != null && l.player().equals(p.getUUID()) && m.level().getGameTime() < l.until();
+    }
+
     @SubscribeEvent
     public static void onTarget(LivingChangeTargetEvent event) {
         LivingEntity next = event.getNewAboutToBeSetTarget();

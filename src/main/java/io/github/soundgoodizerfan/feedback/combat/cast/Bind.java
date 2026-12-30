@@ -48,7 +48,7 @@ public final class Bind {
         if (foe == null || !foe.isAlive() || foe.level() != p.level() || foe.distanceTo(p) > REACH)
             return Casts.refuse(p, "bind");
         PARRIED.remove(p.getUUID());
-        int span = Casts.span(p, TICKS), ticks = Hobble.ticks(foe, span);
+        int span = Casts.span(p, TICKS), ticks = Hobble.ticks(foe, Disorder.lasts(p, span));
         foe.stopUsingItem();
         StateMoves.land(p, "bind", foe);
         LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks, Hobble.pin(p, foe, span, 1), Hobble.put(p, ticks, 1)));

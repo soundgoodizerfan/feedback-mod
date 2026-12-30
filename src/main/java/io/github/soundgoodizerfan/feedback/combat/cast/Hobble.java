@@ -32,7 +32,7 @@ final class Hobble {
     private static final int PLAYER_SHARE = 4;
     private static final ResourceLocation ID = Feedback.id("hobble");
 
-    record Held(LivingEntity body, long until) {
+    record Held(LivingEntity body, long until, boolean jumpless) {
     }
 
     private static final Map<UUID, Held> HELD = new HashMap<>();
@@ -49,26 +49,31 @@ final class Hobble {
     static Held pin(ServerPlayer p, LivingEntity t, int ticks, double slow) {
         if (!t.isAlive() || Unmoved.on(t))
             return null;
-        int n = ticks(t, ticks);
+        int n = ticks(t, Disorder.lasts(p, ticks));
         FightStates.put(t, FightState.PINNED, n, p);
         return put(t, n, slow);
     }
 
     /** @return this hold, for {@link #free(Held)} to end early. */
     static Held put(LivingEntity t, int ticks, double slow) {
+        return put(t, ticks, slow, true);
+    }
+
+    private static Held put(LivingEntity t, int ticks, double slow, boolean jumpless) {
         free(HELD.get(t.getUUID()));
         t.getAttribute(Attributes.MOVEMENT_SPEED).addTransientModifier(new AttributeModifier(ID, -slow, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        t.getAttribute(Attributes.JUMP_STRENGTH).addTransientModifier(new AttributeModifier(ID, -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        Held h = new Held(t, t.level().getGameTime() + ticks);
+        if (jumpless)
+            t.getAttribute(Attributes.JUMP_STRENGTH).addTransientModifier(new AttributeModifier(ID, -1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        Held h = new Held(t, t.level().getGameTime() + ticks, jumpless);
         HELD.put(t.getUUID(), h);
         return h;
     }
 
-    /** Slows {@code t} for {@code ticks}, unless something already holds its legs for longer. */
+    /** Slows {@code t}, who may still jump, for {@code ticks}, unless something holds its legs. */
     static void slow(LivingEntity t, int ticks, double slow) {
         Held h = HELD.get(t.getUUID());
-        if (h == null || h.until() < t.level().getGameTime() + ticks)
-            put(t, ticks, slow);
+        if (h == null || !h.jumpless() || h.until() < t.level().getGameTime())
+            put(t, ticks, slow, false);
     }
 
     /** Ends {@code h} early, unless it is null, over, or a later hold took its place. */
@@ -92,7 +97,7 @@ final class Hobble {
                 it.remove();
                 b.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(ID);
                 b.getAttribute(Attributes.JUMP_STRENGTH).removeModifier(ID);
-            } else if (b instanceof Mob m && !m.isInWater())
+            } else if (h.jumpless() && b instanceof Mob m && !m.isInWater())
                 // a leap sets the speed itself, past the attributes; the mob turns the flag back on every fifth tick, after its goals ran
                 m.goalSelector.disableControlFlag(Goal.Flag.JUMP);
         }

@@ -513,16 +513,21 @@ public final class Casts {
     /** The tick each Epicentre fighter was last caught by their own cast. */
     private static final io.github.soundgoodizerfan.feedback.core.Transient<Long> CAUGHT = io.github.soundgoodizerfan.feedback.core.Transient.create(20);
 
+    /** How far a cast of {@code p}'s that goes off somewhere else reaches, for one of {@code radius}. */
+    static double reach(ServerPlayer p, double radius) {
+        return radius * (1 + Stats.of(p, Stat.CAST_REACH));
+    }
+
     /** An act is running and has not said yet whether it happened, and whether Epicentre catches its fighter if it did. */
     private static boolean pressing, catches;
 
     private static void catchSelf(ServerPlayer p) {
-        later(p, 1, () -> CombatTicker.stagger(p, AfflictTuning.EPICENTRE_TICKS, ParryTuning.STAGGER_SLOW));
+        later(p, 1, () -> CombatTicker.hold(p, AfflictTuning.EPICENTRE_TICKS, ParryTuning.STAGGER_SLOW));
     }
 
     /** A cast goes off round {@code p}: how far it reaches, for one of {@code radius}. With Epicentre that is further, and it catches {@code p} too, a tick later. */
     static double burst(ServerPlayer p, double radius) {
-        double reach = radius * (1 + Stats.of(p, Stat.CAST_REACH));
+        double reach = reach(p, radius);
         if (!Modifiers.equipped(p, Modifier.EPICENTRE))
             return reach;
         long now = p.level().getGameTime();

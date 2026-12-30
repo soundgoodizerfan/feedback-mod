@@ -208,7 +208,7 @@ public final class Modifiers {
             DamageResolver.add(event, bankShare(p));
             emptyBank(p);
         }
-        if (melee || event.getSource().getDirectEntity() instanceof Projectile) {
+        if (melee || DamageResolver.bullet() || event.getSource().getDirectEntity() instanceof Projectile) {
             if (equipped(p, Modifier.LOW_GUARD) && p.isCrouching())
                 DamageResolver.add(event, CastTuning.LOW_GUARD_POWER);
             else if (equipped(p, Modifier.HIGH_GROUND))

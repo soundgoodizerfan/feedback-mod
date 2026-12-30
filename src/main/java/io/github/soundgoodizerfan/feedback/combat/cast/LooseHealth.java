@@ -38,8 +38,8 @@ public final class LooseHealth {
     /** The player who last hurt each fighter: a creature shows who it is after, a player does not. */
     private static final Transient<Player> HUNTER = Transient.create(RallyTuning.LOOSE_TICKS * 2L);
 
-    /** The heal running now is loose health coming back. */
-    private static boolean winning;
+    /** Whose loose health is coming back in the heal running now. */
+    private static LivingEntity winning;
 
     private LooseHealth() {
     }
@@ -78,11 +78,11 @@ public final class LooseHealth {
     /** Brings up to {@code amount} of the loose health back, the rest staying loose for {@code ticks}. */
     private static void win(LivingEntity who, Loose l, float amount, int ticks) {
         float back = Math.min(amount, l.amount()), before = who.getHealth();
-        winning = true;
+        winning = who;
         try {
             who.heal(back);
         } finally {
-            winning = false;
+            winning = null;
         }
         put(who, l.amount() - Math.max(back, who.getHealth() - before), ticks); // stronger healing wins it back sooner, never more of it
     }
@@ -90,7 +90,7 @@ public final class LooseHealth {
     /** Health that comes back some other way is no longer loose. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHeal(LivingHealEvent event) {
-        Loose l = winning || event.getEntity().level().isClientSide ? null : live(event.getEntity());
+        Loose l = winning == event.getEntity() || event.getEntity().level().isClientSide ? null : live(event.getEntity());
         if (l != null)
             put(event.getEntity(), l.amount() - event.getAmount(), (int) (l.until() - event.getEntity().level().getGameTime()));
     }

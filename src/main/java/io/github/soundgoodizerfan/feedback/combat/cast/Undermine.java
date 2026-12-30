@@ -17,13 +17,13 @@ final class Undermine {
 
     static boolean act(ServerPlayer p) {
         LivingEntity t = Casts.ahead(p, AfflictTuning.SINK_RANGE, 0.8);
-        if (t == null || !t.onGround())
+        if (t == null || !t.onGround() || !p.hasLineOfSight(t))
             return Casts.refuse(p, "undermine");
         Vec3 c = t.position();
-        double reach = Casts.burst(p, AfflictTuning.SINK_REACH);
+        double reach = Casts.reach(p, AfflictTuning.SINK_REACH);
         for (LivingEntity e : Casts.near(p, c, reach)) {
             if (!e.onGround() || e.distanceToSqr(c) > reach * reach
-                    || Hobble.pin(p, e, Disorder.lasts(p, Casts.span(p, AfflictTuning.SINK_TICKS)), AfflictTuning.SINK_SLOW) == null)
+                    || Hobble.pin(p, e, Casts.span(p, AfflictTuning.SINK_TICKS), AfflictTuning.SINK_SLOW) == null)
                 continue;
             e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0);
             e.hurtMarked = true;

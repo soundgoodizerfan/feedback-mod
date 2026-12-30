@@ -65,8 +65,8 @@ public final class StepIn {
             return;
         if (!p.isAlive() || p.isRemoved() || p.level() != ally.level() || p.distanceToSqr(ally) > RallyTuning.GUARD_REACH * RallyTuning.GUARD_REACH)
             return;
-        if (ally.invulnerableTime > 10 && !event.getSource().is(DamageTypeTags.BYPASSES_COOLDOWN))
-            return; // just hit: this one would hardly touch them
+        if (ally.invulnerableTime > 10 && !event.getSource().is(DamageTypeTags.BYPASSES_COOLDOWN) && event.getAmount() <= ally.lastHurt)
+            return; // just hit as hard: this one would not touch them
         GUARDS.remove(ally.getUUID());
         event.setCanceled(true);
         p.invulnerableTime = 0;
