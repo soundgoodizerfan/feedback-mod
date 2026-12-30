@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Features;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -87,12 +88,13 @@ public final class Finishers {
         LivingEntity t = StateMoves.target(p, SkillKey.QUIET_KILL, REACH);
         if (t == null)
             return false;
-        for (LivingEntity e : Casts.near(p, p.position(), EARSHOT))
+        boolean loud = Features.loud(p);
+        for (LivingEntity e : loud ? java.util.List.<LivingEntity>of() : Casts.near(p, p.position(), EARSHOT))
             if (e != t && e instanceof Mob m && m.getTarget() != p)
                 Evade.lose(m, p, UNNOTICED);
         // Disordered is asked first: a mob with sand in its eyes has lost its target too, so it would pass for unaware.
         float share = FightStates.has(t, FightState.DISORDERED) ? QUIET_DISORDERED : QUIET;
-        quiet = true;
+        quiet = !loud;
         try {
             strike(p, t, Casts.blow(p) * share);
         } finally {
@@ -103,7 +105,7 @@ public final class Finishers {
         ServerLevel lv = p.serverLevel();
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.cut(p, c, 0x08060C, 1, 0.03f, 10);
-        CastFx.sound(lv, c, FSounds.CAST_HUSH.get(), 0.25f, 1f);
+        CastFx.sound(lv, c, loud ? FSounds.CAST_SLAM.get() : FSounds.CAST_HUSH.get(), loud ? 0.8f : 0.25f, 1f);
         CastFx.heartbeat(p, 0.8f);
         return true;
     }

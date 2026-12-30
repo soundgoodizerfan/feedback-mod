@@ -35,8 +35,6 @@ final class Sunder {
     }
 
     static boolean act(ServerPlayer p) {
-        if (!Casts.melee(p))
-            return Casts.refuse(p, "sunder_bare");
         LivingEntity t = ahead(p, 3.5, 0.5);
         if (t == null)
             return false;

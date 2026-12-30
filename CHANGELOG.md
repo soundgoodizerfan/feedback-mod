@@ -6,6 +6,7 @@ Newest first. Player-facing changes only.
 
 - Rally has all twenty levels: Bounce Back, On Your Feet, Share Dose, Walk It Off, Back to Back, Step In, Fastball, Scar Tissue, With Me and Not Today, and the modifiers Blood Price and Lifeline (see Skills, Rally).
 - Tank, Dodge and Parry have all twenty levels: Pick on Me, Shake It Off and Catch; Slide and Friendly Fire; Pass Along and Stare Down (see Skills). Every style is now complete.
+- Some skills want a kind of weapon: Sunder and Ground Shock need a heavy one, Hamstring and Passing Cut a light one or bare hands (Passing Cut needs a weapon). Slam cracks the ground only with a heavy weapon, Flurry strikes more often the faster you swing, Exploit hits harder with a precise weapon, and Quiet Kill is only quiet with a quiet one.
 - Rising Tempo: hitting a different body builds the combo faster.
 - Health you can still win back shows as pale hearts.
 - Afflict has all twenty levels: Drag In, Undermine, Panic, Spread and Walk Away, and the modifiers Epicentre and Hands Off (see Skills, Afflict).

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
+import io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.cast.MarkBank;
@@ -72,6 +73,8 @@ public final class Weakness {
     private static final double REACH = 24, HUD_RANGE = 64;
     /** Shares: the most Opening adds, and Exploit's own; and the health share that is nearly dead. */
     private static final float OPENING_CAP = 0.8f, EXPLOIT = 1.5f, WOUNDED = 0.3f;
+    /** STAND-INS: the part of Exploit's share any weapon gets, and what a perfectly precise one adds. A plain sword, at half, gets it all. */
+    private static final float EXACT_LEAST = 0.75f, EXACT_MORE = 0.5f;
     /** Hardness stand-ins: an unknown weapon, a bare hand, and a vanilla piece's hardness per point of defence. */
     private static final float WEAPON_DEFAULT = 4.5f, WEAPON_BARE = 1f, PIECE_PER_DEFENCE = 0.75f;
 
@@ -321,7 +324,7 @@ public final class Weakness {
         boolean exploit = armed != null && !io.github.soundgoodizerfan.feedback.combat.cast.Finishers.striking() && armed.until() > p.level().getGameTime() && armed.target().equals(t.getUUID());
         boolean opening = Skills.unlocked(p, SkillKey.OPENING);
         SteamBurst.struck(p, t);
-        float bonus = exploit ? armed.share() : 0f;
+        float bonus = exploit ? armed.share() * (EXACT_LEAST + EXACT_MORE * WeaponProfile.of(p).precision()) : 0f;
         if (FightStates.has(t, FightState.MARKED))
             bonus += Stats.of(p, Stat.MARKED_DAMAGE);
         if (opening) {

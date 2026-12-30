@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.phys.Vec3;
 
@@ -27,7 +28,9 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
 final class Flurry {
 
     /** STAND-INS: blows, ticks between them, the share of a full blow each is, and the work of the last. */
-    private static final int BLOWS = 6, EVERY = 2;
+    private static final int LEAST = 3, MOST = 8, EVERY = 2;
+    /** Blows for each swing a second: a plain sword gives six. */
+    private static final double PER_SWING = 3.5;
     private static final float SHARE = 0.25f, LAST_DAMAGE = 6f;
 
     private Flurry() {
@@ -41,7 +44,8 @@ final class Flurry {
         if (!bare && !Casts.melee(p))
             return false;
         float damage = Casts.blow(p) * SHARE;
-        for (int i = 0; i < BLOWS; i++) {
+        int blows = (int) Math.clamp(Math.round(p.getAttributeValue(Attributes.ATTACK_SPEED) * PER_SWING), LEAST, MOST);
+        for (int i = 0; i < blows; i++) {
             int n = i;
             later(p, i * EVERY, () -> {
                 if (!p.isAlive() || Stances.mainHand(p) != held && !(bare && Stances.mainHand(p).isEmpty()))
@@ -64,7 +68,7 @@ final class Flurry {
                 CastFx.streak(lv, eye.add(look.scale(0.5)).add(0, -0.3, 0), hit, CastFx.GOLD, 0.03f, 4);
                 CastFx.shards(lv, hit, CastFx.GOLD, 0.5f + n * 0.08f, 5);
                 CastFx.sound(lv, hit, bare ? FSounds.CAST_PUNCH.get() : FSounds.CAST_SLASH.get(), 0.9f, 1.0f + n * 0.03f);
-                if (n == BLOWS - 1) {
+                if (n == blows - 1) {
                     if (stagger(p, best, new Work(LAST_DAMAGE * ParryTuning.WORK_PER_DAMAGE)))
                         StateMoves.land(p, "flurry", best);
                     CastFx.shards(lv, hit, 0xFFFFFF, 2.2f, 10);

@@ -12,7 +12,7 @@
     {"stat": "quiet", "amount": 0.12, "skill": {"id": "slide", "rearm": "time", "moves_you": true}},
     {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "vault", "rearm": "time", "leaves": ["unaware"], "moves_you": true}},
     {"stat": "sprint", "amount": 0.04, "modifier": "low_guard"},
-    {"stat": "safe_fall", "amount": 1, "skill": {"id": "hamstring", "rearm": "time", "leaves": ["pinned"]}},
+    {"stat": "safe_fall", "amount": 1, "skill": {"id": "hamstring", "rearm": "time", "needs_feature": "quick", "leaves": ["pinned"]}},
     {"stat": "quiet", "amount": 0.12, "skill": {"id": "follow_through", "rearm": "time"}},
     {"stat": "roll_rest", "amount": 0.05},
     {"stat": "sprint", "amount": 0.04, "skill": {"id": "wall_kick", "rearm": "time"}},

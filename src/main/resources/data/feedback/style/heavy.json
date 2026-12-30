@@ -10,7 +10,7 @@
     {"stat": "stagger", "amount": 0.06, "skill": {"id": "planted", "rearm": "time"}},
     {"stat": "grip", "amount": 0.04},
     {"stat": "throw_power", "amount": 0.08, "skill": {"id": "leave_it_in", "rearm": "time"}},
-    {"stat": "recovery", "amount": 0.04, "skill": {"id": "sunder", "rearm": "stagger"}},
+    {"stat": "recovery", "amount": 0.04, "skill": {"id": "sunder", "rearm": "stagger", "needs_feature": "heavy"}},
     {"stat": "stagger", "amount": 0.06, "modifier": "high_ground"},
     {"stat": "grip", "amount": 0.04, "skill": {"id": "double_down", "rearm": "time"}},
     {"stat": "throw_power", "amount": 0.08, "skill": {"id": "point_blank", "rearm": "time", "leaves": ["staggered"]}},

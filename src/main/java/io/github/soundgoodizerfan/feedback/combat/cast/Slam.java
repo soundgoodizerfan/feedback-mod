@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Features;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
@@ -61,6 +62,7 @@ final class Slam {
             return Casts.refuse(p, "slam_bare"); // a fist has no weight to bring down: it needs a body to drive into the ground
         double reach = CRACK + Stats.of(p, Stat.GROUND_REACH);
         float damage = Casts.blow(p);
+        boolean cracks = Features.heavy(p.getMainHandItem()); // the ground gives only under weight
         Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, 0.6, 0);
         CastFx.gather(p.serverLevel(), hand, CastFx.STEEL, 1.2f, 6);
         CastFx.sound(p.serverLevel(), hand, FSounds.CAST_WHOOSH.get(), 0.8f, 0.8f);
@@ -91,7 +93,7 @@ final class Slam {
                     StateMoves.land(p, "slam", t);
             }
             boolean met = t != null;
-            for (LivingEntity e : near(p, start.add(d.scale(reach / 2)), reach / 2 + 0.7)) {
+            for (LivingEntity e : cracks ? near(p, start.add(d.scale(reach / 2)), reach / 2 + 0.7) : java.util.List.<LivingEntity>of()) {
                 if (e == t || !BrokenGround.on(e, start, d, reach))
                     continue;
                 met = true;
@@ -101,11 +103,13 @@ final class Slam {
             }
             if (!met)
                 DoubleDown.missed(p);
-            BrokenGround.lay(p, start, d, reach);
             CastFx.slash(lv, start.add(0, 1, 0), d, CastFx.STEEL, 2f, 8);
+            CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.7f);
+            if (!cracks)
+                return;
+            BrokenGround.lay(p, start, d, reach);
             CastFx.crack(lv, start.add(0, 0.1, 0), d, CastFx.EMBER, (float) reach, AfflictTuning.BROKEN_TICKS);
             CastFx.debris(lv, start, 20, 0.6);
-            CastFx.sound(lv, start, FSounds.CAST_SLAM.get(), 1f, 0.7f);
             CastFx.sound(lv, start, FSounds.CAST_CRACK.get(), 1f, 1f);
         });
         return true;

@@ -244,6 +244,9 @@ public final class Casts {
         Cast c = find(CastState.of(p).slots().get(slot));
         if (c == null)
             return;
+        if (Skills.owned(p, c.id()) && !Skills.gearAllows(p, c.id()))
+            p.displayClientMessage(Component.translatable("message.feedback.cast_refused.needs", Component.translatable("skill.feedback.move." + c.id()),
+                    Component.translatable("feature.feedback." + Skills.needsFeature(c.id()).orElseThrow())), true);
         if (!Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id())) {
             deny(p, slot, false);
             return;

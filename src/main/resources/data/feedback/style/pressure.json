@@ -13,7 +13,7 @@
     {"stat": "combo_cost", "amount": 0.05, "skill": {"id": "walking_fire", "rearm": "time"}},
     {"stat": "combo_stamina", "amount": 0.04, "modifier": "drifter"},
     {"stat": "combo_time", "amount": 4, "skill": {"id": "chase", "rearm": "strike", "moves_you": true}},
-    {"stat": "combo_cost", "amount": 0.05, "skill": {"id": "passing_cut", "rearm": "time", "moves_you": true}},
+    {"stat": "combo_cost", "amount": 0.05, "skill": {"id": "passing_cut", "rearm": "time", "needs_feature": "quick", "moves_you": true}},
     {"stat": "combo_stamina", "amount": 0.04},
     {"stat": "swing", "amount": 0.03, "skill": {"id": "medley", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "combo_time", "amount": 4, "skill": {"id": "mark_and_fire", "rearm": "time"}},

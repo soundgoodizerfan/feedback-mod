@@ -10,7 +10,7 @@
     {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "uproot", "rearm": "time", "leaves": ["staggered", "disordered"]}},
     {"stat": "cast_reach", "amount": 0.04},
     {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "drag_in", "rearm": "time", "leaves": ["staggered"]}},
-    {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "ground_shock", "rearm": "time", "leaves": ["staggered"]}},
+    {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "ground_shock", "rearm": "time", "needs_feature": "heavy", "leaves": ["staggered"]}},
     {"stat": "affliction_time", "amount": 0.04, "modifier": "epicentre"},
     {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "undermine", "rearm": "time", "leaves": ["pinned"]}},
     {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "steam_burst", "rearm": "time", "leaves": ["disordered"]}},
