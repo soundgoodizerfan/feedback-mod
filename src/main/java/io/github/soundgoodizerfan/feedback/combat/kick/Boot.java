@@ -52,14 +52,19 @@ public record Boot(float mass, float hardness) {
      * design, the stand-in by its armour points; 0 for anything else.
      */
     private static float plate(ItemStack stack) {
+        Material material = wearingMaterial(stack);
+        if (material != null)
+            return material.hardness().value();
+        return stack.getItem() instanceof ArmorItem armour ? armour.getDefense() * KickTuning.UNKNOWN_HARDNESS_PER_ARMOUR : 0f;
+    }
+
+    /** The main material of the part of the modular {@code stack} that takes the blows, or null for one with no design. */
+    public static Material wearingMaterial(ItemStack stack) {
         var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         GearBuild design = ModularStacks.build(stack);
         GearType type = design == null ? null : data.types().get(design.type());
         GearBuild.Fill part = type == null ? null : design.fill(type.wearing());
-        Material material = part == null ? null : MaterialIngredient.materialsNow().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, data));
-        if (material != null)
-            return material.hardness().value();
-        return stack.getItem() instanceof ArmorItem armour ? armour.getDefense() * KickTuning.UNKNOWN_HARDNESS_PER_ARMOUR : 0f;
+        return part == null ? null : MaterialIngredient.materialsNow().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, data));
     }
 
     /** How hard {@code target} is where a kick lands: its raised shield, else its leg and chest armour, else its own body. */
@@ -76,7 +81,7 @@ public record Boot(float mass, float hardness) {
     }
 
     /** How hard a block is to the foot, from its breaking hardness; the soft ones are nothing to it. */
-    static float struck(Level level, BlockState state, BlockPos pos) {
+    public static float struck(Level level, BlockState state, BlockPos pos) {
         if (state.is(FTags.SOFT_TO_KICK))
             return 0f;
         float breaking = state.getDestroySpeed(level, pos);

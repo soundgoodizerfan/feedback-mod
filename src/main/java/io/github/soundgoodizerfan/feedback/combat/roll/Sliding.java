@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.combat.cast.DefenceTuning;
 import io.github.soundgoodizerfan.feedback.combat.cast.FriendlyFire;
+import io.github.soundgoodizerfan.feedback.combat.cast.ShieldSurf;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -70,7 +71,9 @@ public final class Sliding {
             CombatState.set(p, new CombatState(CombatPhase.SLIDE, DefenceTuning.SLIDE_TICKS, 0, CombatState.of(p).iFrames()));
             // where the body is going, which a sprint may do at an angle to the look
             Vec3 moved = new Vec3(p.getX() - p.xOld, 0, p.getZ() - p.zOld);
-            WAY.put(id, moved.lengthSqr() > 1e-4 ? moved.normalize() : Vec3.directionFromRotation(0, p.getYRot()));
+            Vec3 going = moved.lengthSqr() > 1e-4 ? moved.normalize() : Vec3.directionFromRotation(0, p.getYRot());
+            if (!ShieldSurf.slid(p, going)) // a held surf takes the slide over, and pushes it itself
+                WAY.put(id, going);
             CombatCues.everyone(p, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 0.8f);
         }
     }

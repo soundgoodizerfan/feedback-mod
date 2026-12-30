@@ -41,6 +41,10 @@ public final class FCombat {
     public static final Supplier<AttachmentType<Boolean>> STAFF_GUARD = ATTACHMENTS.register("staff_guard",
             () -> AttachmentType.builder(() -> false).sync(net.minecraft.network.codec.ByteBufCodecs.BOOL).build());
 
+    /** Which hand's shield is being surfed on: 0 none, 1 main, 2 off; synced to every watcher, transient. */
+    public static final Supplier<AttachmentType<Integer>> SURF = ATTACHMENTS.register("surf",
+            () -> AttachmentType.builder(() -> 0).sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
+
     // --- skill pools (own block) ---
     /** Points per tree, bought nodes, recent awards: persisted, kept on death, synced to the owner only. */
     public static final Supplier<AttachmentType<io.github.soundgoodizerfan.feedback.combat.skill.SkillPools>> SKILLS =

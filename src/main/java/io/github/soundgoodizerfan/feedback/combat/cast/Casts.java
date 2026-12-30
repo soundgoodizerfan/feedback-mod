@@ -344,6 +344,13 @@ public final class Casts {
         refunded = true;
     }
 
+    private static boolean armed;
+
+    /** The act running now has only made ready for something else to set off: it is held, and nothing is spent or ended by it. */
+    static void armed() {
+        armed = true;
+    }
+
     /** Whether {@code c} is only being finished, which takes no rearm: Second coin's other coin, or a weapon left in a body. */
     private static boolean followUp(ServerPlayer p, Cast c) {
         return c.id().equals("coin_flip") && CoinShot.followUp(p) || c.id().equals("leave_it_in") && LeaveItIn.waiting(p);
@@ -394,7 +401,7 @@ public final class Casts {
         Long owed = followUp ? null : DoubleDown.take(p, c.id()); // Double Down: this cast is the second try
         float cost = cost(p, c); // before the act, which may spend the combo that makes it cheaper
         boolean reflex = reflex(p, c);
-        refunded = false;
+        refunded = armed = false;
         Act before = ACT;
         ACT = new Act(p.getUUID(), c.id(), owed == null ? power : power * HeavyTuning.DOUBLE_POWER, stagger, Modifiers.bankShare(p), owed != null);
         boolean did;
@@ -419,6 +426,8 @@ public final class Casts {
                                 s -> Component.translatable("fight_state.feedback." + s.getSerializedName()))), true);
             return false;
         }
+        if (armed)
+            return true;
         if (owed != null)
             CastFx.pulse(p.serverLevel(), p.position().add(0, 1, 0), Vec3.ZERO, CastFx.GOLD, 1.2f, 6);
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/first_cast");

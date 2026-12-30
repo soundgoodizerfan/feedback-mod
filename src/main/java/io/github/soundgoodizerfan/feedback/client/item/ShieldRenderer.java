@@ -249,6 +249,8 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
                              int light, int overlay) {
+        if (io.github.soundgoodizerfan.feedback.client.combat.SurfBoard.hides(stack, context))
+            return;
         GearBuild design = ModularStacks.build(stack);
         GearBuild.Fill face = design == null ? null : design.fill("face"), rim = design == null ? null : design.fill("rim"),
                 grip = design == null ? null : design.fill("grip"), boss = design == null ? null : design.fill("boss"),

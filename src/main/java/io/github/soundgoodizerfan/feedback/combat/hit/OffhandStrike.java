@@ -78,6 +78,8 @@ public final class OffhandStrike {
         if (main && !bare)
             return;
         InteractionHand hand = main ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+        if (io.github.soundgoodizerfan.feedback.combat.cast.ShieldSurf.holds(player, hand))
+            return;
         ItemStack weapon = bare ? ItemStack.EMPTY : player.getOffhandItem();
         if (!(strikes(weapon) || bare) || Wielding.offHandBlocked(player) || player.isSpectator() || player.isUsingItem())
             return;

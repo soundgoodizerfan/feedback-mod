@@ -63,7 +63,8 @@ public final class Parrying {
     /** A press. Does nothing unless the fighter is free and holds something that parries (or wears a Feedbacker). */
     public static void begin(ServerPlayer player) {
         CombatState s = CombatState.of(player);
-        if (!s.ready() || player.isSpectator() || player.getData(io.github.soundgoodizerfan.feedback.registry.FCombat.STAFF_GUARD))
+        if (!s.ready() || player.isSpectator() || player.getData(io.github.soundgoodizerfan.feedback.registry.FCombat.STAFF_GUARD)
+                || player.getData(io.github.soundgoodizerfan.feedback.registry.FCombat.SURF) != 0)
             return;
         // The ping pad lengthens the active window only, never the lockout, and is capped so a laggy
         // press is forgiven a little and a very laggy one is not forgiven a parry.

@@ -105,6 +105,8 @@ public final class FTags {
     public static final TagKey<Item> SPENT_FUEL = TagKey.create(Registries.ITEM, Feedback.id("spent_fuel"));
     public static final TagKey<Fluid> REPROCESSING_ACID = TagKey.create(Registries.FLUID, Feedback.id("reprocessing_acid"));
 
+    /** Ground that gives way under what slides over it: a surfed shield runs slicker on it and takes no wear. */
+    public static final TagKey<Block> LOOSE_GROUND = TagKey.create(Registries.BLOCK, Feedback.id("loose_ground"));
     /** Blocks that give under a foot: a kick into one never hurts. */
     public static final TagKey<Block> SOFT_TO_KICK = TagKey.create(Registries.BLOCK, Feedback.id("soft_to_kick"));
     /** Mobs whose own code asks which item they hold, to choose how they fight: what they spawn with is not converted, or they would stop fighting that way. */

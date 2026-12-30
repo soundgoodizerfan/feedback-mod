@@ -27,6 +27,34 @@ public final class DefenceTuning {
     public static final double SLIDE_FAST = 0.6, SLIDE_SLOW = 0.3;
     public static final float SLIDE_UNDER = 1f;
 
+    /**
+     * Shield Surf's drag on flat ground, blocks a tick lost each tick: a floor every ground takes, then the ground's friction, plain and cubed
+     * (so stone and grass stand well apart), both times the face's own friction over {@link #SURF_FACE_BASE}.
+     */
+    public static final double SURF_DRAG_FLOOR = 0.0006, SURF_DRAG_LINE = 0.002, SURF_DRAG_CUBE = 0.029, SURF_FACE_BASE = 0.5;
+    /**
+     * Ground: the share of its friction that ground which gives way keeps, the slipperiness over which a block is slick of itself, what turns a
+     * block's slipperiness into a friction, and the friction at or under which nothing wears.
+     */
+    public static final float SURF_LOOSE_SHARE = 0.5f, SURF_SLIP = 0.65f, SURF_SLIP_TO_FRICTION = 1.5f, SURF_SLICK_FRICTION = 0.15f;
+    /** Slopes: the pull that turns height into speed (blocks a tick each tick), and the most height one tick counts. */
+    public static final double SURF_FALL = 0.06, SURF_DROP_MOST = 1.5;
+    /** Speeds, blocks a tick: the most, the least that still rides, and a move over which was no ride (a teleport). */
+    public static final double SURF_TOP = 1.25, SURF_LEAST = 0.1, SURF_TELEPORT = 3;
+    /** Steering: radians a tick the way turns toward the look, on the ground and off it. */
+    public static final double SURF_TURN = 0.09, SURF_AIR_TURN = 0.025;
+    /** Ticks a ride is given to reach the surfer's client before its speed is judged, and ticks under the least speed that end it. */
+    public static final int SURF_GRACE = 10, SURF_SLOW_TICKS = 4;
+    /** Blocks a surfer steps up on top of their own step. */
+    public static final double SURF_STEP = 0.5;
+    /** Wear: blocks of hard ground to a point, and the most ground harder than the face adds to the rate (a share). */
+    public static final double SURF_WEAR_BLOCKS = 8, SURF_WEAR_OVER_MOST = 1;
+    /**
+     * Ramming: the least speed that does it, how far ahead a body is met, the share of a body's mass that slows you, how many times your mass stops
+     * you dead, the damage per block a tick of speed, and the fastest a body is thrown.
+     */
+    public static final double SURF_RAM_LEAST = 0.2, SURF_RAM_REACH = 0.9, SURF_RAM_DRAG = 0.5, SURF_RAM_STOP = 3, SURF_RAM_DAMAGE = 5, SURF_RAM_FLING = 1.2;
+
     /** Friendly Fire: how far behind you a dodged blow, and a dodged shot, still finds somebody, and how nearly in line (cosine). */
     public static final double PAST_BLOW = 3.5, PAST_SHOT = 8, PAST_LINE = 0.7;
     /** Ticks before the same thing strikes through again. */
