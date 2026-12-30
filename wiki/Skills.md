@@ -50,7 +50,18 @@ All eight styles are listed at once, a row each, **Defense** on the left and **O
 - A **+** button that spends a level on that style. It is grayed while you have none to spend.
 - A ladder of twenty rungs, lit as far as you have climbed. A dot marks a rung that teaches a skill or gives a modifier. Levels the cap has shut are gray.
 
-A style that cannot go higher has no **+**, and its row says why. Pointing at a rung tells everything that level gives. Clicking a learned rung with a dot opens that skill on the Equip tab. **Levels left** and the bar for the next level are at the bottom.
+A style that cannot go higher has no **+**, and its row says why. Pointing at a rung tells everything that level gives. Clicking a learned rung with a dot opens that skill on the Equip tab. **Levels left** and the bar for the next level are at the bottom, with your [pair of styles](#pairs-of-styles) under them.
+
+### Pairs of styles
+
+The furthest climbed style of your Defense half and of your Offense half make a pair. The line under **Levels left** names it and says how it plays. While either half has no levels, or its two furthest styles are level, the line gives the [cap](#styles) rule instead.
+
+| Defense \ Offense | Heavy | Pressure | Finisher | Afflict |
+| --- | --- | --- | --- | --- |
+| **Tank** | Anchor | Brawler | Catcher | Warden |
+| **Dodge** | Diver | Skirmisher | Assassin | Saboteur |
+| **Parry** | Punisher | Duelist | Counter-Picker | Baiter |
+| **Rally** | Crusader | Leech | Field Medic | Caretaker |
 
 ### Equip tab
 
@@ -63,7 +74,7 @@ Clicking an entry describes it in a panel on the right: its style and level, kin
 
 ## Casts, keys and stamina
 
-Many skills unlock a **cast**: a technique you slot into one of five **cast slots** (keys default to **Z**, **Y** and **G** for the first three; the radial on **C** also fires them) in the [skill screen](#the-skill-screen), then fire with that key. Other skills work by themselves once learned.
+Many skills unlock a **cast**: a technique you slot into one of five **cast slots** (keys default to **Z**, **Y** and the grave accent (`` ` ``) for the first three; the radial on **C** also fires them) in the [skill screen](#the-skill-screen), then fire with that key. Other skills work by themselves once learned.
 
 - **Gun casts kick.** A cast that fires a gun kicks your view like a pulled trigger, on top of spending the round and heating the barrel.
 - **Stamina** pays for casts. Each spends some (its cost is in its description), and spending it [trains a bigger bar](Combat.md#training-stamina). After about a second without spending it refills, and refilling costs a little hunger.
@@ -261,7 +272,7 @@ Launching, throwing and staggering bodies.
 | 14 | Home Run | Cast: bat an airborne body within five blocks away along your look. It hangs in the air while you wind up the swing, so it can follow an Uppercut. It flies faster the lighter it is against you and the heavier your weapon, and hurts itself and what it hits as [launched bodies](Combat.md#launched-bodies) do. If it gets out of reach before the swing lands, you are staggered. Needs airborne. Leaves airborne. Rearms on a timer. Costs 25 stamina. |
 | 16 | Bowling | A body you throw flies as a ball: every creature it strikes is staggered by its mass (armor counts), and the body takes the knocks and the walls it hits. A high lob counts as a ball when it lands. Leaves staggered. |
 | 18 | Through It | A body you kick, throw or bat away goes on through soft blocks, such as glass and planks, if it flies hard enough. Each block breaks, slows it and hurts it. A wall stops it if it is harder than planks, needs a tool, is a block that holds things (a chest, a furnace) or is one you may not break. |
-| 20 | Pile Driver | Cast: seize a staggered or airborne body within five blocks, jump, and land on it headfirst. Its own mass, worn armor included, hurts it, more the heavier it is and the farther you fall, and its armor does not reduce this. You can lift up to three times your own mass (armor counts on both sides). Needs staggered or airborne. Rearms on a timer. Costs 35 stamina. |
+| 20 | Pile Driver | Cast: seize a staggered or airborne body within five blocks, jump, and land on it headfirst. Its own mass, worn armor included, hurts it, more the heavier it is and the farther you fall, and its armor does not reduce this. You can lift up to three times your own mass (armor counts on both sides). It moves you, so [Ironfoot](#tank) bars it. Needs staggered or airborne. Rearms on a timer. Costs 35 stamina. |
 
 | Level | Modifier | Socket | What it does |
 | --- | --- | --- | --- |

@@ -10,7 +10,7 @@ All of these can be rebound under the *Feedback* category in Controls.
 | --- | --- |
 | **G** | [Parry](#parry) |
 | **Left Alt** | [Roll](#roll) |
-| **Z**, **Y**, **G** | [Cast slots](#casts-and-stamina) 1, 2 and 3. Slots 4 and 5 are unbound until you set them. |
+| **Z**, **Y**, **`` ` ``** (grave accent) | [Cast slots](#casts-and-stamina) 1, 2 and 3. Slots 4 and 5 are unbound until you set them. |
 | **C** | Cast radial: tap to cast the selected technique, hold to choose another |
 | **B**, hold | [Stance wheel](#stance-wheel) |
 | **.** (period) | Push to talk on a [Radio Set](Radio_Set.md), while one is held |
