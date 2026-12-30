@@ -47,6 +47,8 @@ These pass over allies:
 - the star a [Starcaller](Mod_Botania.md) blade calls from a swing at a block;
 - [Seeking](Mod_Twilight_Forest.md) arrows.
 
+Some [Rally](Skills.md#rally) casts help the one you look at. On Your Feet, Share Dose and Step In work on allies, villagers and unowned golems; Fastball works on allies.
+
 A main-hand blow aimed straight at an ally lands as it does in vanilla. [Kicks](#kick) and explosions still strike allies.
 
 Without FTB Teams, any player can make a team:
@@ -103,7 +105,7 @@ Many [skills](Skills.md#casts-keys-and-stamina) are **casts**: techniques you sl
 
 The radial opens with its five wedges arriving one after another, clockwise, each with a small bounce. A wedge that holds a technique plays a sound for the [style](Skills.md) that teaches it as it lands: a chain for Tank, a stone thud for Heavy, a warped zap for Finisher and Afflict, a sonar ping for Parry, a blade whoosh for Pressure, a chime for Rally, a breath for Dodge. Each such wedge also carries a looping picture in the style's color: rings closing inward (Tank), cracks from the rim (Heavy), jittering shards (Finisher and Afflict), a sweep line with a reticle (Parry), rising embers and slash streaks (Pressure), turning cogs and sparks (Rally), drifting smoke (Dodge). The picture is stronger on the selected and the hovered wedge. With reduce motion on, the wedges appear at once without the bounce or the pictures; the sounds still play.
 
-A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**. Some casts need a [fight state](Skills.md#fight-states) on the body they hit.
+A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina** (the [Blood Price](Skills.md#rally) modifier pays a shortfall in health). Some casts need a [fight state](Skills.md#fight-states) on the body they hit.
 
 The stamina bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A kick spends 10, and most casts 15 to 30.
 
@@ -158,6 +160,8 @@ A skill ([Pressure style](Skills.md#pressure)) you slot into a cast slot. It kic
 A kicked or thrown creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
+
+An ally thrown with [Fastball](Skills.md#rally) takes no damage from the flight, and what they strike takes the whole impact.
 
 A launched body (kicked or thrown) leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight. The tumble is visual only.
 

@@ -17,7 +17,7 @@ Each style has **20 levels**, learned in order.
 
 ### Modifiers
 
-A modifier changes a rule and always carries a downside. A style gives one with level 9 and another with level 15 (Rally and Afflict give none), so modifiers come from a half's main style. A modifier's penalty cuts the whole blow. Modifiers go in three **sockets** at the bottom of the [skill screen](#the-skill-screen): **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A socket holds one modifier, and a modifier cannot be swapped during a fight.
+A modifier changes a rule and always carries a downside. A style gives one with level 9 and another with level 15 (Afflict gives none), so modifiers come from a half's main style. A modifier's penalty cuts the whole blow. Modifiers go in three **sockets** at the bottom of the [skill screen](#the-skill-screen): **Form** (what a cast is), **Footing** (how you hold ground) and **Flow** (how casts and stamina come back). A socket holds one modifier, and a modifier cannot be swapped during a fight.
 
 ## Levels
 
@@ -115,7 +115,7 @@ Holding, bracing and absorbing blows.
 | Level | Skill | What it does |
 | --- | --- | --- |
 | 1 | Grab | Cast, bare-handed: take hold of what is in front. The body is pinned while you hold it. A player is held for one second whatever the glove, and a body let go of cannot be grabbed again for five seconds. Someone [Unmoved](#tank) cannot be grabbed. A worn glove gives a longer hold on creatures and lifts heavier targets. Leaves pinned. |
-| 3 | Brace | While crouched you are braced: each blow from your front half is held by your mass (armor counts) against the attacker's, by 60% at most and 30% at least. Knockback from every side cannot move you. The held share goes into the attacker as stagger and wears your weapon. |
+| 3 | Brace | While crouched you are braced: each blow from your front half is held by your mass (armor counts) against the attacker's, by 60% at most (75% with [Back to Back](#rally)) and 30% at least. Knockback from every side cannot move you. The held share goes into the attacker as stagger and wears your weapon. |
 | 5 | Human Shield | A body you hold takes every blow aimed at you, for as long as you hold it. If it dies, so does the cover. |
 | 7 | Grit Teeth | Every blow an attacker lands on you is lighter by a share read off worn armor (15% bare, up to 55% in full plate), for 10 stamina a blow. With less in the bar it lands whole. Falls and fire are not blows. |
 | 8 | Break Free | Crouching into a Brace snaps any rope or grab someone else has on you and staggers the holder by their mass. Your own grapple is left alone. |
@@ -189,18 +189,38 @@ Answering a parried blow. The [parry](Combat.md#parry) itself is open to everyon
 
 ### Rally
 
-Healing yourself and others.
+Healing, winning back lost health and covering allies.
 
 | Attribute | Each time | Levels | At level 20 | What it does |
 | --- | --- | --- | --- | --- |
 | Steady Hands | 5% | 1, 5, 9, 13, 17 | 25% | Field Dressing costs less stamina. |
 | Quick to Mend | 5% | 2, 6, 10, 14, 18 | 25% | Healing on you is stronger, whatever it comes from. |
+| Slow to Fade | 0.3 s | 3, 7, 11, 15, 19 | 1.5 s | [Loose health](#loose-health) stays loose longer. |
 | Good Care | 5% | 4, 8, 12, 16, 20 | 25% | Healing you give others is stronger. |
 
 | Level | Skill | What it does |
 | --- | --- | --- |
 | 1 | Field Dressing | Held cast: stand still and hold the key to bind wounds: those of the hurt ally, villager or unowned golem you look at within 3 blocks, else your own. Health returns while stamina drains 25 a second (100 stamina gives about four hearts). Moving, damage to you or your patient, full health or an empty bar ends it. Rearms on a timer. |
+| 3 | Bounce Back | Health a blow takes stays [loose](#loose-health). Your landed blows win it back: 30% of the damage they deal. |
 | 5 | Cauterize | Cast: press a hot piece from either hand to the wound. A burning-hot piece heals three hearts, a searing one six; you take that band's burn and catch fire. The piece cools 200 Tu. Costs 15 stamina. |
+| 7 | On Your Feet | Cast: end the stagger of the ally, villager or unowned golem you look at within 4 blocks, and tear off a grab or rope that holds them. A player picked up this way cannot be staggered for a second. With nobody in need, it frees you, for 15 more stamina. Rearms on a timer. Costs 15 stamina. |
+| 8 | Share Dose | Cast, with a [potion](Brewing_Stand.md) in either hand: give the whole of it to the ally, villager or unowned golem you look at within 3 blocks. With nobody there, you drink it in one gulp without slowing. A dud is refused. Rearms on a timer. Costs 10 stamina. |
+| 10 | Walk It Off | While nothing that is after you is within twelve blocks, your [loose health](#loose-health) comes back by itself, a heart a second. Get clear before it fades. |
+| 11 | Back to Back | With an ally within two blocks, their mass (armor counts) adds to yours against knockback and for [Brace](#tank), which then holds up to 75% of a blow. With no ally that close, a solid wall at your back counts as your own mass again. |
+| 13 | Step In | Cast: dash to the ally, villager or unowned golem you look at within 10 blocks. For three seconds, while you stay within five blocks of them, the next blow meant for them lands on you. You can parry or brace it. It moves you, so [Ironfoot](#tank) bars it. Rearms on a timer. Costs 20 stamina. |
+| 14 | Fastball | Cast: throw the ally you look at within 3 blocks along your look, farther the lighter they are against you. What they fly into is hurt and staggered by their mass (armor counts), and they are not hurt. A player who crouches, someone [Unmoved](#tank) and a rider cannot be thrown. Villagers and golems are not allies for this. Leaves staggered. Rearms on a timer. Costs 25 stamina. |
+| 16 | Scar Tissue | Each blow of the same kind in a row (a bite, an arrow, a blast) hurts 10% less than the last, down to 40% less. A different kind starts again, and so do ten seconds without one. |
+| 18 | With Me | [Bounce Back](#loose-health) works for allies within eight blocks of you too. |
+| 20 | Not Today | A killing blow leaves you half a heart. Win back three hearts within five seconds, or you fall to what struck you. A countdown under the crosshair shows the hearts and seconds left. Another killing blow in that time kills you. Logging out does not save you: the countdown goes on when you come back. It does not stop the void or `/kill`. It can save you once every five minutes. |
+
+| Level | Modifier | Socket | What it does |
+| --- | --- | --- | --- |
+| 9 | Blood Price | Flow | A cast you lack the stamina for takes the rest from your health: half a heart for every 5 stamina. It leaves you at least one heart. The running drain of a held cast still needs stamina. |
+| 15 | Lifeline | Footing | Healing you get is half again as strong. Half of that goes to the nearest hurt ally within eight blocks, and is lost with none near. |
+
+#### Loose health
+
+With [Bounce Back](#rally), or within eight blocks of an ally who has With Me, health a creature's or player's blow or shot takes from you stays **loose** for four seconds and can be won back. Falls and fire leave none. It shows as pale hearts over the empty ones it would fill, which fade as the time runs out. A further blow adds to it and starts the time again. Your landed blows win it back, Walk It Off returns it once you are clear, and Not Today makes all your missing health loose for its five seconds.
 
 ### Heavy
 
@@ -249,7 +269,7 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Pocket Sand blinding, on sand | 3 s | 4.5 s | 1.5 s |
 | Flurry with a gun or bow | 3 shots | 5 shots | 2 shots |
 
-The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. The waits of Unmoved and Hamstring start when their effect ends.
+The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. On Your Feet, Share Dose and Step In work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
 
 ### Pressure
 
