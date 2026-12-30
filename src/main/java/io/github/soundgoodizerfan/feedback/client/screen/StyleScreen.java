@@ -80,7 +80,9 @@ public class StyleScreen extends Screen {
     /** The bands over and under the middle: the tabs; the slots; the levels left. */
     private static final int TOP = 26, BAR_H = 46, FOOT = 34, MARGIN = 10, CHIP = 10;
     /** A style's row: the most it is high and wide, the gap under it, its + button, and the least and most its ladder is high. */
-    private static final int ROW_MAX = 66, ROW_W = 330, GAP = 3, PLUS = 16, LADDER = 7, LADDER_MAX = 13;
+    private static final int ROW_MAX = 76, ROW_W = 330, GAP = 3, PLUS = 16, LADDER = 9, LADDER_ICONS = 20;
+    /** An emblem and its socket, the narrowest row that has room for one, and a rung with a skill's icon in it. */
+    private static final int EMBLEM = 24, SOCKET = 30, EMBLEM_ROW = 280, CELL = 18;
     /** The details panel: the widest it is, its big icon, and the space round its text. */
     private static final int PANEL_MAX = 190, BIG = 48, PAD = 9;
     /** A learned skill's cell on the equip tab, and a group's title. */
@@ -95,19 +97,20 @@ public class StyleScreen extends Screen {
     }
 
     /** One style's row on the styles tab: {@code textX} is where what it gives next starts, {@code shut} whether the cap keeps it from its next level. */
-    private record Climb(Style style, int hue, int x, int y, int w, int h, int textX, int level, boolean shut, List<Text> under, List<Text> next, List<FormattedCharSequence> tip) {
+    private record Climb(Style style, int hue, int x, int y, int w, int h, int textX, int level, boolean shut, int[] rungs, int ladderH, List<Text> under, List<Text> next,
+            List<FormattedCharSequence> tip) {
         int ladderY() {
             return y + h - ladderH() - 4;
         }
 
-        /** The ladder takes what the text leaves. */
-        int ladderH() {
-            return Mth.clamp(h - 47, LADDER, LADDER_MAX);
-        }
-
         /** The left edge of rung {@code n}, from 0. */
         int rungX(int n) {
-            return x + 6 + (w - 12) * n / Style.LEVELS;
+            return rungs[n];
+        }
+
+        /** Whether the rungs are big enough for icons. */
+        boolean icons() {
+            return ladderH == LADDER_ICONS;
         }
     }
 
@@ -368,12 +371,20 @@ public class StyleScreen extends Screen {
             List<Style> four = styles().stream().filter(t -> t.half() == half).toList();
             int x = blockX + half.ordinal() * (colW + MARGIN);
             for (int i = 0; i < four.size(); i++)
-                climbs.add(climb(four.get(i), x, blockY + 11 + i * pitch, colW, pitch - GAP, x + 6 + nameW + 6 + PLUS + 8));
+                climbs.add(climb(four.get(i), x, blockY + 11 + i * pitch, colW, pitch - GAP, x + 6 + (colW >= EMBLEM_ROW ? SOCKET + 6 : 0) + nameW + 6 + PLUS + 8));
         }
     }
 
     private Climb climb(Style t, int x, int y, int w, int h, int textX) {
-        int level = shown.level(t), hue = hue(t), room = x + w - 6 - textX, most = Math.max(1, (h - LADDER - 7) / 10);
+        int level = shown.level(t), hue = hue(t), room = x + w - 6 - textX;
+        int taught = (int) t.levels().stream().filter(l -> teaches(l) != null).count(), plain = Style.LEVELS - taught, inner = w - 14; // the last rung's own width beside it
+        boolean icons = h >= LADDER_ICONS + 38 && inner >= taught * CELL + plain * 6;
+        int high = icons ? LADDER_ICONS : LADDER, most = Math.max(1, (h - high - 7) / 10);
+        int[] rungs = new int[Style.LEVELS + 1];
+        rungs[0] = x + 6;
+        for (int n = 1, k = 0; n <= Style.LEVELS; n++) // rungs that teach are as wide as an icon, the others share what is left
+            rungs[n] = !icons ? x + 6 + inner * n / Style.LEVELS
+                    : rungs[n - 1] + (teaches(t.level(n)) != null ? CELL : (inner - taught * CELL) * ++k / plain - (inner - taught * CELL) * (k - 1) / plain);
         boolean top = level >= Style.LEVELS, shut = !top && cap(t, level + 1) != Skills.Refusal.NONE;
         List<Text> next = new ArrayList<>(), under = new ArrayList<>();
         List<Component> whole = new ArrayList<>();
@@ -421,7 +432,7 @@ public class StyleScreen extends Screen {
             tip.addAll(font.split(Component.translatable("screen.feedback.skills.unlearn").withStyle(ChatFormatting.GRAY), TIP_W));
         if (!top && !shut && shown.free() <= 0)
             tip.addAll(font.split(Component.translatable("screen.feedback.skills.none_left").withStyle(ChatFormatting.GRAY), TIP_W));
-        return new Climb(t, hue, x, y, w, h, textX, level, shut, under, next, tip);
+        return new Climb(t, hue, x, y, w, h, textX, level, shut, rungs, high, under, next, tip);
     }
 
     /** {@code s} broken between words into at most {@code most} lines of {@code w} pixels, the last cut to fit. */
@@ -863,12 +874,26 @@ public class StyleScreen extends Screen {
     }
 
     private void climb(GuiGraphics g, Climb c, int mouseX, int mouseY, long now) {
-        SKIN.plaque(g, c.x(), c.y(), c.w(), c.h());
+        boolean away = c.shut() && c.level() == 0;
+        int tint = away ? mix(0x20242C, SKIN.dim(), 0.45f) : mix(SKIN.dim(), c.hue(), c.level() > 0 ? 1f : 0.45f);
+        g.fill(c.x() + 1, c.y() + 1, c.x() + c.w() - 1, c.y() + c.h() - 1, 0xE00B0E16);
+        g.fillGradient(c.x() + 2, c.y() + 2, c.x() + c.w() - 2, c.y() + c.h() / 2, argb(c.level() > 0 ? 0x38 : 0x18, c.hue()), argb(0, c.hue()));
+        sprite(g, "frame", c.x(), c.y(), c.w(), c.h(), tint);
         if (over(c, mouseX, mouseY))
             SKIN.row(g, c.x(), c.y(), c.w(), c.h(), false, true);
-        int mid = c.y() + (c.h() - c.ladderH() - 4) / 2 + 1, y = mid - c.under().size() * 5;
+        int mid = c.y() + (c.h() - c.ladderH() - 4) / 2 + 1, y = mid - c.under().size() * 5, left = c.x() + 6;
+        ResourceLocation emblem = c.w() >= EMBLEM_ROW ? tex("style_" + c.style().style()) : null;
+        if (emblem != null) {
+            sprite(g, "socket", left, mid - SOCKET / 2, SOCKET, SOCKET, tint);
+            float lit = away ? 0.35f : 1f;
+            g.setColor(lit, lit, lit, 1f);
+            g.blit(emblem, left + (SOCKET - EMBLEM) / 2, mid - EMBLEM / 2, 0, 0, EMBLEM, EMBLEM, EMBLEM, EMBLEM);
+            g.setColor(1f, 1f, 1f, 1f);
+        }
+        if (c.w() >= EMBLEM_ROW)
+            left += SOCKET + 6;
         for (Text t : c.under()) {
-            g.drawString(font, t.text(), c.x() + 6, y, t.colour(), false);
+            g.drawString(font, t.text(), left, y, t.colour(), false);
             y += 10;
         }
         y = mid - c.next().size() * 5;
@@ -879,33 +904,62 @@ public class StyleScreen extends Screen {
         ladder(g, c, rungAt(c, mouseX, mouseY), now);
     }
 
-    /** The style's ladder lying along the foot of its row: two rails and a rung a level, lit as far as it is climbed. */
+    /** A grey piece of the screen's own art, tinted. */
+    private static void sprite(GuiGraphics g, String name, int x, int y, int w, int h, int tint) {
+        RenderSystem.enableBlend();
+        g.setColor((tint >> 16 & 255) / 255f, (tint >> 8 & 255) / 255f, (tint & 255) / 255f, 1f);
+        g.blitSprite(Feedback.id("style/" + name), x, y, w, h);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
+    /** The style's ladder lying along the foot of its row: two rails and a rung a level, lit as far as it is climbed, with the icon of what each rung teaches. */
     private void ladder(GuiGraphics g, Climb c, int hover, long now) {
         int y = c.ladderY(), high = c.ladderH(), x0 = c.rungX(0), x1 = c.rungX(Style.LEVELS), climbed = c.rungX(c.level());
-        int off = argb(0x70, SKIN.dim()), on = argb(0xFF, c.hue());
+        int off = mix(0x10141C, SKIN.dim(), 0.55f), on = c.hue();
         float f = c.style().style().equals(flashStyle) ? 1 - (now - flashAt) / (float) FLASH_MS : 0;
         float beat = ClientSettings.reduceMotion() ? 0.5f : 0.5f + 0.5f * Mth.sin(now / 420f);
+        g.fill(x0, y, x1 + 2, y + high, 0xFF0A0C12);
         for (int n = 1; n <= Style.LEVELS; n++) {
-            int a = c.rungX(n - 1) + 1, b = c.rungX(n);
-            boolean have = n <= c.level(), closed = !have && cap(c.style(), n) != Skills.Refusal.NONE;
+            int a = c.rungX(n - 1) + 2, b = c.rungX(n);
+            boolean have = n <= c.level(), next = n == c.level() + 1 && !c.shut() && shown.free() > 0, closed = !have && cap(c.style(), n) != Skills.Refusal.NONE;
             if (have)
-                g.fill(a, y + 1, b, y + high - 1, argb(0x60, c.hue()));
-            else if (n == c.level() + 1 && !c.shut() && shown.free() > 0)
-                g.fill(a, y + 1, b, y + high - 1, argb((int) (0x20 + 0x50 * beat), c.hue()));
+                g.fill(a, y + 2, b, y + high - 2, argb(0x70, c.hue()));
+            Style.Level gives = c.style().level(n);
+            String id = gives.skill().map(Style.Skill::id).or(() -> gives.modifier().map(Modifier::getSerializedName)).orElse(null);
+            if (id != null && c.icons())
+                rungIcon(g, c, id, gives.modifier().isPresent(), a, y + 2, have ? 1f : next ? 0.6f + 0.2f * beat : closed ? 0.18f : 0.42f);
+            else if (id != null) { // something to learn here
+                int cx = (a + b) / 2;
+                g.fill(cx - 1, y + high / 2 - 1, cx + 2, y + high / 2 + 2, have ? 0xFFFFFFFF : argb(0xFF, closed ? off : mix(SKIN.dim(), c.hue(), 0.6f)));
+            }
+            if (next)
+                g.renderOutline(a, y + 2, b - a, high - 4, argb((int) (0x50 + 0x90 * beat), c.hue()));
             if (n == c.level() && f > 0)
                 g.fill(a, y, b, y + high, argb((int) (0xFF * f), 0xFFFFFF));
             if (n == hover)
-                g.fill(a, y + 1, b, y + high - 1, 0x50FFFFFF);
-            if (teaches(c.style().level(n)) != null) { // something to learn here
-                int cx = (a + b) / 2, colour = have ? 0xFFFFFFFF : closed ? off : argb(0xFF, mix(SKIN.dim(), c.hue(), 0.6f));
-                g.fill(cx - 1, y + high / 2 - 1, cx + 2, y + high / 2 + 2, colour);
-            }
-            g.fill(b, y, b + 1, y + high, have ? on : off);
+                g.fill(a, y + 2, b, y + high - 2, 0x40FFFFFF);
+            sprite(g, "rung", b, y, 2, high, have ? on : off);
         }
-        g.fill(x0, y, x0 + 1, y + high, c.level() > 0 ? on : off);
-        for (int rail : new int[]{y, y + high - 1}) {
-            g.fill(x0, rail, climbed, rail + 1, on);
-            g.fill(climbed, rail, x1 + 1, rail + 1, off);
+        sprite(g, "rung", x0, y, 2, high, c.level() > 0 ? on : off);
+        for (int rail : new int[]{y, y + high - 2}) {
+            if (climbed < x1)
+                sprite(g, "rail", climbed + 2, rail, x1 - climbed, 2, off);
+            if (climbed > x0)
+                sprite(g, "rail", x0, rail, climbed - x0 + 2, 2, on);
+        }
+    }
+
+    /** What a rung teaches: its icon at {@code light}, or its first letter until it has one. A modifier's icon has no ground of its own. */
+    private void rungIcon(GuiGraphics g, Climb c, String id, boolean modifier, int x, int y, float light) {
+        ResourceLocation tex = tex(id);
+        if (tex != null) {
+            RenderSystem.enableBlend();
+            g.setColor(light, light, light, 1f);
+            g.blit(tex, x, y, 16, 16, 0, 0, icon(id), icon(id), icon(id), icon(id));
+            g.setColor(1f, 1f, 1f, 1f);
+        } else {
+            String ch = (modifier ? Component.translatable("skill.feedback.modifier." + id).getString() : moveName(id)).substring(0, 1);
+            g.drawString(font, ch, x + (17 - font.width(ch)) / 2, y + 4, 0xFF000000 | mix(0x10141C, c.hue(), light), false);
         }
     }
 

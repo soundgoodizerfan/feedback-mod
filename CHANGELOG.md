@@ -6,6 +6,7 @@ Newest first. Player-facing changes only.
 
 - Rally has all twenty levels: Bounce Back, On Your Feet, Share Dose, Walk It Off, Back to Back, Step In, Fastball, Scar Tissue, With Me and Not Today, and the modifiers Blood Price and Lifeline (see Skills, Rally).
 - Tank, Dodge and Parry have all twenty levels: Pick on Me, Shake It Off and Catch; Slide and Friendly Fire; Pass Along and Stare Down (see Skills). Every style is now complete.
+- The skill screen has art: an emblem for each style, tinted frames, and a ladder that shows the icon of each skill.
 - The skill screen names your pair of styles, such as Brawler or Punisher.
 - Pile Driver hits half again as hard, and Ironfoot refuses it like any other cast that carries you.
 - The third cast slot is on the grave accent key by default; it shared G with Parry.
