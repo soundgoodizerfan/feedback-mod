@@ -121,7 +121,7 @@ public final class Grabbing {
             return;
         }
         LivingEntity target = picked.get();
-        if (LET_GO.get(target.getUUID()) != null || Unmoved.on(target)) {
+        if (justLetGo(target) || Unmoved.on(target)) {
             player.displayClientMessage(Component.translatable("message.feedback.cast_refused." + (Unmoved.on(target) ? "grab_unmoved" : "grab_again")), true);
             denied(player);
             return;
@@ -163,10 +163,20 @@ public final class Grabbing {
             letGo(target, grabber);
     }
 
+    /** Whether {@code target} was let go so lately that nobody may take hold of them again. */
+    public static boolean justLetGo(LivingEntity target) {
+        return LET_GO.get(target.getUUID()) != null;
+    }
+
+    /** {@code target} is let go: nobody may take hold of them for a while. */
+    public static void markLetGo(LivingEntity target) {
+        LET_GO.put(target.getUUID(), true);
+    }
+
     private static void letGo(LivingEntity target, UUID grabber) {
         Tethers.remove(target, grabber);
         io.github.soundgoodizerfan.feedback.combat.state.FightStates.put(target, io.github.soundgoodizerfan.feedback.combat.state.FightState.PINNED, 0, null);
-        LET_GO.put(target.getUUID(), true);
+        markLetGo(target);
         CombatTicker.steady(target);
     }
 

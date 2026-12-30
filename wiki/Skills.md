@@ -65,7 +65,7 @@ The furthest climbed style of your Defense half and of your Offense half make a 
 
 ### Equip tab
 
-Everything you have learned is listed by kind: **Casts**, **Modifiers**, **Always on** and **Worn gear** (casts granted by rings, bangles and exo modules while worn). A cast has a square icon, a modifier a diamond and an always-on skill a circle. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
+Everything you have learned is listed by kind: **Casts**, **Modifiers**, **Always on** and **Worn gear** (casts granted by rings, bangles and exo modules while worn). A cast has a square icon, a modifier a diamond and an always-on skill a circle. A [cast opened by gear](#casts-opened-by-gear) is listed while you wear or hold that gear, and its panel names the skill it grows out of. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
 
 Clicking an entry describes it in a panel on the right: its style and level, kind, stamina and rearm, socket, the [fight states](#fight-states) it needs and leaves, and its description. Pointing at a state's icon explains it. Pointing at an entry rings the ones it sets up or is set up by.
 
@@ -80,6 +80,27 @@ Many skills unlock a **cast**: a technique you slot into one of five **cast slot
 - **Stamina** pays for casts. Each spends some (its cost is in its description), and spending it [trains a bigger bar](Combat.md#training-stamina). After about a second without spending it refills, and refilling costs a little hunger.
 - **Rearm.** A cast that fires is *spent* until its rearm happens: a timer, a landed blow, a landed parry or staggering something.
 - A skill that needs something in your hand does nothing without it; the skill screen reads "Needs" and names it. Casting it without that says so above the hotbar.
+
+## Casts opened by gear
+
+Two casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars both. Without the skill, the gear's tooltip carries a hint.
+
+| Cast | Skill | Gear | Tooltip hint without the skill |
+| --- | --- | --- | --- |
+| [Rocket Uppercut](#rocket-uppercut) | [Uppercut](#heavy) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "A brawler would find a use for this thrust." |
+| [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
+
+### Rocket Uppercut
+
+A held cast: an [Uppercut](#heavy) that, once it lands, carries you and the body up on the suit's thrusters for as long as you hold the key. You lean the way you look. It costs 25 stamina, then 30 a second while you climb, and burns fuel and charge as [Jet flight](Exosuit.md#jet-flight) does. The Jet flight switch can be off.
+
+- The thrusters in the chest and the boots add their lift together. A thruster in the legs adds none. The suit needs a battery bay and power, and your pack needs fuel.
+- The heavier you and the body are together, armor included, the slower you climb. Thin air at height gives less lift. A pair too heavy to lift gets a plain Uppercut, as does letting go before the blow lands.
+- The climb ends when you let go, run out of stamina, fuel or charge, overheat the suit, are staggered, hit a ceiling, enter water or lava, or fire another cast, such as [Slam](#afflict) or [Home Run](#heavy).
+- A player slips free after 1 second. Someone [Unmoved](#tank) cannot be carried.
+- Nothing breaks your fall: land with your own means.
+
+It leaves the body airborne.
 
 ## Heavy and light weapons
 

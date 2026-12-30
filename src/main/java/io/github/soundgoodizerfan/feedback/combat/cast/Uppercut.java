@@ -46,7 +46,7 @@ final class Uppercut {
         };
     }
 
-    /** The windup and the blow. {@code landed} runs on the body it struck, once that is launched; a miss runs {@code missed}. */
+    /** The windup and the blow. {@code landed} runs on the body it struck, once that is launched; a miss, or a blow that did not land, runs {@code missed}, the latter first. */
     static void strike(ServerPlayer p, Consumer<LivingEntity> landed, Runnable missed) {
         CastFx.clip(p, "one_handed_uppercut_right", CastFx.OFF, CLIP, WINDUP);
         later(p, WINDUP, () -> {
@@ -64,7 +64,8 @@ final class Uppercut {
                 return;
             }
             float dmg = Casts.blow(p);
-            Casts.commit(p, t, dmg);
+            if (!Casts.commit(p, t, dmg))
+                missed.run();
             Casts.fling(t, t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
             landed.accept(t);
             StateMoves.land(p, "uppercut", t);

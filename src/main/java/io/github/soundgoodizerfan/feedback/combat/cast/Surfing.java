@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import io.github.soundgoodizerfan.feedback.core.unit.St;
 import net.minecraft.core.Direction;
 
 /** The ground a shield rides and what it does to the ride, read alike by the server and the surfer's own client. */
@@ -32,7 +33,7 @@ public final class Surfing {
      * @param hard     whether it is ground that wears a shield and throws sparks
      * @param st       its hardness to what strikes it
      */
-    public record Ground(BlockState state, BlockPos pos, float friction, boolean hard, float st) {
+    public record Ground(BlockState state, BlockPos pos, float friction, boolean hard, St st) {
     }
 
     /** The hand the surf flag names. */
@@ -63,7 +64,7 @@ public final class Surfing {
             friction *= DefenceTuning.SURF_LOOSE_SHARE;
         float st = state.isAir() ? 0f : Boot.struck(level, state, pos);
         boolean hard = !loose && friction > DefenceTuning.SURF_SLICK_FRICTION && st > 0f;
-        return new Ground(state, pos, friction, hard, st);
+        return new Ground(state, pos, friction, hard, new St(st));
     }
 
     public static float faceFriction(ItemStack shield) {

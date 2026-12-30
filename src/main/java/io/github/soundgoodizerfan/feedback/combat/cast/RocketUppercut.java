@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.grab.GrabTuning;
+import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
@@ -111,6 +112,8 @@ final class RocketUppercut {
             return;
         if (c.body.isAlive()) {
             credit(p, c.body);
+            if (c.body instanceof Player)
+                Grabbing.markLetGo(c.body);
             CombatTicker.steady(c.body);
         }
         Feedback.LOGGER.info("[rocket] {} climb over after {} t, {} blocks up: {}", p.getScoreboardName(), c.ticks,
@@ -146,6 +149,8 @@ final class RocketUppercut {
             return "body dead or gone";
         if (Unmoved.on(t))
             return "body unmoved";
+        if (t instanceof Player && c.ticks == 0 && Grabbing.justLetGo(t))
+            return "player let go lately";
         if (t instanceof Player && c.ticks >= GrabTuning.PLAYER_TICKS)
             return "player slipped free";
         Vec3 ahead = Vec3.directionFromRotation(0f, p.getYRot()).scale((p.getBbWidth() + t.getBbWidth()) / 2);
@@ -160,7 +165,7 @@ final class RocketUppercut {
         if (lift <= 0f)
             return "nothing to burn";
         float own = mass(p), theirs = mass(t);
-        double speed = HeavyTuning.ROCKET_SPEED * lift * HeavyTuning.ROCKET_PAIR / (own + theirs);
+        double speed = HeavyTuning.ROCKET_SPEED * lift * HeavyTuning.ROCKET_PAIR.value() / (own + theirs);
         if (speed < HeavyTuning.ROCKET_LEAST)
             return "too heavy";
         if (!Stamina.spend(p, HeavyTuning.ROCKET_DRAIN))

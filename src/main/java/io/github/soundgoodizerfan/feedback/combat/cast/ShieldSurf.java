@@ -11,6 +11,7 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.Transient;
+import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FCombat;
@@ -136,7 +137,8 @@ public final class ShieldSurf {
     private static void send(ServerPlayer p, Ride r, double speed) {
         r.speed = speed;
         r.trust = r.age + lag(p);
-        keep(p, r);
+        // the height is the client's own: the server's copy is stale, and would cut a hop short
+        p.setDeltaMovement(r.way.x * speed, p.getKnownMovement().y, r.way.z * speed);
         p.hurtMarked = true;
     }
 
@@ -255,8 +257,8 @@ public final class ShieldSurf {
         if (!g.hard())
             return;
         var face = Boot.wearingMaterial(shield);
-        float st = face == null ? g.st() : Math.max(0.1f, face.hardness().value());
-        r.worn += r.moved * (1 + Mth.clamp(g.st() / st - 1, 0, DefenceTuning.SURF_WEAR_OVER_MOST));
+        St own = face == null ? g.st() : face.hardness();
+        r.worn += r.moved * (1 + Mth.clamp(g.st().value() / Math.max(0.1f, own.value()) - 1, 0, DefenceTuning.SURF_WEAR_OVER_MOST));
         if (r.worn < DefenceTuning.SURF_WEAR_BLOCKS)
             return;
         r.worn -= DefenceTuning.SURF_WEAR_BLOCKS;

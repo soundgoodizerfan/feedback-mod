@@ -40,7 +40,8 @@ public final class HeavyTuning {
     public static final float PILE_CARRY = 3f, PILE_PER_MU = 0.21f, PILE_MAX = 60f;
 
     /** Rocket Uppercut: the climb per unit of lift (blocks a tick) of a pair of the mass that follows, which a heavier pair divides, and the least that lifts at all, the lean along the look, the stamina a tick, how high over the fighter's feet the body rides, the most it is drawn in by a tick and how far off it is lost. */
-    public static final double ROCKET_SPEED = 0.4, ROCKET_PAIR = 230, ROCKET_LEAST = 0.15, ROCKET_STEER = 0.2, ROCKET_ABOVE = 0.6, ROCKET_PULL = 1.5, ROCKET_BREAK = 4;
+    public static final double ROCKET_SPEED = 0.4, ROCKET_LEAST = 0.15, ROCKET_STEER = 0.2, ROCKET_ABOVE = 0.6, ROCKET_PULL = 1.5, ROCKET_BREAK = 4;
+    public static final io.github.soundgoodizerfan.feedback.core.unit.Mu ROCKET_PAIR = new io.github.soundgoodizerfan.feedback.core.unit.Mu(230f);
     public static final float ROCKET_DRAIN = 1.5f;
 
     /** Damage each Mu of worn armour adds to its wearer's landing when they are slammed. */

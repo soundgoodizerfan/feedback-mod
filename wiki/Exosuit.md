@@ -199,6 +199,8 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 
 Ram, EMP and Scan pass over [allies](Combat.md#allies).
 
+With the [Uppercut](Skills.md#heavy) skill, a Module Thruster in the chest or the boots also opens [Rocket Uppercut](Skills.md#rocket-uppercut).
+
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
 A module fitted to a piece where its mechanism does nothing gives nothing there, and the diagnostic screen lists it as idle.
