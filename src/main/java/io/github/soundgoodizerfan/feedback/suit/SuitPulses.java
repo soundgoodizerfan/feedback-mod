@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.suit;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
@@ -21,9 +21,9 @@ final class SuitPulses {
     private SuitPulses() {
     }
 
-    /** Whether {@code e} is something a pulse acts on: alive, not the wearer, not a pet the wearer owns. */
+    /** Whether {@code e} is something a pulse acts on: alive, and neither the wearer nor an ally. */
     private static boolean target(ServerPlayer p, LivingEntity e) {
-        return e != p && e.isAlive() && !(e instanceof OwnableEntity o && o.getOwnerUUID() != null && o.getOwnerUUID().equals(p.getUUID()));
+        return e.isAlive() && !Allies.of(p, e);
     }
 
     /** Ticks before {@code a} may fire again. */

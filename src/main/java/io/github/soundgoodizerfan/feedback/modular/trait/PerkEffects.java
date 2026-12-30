@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 
 import net.minecraft.network.chat.Component;
@@ -202,7 +203,7 @@ public final class PerkEffects {
         if (harmful.isEmpty())
             return;
         AABB box = target.getBoundingBox().inflate(ModularTuning.PERK_CONTAGION_BLOCKS);
-        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != target && e != striker && e.isAlive()))
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, box, e -> e != target && e.isAlive() && (striker == null || !Allies.of(striker, e))))
             for (MobEffectInstance instance : harmful)
                 near.addEffect(new MobEffectInstance(instance));
     }

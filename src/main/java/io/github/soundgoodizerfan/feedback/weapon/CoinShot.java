@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.weapon;
 
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -312,7 +313,7 @@ public final class CoinShot {
         double range = GunFuTuning.COIN_RANGE_BLOCKS + Stats.of(shooter, Stat.REBOUND);
         List<LivingEntity> found = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
                 new net.minecraft.world.phys.AABB(point, point).inflate(range),
-                e -> e != shooter && e.isAlive() && !e.isSpectator() && !shooter.isAlliedTo(e)));
+                e -> e != shooter && e.isAlive() && !e.isSpectator() && !Allies.of(shooter, e)));
         found.sort(Comparator.<LivingEntity, Boolean>comparing(e -> !FightStates.has(e, FightState.MARKED)).thenComparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(point)));
         for (LivingEntity e : found) {
             Vec3 centre = e.getBoundingBox().getCenter();

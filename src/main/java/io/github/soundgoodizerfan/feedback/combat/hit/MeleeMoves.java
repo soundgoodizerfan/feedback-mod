@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.StateMoves;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
@@ -48,7 +49,7 @@ public final class MeleeMoves {
         LivingEntity target = event.getEntity();
         Work impact = new Work(event.getNewDamage() * ParryTuning.WORK_PER_DAMAGE * (1f + Stats.of(player, Stat.STAGGER)));
         for (LivingEntity near : target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(RADIUS + Stats.of(player, Stat.GROUND_REACH)),
-                e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !player.isAlliedTo(e) && !e.isAlliedTo(player)
+                e -> e != player && e != target && e.isAlive() && !e.isSpectator() && !Allies.of(player, e)
                         && !(e instanceof Player other && !player.canHarmPlayer(other)))) {
             Rearms.spendFor(player, SkillKey.GROUND_SHOCK, EVERY); // only a shock that reached somebody is spent
             near.knockback(KNOCK, target.getX() - near.getX(), target.getZ() - near.getZ());

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.hit;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -102,7 +103,7 @@ public final class OffhandStrike {
         if (block.getType() != HitResult.Type.MISS)
             end = block.getLocation();
         var hit = ProjectileUtil.getEntityHitResult(player.level(), player, eye, end, new AABB(eye, end).inflate(1),
-                e -> e != player.getVehicle() && !e.isSpectator() && e.isPickable() && e.isAlive() && !player.isAlliedTo(e));
+                e -> e != player.getVehicle() && !e.isSpectator() && e.isPickable() && e.isAlive() && !Allies.of(player, e));
         if (hit == null)
             return;
         Entity target = hit.getEntity();

@@ -23,7 +23,40 @@ All of these can be rebound under the *Feedback* category in Controls.
 
 A blade, [hammer](Hammer.md) or [staff](Staff.md#striking) swing covers a volume in front of you, as long as the weapon's reach. Its half-width is **0.2 blocks plus 0.6 times the weapon's balance** (a spear is a thin deep box, a maul a wide one). A staff's half-width is **0.8 blocks**. **Everything in it is hit**, nearest first and up to **6 targets**, not only the thing under the crosshair, and a swing at empty air still hits something that was standing in the volume. A block between you and the target stops it.
 
-Each extra target takes the weapon's damage scaled by the swing's charge, as vanilla does. Extra targets take no critical hit. Traits and [material perks](Material_Perks.md) apply to each target hit, and every target knocks back a little. The weapon wears once per target landed.
+Each extra target takes the weapon's damage scaled by the swing's charge, as vanilla does. Extra targets take no critical hit. Traits and [material perks](Material_Perks.md) apply to each target hit, and every target knocks back a little. The weapon wears once per target landed. [Allies](#allies) in the volume are passed over.
+
+## Allies
+
+Your allies are:
+
+- a player on your scoreboard team;
+- with [FTB Teams](Mod_FTB_Teams.md), a player in your party or one your party lists as an ally;
+- your tamed animals and your allies' tamed animals.
+
+Two players on different scoreboard teams are not allies, even in one FTB Teams party, so friends who take different teams can fight each other.
+
+These pass over allies:
+
+- weapon swings that [sweep](#swung-weapons-hit-what-they-sweep), [off-hand strikes](#off-hand-weapons) and gun swings;
+- area [casts](#casts-and-stamina) ([jewel casts](Accessories.md#ring-and-bangle-casts) included), [Ground Shock](Skills.md#heavy), blade charges, hammer smashes and the Overhead and Line cut weapon traits;
+- [landing on a creature](#how-a-hit-feels);
+- [coin](Skills.md#finisher) rebounds and the [electric gun](Electric_Gun.md)'s arc fork;
+- [Exosuit](Exosuit.md#switches-and-casts) pulses, scans and landing rebound;
+- the spread of the [Contagion](Material_Perks.md) perk;
+- the star a [Starcaller](Mod_Botania.md) blade calls from a swing at a block;
+- [Seeking](Mod_Twilight_Forest.md) arrows.
+
+A main-hand blow aimed straight at an ally lands as it does in vanilla. [Kicks](#kick) and explosions still strike allies.
+
+Without FTB Teams, any player can make a team:
+
+| Command | What it does |
+| --- | --- |
+| `/ally invite <player>` | Asks a player who is on no team to be your ally. |
+| `/ally accept` | Joins the player who asked, within a minute of the invitation. |
+| `/ally leave` | Leaves your allies. A team left with one player is disbanded. |
+
+The team is an ordinary scoreboard team. A player on a team made with `/team` cannot use these commands to join or invite.
 
 ## Parry
 

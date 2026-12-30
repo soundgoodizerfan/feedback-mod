@@ -65,7 +65,7 @@ A worn plate also hits back at whoever strikes the wearer with Fire aspect, Chil
 | Kenium | **Stifle** | the target cannot shoot or cast and its projectiles are canceled, for 5 seconds |
 | Quickblood | **Leech** | heals you for 25% of the blow; 2 second cooldown |
 | Halysis | **Cling** | slows the target |
-| Miasma | **Contagion** | a struck target's harmful effects spread to creatures within 3 blocks |
+| Miasma | **Contagion** | a struck target's harmful effects spread to creatures within 3 blocks, [allies](Combat.md#allies) excepted |
 | Hyalium | **Shard** | a kill bursts into glass that cuts creatures within 2.5 blocks for 25% of the victim's max health |
 | Pteron | **Glide** | worn: sneak in the air to fall at a slow drift |
 

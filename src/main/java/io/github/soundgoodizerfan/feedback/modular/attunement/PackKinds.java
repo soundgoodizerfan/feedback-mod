@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 
 import net.minecraft.core.registries.Registries;
@@ -21,15 +22,12 @@ public final class PackKinds {
     }
 
     /**
-     * Allies of {@code self} within reach. An ally is on the same
-     * scoreboard team, tamed by the same owner (vanilla's {@code isAlliedTo} covers both), or of a type in the
-     * {@code pack_allies} tag. FTB Teams (soft, optional) should later feed this through a compat hook so its party
-     * members count; never a hard dependency and never an id check.
+     * Allies of {@code self} within reach: whoever {@link Allies} counts, and any creature of a type in the {@code pack_allies} tag.
      */
     private static int allies(LivingEntity self) {
         return self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(RADIUS),
                 o -> o != self && o.isAlive()
-                        && (self.isAlliedTo(o) || o.isAlliedTo(self) || o.getType().is(ALLIES))).size();
+                        && (Allies.of(self, o) || o.getType().is(ALLIES))).size();
     }
 
     /** Allies that fill a Pack twist, the creatures near a Lone one stands (the one being fought), and the ticks a count is kept. [OPEN] until played. */

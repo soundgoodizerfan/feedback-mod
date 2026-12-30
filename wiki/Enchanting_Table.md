@@ -341,7 +341,7 @@ Two twists multiply: with both met the word acts at four times its level, and wi
 | **Stance** | Nothing while you move; grows as you stand still, to twice the level after 10 seconds. | Twice the level while the machine stands still, nothing while it turns. |
 | **Echo** | Acts when the blow lands and again half a second later, if both of you are still there. | Acts on creatures near the machine a second time, one second later. |
 | **Lag** | Nothing when the blow lands; three seconds later it acts at twice the level. | Acts every other time, at twice the level. |
-| **Pack** | Nothing alone; grows with each ally within 6 blocks, to twice the level with three. | Grows with each machine running within 6 blocks, to twice the level with two. |
+| **Pack** | Nothing alone; grows with each [ally](Combat.md#allies) within 6 blocks, to twice the level with three. | Grows with each machine running within 6 blocks, to twice the level with two. |
 | **Lone** | Twice the level with at most one other creature within 6 blocks, nothing with more. | Twice the level with no other machine running within 6 blocks, nothing with one. |
 | **Wager** | A coin decides: won, twice the level; lost, the word's opposite acts on you. Words that are always at work toss again every 10 seconds. | A coin every 2 seconds: won, twice the level; lost, the opposite acts. |
 | **Hedge** | Half the level, but nothing resists it: bosses, fireproof creatures and armor do not reduce it. | Does not apply. |

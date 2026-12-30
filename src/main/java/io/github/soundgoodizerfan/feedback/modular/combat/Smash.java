@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.combat;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -9,7 +10,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.Level;
@@ -57,9 +57,7 @@ public final class Smash {
     }
 
     private static boolean struck(Entity source, LivingEntity e, Vec3 centre, float radius) {
-        if (e == source || e.isSpectator() || source.isAlliedTo(e) || e.position().distanceToSqr(centre) > radius * radius)
-            return false;
-        if (e instanceof TamableAnimal pet && pet.isTame() && source.getUUID().equals(pet.getOwnerUUID()))
+        if (e == source || e.isSpectator() || Allies.of(source, e) || e.position().distanceToSqr(centre) > radius * radius)
             return false;
         return !(e instanceof ArmorStand stand && stand.isMarker());
     }

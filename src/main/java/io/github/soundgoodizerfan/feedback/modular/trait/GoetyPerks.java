@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 
@@ -150,7 +151,7 @@ public final class GoetyPerks {
                 return;
             }
             for (LivingEntity e : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(2.0),
-                    e -> e != player && e.isAlive() && !e.isAlliedTo(player)))
+                    e -> e != player && e.isAlive() && !Allies.of(player, e)))
                 if (c.struck().add(e.getUUID())) {
                     e.hurt(player.damageSources().playerAttack(player), (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     afflict(e, VOID_TOUCHED, MARK_TICKS);
@@ -240,7 +241,7 @@ public final class GoetyPerks {
             smashing = true;
             try {
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, near,
-                        e -> e != target && e != player && e.isAlive() && (player == null || !e.isAlliedTo(player)))) {
+                        e -> e != target && e != player && e.isAlive() && (player == null || !Allies.of(player, e)))) {
                     if (pull)
                         // Knockback pushes away from the given offset, so the offset points from the target to the creature.
                         e.knockback(0.9, e.getX() - target.getX(), e.getZ() - target.getZ());

@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.compat.irons.api;
 
 import java.util.function.BiConsumer;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.compat.magic.Aim;
 import io.github.soundgoodizerfan.feedback.compat.magic.MagicTuning;
@@ -20,7 +21,6 @@ import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -56,8 +56,7 @@ final class IronsSpells {
     /** Decay Ward's body: an ally looked at, else the caster. */
     private static LivingEntity warded(Work w) {
         LivingEntity seen = Aim.living(w.caster(), MagicTuning.BOLT_RANGE);
-        return seen != null && (seen instanceof Player || w.caster().isAlliedTo(seen)
-                || seen instanceof OwnableEntity pet && w.caster().getUUID().equals(pet.getOwnerUUID())
+        return seen != null && (seen instanceof Player || Allies.of(w.caster(), seen)
                 || seen instanceof IMagicSummon summon && summon.getSummoner() == w.caster()) ? seen : w.caster();
     }
 

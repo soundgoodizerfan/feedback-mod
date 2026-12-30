@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,7 +36,7 @@ public final class Overhead implements ModularTrait {
         LivingEntity target = event.getEntity();
         float radius = params.get("radius", 2.5f);
         List<LivingEntity> others = attacker.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(radius),
-                e -> e != attacker && e != target && !(e instanceof ArmorStand) && !attacker.isAlliedTo(e)
+                e -> e != attacker && e != target && !(e instanceof ArmorStand) && !Allies.of(attacker, e)
                         && e.distanceToSqr(target) <= radius * radius);
         if (others.isEmpty())
             return;

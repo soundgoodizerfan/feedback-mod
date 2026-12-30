@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.combat;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
@@ -122,7 +123,7 @@ public final class BladeCharge {
         float reach = params.get("charge_reach", 4.5f);
         List<LivingEntity> caught = attacker.level().getEntitiesOfClass(LivingEntity.class, attacker.getBoundingBox().inflate(reach),
                 e -> e != attacker && e != target && e.isAlive() && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)
-                        && !attacker.isAlliedTo(e) && closest(e.getBoundingBox(), eye).distanceTo(eye) <= reach
+                        && !Allies.of(attacker, e) && closest(e.getBoundingBox(), eye).distanceTo(eye) <= reach
                         && e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > cone(tines));
         var source = StrikeSource.of(
                 attacker instanceof Player p ? attacker.damageSources().playerAttack(p) : attacker.damageSources().mobAttack(attacker), attacker, weapon);

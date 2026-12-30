@@ -45,7 +45,7 @@ The Terra Blade, Thundercaller and Starcaller convert to modular swords with a [
 - **Starcaller** blade: the same, with a dragonstone in the center.
 
 - **Beam** (Terra Blade): a full-strength swing sends the blow down the line of sight at the first other creature within 15 blocks, for 70% of the wielder's attack damage. It costs 100 mana each swing.
-- **Stars** (Starcaller): a blow, or a swing at a block with a creature within 6 blocks of it, calls a star on the creature every 12 ticks for half the wielder's attack damage, double one time in four. It costs 20 mana each.
+- **Stars** (Starcaller): a blow, or a swing at a block with a creature other than an [ally](Combat.md#allies) within 6 blocks of it, calls a star on the creature every 12 ticks for half the wielder's attack damage, double one time in four. It costs 20 mana each.
 - **Arc** (Thundercaller): a blow jumps to creatures beside the target.
 
 Beam and Stars take mana from the wielder's mana items; with none they do nothing. The weapon does not wear. Botania's relic damage counts as magic. The lexicon carries entries on the three blocks, the rites, the seed, the relic blades and the armor.

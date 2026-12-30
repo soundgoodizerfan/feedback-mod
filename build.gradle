@@ -255,6 +255,8 @@ dependencies {
     // Simple Voice Chat's addon API, for compat/voicechat only (the radio). All rights reserved, API published for addons: compile-only, never bundled; the
     // plugin class is only ever loaded by the voice chat mod itself.
     compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+    // FTB Teams' published API, for compat/ftbteams only (whose side a player is on). All rights reserved: compile-only, never bundled.
+    compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
     devMods "maven.modrinth:better-combat:${better_combat_version}"
     devMods "maven.modrinth:cloth-config:${cloth_config_version}"
 
@@ -382,6 +384,11 @@ repositories {
         name = 'Henkelmax'           // Simple Voice Chat's published API (compile-only)
         url = 'https://maven.maxhenkel.de/repository/public'
         content { includeGroup 'de.maxhenkel.voicechat' }
+    }
+    maven {
+        name = 'FTB'                 // FTB Teams (compile-only)
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
     }
     maven {
         name = 'Modrinth'            // Jade

@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import java.util.List;
 import java.util.Map;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelTuning.Tier;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 
@@ -420,7 +421,7 @@ final class JewelEffects {
             return false;
         double r = 2 + c.level() / 2d;
         net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(centre, centre).inflate(r, 1.5, r);
-        for (LivingEntity e : c.p().level().getEntitiesOfClass(LivingEntity.class, box, e -> e != c.p() && harmable(c, e))) {
+        for (LivingEntity e : c.p().level().getEntitiesOfClass(LivingEntity.class, box, e -> harmable(c, e) && !Allies.of(c.p(), e))) {
             Vec3 v = e.getDeltaMovement();
             e.setDeltaMovement(v.x * 2.5, v.y, v.z * 2.5);
             e.hurtMarked = true;

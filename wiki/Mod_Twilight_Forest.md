@@ -104,7 +104,7 @@ The rest are made at the [Engineering Table](Engineering_Table.md) and need a ha
 - **Gravebound:** the piece stays with you through death.
 - **Frost Shot:** arrows freeze what they hit.
 - **Swap Shot:** you and the creature the arrow hits trade places.
-- **Seeking:** arrows bend toward a creature ahead of them, a hostile one first.
+- **Seeking:** arrows bend toward a creature ahead of them, a hostile one first. They do not seek your [allies](Combat.md#allies).
 - **Volley:** the bow looses three arrows at once, and each does damage.
 
 ## Heat and cold

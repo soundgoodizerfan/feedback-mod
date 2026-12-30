@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.suit;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 
@@ -663,7 +664,7 @@ public final class SuitModules {
             return;
         float dmg = Math.min(STOMP_MAX, STOMP_PER_BLOCK * rebound * event.getDistance());
         AABB box = pl.getBoundingBox().inflate(3, 1, 3);
-        for (LivingEntity e : pl.level().getEntitiesOfClass(LivingEntity.class, box, x -> x != pl && x.isAlive()))
+        for (LivingEntity e : pl.level().getEntitiesOfClass(LivingEntity.class, box, x -> x.isAlive() && !Allies.of(pl, x)))
             e.hurt(pl.damageSources().playerAttack(pl), dmg);
     }
 }

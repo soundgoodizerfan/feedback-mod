@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.suit;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +17,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -66,9 +66,9 @@ public final class SuitScan {
     private SuitScan() {
     }
 
-    /** A thing a pulse may act on: alive, not the wearer, not a pet the wearer owns. */
+    /** A thing a pulse may act on: alive, and neither the wearer nor an ally. */
     private static boolean target(ServerPlayer p, LivingEntity e) {
-        return e != p && e.isAlive() && !(e instanceof OwnableEntity o && o.getOwnerUUID() != null && o.getOwnerUUID().equals(p.getUUID()));
+        return e.isAlive() && !Allies.of(p, e);
     }
 
     /** Fires the scan at the wearer's feet with the module's {@code power}, the held circuit's figures read from {@code mods}. */

@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelEffects.Ctx;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelEffects.Effect;
@@ -94,7 +95,7 @@ final class JewelStorm {
             LivingEntity next = null;
             double best = 16;
             for (LivingEntity e : from.level().getEntitiesOfClass(LivingEntity.class, from.getBoundingBox().inflate(4)))
-                if (!hit.contains(e) && wearsMetal(e) && JewelEffects.harmable(c, e) && e.distanceToSqr(from) < best) {
+                if (!hit.contains(e) && wearsMetal(e) && JewelEffects.harmable(c, e) && !Allies.of(c.p(), e) && e.distanceToSqr(from) < best) {
                     next = e;
                     best = e.distanceToSqr(from);
                 }

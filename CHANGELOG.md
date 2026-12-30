@@ -4,6 +4,8 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-29
 
+- Sweeps, area casts, suit pulses and other area effects pass over allies: scoreboard teammates, FTB Teams party members and allies, and their pets (see Combat, Allies).
+- Without FTB Teams, `/ally invite`, `/ally accept` and `/ally leave` make a team (see Combat, Allies).
 - Polypropylene, PVC, synthetic rubber, bitumen and boron can be made, and with them fiberglass, carbon fiber, basalt fiber, carbon-carbon and blank music discs (see Polymer Materials, Chemicals).
 - A Fractionating Column drains Heavy Oil once a crude's light cuts are boiled off (see Fractionating Column).
 - Liquid diesel cracks into propylene and butadiene, and ethylene takes chlorine to vinyl chloride, in the Reactor.

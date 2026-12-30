@@ -19,6 +19,7 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 | [EMI](Mod_EMI.md) | Optional | Shows Feedback's recipe cards through its JEI bridge |
 | [Other mods' foods](#other-mods-foods) | Optional | Any food from another mod keeps, spoils and carries perks like Feedback food |
 | [Inventory Sorter and Inventory Profiles Next](Mod_Inventory_Sorter_and_Inventory_Profiles_Next.md) | Optional | Sorting skips screens whose slots are roles |
+| [FTB Teams](Mod_FTB_Teams.md) | Optional | Party members and party allies count as [allies](Combat.md#allies) |
 | [Simple Voice Chat](Mod_Simple_Voice_Chat.md) | Optional | Adds voice to the [Radio Set](Radio_Set.md) |
 | [LambDynamicLights](Mod_LambDynamicLights.md) | Optional | Glowing hot items light the area while held or dropped |
 | [Xaero's Minimap](Mod_Xaeros_Minimap.md) | Optional | Survey Meter readings pin to the map |

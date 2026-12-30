@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.compat.botania.BotaniaMana;
 
 import net.minecraft.core.BlockPos;
@@ -103,7 +104,7 @@ public final class BotaniaPerks {
                 return;
             BlockPos at = event.getPos();
             List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, new AABB(at).inflate(STAR_BLOCKS),
-                    e -> e != player && e.isAlive() && !(e instanceof Villager));
+                    e -> e.isAlive() && !(e instanceof Villager) && !Allies.of(player, e));
             near.stream().min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5)))
                     .ifPresent(target -> strike(player, weapon, target));
         }

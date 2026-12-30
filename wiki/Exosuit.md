@@ -185,7 +185,7 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 
 | Cast | Given by | What it does |
 | --- | --- | --- |
-| **Scan** | Module Optic in the helm, with a circuit | Every living thing in the cone ahead glows for a while. |
+| **Scan** | Module Optic in the helm, with a circuit | Every living thing in the cone ahead glows for a while, [allies](Combat.md#allies) excepted. |
 | **Ram** | Module Actuator in the chest | A shoulder charge: a shockwave that knocks back and hurts everything near. |
 | **Dash** (held) | Module Thruster in the legs | Thrusts you along while the key is down, burning fuel. Thin air (the End) gives less thrust. |
 | **Burst** | Module Thruster in the boots | A single burst of thrust along the direction you look. |
@@ -196,6 +196,8 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 | **Volley** | Module Gun Mount | Every mounted gun fires at once; see [Gun mounts](#gun-mounts). Adds a large step of heat. |
 | **Ripple** | Module Gun Mount | The mounted guns fire one after another. |
 | **Blades** (held) | Module Blade in an Exo Glove | Swings a pair of blades out from the forearms while the key is down; see [Blades](#blades). |
+
+Ram, EMP and Scan pass over [allies](Combat.md#allies).
 
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
@@ -328,7 +330,7 @@ Plating, springs, treads, heat plates and filter beds are parts of the suit piec
 | --- | --- | --- |
 | Module Plating | any piece | An armored insert, tuned by thickness. A thin plate (3 mm or less) cuts projectile damage; a thick one cuts blast damage and resists knockback. A harder, tougher metal works better. |
 | Module Thermal | chestplate, leggings | A heat plate, tuned by thickness. A thin plate (3 mm or less) sheds the suit's heat faster; a thick one cuts fire damage and keeps frost off. The better the metal conducts heat, the harder it works. |
-| Module Spring | boots | Stroke is tuned; the stock must have yield strength. A short stroke kicks the jump higher; a long one adds safe fall and a landing rebound that hurts nearby mobs after a fall of 3 or more blocks. |
+| Module Spring | boots | Stroke is tuned; the stock must have yield strength. A short stroke kicks the jump higher; a long one adds safe fall and a landing rebound that hurts everything within 3 blocks except [allies](Combat.md#allies) after a fall of 3 or more blocks. |
 | Module Tread | boots | Span is tuned. Narrow grips soft ground and webs; wide swims better. |
 | Module Filter | helm, chestplate | A cartridge with a porous media slot (charcoal or brick) and a bed depth. A thin bed (3 cm or less) lengthens breath; a deep bed clears poison, nausea and hunger, only while the suit is powered. |
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.twilight;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.compat.ForeignHeatTuning;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTrait;
@@ -20,7 +21,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -151,7 +151,7 @@ public final class TwilightPerks {
         LivingEntity best = null;
         double bestScore = SEEK_COS;
         for (LivingEntity c : arrow.level().getEntitiesOfClass(LivingEntity.class, arrow.getBoundingBox().inflate(SEEK_BLOCKS))) {
-            if (c == arrow.getOwner() || !c.isAlive() || c instanceof OwnableEntity pet && pet.getOwner() == arrow.getOwner() && pet.getOwner() != null)
+            if (!c.isAlive() || arrow.getOwner() != null && Allies.of(arrow.getOwner(), c))
                 continue;
             double cos = c.getBoundingBox().getCenter().subtract(arrow.position()).normalize().dot(ahead);
             double score = cos + (c instanceof Monster ? 1 : 0);

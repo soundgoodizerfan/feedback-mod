@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.GunBludgeon;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
@@ -462,7 +463,7 @@ public final class Casts {
     /** {@link #near} with the players {@code p} may not harm: for a cast that helps. */
     static List<LivingEntity> around(ServerPlayer p, Vec3 at, double radius) {
         return p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(radius),
-                e -> e != p && e.isAlive() && !e.isSpectator() && !p.isAlliedTo(e) && !e.isAlliedTo(p)); // the second is a tamed animal's owner
+                e -> e != p && e.isAlive() && !e.isSpectator() && !Allies.of(p, e));
     }
 
     /** Sends {@code e} off at {@code v} blocks a tick, unless it is {@link Unmoved}. */

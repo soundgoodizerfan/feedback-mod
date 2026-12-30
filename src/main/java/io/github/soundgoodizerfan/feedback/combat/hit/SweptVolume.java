@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -66,7 +67,7 @@ public final class SweptVolume {
         Vec3 stop = end;
         return player.level().getEntitiesOfClass(LivingEntity.class, new AABB(eye, stop).inflate(halfWidth + 1),
                         e -> e != player && e != player.getVehicle() && e.isAlive() && !e.isSpectator() && e.isPickable()
-                                && !player.isAlliedTo(e)
+                                && !Allies.of(player, e)
                                 && e.getBoundingBox().inflate(halfWidth).clip(eye, stop).isPresent())
                 .stream()
                 .sorted(Comparator.comparingDouble(player::distanceToSqr))

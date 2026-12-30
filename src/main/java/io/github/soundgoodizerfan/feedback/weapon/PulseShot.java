@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 
 import java.util.ArrayList;
@@ -274,7 +275,7 @@ public final class PulseShot {
     /** The arc fork: the shock goes on from the body struck to the nearest conductive one within reach, else the nearest of any. */
     static void arc(ServerLevel level, LivingEntity shooter, int colour, io.github.soundgoodizerfan.feedback.core.unit.VoltageBand band, LivingEntity from, float work) {
         List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, from.getBoundingBox().inflate(ModularTuning.EGUN_FORK_RANGE),
-                e -> e != from && e != shooter && e.isAlive() && !e.isSpectator() && !shooter.isAlliedTo(e));
+                e -> e != from && e != shooter && e.isAlive() && !e.isSpectator() && !Allies.of(shooter, e));
         near.sort(Comparator.comparingDouble(e -> e.distanceToSqr(from)));
         LivingEntity to = near.stream().filter(e -> conductive(e) || e.isInWaterOrRain()).findFirst().orElse(near.isEmpty() ? null : near.get(0));
         if (to == null)

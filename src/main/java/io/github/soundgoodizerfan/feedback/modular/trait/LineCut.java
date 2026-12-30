@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,7 +37,7 @@ public final class LineCut implements ModularTrait {
         float length = params.get("line_length", 3f);
         List<LivingEntity> behind = attacker.level().getEntitiesOfClass(LivingEntity.class,
                 target.getBoundingBox().inflate(length),
-                e -> e != attacker && e != target && !(e instanceof ArmorStand) && !attacker.isAlliedTo(e) && inLine(e, eye, look, along, length));
+                e -> e != attacker && e != target && !(e instanceof ArmorStand) && !Allies.of(attacker, e) && inLine(e, eye, look, along, length));
         event.setAmount(event.getAmount() * params.get("main_mult", 0.9f));
         if (behind.isEmpty())
             return;

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.core.FTuning;
@@ -54,7 +55,7 @@ public final class LandOn {
         float mine = BodyMass.of(lander) + BodyMass.worn(lander) + extraMu;
         boolean any = false;
         for (LivingEntity under : lander.level().getEntitiesOfClass(LivingEntity.class, feet,
-                e -> e != lander && e.isAlive() && !e.isSpectator() && !lander.isAlliedTo(e))) {
+                e -> e != lander && e.isAlive() && !e.isSpectator() && !Allies.of(lander, e))) {
             float theirs = BodyMass.of(under) + BodyMass.worn(under);
             under.invulnerableTime = 0;
             under.hurt(lander.damageSources().fall(), (distance - 1f) * mine / (mine + theirs));
