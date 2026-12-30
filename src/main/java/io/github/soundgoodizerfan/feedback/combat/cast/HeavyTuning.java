@@ -25,8 +25,8 @@ public final class HeavyTuning {
     public static final int DENT_TICKS = 100;
     public static final float DENT_BLOW = 0.85f, DENT = 0.15f, DENT_HEAVY = 0.25f;
 
-    /** Home Run: reach, windup ticks, the blow's share, and the speed (blocks a tick) between equals, its limits and its lift. */
-    public static final double HOME_REACH = 3.5, HOME_SPEED = 1.3, HOME_MIN = 0.5, HOME_MAX = 2.2, HOME_LIFT = 0.25;
+    /** Home Run: reach (enough for a body an Uppercut has just sent up), the speed at which that body hangs while the swing winds up, windup ticks, the blow's share, and the speed (blocks a tick) between equals, its limits and its lift. */
+    public static final double HOME_REACH = 5, HOME_HANG = 0.25, HOME_SPEED = 1.3, HOME_MIN = 0.5, HOME_MAX = 2.2, HOME_LIFT = 0.25;
     public static final int HOME_WINDUP = 5, HOME_MISS = 15;
     public static final float HOME_SHARE = 0.8f;
 
@@ -34,8 +34,8 @@ public final class HeavyTuning {
     public static final float THROUGH_HARDEST = 2f;
     public static final Work THROUGH_WORK = new Work(30f);
 
-    /** Pile Driver: reach, the leap (blocks a tick) and the ticks of it, how many times the fighter's mass it lifts, damage per Mu of the body and its armour, and the most of it. */
-    public static final double PILE_REACH = 3.5, PILE_LEAP = 0.95;
+    /** Pile Driver: reach, the leap (blocks a tick), how far off the body may be while it is drawn in, and the ticks of it, how many times the fighter's mass it lifts, damage per Mu of the body and its armour, and the most of it. */
+    public static final double PILE_REACH = 5, PILE_LEAP = 0.95, PILE_GATHER = 8;
     public static final int PILE_RISE = 9;
     public static final float PILE_CARRY = 3f, PILE_PER_MU = 0.14f, PILE_MAX = 40f;
 

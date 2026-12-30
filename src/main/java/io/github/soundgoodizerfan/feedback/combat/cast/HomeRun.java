@@ -27,6 +27,7 @@ final class HomeRun {
         LivingEntity t = StateMoves.target(p, "home_run", HeavyTuning.HOME_REACH);
         if (t == null)
             return false;
+        Casts.fling(t, 0, HeavyTuning.HOME_HANG, 0); // it hangs for the swing
         CastFx.clip(p, "two_handed_slash_horizontal_right", CastFx.TWO, 16, HeavyTuning.HOME_WINDUP);
         Casts.later(p, HeavyTuning.HOME_WINDUP, () -> swing(p, t));
         return true;

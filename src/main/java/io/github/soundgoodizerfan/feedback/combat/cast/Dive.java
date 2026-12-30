@@ -171,7 +171,7 @@ final class Dive {
         if (carried == null)
             return;
         Vec3 pull = p.position().add(forward().scale((p.getBbWidth() + carried.getBbWidth()) / 2)).add(0, -0.4, 0).subtract(carried.position());
-        if (!carried.isAlive() || pull.length() > 4 || Unmoved.on(carried)) {
+        if (!carried.isAlive() || pull.length() > (pile ? HeavyTuning.PILE_GATHER : 4) || Unmoved.on(carried)) {
             carried = null;
             return;
         }
