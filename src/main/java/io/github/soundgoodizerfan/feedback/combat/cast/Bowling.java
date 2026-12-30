@@ -58,6 +58,10 @@ public final class Bowling {
         for (LivingEntity e : near(p, body.getBoundingBox().getCenter(), 1.3)) {
             if (e == body || !b.hit().add(e.getId()))
                 continue;
+            if (e instanceof ServerPlayer catcher && Catching.take(catcher, body)) {
+                BALLS.remove(p.getUUID());
+                return;
+            }
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), 4f * b.power());
             body.hurt(p.damageSources().playerAttack(p), 2f);

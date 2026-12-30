@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.DamageResolver;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
@@ -13,7 +14,10 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -21,6 +25,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /** Catch: crouched and facing it, you stop a charging or thrown body dead, and are holding it. {@code Barge} and {@code Launches} ask for the bodies they move themselves. */
 public final class Catching {
+
+    /** What nobody stops by hand, whatever it weighs. */
+    private static final TagKey<EntityType<?>> TOO_MUCH = TagKey.create(Registries.ENTITY_TYPE, Feedback.id("cannot_be_caught"));
 
     private Catching() {
     }
@@ -40,7 +47,7 @@ public final class Catching {
     /** {@code p} catches {@code body}, which is flying or charging into them, if they are set for it. @return whether they did. */
     public static boolean take(ServerPlayer p, LivingEntity body) {
         if (!p.isShiftKeyDown() || !Skills.unlocked(p, SkillKey.CATCH) || !Rearms.ready(p, SkillKey.CATCH) || p.isPassenger() || p.isSpectator()
-                || CombatState.of(p).phase() == CombatPhase.STAGGER || Grabbing.holding(p) || !body.isAlive() || body.isPassenger() || Unmoved.on(body)
+                || CombatState.of(p).phase() == CombatPhase.STAGGER || Grabbing.holding(p) || !body.isAlive() || body.isPassenger() || Unmoved.on(body) || body.getType().is(TOO_MUCH)
                 || Allies.of(p, body) || body instanceof Player foe && !p.canHarmPlayer(foe) || !Parrying.inCone(p, body.position(), DefenceTuning.CATCH_CONE)
                 || !Grabbing.canLift(p, body, DefenceTuning.CATCH_MASS))
             return false;

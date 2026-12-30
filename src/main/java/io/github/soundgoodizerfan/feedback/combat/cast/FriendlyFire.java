@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -19,14 +20,34 @@ import net.minecraft.world.phys.Vec3;
 public final class FriendlyFire {
 
     private static boolean passing;
+    /** What has just struck through: a body you keep touching strikes every tick, and only the first goes on. */
+    private static final Transient<Boolean> THROUGH = Transient.create(DefenceTuning.PAST_EVERY);
 
     private FriendlyFire() {
+    }
+
+    /** Whether a blow is going on into somebody it was not meant for. */
+    static boolean passing() {
+        return passing;
+    }
+
+    /** {@code source}'s blow goes on into {@code t} by {@code p}'s doing: it is still its owner's, so nothing of {@code p}'s weapon is spent. @return whether it landed. */
+    static boolean carry(ServerPlayer p, LivingEntity t, DamageSource source, float amount) {
+        boolean outer = passing;
+        passing = true;
+        try {
+            t.setLastHurtByPlayer(p); // what it drops is the fighter's
+            t.invulnerableTime = 0;
+            return t.hurt(source, amount);
+        } finally {
+            passing = outer;
+        }
     }
 
     /** {@code p} has dodged {@code amount} of {@code source}. */
     public static void dodged(ServerPlayer p, DamageSource source, float amount) {
         Entity direct = source.getDirectEntity();
-        if (passing || direct == null || !Skills.unlocked(p, SkillKey.FRIENDLY_FIRE) || !Parrying.parryable(source))
+        if (passing || direct == null || THROUGH.get(direct.getUUID()) != null || !Skills.unlocked(p, SkillKey.FRIENDLY_FIRE) || !Parrying.parryable(source))
             return;
         boolean shot = direct instanceof Projectile || io.github.soundgoodizerfan.feedback.combat.DamageResolver.bullet();
         Vec3 way = (direct instanceof Projectile ? direct.getDeltaMovement() : p.position().subtract(direct.position())).multiply(1, 0, 1);
@@ -45,14 +66,9 @@ public final class FriendlyFire {
         }
         if (t == null)
             return;
-        passing = true;
-        try {
-            t.setLastHurtByPlayer(p); // what it drops is the dodger's
-            t.invulnerableTime = 0;
-            t.hurt(source, amount);
-        } finally {
-            passing = false;
-        }
+        THROUGH.put(direct.getUUID(), true);
+        if (!carry(p, t, source, amount))
+            return;
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.streak(p.serverLevel(), p.position().add(0, 1, 0), c, CastFx.CRIMSON, 0.12f, 6);
         CastFx.sound(p.serverLevel(), c, FSounds.CAST_PUNCH.get(), 0.8f, 1.2f);

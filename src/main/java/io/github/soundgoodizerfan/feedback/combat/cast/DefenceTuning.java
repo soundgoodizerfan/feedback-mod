@@ -29,6 +29,8 @@ public final class DefenceTuning {
 
     /** Friendly Fire: how far behind you a dodged blow, and a dodged shot, still finds somebody, and how nearly in line (cosine). */
     public static final double PAST_BLOW = 3.5, PAST_SHOT = 8, PAST_LINE = 0.7;
+    /** Ticks before the same thing strikes through again. */
+    public static final int PAST_EVERY = 20;
 
     /** Pass Along: how far the body you look at may be. */
     public static final double PASS_ALONG_REACH = 12;
@@ -36,4 +38,6 @@ public final class DefenceTuning {
     /** Stare Down: how far round you, and for how many ticks nobody strikes. */
     public static final double STARE_REACH = 6;
     public static final int STARE_TICKS = 30;
+    /** A player is after you if they face you this nearly (degrees). */
+    public static final float STARE_CONE = 45f;
 }

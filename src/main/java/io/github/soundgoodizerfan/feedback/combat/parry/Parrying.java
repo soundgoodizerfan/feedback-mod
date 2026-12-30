@@ -447,7 +447,7 @@ public final class Parrying {
                 if (stats.knock() > 0)
                     living.knockback(stats.knock(), defender.getX() - living.getX(), defender.getZ() - living.getZ());
                 if (defender instanceof ServerPlayer p)
-                    io.github.soundgoodizerfan.feedback.combat.cast.PassAlong.on(p, living, amount, impact);
+                    io.github.soundgoodizerfan.feedback.combat.cast.PassAlong.on(p, living, source, amount, new Work(impact));
             }
         }
         // Slip: caught on the very last tick, the parrier also steps through to behind the attacker, and the whiffed blow costs the weapon nothing.

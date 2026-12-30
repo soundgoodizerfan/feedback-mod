@@ -16,6 +16,7 @@ import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
+import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -46,6 +47,9 @@ public final class Sliding {
     /** The way each sliding fighter is going. */
     private static final Map<UUID, Vec3> WAY = new HashMap<>();
 
+    /** Attackers whose blow has just paid. */
+    private static final Transient<Boolean> PAID = Transient.create(DefenceTuning.PAST_EVERY);
+
     private Sliding() {
     }
 
@@ -73,7 +77,7 @@ public final class Sliding {
 
     private static void slide(ServerPlayer p, Vec3 way) {
         CombatState s = CombatState.of(p);
-        if (s.phase() != CombatPhase.SLIDE || !p.isShiftKeyDown() || !p.onGround() || p.isPassenger() || p.horizontalCollision) {
+        if (s.phase() != CombatPhase.SLIDE || !p.isShiftKeyDown() || !p.onGround() || p.isInWater() || p.isInLava() || p.isPassenger() || p.horizontalCollision) {
             WAY.remove(p.getUUID());
             if (s.phase() == CombatPhase.SLIDE)
                 CombatState.set(p, new CombatState(CombatPhase.IDLE, 0, 0, s.iFrames()));
@@ -91,7 +95,10 @@ public final class Sliding {
                 || foe.getEyeY() - p.getY() < DefenceTuning.SLIDE_UNDER)
             return;
         event.setCanceled(true);
-        SkillEarning.dodged(p, event.getSource());
+        if (PAID.get(foe.getUUID()) == null) { // a body you keep touching strikes every tick
+            PAID.put(foe.getUUID(), true);
+            SkillEarning.dodged(p, event.getSource());
+        }
         FriendlyFire.dodged(p, event.getSource(), event.getAmount());
     }
 

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -41,6 +42,8 @@ final class StareDown {
 
     private static boolean hesitate(LivingEntity e, ServerPlayer p) {
         if (e instanceof ServerPlayer other) {
+            if (!Parrying.inCone(other, p.position(), DefenceTuning.STARE_CONE))
+                return false; // busy with something else
             other.stopUsingItem();
             other.resetAttackStrengthTicker();
             return true;
@@ -51,12 +54,15 @@ final class StareDown {
         boolean minded = brain.checkMemory(MemoryModuleType.ATTACK_COOLING_DOWN, MemoryStatus.REGISTERED);
         if ((minded ? brain.getMemory(MemoryModuleType.ATTACK_TARGET).orElse(null) : m.getTarget()) != p)
             return false;
+        boolean held = minded || m.isUsingItem();
         m.stopUsingItem();
         if (minded)
             brain.setMemoryWithExpiry(MemoryModuleType.ATTACK_COOLING_DOWN, true, DefenceTuning.STARE_TICKS);
         for (var g : m.goalSelector.getAvailableGoals())
-            if (g.isRunning() && g.getGoal() instanceof MeleeAttackGoal melee)
+            if (g.isRunning() && g.getGoal() instanceof MeleeAttackGoal melee) {
                 melee.ticksUntilNextAttack = Math.max(melee.ticksUntilNextAttack, DefenceTuning.STARE_TICKS);
-        return true;
+                held = true;
+            }
+        return held;
     }
 }

@@ -9,6 +9,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
@@ -21,17 +22,14 @@ public final class PassAlong {
     }
 
     /** {@code p} has parried a melee blow of {@code foe}'s, {@code amount} of damage and {@code impact} of work. */
-    public static void on(ServerPlayer p, LivingEntity foe, float amount, float impact) {
+    public static void on(ServerPlayer p, LivingEntity foe, DamageSource source, float amount, Work impact) {
         if (!Skills.unlocked(p, SkillKey.PASS_ALONG))
             return;
         LivingEntity t = Casts.friend(p, DefenceTuning.PASS_ALONG_REACH,
                 e -> e != foe && !(e instanceof ArmorStand) && !Allies.of(p, e) && !(e instanceof Player other && !p.canHarmPlayer(other)));
-        if (t == null)
+        if (t == null || !FriendlyFire.carry(p, t, source, amount))
             return;
-        t.setLastHurtByPlayer(p);
-        t.invulnerableTime = 0;
-        t.hurt(p.damageSources().mobAttack(p), amount); // no strike of the weapon: it spends no riposte and adds to no combo
-        if (Casts.stagger(p, t, new Work(impact)))
+        if (Casts.stagger(p, t, impact))
             StateMoves.land(p, SkillKey.PASS_ALONG, t);
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.bolt(p.serverLevel(), p.getEyePosition().add(p.getLookAngle()), c, CastFx.GOLD, 0.12f, 7);
