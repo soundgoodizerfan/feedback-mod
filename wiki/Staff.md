@@ -42,7 +42,7 @@ A staff [parries](Combat.md#parry) on the parry key, as a blade or hammer does. 
 
 ## Staff Guard
 
-**Staff Guard** is a held cast from the [Everyone tab](Skills.md#everyone), free to all and used with the staff in your main hand. Hold its cast key and the staff spins end over end in front of you, with a whoosh.
+**Staff Guard** is a held cast learned at level 8 of the [Parry style](Skills.md#parry) and used with the staff in your main hand. Hold its cast key and the staff spins end over end in front of you, with a whoosh.
 
 - Melee blows and projectiles from inside the staff's parry cone count as [parried](Combat.md#parry): the attacker is staggered, the staff wears, and parry rearms and [Riposte](Skills.md#parry) follow. Turning a projectile back takes [Return Fire](Skills.md#parry).
 - A staff with a focus on either end also turns spells. A solid spell projectile is sent back along your look; any other spell is stopped and the creature that cast it is staggered.

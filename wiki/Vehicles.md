@@ -193,7 +193,7 @@ An autopilot is a program you write, running on an [Electric Controller](Electri
 
 ## Shove and carry
 
-With the [Shove](Skills.md#everyone) skill slotted to a cast key, you put your hands on a vehicle body and keep the key down. What your hands do depends on the **mass ratio**: the body's mass over yours plus your worn armor's.
+Hold the shove key (**O**, **Shove or Carry a Vehicle** in Controls) to put your hands on a vehicle body. Anyone can do it, and it takes no cast slot. What your hands do depends on the **mass ratio**: the body's mass over yours plus your worn armor's.
 
 - **At or under your carry ratio** (2): you hold the body up like a prop, at a point in front of the camera. Holding up more weight costs more stamina.
 - **Over it**: you shove the body along the ground in the direction you look while you walk or sprint forward, or drag it toward you while you step back. A shove delivers your mass times your speed at the spot you touched, and the body pushes back on you equally. The wheels' grip and brakes resist the push, so a car with its brakes set stays put and a car on slick ground slides. Stamina is spent for the work you actually deliver, so leaning on a braked car costs almost nothing and moves nothing.

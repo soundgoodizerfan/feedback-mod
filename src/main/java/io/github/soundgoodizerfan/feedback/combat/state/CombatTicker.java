@@ -72,15 +72,14 @@ public final class CombatTicker {
      * Knocks {@code who} off whatever it was doing for {@code ticks}, slowed by {@code slow} (a fraction of its speed lost). A rolling fighter is out of
      * reach; a player is staggered for a second at most and then stands steady for another.
      */
-    public static void stagger(LivingEntity who, int ticks, double slow) {
-        if (who instanceof Player && ticks > 0) {
-            long now = who.level().getGameTime();
-            if (now < STEADY.getOrDefault(who.getUUID(), 0L))
-                return;
-            if (hold(who, ticks, Math.min(ticks, PLAYER_MAX), slow))
-                STEADY.put(who.getUUID(), now + Math.min(ticks, PLAYER_MAX) + PLAYER_STEADY);
-        } else
-            hold(who, ticks, ticks, slow);
+    public static boolean stagger(LivingEntity who, int ticks, double slow) {
+        if (!(who instanceof Player) || ticks <= 0)
+            return hold(who, ticks, ticks, slow);
+        long now = who.level().getGameTime();
+        if (now < STEADY.getOrDefault(who.getUUID(), 0L) || !hold(who, ticks, Math.min(ticks, PLAYER_MAX), slow))
+            return false;
+        STEADY.put(who.getUUID(), now + Math.min(ticks, PLAYER_MAX) + PLAYER_STEADY);
+        return true;
     }
 
     /** {@link #stagger} for a body in somebody's hands, or one that did it to itself: a player's second of steadiness neither stops it nor starts by it. */

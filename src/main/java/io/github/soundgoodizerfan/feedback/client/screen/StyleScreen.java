@@ -148,6 +148,8 @@ public class StyleScreen extends Screen {
     private final List<Arm> arms = new ArrayList<>();
     /** Where the centre the ladders climb from is in content space. */
     private int hubX, hubY;
+    /** How wide one style's column is, for its name plate. */
+    private int columnW;
     private SkillPools shown = SkillPools.EMPTY;
 
     // the bar
@@ -378,7 +380,8 @@ public class StyleScreen extends Screen {
         index.clear();
         cells = styles().stream().flatMap(o -> o.levels().stream()).anyMatch(l -> l.modifier().isPresent()) ? SLOTS + SOCKETS : SLOTS;
         int slotsW = SLOTS * CAST_W + (cells > SLOTS ? 8 + SOCKETS * SOCK_W : 0), slotsLeft = (width - slotsW) / 2;
-        about = font.split(Component.translatable("screen.feedback.skills.rule." + shownHalf().getSerializedName()), Math.min(ABOUT_W, slotsLeft - 2 * MARGIN));
+        int aboutW = Math.min(ABOUT_W, slotsLeft - 2 * MARGIN); // no room beside the slots: the name plates' tooltips say the rule too
+        about = aboutW < 60 ? List.of() : font.split(Component.translatable("screen.feedback.skills.rule." + shownHalf().getSerializedName()), aboutW);
         int x = slotsLeft;
         for (int i = 0; i < cells; i++) {
             if (i == SLOTS)
@@ -398,6 +401,8 @@ public class StyleScreen extends Screen {
         int ladderH = Math.round(HUB_TIER + (Style.LEVELS - 1) * step) + HEADROOM + FOOTROOM, wornH = worn.isEmpty() ? 0 : TOP + TITLE_H + worn.size() * RH + 2 * MARGIN + 6 + BAR_H;
         int contentH = Math.max(height, Math.max(ladderH, wornH)), ground = contentH - FOOTROOM - Math.max(0, (height - ladderH) / 2);
         tight = col < 2 * (ZIG + 11 + 2 * CHIP);
+        int zig = Math.min(ZIG, Math.round(col / 4)); // in a narrow column the rungs of neighbours would meet
+        columnW = Math.round(col);
         hubX = Math.round(left + room / 2f);
         hubY = ground;
         for (int k = 0; k < four.size(); k++) {
@@ -410,7 +415,7 @@ public class StyleScreen extends Screen {
                 Modifier mod = l.modifier().orElse(null);
                 String cast = skill != null && Casts.find(skill.id()) != null ? skill.id() : null, icon = skill != null ? skill.id() : mod != null ? mod.getSerializedName() : "";
                 rows.add(new Row(t.style() + "/" + n, t, n, skill, cast, mod, rungName(l), NO_LABEL,
-                        Math.round(mid + (n % 2 == 0 ? ZIG : -ZIG)), Math.round(ground - HUB_TIER - (n - 1) * step),
+                        Math.round(mid + (n % 2 == 0 ? zig : -zig)), Math.round(ground - HUB_TIER - (n - 1) * step),
                         mod != null ? MOD_R : cast != null ? 10 : skill != null ? 10 : 7, mod != null ? DIAMOND : cast != null ? SQUARE : ROUND,
                         n == 1 ? -1 : rows.size() - 1, skill == null ? List.of() : skill.needs(), skill == null ? List.of() : skill.leaves(), icon.isEmpty() ? null : tex(icon), icon.isEmpty() ? 0 : icon(icon), hue));
             }
@@ -481,6 +486,8 @@ public class StyleScreen extends Screen {
             int level = shown.level(r.style());
             String under = place.equals("open") ? "" : Component.translatable("screen.feedback.skills.place." + place).getString();
             String[] lines = under.isEmpty() ? new String[]{level == 0 ? name : name + " " + level} : new String[]{level == 0 ? name : name + " " + level, under};
+            for (int k = 0; k < lines.length; k++)
+                lines[k] = fit(lines[k], columnW - 6);
             List<FormattedCharSequence> tip = new ArrayList<>(font.split(Component.translatableWithFallback("skill.feedback.style." + r.style().style() + ".desc", ""), 200));
             tip.addAll(font.split(standing(r.style()), 200));
             arms.add(new Arm(i, lines, Arrays.stream(lines).mapToInt(font::width).max().orElse(0), tip));
@@ -652,7 +659,7 @@ public class StyleScreen extends Screen {
             } else if (r.style() != null && pools().level(r.style()) < Style.LEVELS) {
                 int next = pools().level(r.style()) + 1; // whichever rung is picked, the one that can be bought is the next
                 act = GuiStyle.primary(SKIN, Component.translatable("screen.feedback.skills.buy", next, SkillTuning.cost(next)),
-                        b -> PacketDistributor.sendToServer(new SkillBuyPayload(r.style().style())), bx, by, bw, 14, FSounds.UI_STAMP);
+                        b -> PacketDistributor.sendToServer(new SkillBuyPayload(r.style().style(), next)), bx, by, bw, 14, FSounds.UI_STAMP);
                 act.active = Skills.refusal(pools(), r.style()) == Skills.Refusal.NONE;
             }
             if (act != null)
@@ -709,7 +716,8 @@ public class StyleScreen extends Screen {
                 Row r = rows.get(rung);
                 flashKey = r.key();
                 flashAt = Util.getMillis();
-                armed = r.cast() != null && rung == pickedIdx;
+                if (rung == pickedIdx)
+                    armed = r.cast() != null;
                 GuiSkin.play(FSounds.UI_PUNCH.get(), 1f);
                 SKIN.cue(GuiSkin.Cue.FINISH);
                 if (!ClientSettings.reduceMotion())
@@ -960,14 +968,22 @@ public class StyleScreen extends Screen {
         if (!inMiddle(mx, my))
             return -1;
         double cy = my + scroll.px(), tx = mx + Math.round(shift);
+        int near = -1;
+        double best = Double.MAX_VALUE;
         for (int i = rows.size() - 1; i >= 0; i--) { // the worn panel lies over the ladders
             Row r = rows.get(i);
-            boolean hit = i >= wornFrom ? mx >= r.x() - 12 && mx < r.x() + WORN_W - 20 && Math.abs(cy - r.y()) < RH / 2
-                    : Math.abs(tx - r.x()) <= r.r() + 3 && Math.abs(cy - r.y()) <= r.r() + 3;
-            if (hit)
-                return i;
+            if (i >= wornFrom) {
+                if (mx >= r.x() - 12 && mx < r.x() + WORN_W - 20 && Math.abs(cy - r.y()) < RH / 2)
+                    return i;
+                continue;
+            }
+            double dx = Math.abs(tx - r.x()), dy = Math.abs(cy - r.y()), far = dx * dx + dy * dy;
+            if (dx <= r.r() + 3 && dy <= r.r() + 3 && far < best) { // close rungs overlap at their edges: the nearer one is meant
+                best = far;
+                near = i;
+            }
         }
-        return -1;
+        return near;
     }
 
     /** The cast slot (0..4) or socket (5..7) under the pointer, else -1. */

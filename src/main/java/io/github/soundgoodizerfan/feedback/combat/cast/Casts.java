@@ -314,10 +314,12 @@ public final class Casts {
         Act before = ACT;
         ACT = new Act(p.getUUID(), c.id(), power, stagger, Modifiers.bankShare(p));
         boolean did;
+        float owedBefore = Disorder.open(), back = 0f;
         try {
             did = c.act().test(p);
         } finally {
             ACT = before;
+            back = Disorder.settle(owedBefore);
         }
         if (!did) {
             List<FightState> needs = StateMoves.needs(p, c.id());
@@ -333,6 +335,8 @@ public final class Casts {
             io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + style);
         if (cost > 0f && !refunded)
             Stamina.spend(p, cost);
+        if (back > 0f)
+            Stamina.gain(p, back);
         if (c.hold() == null && c.cost() > 0f && !reflex)
             Evade.spendFree(p);
         if (reflex)
@@ -483,8 +487,8 @@ public final class Casts {
         int ticks = ParryTuning.staggerTicks(new Work(work.value() * power(p) * (1f + Stats.of(p, Stat.STAGGER))), BodyMass.of(target) + BodyMass.worn(target));
         if (ticks <= 0)
             return false;
-        CombatTicker.stagger(target, Disorder.lasts(p, ticks), ParryTuning.STAGGER_SLOW);
-        Disorder.afflicted(p);
+        if (CombatTicker.stagger(target, Disorder.lasts(p, ticks), ParryTuning.STAGGER_SLOW))
+            Disorder.afflicted(p, target);
         impact(p, target, STAGGER_FEEL);
         Rearms.on(p, Rearm.STAGGER);
         return true;
@@ -528,6 +532,7 @@ public final class Casts {
     static void interrupt(ServerPlayer p) {
         WINDING.remove(p.getUUID());
         letGo(p);
+        Shove.drop(p);
     }
 
     /** The nearest living thing in front within {@code range}, in a cone, or null. */

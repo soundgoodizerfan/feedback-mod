@@ -154,7 +154,7 @@ final class Shove {
         return true;
     }
 
-    private static void drop(ServerPlayer p) {
+    static void drop(ServerPlayer p) {
         GRIPS.remove(p.getUUID());
     }
 

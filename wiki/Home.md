@@ -13,7 +13,7 @@
 - **Machines run until stopped.** A hammer keeps striking a finished plate and a crucible keeps heating finished steel, and the work keeps changing. Stop a machine by hand or with a [Controller](Controller.md).
 - **Energy** is mechanical, thermal, chemical, electrical or magic, and each fails in its own way. See [Rotation](Rotation.md), [Heat](Heat.md) and [Electricity](Electricity.md).
 - **Gear is assembled.** Tools, weapons, shields, bows, armor and guns are built from parts shaped at the bench for their stock, and the materials set their figures. Vanilla's tool, weapon and armor recipes are removed.
-- **Combat** has parries, rolls, kicks, grabs and a [skill tree](Skills.md). See [Combat](Combat.md).
+- **Combat** has parries, rolls, kicks, grabs and [fighting styles](Skills.md). See [Combat](Combat.md).
 - **Hazards.** Hot metal burns bare hands, a shut boiler bursts and bare wire shocks. See [Hazards](Hazards.md) for the protective gear.
 - **Changelog.** The client setting **Changelog button on title screen** (off by default) adds a button at the top left of the title screen that opens a scrollable list of what changed.
 - **Vehicles** are builds that a [Lift](Vehicles.md#the-lift) turns into moving physics bodies, with engines, tires and drivetrains you design.

@@ -514,4 +514,4 @@ Padding from a soft lining steadies a piece held in the hand while [filing](Hand
 
 ## Granting techniques
 
-Some gear **grants** techniques while worn, the same as learning the skill in the [skill tree](Skills.md#skills-from-gear). The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [deflector shell](#deflector-shell), which parries spells.
+Some gear **grants** techniques while worn, the same as learning the [skill](Skills.md#skills-from-gear) from a style. The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [deflector shell](#deflector-shell), which parries spells.

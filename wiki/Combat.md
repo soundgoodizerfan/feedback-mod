@@ -14,10 +14,11 @@ All of these can be rebound under the *Feedback* category in Controls.
 | **C** | Cast radial: tap to cast the selected technique, hold to choose another |
 | **B**, hold | [Stance wheel](#stance-wheel) |
 | **.** (period) | Push to talk on a [Radio Set](Radio_Set.md), while one is held |
-| **K** | [Skill tree](Skills.md) |
+| **K** | [Combat skills](Skills.md) |
+| **O**, hold | [Shove or carry a vehicle](Vehicles.md#shove-and-carry) |
 | *(unbound)* | Off-hand attack |
 
-[Kick](#kick) and [grab](#grab) have no keys of their own: they are skills you slot into a cast slot like any other technique. A jump tap against a wall does the [wall kick](#wall-kick).
+[Kick](#kick) and [grab](#grab) are skills you slot into a cast slot like any other technique. A jump tap against a wall does the [wall kick](#wall-kick).
 
 ## Swung weapons hit what they sweep
 
@@ -38,7 +39,7 @@ Two players on different scoreboard teams are not allies, even in one FTB Teams 
 These pass over allies:
 
 - weapon swings that [sweep](#swung-weapons-hit-what-they-sweep), [off-hand strikes](#off-hand-weapons) and gun swings;
-- area [casts](#casts-and-stamina) ([jewel casts](Accessories.md#ring-and-bangle-casts) included), [Ground Shock](Skills.md#heavy), blade charges, hammer smashes and the Overhead and Line cut weapon traits;
+- area [casts](#casts-and-stamina) ([jewel casts](Accessories.md#ring-and-bangle-casts) included), [Ground Shock](Skills.md#afflict), blade charges, hammer smashes and the Overhead and Line cut weapon traits;
 - [landing on a creature](#how-a-hit-feels);
 - [coin](Skills.md#finisher) rebounds and the [electric gun](Electric_Gun.md)'s arc fork;
 - [Exosuit](Exosuit.md#switches-and-casts) pulses, scans and landing rebound;
@@ -77,7 +78,7 @@ Heavier and longer weapons have a wider window and a longer recovery. The window
 
 **When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is stopped, and with [Return Fire](Skills.md#parry) it is turned back at 1.5× its speed.
 
-A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove), the [deflector bracer shell](Accessories.md#deflector-shell) and . A projectile punched back by the [Feedbacker](Special_Loot.md#feedbacker) has the gauntlet's own effect and sound.
+A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove) and the [deflector bracer shell](Accessories.md#deflector-shell). A projectile punched back by the [Feedbacker](Special_Loot.md#feedbacker) has the gauntlet's own effect and sound.
 
 **What it costs:** a clean parry takes **1 point** of wear on your weapon. If the blow was heavier than the weapon's joint is built for (60 Work per Mu of its own mass) it takes 4 more for every whole multiple it was over. A parry that misses leaves you in recovery, open. If you press at a bad moment (still recovering, or on the roll's cooldown) you get a small click and nothing happens.
 
@@ -100,7 +101,7 @@ A shield's face sets which it is: a small face is a buckler, a large rectangular
 
 Many [skills](Skills.md#casts-keys-and-stamina) are **casts**: techniques you slot into one of five cast slots on the [skill screen](Skills.md#the-skill-screen) and fire with that slot's key, or with the radial (**C**: tap to fire the selected one, hold to pick). Held casts end when you let go of the key. While the radial is open you can still walk, jump, sneak, sprint and switch hotbar slots with the number keys; the camera stays still and the mouse picks the cast.
 
-The radial opens with its five wedges arriving one after another, clockwise, each with a small bounce. A wedge that holds a technique plays a sound for the [skill tree](Skills.md) that unlocks it as it lands: a chain for Tank, a stone thud for Heavy, a warped zap for Finisher, a sonar ping for Parry, a blade whoosh for Pressure, a chime for the Everyone tab, a breath for Dodge. Each such wedge also carries a looping picture in the tree's color: rings closing inward (Tank), cracks from the rim (Heavy), jittering shards (Finisher), a sweep line with a reticle (Parry), rising embers and slash streaks (Pressure), turning cogs and sparks (Everyone), drifting smoke (Dodge). The picture is stronger on the selected and the hovered wedge. With reduce motion on, the wedges appear at once without the bounce or the pictures; the sounds still play.
+The radial opens with its five wedges arriving one after another, clockwise, each with a small bounce. A wedge that holds a technique plays a sound for the [style](Skills.md) that teaches it as it lands: a chain for Tank, a stone thud for Heavy, a warped zap for Finisher and Afflict, a sonar ping for Parry, a blade whoosh for Pressure, a chime for Rally, a breath for Dodge. Each such wedge also carries a looping picture in the style's color: rings closing inward (Tank), cracks from the rim (Heavy), jittering shards (Finisher and Afflict), a sweep line with a reticle (Parry), rising embers and slash streaks (Pressure), turning cogs and sparks (Rally), drifting smoke (Dodge). The picture is stronger on the selected and the hovered wedge. With reduce motion on, the wedges appear at once without the bounce or the pictures; the sounds still play.
 
 A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**. Some casts need a [fight state](Skills.md#fight-states) on the body they hit.
 
@@ -140,11 +141,11 @@ A [waist belt](Accessories.md#waist-belt) lengthens the roll and shortens recove
 
 ### Wall Kick
 
-A skill in the [Dodge tree](Skills.md#dodge). Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs some hunger and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall. With the wall beside you instead, the same tap runs you along it for most of a second.
+A skill of the [Dodge style](Skills.md#dodge). Sprint on the ground or roll, then jump; tap jump again in the air while facing a wall, within **1.2 seconds** of the sprint or roll, and you kick up and away from it. It costs some hunger and uses up the momentum, so you have to touch down and sprint again before the next, and it resets your fall. With the wall beside you instead, the same tap runs you along it for most of a second.
 
 ## Kick
 
-A skill ([Pressure tree](Skills.md#pressure)) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
+A skill ([Pressure style](Skills.md#pressure)) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
 
 - A bare kick does **2 damage**. A hard [boot](#boots-and-your-foot) adds more, and [spurs](Armor.md#fittings) make a kick draw blood.
 - It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. A very heavy target, such as an iron golem under a plain kick, is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder) and 6 for every Mu of your boots, plus 20 for the foot.
@@ -174,7 +175,7 @@ Kicking a **block** within reach throws you back. So does kicking a creature at 
 
 ## Grab
 
-A skill ([Tank tree](Skills.md#tank)) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It costs no stamina. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) improves the grab.
+A skill ([Tank style](Skills.md#tank)) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It costs no stamina. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) improves the grab.
 
 A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't parry or roll, and **takes 25% more damage**. The hold ends when:
 

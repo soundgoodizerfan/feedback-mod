@@ -93,14 +93,13 @@ public final class Skills {
         return pools.points() < SkillTuning.cost(level + 1) ? Refusal.POINTS : Refusal.NONE;
     }
 
-    /** Buys the next level of {@code style} if nothing refuses it ({@link #refusal}). */
-    public static boolean buy(ServerPlayer player, String style) {
+    /** Buys {@code level} of {@code style} if it is the next one and nothing refuses it ({@link #refusal}). */
+    public static boolean buy(ServerPlayer player, String style, int level) {
         var found = Styles.get().find(style);
         SkillPools pools = SkillPools.of(player);
-        if (found.isEmpty() || refusal(pools, found.get()) != Refusal.NONE)
+        if (found.isEmpty() || level != pools.level(found.get()) + 1 || refusal(pools, found.get()) != Refusal.NONE)
             return false;
-        int next = pools.level(found.get()) + 1;
-        SkillPools.set(player, pools.withLevel(style, next).withPoints(pools.points() - SkillTuning.cost(next)));
+        SkillPools.set(player, pools.withLevel(style, level).withPoints(pools.points() - SkillTuning.cost(level)));
         return true;
     }
 
