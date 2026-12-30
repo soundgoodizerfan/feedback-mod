@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.kick;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
@@ -60,6 +61,8 @@ public final class Launches {
         final Set<UUID> struck;
         /** Whether it strikes the creatures it meets, or blocks alone. */
         final boolean bodies;
+        /** Whether the body is the thrower's ally: it strikes no ally, and neither the flight nor the landing hurts it. */
+        boolean ally;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
         Vec3 velocity;
         Vec3 last;
@@ -84,6 +87,13 @@ public final class Launches {
     /** Watches {@code body}, which {@code kicker} has just given its velocity; without {@code bodies} it strikes blocks alone. */
     public static void launch(ServerPlayer kicker, LivingEntity body, boolean bodies) {
         start(new Flight(kicker, body, new HashSet<>(List.of(kicker.getUUID())), bodies));
+    }
+
+    /** Watches {@code ally}, whom {@code thrower} has just thrown: what it meets is hurt by its whole mass, and it is not. */
+    public static void launchAlly(ServerPlayer thrower, LivingEntity ally) {
+        Flight f = new Flight(thrower, ally, new HashSet<>(List.of(thrower.getUUID())), true);
+        f.ally = true;
+        start(f);
     }
 
     private static void start(Flight f) {
@@ -126,12 +136,17 @@ public final class Launches {
         if (step.length() > KickTuning.FLIGHT_MAX_STEP)
             return false;
         KickFx.trail((ServerLevel) body.level(), body, work(ParryTuning.standInMass(body), f.velocity.length()));
+        if (f.ally)
+            body.resetFallDistance();
         LivingEntity other = f.bodies ? met(f, step) : null;
         if (other != null && collide(f, other))
             return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
         Vec3 blocked = blocked(body, f.velocity);
         if (blocked.length() >= KickTuning.IMPACT_MIN_SPEED) {
-            wall(f, blocked);
+            if (f.ally)
+                tumble(body, blocked.normalize(), 0f);
+            else
+                wall(f, blocked);
             return false;
         }
         // A glance off a side wall: that part of the motion is gone.
@@ -177,7 +192,7 @@ public final class Launches {
         LivingEntity best = null;
         double bestDist = Double.MAX_VALUE;
         for (LivingEntity e : body.level().getEntitiesOfClass(LivingEntity.class, swept, e -> e != body && e.isAlive() && !e.isSpectator()
-                && !(e instanceof ArmorStand stand && stand.isMarker()) && !f.struck.contains(e.getUUID()) && !e.isPassengerOfSameVehicle(body))) {
+                && !(e instanceof ArmorStand stand && stand.isMarker()) && !f.struck.contains(e.getUUID()) && !(f.ally && (Allies.of(f.kicker, e) || e instanceof Player foe && !f.kicker.canHarmPlayer(foe))) && !e.isPassengerOfSameVehicle(body))) {
             Vec3 to = e.position().subtract(from);
             double dist = to.horizontalDistanceSqr();
             if (to.multiply(1, 0, 1).dot(f.velocity) > 0 && dist < bestDist) {
@@ -201,7 +216,7 @@ public final class Launches {
         double closing = speed - theirs;
         if (closing < KickTuning.IMPACT_MIN_SPEED)
             return false;
-        float mine = ParryTuning.standInMass(body), their = ParryTuning.standInMass(other);
+        float mine = ParryTuning.standInMass(body) + (f.ally ? BodyMass.worn(body) : 0f), their = ParryTuning.standInMass(other);
         float work = work(mine * their / (mine + their), closing);
         double together = Math.max(0, (mine * speed + their * theirs) / (mine + their));
         f.struck.add(other.getUUID());
@@ -212,10 +227,11 @@ public final class Launches {
         body.hurtMarked = true;
         other.setDeltaMovement(on.x, Math.max(other.getDeltaMovement().y, KickTuning.BODY_POP), on.z);
         other.hurtMarked = true;
-        strike(f.kicker, body, work / 2, 0);
+        if (!f.ally)
+            strike(f.kicker, body, work / 2, 0);
         // The bystander's loot and experience are the kicker's, as the kicked body's already are.
         other.setLastHurtByPlayer(f.kicker);
-        strike(f.kicker, other, work / 2, 0);
+        strike(f.kicker, other, f.ally ? work : work / 2, 0);
         KickFx.ring((ServerLevel) body.level(), body.getBoundingBox().getCenter().lerp(other.getBoundingBox().getCenter(), 0.5),
                 dir, work, null);
         cue(other, FSounds.FEEL_HEAVY.get(), 1f);

@@ -14,6 +14,7 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.screen.StyleScreen;
 
 import net.minecraft.client.DeltaTracker;
+import io.github.soundgoodizerfan.feedback.combat.skill.Modifier;
 import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
@@ -173,7 +174,7 @@ public final class CastHud {
         String tech = s.slots().get(i);
         var cast = Casts.find(tech);
         int wait = i < s.waits().size() ? s.waits().get(i) : 0;
-        boolean afford = cast != null && s.stamina() >= cast.cost();
+        boolean afford = cast != null && (s.stamina() >= cast.cost() || s.modifier(Modifier.Slot.FLOW).equals(Modifier.BLOOD_PRICE.getSerializedName()));
         int ink = cast == null || wait != 0 ? SKIN.dim() : SKIN.ink();
         Component name = cast == null ? Component.translatable("gui.feedback.cast_empty")
                 : Component.translatableWithFallback("skill.feedback.move." + tech, tech);

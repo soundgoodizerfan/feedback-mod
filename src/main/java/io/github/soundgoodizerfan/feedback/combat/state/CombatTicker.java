@@ -87,6 +87,17 @@ public final class CombatTicker {
         hold(who, ticks, ticks, slow);
     }
 
+    /** Ends {@code who}'s stagger at once; a player then stands steady for a second. */
+    public static void rise(LivingEntity who) {
+        CombatState s = CombatState.of(who);
+        if (s.phase() == CombatPhase.STAGGER) {
+            who.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(STAGGER_ID);
+            CombatState.set(who, new CombatState(CombatPhase.IDLE, 0, 0, s.iFrames()));
+        }
+        FightStates.put(who, FightState.STAGGERED, 0, null);
+        steady(who);
+    }
+
     /** {@code who} was let go: a player cannot be staggered for a second. */
     public static void steady(LivingEntity who) {
         if (who instanceof Player)

@@ -157,6 +157,10 @@ public final class Casts {
             new Cast("staff_guard", 5, false, StaffGuard::act, StaffGuard.HOLD),
             new Cast("grab", 0, false, Casts::grab),
             new Cast("cauterize", 15, Cauterize::act),
+            new Cast("on_your_feet", RallyTuning.FEET_COST, OnYourFeet::act),
+            new Cast("share_dose", 10, ShareDose::act),
+            new Cast("step_in", 20, StepIn::act),
+            new Cast("fastball", 25, Fastball::act),
             new Cast("shield_wall", 25, ShieldWall::act),
             new Cast("unmoved", 30, Unmoved::act),
             new Cast("barge", 25, Barge::act),
@@ -271,6 +275,27 @@ public final class Casts {
         return Combo.count(p) > 0 ? c.cost() * (1f - Stats.of(p, Stat.COMBO_COST)) : c.cost();
     }
 
+    /** Blood Price: the health that stands in for the stamina {@code p} lacks to pay {@code cost}. */
+    private static float blood(ServerPlayer p, float cost) {
+        return Math.max(0f, cost - Stamina.get(p)) * RallyTuning.BLOOD_PER_STAMINA;
+    }
+
+    /** Whether {@code p} may pay {@code cost} in health. */
+    private static boolean bleeds(ServerPlayer p, float cost) {
+        return Modifiers.equipped(p, Modifier.BLOOD_PRICE) && p.getHealth() - blood(p, cost) >= RallyTuning.BLOOD_LEAST;
+    }
+
+    /** Takes {@code cost} from the bar, and with Blood Price what the bar lacks from the body. */
+    private static void pay(ServerPlayer p, float cost) {
+        if (Stamina.spend(p, cost) || !bleeds(p, cost))
+            return;
+        float blood = blood(p, cost);
+        Stamina.spend(p, Stamina.get(p));
+        p.setHealth(p.getHealth() - blood);
+        CastFx.shards(p.serverLevel(), p.position().add(0, 1, 0), CastFx.CRIMSON, 0.7f, 5);
+        CastFx.heartbeat(p, 1.2f);
+    }
+
     /** Tells {@code p} why a cast did nothing. @return false, for the act to return. */
     static boolean refuse(ServerPlayer p, String why) {
         p.displayClientMessage(Component.translatable("message.feedback.cast_refused." + why), true);
@@ -294,7 +319,7 @@ public final class Casts {
                 p.displayClientMessage(Component.translatable("message.feedback.reflex_waits"), true);
             return Modifiers.answering(p);
         }
-        if (Stamina.get(p) < cost(p, c))
+        if (Stamina.get(p) < cost(p, c) && !bleeds(p, cost(p, c)))
             return false;
         // Second coin's other coin costs stamina but no rearm.
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
@@ -334,7 +359,7 @@ public final class Casts {
         if (style != null)
             io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + style);
         if (cost > 0f && !refunded)
-            Stamina.spend(p, cost);
+            pay(p, cost);
         if (back > 0f)
             Stamina.gain(p, back);
         if (c.hold() == null && c.cost() > 0f && !reflex)
@@ -453,6 +478,14 @@ public final class Casts {
         List<LivingEntity> all = around(p, at, radius);
         all.removeIf(e -> e instanceof net.minecraft.world.entity.player.Player other && !p.canHarmPlayer(other));
         return all;
+    }
+
+    /** The body under {@code p}'s crosshair within {@code reach} and in sight that {@code wanted} takes, or null: whom a cast that helps is for. */
+    static LivingEntity friend(ServerPlayer p, double reach, Predicate<LivingEntity> wanted) {
+        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(reach));
+        var hit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(p.level(), p, eye, end, new net.minecraft.world.phys.AABB(eye, end).inflate(1),
+                e -> e instanceof LivingEntity l && l != p && l.isAlive() && !l.isSpectator() && wanted.test(l));
+        return hit != null && p.hasLineOfSight(hit.getEntity()) ? (LivingEntity) hit.getEntity() : null;
     }
 
     /** How far a cast that goes off round {@code p} reaches, for one of {@code radius}. */

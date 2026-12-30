@@ -38,6 +38,8 @@ public final class Stats {
         float more = of(event.getEntity(), Stat.HEALING_TAKEN);
         if (more > 0f)
             event.setAmount(event.getAmount() * (1 + more));
+        if (event.getEntity() instanceof ServerPlayer p)
+            event.setAmount(Modifiers.lifeline(p, event.getAmount()));
     }
 
     /**

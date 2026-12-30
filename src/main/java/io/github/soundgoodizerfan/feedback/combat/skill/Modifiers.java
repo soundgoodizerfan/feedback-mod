@@ -25,6 +25,8 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
+import io.github.soundgoodizerfan.feedback.combat.cast.RallyTuning;
 import io.github.soundgoodizerfan.feedback.combat.gear.WornLoad;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import java.util.HashMap;
@@ -125,6 +127,32 @@ public final class Modifiers {
             if (u.skill().movesYou())
                 return true;
         return false;
+    }
+
+    // --- Lifeline -----------------------------------------------------------------------------
+
+    /** A shared heal must not be shared back. */
+    private static boolean sharing;
+
+    /** What Lifeline leaves {@code p} of a heal of {@code amount}: more of it, half of which goes to the nearest hurt ally and is lost with none near. */
+    static float lifeline(ServerPlayer p, float amount) {
+        if (sharing || amount <= 0f || !equipped(p, Modifier.LIFELINE))
+            return amount;
+        float share = amount * RallyTuning.LINE_POWER * RallyTuning.LINE_SHARE;
+        LivingEntity ally = null;
+        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(RallyTuning.LINE_REACH),
+                e -> e != p && e.isAlive() && e.getHealth() < e.getMaxHealth() && Allies.of(p, e)))
+            if (ally == null || e.distanceToSqr(p) < ally.distanceToSqr(p))
+                ally = e;
+        if (ally != null) {
+            sharing = true;
+            try {
+                ally.heal(share * (1 + Stats.of(p, Stat.HEALING_GIVEN)));
+            } finally {
+                sharing = false;
+            }
+        }
+        return amount * RallyTuning.LINE_POWER - share;
     }
 
     // --- Banked -------------------------------------------------------------------------------

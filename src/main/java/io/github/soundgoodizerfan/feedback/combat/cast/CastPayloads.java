@@ -95,6 +95,38 @@ public final class CastPayloads {
         }
     }
 
+    /** Server to client: how much of the health you lost can still be won back, and for how many ticks. */
+    public record Loose(float amount, int ticks) implements CustomPacketPayload {
+        public static final Type<Loose> TYPE = new Type<>(Feedback.id("cast_loose"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Loose> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.FLOAT, Loose::amount, ByteBufCodecs.VAR_INT, Loose::ticks, Loose::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public static void handle(Loose p, IPayloadContext context) {
+            context.enqueueWork(() -> io.github.soundgoodizerfan.feedback.client.hud.LooseHud.loose(p.amount(), p.ticks()));
+        }
+    }
+
+    /** Server to client: Not Today holds you up for {@code ticks} more (0: over), until your health reaches {@code need}. */
+    public record Stand(int ticks, float need) implements CustomPacketPayload {
+        public static final Type<Stand> TYPE = new Type<>(Feedback.id("cast_stand"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Stand> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Stand::ticks, ByteBufCodecs.FLOAT, Stand::need, Stand::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public static void handle(Stand p, IPayloadContext context) {
+            context.enqueueWork(() -> io.github.soundgoodizerfan.feedback.client.hud.LooseHud.stand(p.ticks(), p.need()));
+        }
+    }
+
     /** Client to server: put modifier {@code id} (empty: none) in socket {@code slot} (a {@code Modifier.Slot} ordinal). The server checks everything. */
     public record Equip(int slot, String id) implements CustomPacketPayload {
         public static final Type<Equip> TYPE = new Type<>(Feedback.id("modifier_equip"));

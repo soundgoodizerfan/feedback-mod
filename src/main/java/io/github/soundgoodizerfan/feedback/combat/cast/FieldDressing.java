@@ -59,10 +59,8 @@ final class FieldDressing {
 
     /** The hurt body within reach under {@code p}'s crosshair that {@code p} may tend, else {@code p}. */
     private static LivingEntity patient(ServerPlayer p) {
-        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(REACH));
-        var hit = ProjectileUtil.getEntityHitResult(p.level(), p, eye, end, new AABB(eye, end).inflate(1),
-                e -> e instanceof LivingEntity l && l.isAlive() && !l.isSpectator() && l.getHealth() < l.getMaxHealth() && Allies.tends(p, l));
-        return hit != null && p.hasLineOfSight(hit.getEntity()) ? (LivingEntity) hit.getEntity() : p;
+        LivingEntity friend = Casts.friend(p, REACH, l -> l.getHealth() < l.getMaxHealth() && Allies.tends(p, l));
+        return friend == null ? p : friend;
     }
 
     private static float price(ServerPlayer p) {

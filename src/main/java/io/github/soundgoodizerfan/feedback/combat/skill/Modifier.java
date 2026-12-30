@@ -17,8 +17,8 @@ import net.minecraft.util.StringRepresentable;
  */
 public enum Modifier implements StringRepresentable {
     WIND_UP(Slot.FORM), REFLEX(Slot.FORM), NEIGHBOURS(Slot.FORM),
-    IRONFOOT(Slot.FOOTING), LOW_GUARD(Slot.FOOTING), HIGH_GROUND(Slot.FOOTING), DRIFTER(Slot.FOOTING),
-    BANKED(Slot.FLOW), MAILED(Slot.FLOW), FADE(Slot.FLOW), DUELIST(Slot.FLOW), CULL(Slot.FLOW);
+    IRONFOOT(Slot.FOOTING), LOW_GUARD(Slot.FOOTING), HIGH_GROUND(Slot.FOOTING), DRIFTER(Slot.FOOTING), LIFELINE(Slot.FOOTING),
+    BANKED(Slot.FLOW), MAILED(Slot.FLOW), FADE(Slot.FLOW), DUELIST(Slot.FLOW), CULL(Slot.FLOW), BLOOD_PRICE(Slot.FLOW);
 
     /** Form: what a cast is. Footing: how you hold ground. Flow: how casts and stamina come back. */
     public enum Slot {

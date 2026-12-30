@@ -12,6 +12,7 @@ import io.github.soundgoodizerfan.feedback.registry.FCombat;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tether;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
@@ -45,7 +46,9 @@ public final class Brace {
                 || Vec3.directionFromRotation(0, p.getYRot()).dot(foe.position().subtract(p.position())) < 0) // from behind
             return;
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(foe) + BodyMass.worn(foe);
-        float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, 0.6f);
+        float with = BackToBack.support(p);
+        mine += with;
+        float held = event.getAmount() * Mth.clamp(mine / (mine + theirs), 0.3f, with > 0f ? RallyTuning.BACKED_HOLD : 0.6f);
         event.setAmount(event.getAmount() - held);
         stagger(p, foe, new Work(held * ParryTuning.WORK_PER_DAMAGE));
         ItemStack weapon = p.getMainHandItem();
@@ -82,7 +85,7 @@ public final class Brace {
             return;
         if (!p.isShiftKeyDown())
             CROUCHED.remove(p.getUUID());
-        else if (CROUCHED.add(p.getUUID()) && p.hasData(FCombat.TETHERS) && Skills.unlocked(p, SkillKey.BREAK_FREE) && breakFree(p)) {
+        else if (CROUCHED.add(p.getUUID()) && p.hasData(FCombat.TETHERS) && Skills.unlocked(p, SkillKey.BREAK_FREE) && free(p, p)) {
             Vec3 at = p.position().add(0, 1, 0);
             CastFx.shards(p.serverLevel(), at, 0xFFFFFF, 1.2f, 6);
             CastFx.pulse(p.serverLevel(), at, Vec3.ZERO, CastFx.STEEL, 1.1f, 7);
@@ -95,17 +98,28 @@ public final class Brace {
         CROUCHED.remove(event.getEntity().getUUID());
     }
 
-    /** Drops every rope on {@code p} but that of their own grapple, jolting whoever held one. False if nothing held them. */
-    private static boolean breakFree(ServerPlayer p) {
-        var ropes = p.getData(FCombat.TETHERS).all().stream()
-                .filter(t -> !(p.serverLevel().getEntity(t.sourceId()) instanceof Projectile own && own.getOwner() == p)).toList();
+    /** The ropes on {@code body} but that of their own grapple. */
+    private static java.util.List<Tether> ropes(LivingEntity body) {
+        return body.getData(FCombat.TETHERS).all().stream()
+                .filter(t -> !(((ServerLevel) body.level()).getEntity(t.sourceId()) instanceof Projectile own && own.getOwner() == body)).toList();
+    }
+
+    /** Whether anything but their own grapple holds {@code body}. */
+    static boolean roped(LivingEntity body) {
+        return !ropes(body).isEmpty();
+    }
+
+    /** {@code helper} drops every rope on {@code body} but that of their own grapple, jolting whoever held one, unless that is an ally. False if nothing held them. */
+    static boolean free(ServerPlayer helper, LivingEntity body) {
+        var ropes = ropes(body);
         for (Tether t : ropes) {
-            if (t.anchor() instanceof Tether.Anchor.OnEntity on && p.level().getEntity(on.entityId()) instanceof LivingEntity holder) {
-                if (holder instanceof ServerPlayer grabber && Grabbing.held(grabber) == p)
+            if (t.anchor() instanceof Tether.Anchor.OnEntity on && body.level().getEntity(on.entityId()) instanceof LivingEntity holder) {
+                if (holder instanceof ServerPlayer grabber && Grabbing.held(grabber) == body)
                     Grabbing.drop(grabber);
-                stagger(p, holder, BREAK_WORK);
+                if (!Allies.of(helper, holder))
+                    stagger(helper, holder, BREAK_WORK);
             }
-            Tethers.remove(p, t.sourceId());
+            Tethers.remove(body, t.sourceId());
         }
         return !ropes.isEmpty();
     }

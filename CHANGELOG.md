@@ -2,6 +2,11 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-30
+
+- Rally has all twenty levels: Bounce Back, On Your Feet, Share Dose, Walk It Off, Back to Back, Step In, Fastball, Scar Tissue, With Me and Not Today, and the modifiers Blood Price and Lifeline (see Skills, Rally).
+- Health you can still win back shows as pale hearts.
+
 ## 2026-12-29
 
 - Skill trees are now eight styles of twenty levels, four for defence (Tank, Dodge, Parry, Rally) and four for offence (Heavy, Pressure, Finisher, Afflict). Every level raises an attribute, and many also teach a skill or give a modifier. In each half one style goes to level 20 and a second to level 6. Fighting earns whole levels, and each one is spent on any style (see Skills).

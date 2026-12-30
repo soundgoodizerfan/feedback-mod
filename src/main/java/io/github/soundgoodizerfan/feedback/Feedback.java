@@ -625,6 +625,12 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Slot::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Loose.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Loose.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Loose::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Stand.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Stand.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Stand::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Denied.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Denied.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.cast.CastPayloads.Denied::handle)

@@ -26,6 +26,7 @@ import io.github.soundgoodizerfan.feedback.client.hud.OffhandHud;
 import io.github.soundgoodizerfan.feedback.client.hud.ParryHud;
 import io.github.soundgoodizerfan.feedback.client.hud.RollReadyHud;
 import io.github.soundgoodizerfan.feedback.client.hud.SizeUpHud;
+import io.github.soundgoodizerfan.feedback.client.hud.LooseHud;
 import io.github.soundgoodizerfan.feedback.client.hud.SkillGainHud;
 import io.github.soundgoodizerfan.feedback.client.hud.StoredHud;
 import io.github.soundgoodizerfan.feedback.client.item.ThrownWeaponRenderer;
@@ -234,6 +235,7 @@ public class FClientSetup {
         OffhandHud.register(event);
         CastHud.register(event);
         SkillGainHud.register(event);
+        LooseHud.register(event);
         SuitHud.register(event);
         ThermalOverlay.register(event);
         StoredHud.register(event);

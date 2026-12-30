@@ -12,7 +12,9 @@ import io.github.soundgoodizerfan.feedback.combat.cast.GritTeeth;
 import io.github.soundgoodizerfan.feedback.combat.cast.HumanShield;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelCharms;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelStates;
+import io.github.soundgoodizerfan.feedback.combat.cast.ScarTissue;
 import io.github.soundgoodizerfan.feedback.combat.cast.StaffGuard;
+import io.github.soundgoodizerfan.feedback.combat.cast.StepIn;
 import io.github.soundgoodizerfan.feedback.combat.hit.FistStances;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
@@ -83,7 +85,7 @@ public final class DamageResolver {
 
     private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Parrying::onIncoming,
             JewelCharms::onHurt);
-    private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
+    private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(StepIn::onIncoming, HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
             Unmoved::onIncoming, Parrying::onAnswer);
     /**
      * The blow, in three groups whose order is the rule (multipliers commute, flats and the armour-through ones do not): first what the attacker
@@ -109,7 +111,7 @@ public final class DamageResolver {
             BuffEvents::onDamage,
             Hammer::onIncoming,
             // the defender's side
-            Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming,
+            Tethers::onIncomingDamage, WitherCore::onDamage, GritTeeth::onIncoming, ScarTissue::onIncoming,
             CreeperEvents::onCarrierHurt,
             BlendKinds::onRub,
             ConductKinds::onDamage,
