@@ -73,6 +73,8 @@ public final class Launches {
         boolean careful;
         /** Whether it was thrown or batted: what it wears comes down on it when it meets a wall. */
         boolean thrown;
+        /** The share of its impacts' work that hurts: less for a body thrown or batted, and for all it knocks on. */
+        float hurts = 1f;
         /** Horizontal blocks per tick the body is moving on the tick being judged. */
         Vec3 velocity;
         Vec3 last;
@@ -103,6 +105,7 @@ public final class Launches {
     public static void launchThrown(ServerPlayer thrower, LivingEntity body, boolean bodies) {
         Flight f = new Flight(thrower, body, new HashSet<>(List.of(thrower.getUUID())), bodies);
         f.thrown = true;
+        f.hurts = KickTuning.THROWN_DAMAGE;
         start(f);
     }
 
@@ -110,6 +113,7 @@ public final class Launches {
     public static void launchAlly(ServerPlayer thrower, LivingEntity ally) {
         Flight f = new Flight(thrower, ally, new HashSet<>(List.of(thrower.getUUID())), true);
         f.ally = f.careful = true;
+        f.hurts = KickTuning.THROWN_DAMAGE;
         start(f);
     }
 
@@ -250,16 +254,17 @@ public final class Launches {
         other.setDeltaMovement(on.x, Math.max(other.getDeltaMovement().y, KickTuning.BODY_POP), on.z);
         other.hurtMarked = true;
         if (!f.ally)
-            strike(f.kicker, body, work / 2, 0);
+            strike(f, body, work / 2, 0);
         // The bystander's loot and experience are the kicker's, as the kicked body's already are.
         other.setLastHurtByPlayer(f.kicker);
-        strike(f.kicker, other, f.ally ? work : work / 2, 0);
+        strike(f, other, f.ally ? work : work / 2, 0);
         KickFx.ring((ServerLevel) body.level(), body.getBoundingBox().getCenter().lerp(other.getBoundingBox().getCenter(), 0.5),
                 dir, work, null);
         cue(other, FSounds.FEEL_HEAVY.get(), 1f);
         f.velocity = on;
         Flight next = new Flight(f.kicker, other, f.struck, true);
         next.careful = f.careful;
+        next.hurts = f.hurts;
         start(next);
         return true;
     }
@@ -300,7 +305,7 @@ public final class Launches {
             return false;
         for (BlockPos at : wall)
             level.destroyBlock(at, true, p);
-        strike(p, body, spent, 0);
+        strike(f, body, spent, 0);
         f.velocity = f.velocity.scale(Math.sqrt(1 - spent / work));
         body.setDeltaMovement(f.velocity.x, Math.max(0, body.getDeltaMovement().y), f.velocity.z); // level: it must not drop onto the row below inside the hole
         body.hurtMarked = true;
@@ -319,7 +324,7 @@ public final class Launches {
         body.setDeltaMovement(blocked.x != 0 ? 0 : delta.x, delta.y, blocked.z != 0 ? 0 : delta.z);
         // The wall is the second hit, half again as hard; the armour the target carries goes into it with the body.
         float own = f.thrown ? 1f + BodyMass.worn(body) / mass : 1f; // squared: the armour already slowed the flight by its root
-        strike(f.kicker, body, work * KickTuning.WALL_MULT * own * own, -1);
+        strike(f, body, work * KickTuning.WALL_MULT * own * own, -1);
         Kicking.stagger(body, ParryTuning.staggerTicks(new Work(work + armour), mass), ParryTuning.STAGGER_SLOW);
         Rearms.on(f.kicker, Rearm.STAGGER);
         FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());
@@ -337,11 +342,11 @@ public final class Launches {
     }
 
     /**
-     * {@code work} of a collision put into {@code victim}: damage at the one Work-to-damage rate, and a stagger if it is
+     * {@code work} of a collision put into {@code victim}: damage at the one Work-to-damage rate, by the flight's share, and a stagger if it is
      * large against the body's mass ({@code stagger} 0), or no stagger from here ({@code -1}).
      */
-    private static void strike(ServerPlayer kicker, LivingEntity victim, float work, int stagger) {
-        float damage = work * KickTuning.IMPACT_DAMAGE_EFFICIENCY / ParryTuning.WORK_PER_DAMAGE;
+    private static void strike(Flight f, LivingEntity victim, float work, int stagger) {
+        float damage = f.hurts * work * KickTuning.IMPACT_DAMAGE_EFFICIENCY / ParryTuning.WORK_PER_DAMAGE;
         float mass = ParryTuning.standInMass(victim);
         if (damage >= KickTuning.IMPACT_MIN_DAMAGE) {
             Vec3 keep = victim.getDeltaMovement();
@@ -355,7 +360,7 @@ public final class Launches {
         }
         if (stagger >= 0 && victim.isAlive() && ParryTuning.rawStaggerTicks(work, mass) >= KickTuning.STAGGER_MIN_RAW) {
             Kicking.stagger(victim, ParryTuning.staggerTicks(new Work(work), mass), ParryTuning.STAGGER_SLOW);
-            Rearms.on(kicker, Rearm.STAGGER);
+            Rearms.on(f.kicker, Rearm.STAGGER);
         }
     }
 

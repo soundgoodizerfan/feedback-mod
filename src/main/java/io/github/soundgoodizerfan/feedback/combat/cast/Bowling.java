@@ -15,6 +15,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -43,6 +44,16 @@ public final class Bowling {
         CastFx.sound(p.serverLevel(), p.position(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1f, 0.6f);
     }
 
+    /** Everyone the ball came within reach of over the last tick: a fast one covers more than its own reach. */
+    private static Set<LivingEntity> passed(ServerPlayer p, LivingEntity body) {
+        Vec3 now = body.getBoundingBox().getCenter(), step = body.position().subtract(body.xOld, body.yOld, body.zOld);
+        Set<LivingEntity> out = new java.util.LinkedHashSet<>();
+        int parts = Mth.clamp((int) Math.ceil(step.length()), 1, 8);
+        for (int i = parts - 1; i >= 0; i--)
+            out.addAll(near(p, now.subtract(step.scale((double) i / parts)), 1.3));
+        return out;
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || BALLS.get(p.getUUID()) == null)
@@ -55,7 +66,7 @@ public final class Bowling {
             return;
         }
         float mass = BodyMass.of(body) + BodyMass.worn(body);
-        for (LivingEntity e : near(p, body.getBoundingBox().getCenter(), 1.3)) {
+        for (LivingEntity e : passed(p, body)) {
             if (e == body || !b.hit().add(e.getId()))
                 continue;
             if (e instanceof ServerPlayer catcher && Catching.take(catcher, body)) {

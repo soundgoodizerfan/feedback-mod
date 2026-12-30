@@ -46,10 +46,10 @@ final class HomeRun {
         if (!Casts.commit(p, t, Casts.blow(p) * HeavyTuning.HOME_SHARE) || !t.isAlive())
             return;
         float heavy = p.getMainHandItem().isEmpty() ? 0f : Wielding.heaviness(p.getMainHandItem());
-        double speed = Mth.clamp(HeavyTuning.HOME_SPEED * (0.8 + 0.4 * heavy) * BodyMass.of(p) / BodyMass.of(t) * BodyMass.drag(t),
-                HeavyTuning.HOME_MIN, HeavyTuning.HOME_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p);
+        double speed = Math.min(HeavyTuning.HOME_TOP, Mth.clamp(HeavyTuning.HOME_SPEED * (0.8 + 0.4 * heavy) * BodyMass.of(p) / BodyMass.of(t) * BodyMass.drag(t),
+                HeavyTuning.HOME_MIN, HeavyTuning.HOME_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p));
         Vec3 v = p.getLookAngle().scale(speed);
-        Casts.fling(t, v.x, Math.max(HeavyTuning.HOME_LIFT, v.y), v.z);
+        Casts.fling(t, v.x, Mth.clamp(v.y, HeavyTuning.HOME_LIFT, HeavyTuning.HOME_LIFT_MAX), v.z);
         t.setOnGround(false);
         t.setLastHurtByPlayer(p);
         StateMoves.land(p, "home_run", t);

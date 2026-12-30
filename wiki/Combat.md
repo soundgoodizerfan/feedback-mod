@@ -160,7 +160,7 @@ A skill ([Pressure style](Skills.md#pressure)) you slot into a cast slot. It kic
 
 ### Launched bodies
 
-A kicked, thrown or batted ([Home Run](Skills.md#heavy)) creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. Worn armor makes a thrown or batted creature fly less far, and adds to the damage it takes from a wall. With [Through It](Skills.md#heavy), it can break through soft blocks. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
+A kicked, thrown or batted ([Home Run](Skills.md#heavy)) creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A wall counts half again as hard, and the armor the creature wears adds to its stagger. Worn armor makes a thrown or batted creature fly less far, and adds to the damage it takes from a wall. With [Through It](Skills.md#heavy), it can break through soft blocks. A hit that is large for its mass also staggers it. For a thrown or batted body, and any body it knocks on, these impacts do much less damage than a kicked body's at the same speed, and stagger just as hard. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
 
@@ -196,7 +196,7 @@ A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't p
 
 With the [Catch](Skills.md#tank) skill, crouching in the path of a charging or thrown body puts it in your grip.
 
-Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. Looking up lobs it high, up to about the height of an Uppercut; level or downward aim gives a small hop. A thrown body hurts itself and what it hits like a kicked one ([Launched bodies](#launched-bodies)). It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball: creatures it strikes are staggered by its mass, a wall hurts it, and a high lob counts as a ball when it lands. *Human Shield* is a [Tank](Skills.md#tank) skill that needs a hold.
+Throw is a [Heavy](Skills.md#heavy) cast that hurls a body in reach that is held, staggered or airborne, along your look, farther the lighter it is against you, and leaves it airborne. Looking up lobs it high, up to about the height of an Uppercut; level or downward aim gives a small hop. A thrown body hurts itself and what it hits, less than a kicked one does ([Launched bodies](#launched-bodies)). It leaves you recovering for 14 ticks. With *Bowling* the thrown body flies as a ball: creatures it strikes are staggered by its mass, a wall hurts it, and a high lob counts as a ball when it lands. *Human Shield* is a [Tank](Skills.md#tank) skill that needs a hold.
 
 ## Stance wheel
 

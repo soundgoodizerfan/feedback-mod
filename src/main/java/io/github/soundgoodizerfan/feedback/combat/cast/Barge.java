@@ -29,7 +29,7 @@ public final class Barge {
     /** STAND-INS: ticks and blocks a tick of the charge, how far off a body is met, the speed (m/s) a body flies per unit of your mass over its, the most, and the ram's hurt. */
     private static final int TICKS = 9;
     private static final double SPEED = 0.8, REACH = 1.5;
-    private static final float SPEED_PER_RATIO = 8f, MAX_SPEED = 16f, RAM_DAMAGE = 4f;
+    private static final float SPEED_PER_RATIO = 16f, MAX_SPEED = 32f, RAM_DAMAGE = 4f;
     /** Who is charging with somebody held: the grab leaves the held body's movement to the charge. */
     private static final Transient<Boolean> RAMMING = Transient.create(3);
 
@@ -89,7 +89,7 @@ public final class Barge {
         if (stagger(p, t, new Work(mine * FTuning.GRAVITY_BLOCKS_PER_S2)))
             StateMoves.land(p, "barge", t);
         double v = Mth.clamp(mine / Math.max(1f, theirs) * SPEED_PER_RATIO, 1f, MAX_SPEED) / FTuning.TICKS_PER_SECOND * Casts.power(p);
-        Casts.fling(t, way.x * v, Math.min(0.4, v * 0.5), way.z * v);
+        Casts.fling(t, way.x * v, Math.min(0.5, v * 0.5), way.z * v);
         ServerLevel lv = p.serverLevel();
         Vec3 c = t.getBoundingBox().getCenter();
         CastFx.pulse(lv, c, way, CastFx.STEEL, 1.4f, 7);

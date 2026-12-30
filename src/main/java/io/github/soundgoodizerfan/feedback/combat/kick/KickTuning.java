@@ -54,13 +54,15 @@ public final class KickTuning {
     public static final double IMPACT_MIN_SPEED = 0.25;
     /** Impact: share of a collision's work that becomes damage, and the least damage (hp) that is dealt at all. */
     public static final float IMPACT_DAMAGE_EFFICIENCY = 0.4f, IMPACT_MIN_DAMAGE = 0.5f;
+    /** STAND-IN: the share of that damage a thrown or batted flight deals: such a move is for sending bodies away, and its speed squared would make it the hardest hit there is. */
+    public static final float THROWN_DAMAGE = 0.15f;
     /** Impact: blocks ahead of its box a block counts as met, and the height of step a body passes over. */
     public static final double IMPACT_TOUCH = 0.08, IMPACT_STEP_OVER = 0.6;
     /** Impact: blocks added round a flying body's path when looking for creatures in it, and the pop the one struck takes. */
     public static final double BODY_GRACE = 0.15, BODY_POP = 0.15;
     /** Flight: longest a launched body is watched, ticks; a step longer than this in one tick is a teleport. */
-    public static final int FLIGHT_MAX_TICKS = 40;
-    public static final double FLIGHT_MAX_STEP = 6.0;
+    public static final int FLIGHT_MAX_TICKS = 60;
+    public static final double FLIGHT_MAX_STEP = 8.0;
     /** Flight, a player's body: blocks in a tick under which no movement has arrived, and the speed it is then taken to keep. */
     public static final double FLIGHT_STILL_STEP = 0.02, FLIGHT_DRAG = 0.91;
     /** Recoil: blocks per tick a kick into a wall throws the kicker back, and the lift it gives. A creature takes its share. */
