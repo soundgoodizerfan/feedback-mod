@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.function.Consumer;
+
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.stagger;
@@ -31,8 +33,22 @@ final class Uppercut {
 
     /** Uppercut: after a quick windup, one blow (seven for a bare fist, a weapon its own damage) that launches a body about seven blocks up. A miss leaves you staggered for a moment. */
     static boolean act(ServerPlayer p) {
-        CastFx.clip(p, "one_handed_uppercut_right", CastFx.OFF, CLIP, WINDUP);
+        strike(p, rising(p), () -> { });
+        return true;
+    }
+
+    /** What an Uppercut pressed now does for its fighter once it lands: crouched, they go up beside the body. */
+    static Consumer<LivingEntity> rising(ServerPlayer p) {
         boolean crouched = p.isShiftKeyDown();
+        return t -> {
+            if (crouched)
+                Dive.rise(p, LAUNCH);
+        };
+    }
+
+    /** The windup and the blow. {@code landed} runs on the body it struck, once that is launched; a miss runs {@code missed}. */
+    static void strike(ServerPlayer p, Consumer<LivingEntity> landed, Runnable missed) {
+        CastFx.clip(p, "one_handed_uppercut_right", CastFx.OFF, CLIP, WINDUP);
         later(p, WINDUP, () -> {
             if (!p.isAlive())
                 return;
@@ -44,13 +60,13 @@ final class Uppercut {
                 DoubleDown.missed(p);
                 CastFx.streak(lv, hand, hand.add(0, 1.2, 0), CastFx.STEEL, 0.03f, 5);
                 CastFx.sound(lv, hand, FSounds.CAST_WHOOSH.get(), 0.8f, 1.1f);
+                missed.run();
                 return;
             }
             float dmg = Casts.blow(p);
             Casts.commit(p, t, dmg);
             Casts.fling(t, t.getDeltaMovement().x, LAUNCH, t.getDeltaMovement().z);
-            if (crouched)
-                Dive.rise(p, LAUNCH);
+            landed.accept(t);
             StateMoves.land(p, "uppercut", t);
             stagger(p, t, new Work(dmg * ParryTuning.WORK_PER_DAMAGE));
             Vec3 c = t.getBoundingBox().getCenter();
@@ -59,6 +75,5 @@ final class Uppercut {
             CastFx.sound(lv, c, FSounds.CAST_PUNCH.get(), 1f, 0.8f);
             CastFx.sound(lv, c, FSounds.CAST_WHOOSH.get(), 0.7f, 1.3f);
         });
-        return true;
     }
 }

@@ -15216,6 +15216,8 @@
   "message.feedback.cast_refused.walk_away": "Walk Away: nobody afflicted at your back",
   "message.feedback.cast_refused.chase": "Chase: nobody you hit lately is in reach",
   "message.feedback.cast_refused.medley": "Medley needs two kinds of hit in the combo",
+  "message.feedback.cast_refused.rocket_uppercut_power": "Rocket Uppercut: the suit has no power",
+  "message.feedback.cast_refused.rocket_uppercut_fuel": "Rocket Uppercut: nothing in your pack to burn, or no air to burn it in",
   "skill.feedback.move.grab": "Grab",
   "skill.feedback.move.grab.desc": "Cast, bare-handed: take hold of what is in front. The body is pinned while you hold it. A player is held for one second, and a body let go of cannot be grabbed again for five. A worn glove gives a longer hold on creatures and lifts heavier targets.",
   "skill.feedback.stat.knockback_resistance.desc": "Knockback moves you %s less.",

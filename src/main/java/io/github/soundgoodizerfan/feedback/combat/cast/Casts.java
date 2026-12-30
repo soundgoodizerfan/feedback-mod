@@ -442,6 +442,8 @@ public final class Casts {
         Modifiers.emptyBank(p);
         if (!c.id().equals("bind"))
             Bind.end(p);
+        if (!c.id().equals("rocket_uppercut"))
+            RocketUppercut.giveWay(p, c.id());
         return true;
     }
 

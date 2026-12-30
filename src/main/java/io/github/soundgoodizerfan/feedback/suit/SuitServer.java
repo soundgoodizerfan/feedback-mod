@@ -69,6 +69,10 @@ public final class SuitServer {
         boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel, blade;
         /** The worn suit has a thruster that lifts ({@link ExoSuit.Rig#lifts}), powered or not. */
         boolean lifts;
+        /** Charge and waste the lifting thrusters have run up since the last tick took them. */
+        float liftDraw, liftWaste;
+        /** The game time a climbing move last burned them ({@link #lift}): Jet flight stands off while it does. */
+        long climbTick = -10;
         /** Ticks left before each cast may fire again, by {@link SuitCast} ordinal; how many of its pooled charges are spent; the game time of the last spend. */
         final int[] cool = new int[SuitCast.values().length], used = new int[SuitCast.values().length];
         final long[] usedAt = new long[SuitCast.values().length];
@@ -285,20 +289,11 @@ public final class SuitServer {
             }
             // jump held in the air with the pack switch on flies on every lifting thruster: the boot bells and the chest pack pool their lift, the pack alone steers
             if (r.jet && (on & Ability.PACK.bit()) != 0 && m != null && m[SuitModules.JET] + m[SuitModules.PACK] > 0f && !p.onGround()
-                    && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger()) {
-                float boot = m[SuitModules.JET] > 0f ? SuitModules.throat(m, SuitModules.JET) : 0f;
-                float pack = m[SuitModules.PACK] > 0f ? SuitModules.throat(m, SuitModules.PACK) : 0f;
-                float flame = burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * (boot + pack));
-                float lift = (m[SuitModules.JET] * boot + m[SuitModules.PACK] * pack) * flame;
-                float thrust = SuitPulses.jet(p, lift, m[SuitModules.PACK] * pack * flame, r.steer,
-                        Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY));
-                if (thrust > 0f) {
-                    float bootShare = (m[SuitModules.JET] * boot) / Math.max(1e-4f, m[SuitModules.JET] * boot + m[SuitModules.PACK] * pack);
-                    drawn += SuitTuning.JET_AMPS * thrust;
-                    waste += SuitTuning.JET_AMPS * thrust * (bootShare * rig.lossOf(SuitModules.FEET) + (1f - bootShare) * rig.lossOf(SuitModules.CHEST));
-                    if (p.tickCount % 2 == 0)
-                        SuitPulses.bellFlames(p, boot > 0f, pack > 0f);
-                }
+                    && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger() && p.level().getGameTime() - r.climbTick > 1) {
+                Burn b = lifters(p, r, m);
+                float thrust = SuitPulses.jet(p, b.lift(), b.packLift(), r.steer, air(p));
+                if (thrust > 0f)
+                    thrusting(p, r, rig, b, thrust);
             }
             if (r.reel) {
                 drawn += SuitTuning.REEL_AMPS;
@@ -328,6 +323,9 @@ public final class SuitServer {
             if (r.blade)
                 stopBlade(p, r);
         }
+        drawn += r.liftDraw;
+        waste += r.liftWaste;
+        r.liftDraw = r.liftWaste = 0f;
         if (p.tickCount % 20 == 0)
             prototypeSecond(p, r, chest, powered ? m : null);
         r.cloak = powered && m != null && m[SuitModules.CLOAK] > 0f;
@@ -659,6 +657,68 @@ public final class SuitServer {
         }
         r.owed = 0f;
         return 0f;
+    }
+
+    /**
+     * One tick of the lifting thrusters' burn: the boot bells and the chest pack pool their lift. {@code packLift} is the pack's part of it,
+     * {@code bootShare} the boots' share of the work.
+     */
+    private record Burn(boolean boots, boolean pack, float lift, float packLift, float bootShare) {
+    }
+
+    private static Burn lifters(ServerPlayer p, Run r, float[] m) {
+        float boot = m[SuitModules.JET] > 0f ? SuitModules.throat(m, SuitModules.JET) : 0f;
+        float pack = m[SuitModules.PACK] > 0f ? SuitModules.throat(m, SuitModules.PACK) : 0f;
+        float flame = burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * (boot + pack));
+        float booted = m[SuitModules.JET] * boot, packed = m[SuitModules.PACK] * pack;
+        return new Burn(boot > 0f, pack > 0f, (booted + packed) * flame, packed * flame, booted / Math.max(1e-4f, booted + packed));
+    }
+
+    /** The charge and heat of {@code thrust} (a share of full) from burning lifters, and their flames. */
+    private static void thrusting(ServerPlayer p, Run r, ExoSuit.Rig rig, Burn b, float thrust) {
+        r.liftDraw += SuitTuning.JET_AMPS * thrust;
+        r.liftWaste += SuitTuning.JET_AMPS * thrust
+                * (b.bootShare() * rig.lossOf(SuitModules.FEET) + (1f - b.bootShare()) * rig.lossOf(SuitModules.CHEST));
+        if (p.tickCount % 2 == 0)
+            SuitPulses.bellFlames(p, b.boots(), b.pack());
+    }
+
+    /** The share of full thrust the air here gives. */
+    private static float air(ServerPlayer p) {
+        return Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY);
+    }
+
+    /** Whether the wearer's suit is powered and not cut out. */
+    public static boolean live(ServerPlayer p) {
+        Run r = RUNS.get(p.getUUID());
+        return r != null && r.powered && !r.cut;
+    }
+
+    /** Whether a thruster would light now: something carried burns, and there is air to burn it in. Burns nothing. */
+    public static boolean burns(ServerPlayer p) {
+        Run r = RUNS.get(p.getUUID());
+        return r != null && air(p) > 0.05f && burn(p, r, 0f) > 0f;
+    }
+
+    /**
+     * One tick of thrust for a move that climbs on the lifting thrusters, whatever the flight switch says: burns their fuel, runs up their
+     * charge and heat as Jet flight does, and holds Jet flight off meanwhile. @return the pooled lift, thinned by the air; 0 with no power or
+     * nothing burning.
+     */
+    public static float lift(ServerPlayer p) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null || !live(p))
+            return 0f;
+        ExoSuit.Rig rig = ExoSuit.of(p);
+        float density = air(p);
+        if (!rig.lifts() || density <= 0.05f)
+            return 0f;
+        r.climbTick = p.level().getGameTime();
+        Burn b = lifters(p, r, rig.mod());
+        if (b.lift() <= 0f)
+            return 0f;
+        thrusting(p, r, rig, b, density);
+        return b.lift() * density;
     }
 
     /** Held thrust: forward along the look, thinned by the air, with a short hop off the ground; the nozzle burns fuel. Returns the amps it draws. */
