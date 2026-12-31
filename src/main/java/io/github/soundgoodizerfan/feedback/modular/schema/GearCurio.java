@@ -38,6 +38,9 @@ final class GearCurio {
         Made main = named(placed, table, primary);
         if (main == null)
             return false;
+        Made fitting = named(placed, table, "bracer_fitting");
+        if (fitting != null)
+            fitting(f, fitting, table, worn);
         switch (main.name()) {
             case "waist_band" -> {
                 return belt(placed, table, f, main, worn);
@@ -117,6 +120,32 @@ final class GearCurio {
                 * 2f * ModularBake.hard(buckle.material()) * worn);
         f.put("sneak_slow", CurioTuning.BELT_TAIL_SNEAK * (tailed ? tail : 0f));
         return true;
+    }
+
+    /**
+     * A bracer's fitting, by which of its axes it has: a sprung plate's travel, a blast chamber's bore, a line launcher's line length.
+     * Strength holds the blow or the powder; wear takes some of that hold. A line's own load is read off its material at the throw
+     * ({@code GrappleHook.lineRating}).
+     */
+    private static void fitting(Map<String, Float> f, Made part, Map<ResourceLocation, Material> table, float worn) {
+        var axes = part.view().axes();
+        if (axes.containsKey("travel")) {
+            Material spring = table.get(GearBake.material(part.view().part(), part.view().fill(), "spring"));
+            float strength = (float) Math.sqrt(ModularBake.strength(part.material()) * ModularBake.strength(spring == null ? part.material() : spring));
+            float travel = part.axis("travel") / axes.get("travel").def();
+            f.put("punch_rating", CurioTuning.SPRUNG_RATING * (float) Math.sqrt(strength / CurioTuning.FITTING_REF_STRENGTH) * worn);
+            f.put("punch_return", CurioTuning.SPRUNG_RETURN * (1f - CurioTuning.SPRUNG_RETURN_SWING + CurioTuning.SPRUNG_RETURN_SWING * travel));
+            f.put("punch_recovery", (float) Math.round(CurioTuning.SPRUNG_RECOVERY * (0.5f + 0.5f * travel)));
+        }
+        if (axes.containsKey("bore")) {
+            float bore = part.axis("bore") / axes.get("bore").def();
+            f.put("chamber_pressure", CurioTuning.CHAMBER_PRESSURE
+                    * (float) Math.sqrt(ModularBake.strength(part.material()) / CurioTuning.FITTING_REF_STRENGTH) * worn);
+            f.put("shock_radius", CurioTuning.CHAMBER_RADIUS * (0.5f + 0.5f * bore));
+            f.put("shock_charges", (float) Math.max(1, Math.round(bore * bore)));
+        }
+        if (axes.containsKey("line_length"))
+            f.put("line_reach", part.axis("line_length"));
     }
 
     /**

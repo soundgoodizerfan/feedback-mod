@@ -59,7 +59,7 @@ public final class GearBake {
                 // A held finished item (a motor, a mounted gun) is no part: a massless stand-in carries its material, and the behaviour reads the item.
                 part = new GearPart(List.of(fill.part().getPath()), "", 0f, 0f,
                         Map.of("body", new GearPart.Material(List.of(), List.of(), List.of(), List.of(), 1f, "", false, List.of(), "")), List.of(), Map.of(),
-                        Map.of(), List.of(), Map.of(), List.of(), Optional.empty(), "", Optional.empty());
+                        Map.of(), List.of(), Map.of(), List.of(), Optional.empty(), "", Optional.empty(), List.of());
                 return new View(part, Optional.empty(), fill, Map.of(), carry(Optional.empty()));
             }
             if (part == null)

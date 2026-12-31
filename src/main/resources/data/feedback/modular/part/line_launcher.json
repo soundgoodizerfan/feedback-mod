@@ -1,0 +1,46 @@
+{
+  "answers": [
+    "bracer_fitting",
+    "line_launcher"
+  ],
+  "item": "feedback:line_launcher",
+  "cells": 4,
+  "litres": 0.015,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "ingot",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 2,
+      "default_material": "feedback:wrought_iron"
+    },
+    "line": {
+      "takes": [
+        "@cord"
+      ],
+      "needs": [
+        "cordage"
+      ],
+      "share": 2,
+      "default_material": "feedback:steel"
+    }
+  },
+  "axes": {
+    "line_length": {
+      "min": 8,
+      "max": 28,
+      "unit": "m",
+      "default": 16,
+      "step": 2,
+      "scales": true
+    }
+  },
+  "grants": [
+    "feedback:whiplash"
+  ]
+}

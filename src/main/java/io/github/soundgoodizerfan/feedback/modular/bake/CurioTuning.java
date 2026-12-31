@@ -18,6 +18,15 @@ public final class CurioTuning {
     /** Bracer: share of a glove plate's armour a full-length vambrace gives with a perfectly hard shell. */
     public static final float BRACER_ARMOUR_SHARE = 0.5f;
 
+    /** Bracer fittings: the yield strength (tempered steel's) at which a fitting reads its figures below. */
+    public static final float FITTING_REF_STRENGTH = 55f;
+    /** Sprung plate at its drawn travel: the impulse it punches within, the returned speed over the incoming one, the parry's recovery ticks. */
+    public static final float SPRUNG_RATING = 150f, SPRUNG_RETURN = 2.5f, SPRUNG_RECOVERY = 20f;
+    /** Sprung plate: the share of the return speed that follows the travel. */
+    public static final float SPRUNG_RETURN_SWING = 0.4f;
+    /** Blast chamber at its drawn bore: the powder pressure it holds (Pu) and the shockwave's radius on stock powder (blocks). */
+    public static final float CHAMBER_PRESSURE = 6.5f, CHAMBER_RADIUS = 3.5f;
+
     /** Cloak: heat and cold share a perfectly insulating cape of the default cut keeps off; the lining's share on top; the most. */
     public static final float CLOAK_HEAT = 0.25f, CLOAK_LINING = 0.15f, CLOAK_HEAT_MAX = 0.4f;
     /** Cloak: share of fall damage the widest, longest cloak takes off. */

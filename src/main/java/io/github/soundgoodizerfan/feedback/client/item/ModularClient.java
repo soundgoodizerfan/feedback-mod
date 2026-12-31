@@ -415,7 +415,7 @@ public final class ModularClient {
      * {@code scripts/relic_part_models.py} writes the models that read it and checks this list.
      */
     private static final List<String> RELIC_PARTS = List.of(
-            "amethyst_rapier", "blade_of_ender", "bonehead_hammer", "boreal_blade", "candy_cane_sword", "dark_scythe", "death_scythe", "enchanters_sword", "feedbacker", "flaming_sword", "frozen_blade", "great_hammer", "hellrazor", "holy_sword", "keeper_flamberge", "knuckleblaster", "legionnaire_flamberge", "lightning_sword", "magehunter", "misery", "philosophers_mace", "spellbreaker", "starcaller", "stormlander", "sundering_anchor", "terra_blade", "thundercaller", "twilight_gale", "whiplash");
+            "amethyst_rapier", "blade_of_ender", "bonehead_hammer", "boreal_blade", "candy_cane_sword", "dark_scythe", "death_scythe", "enchanters_sword", "flaming_sword", "frozen_blade", "great_hammer", "hellrazor", "holy_sword", "keeper_flamberge", "legionnaire_flamberge", "lightning_sword", "magehunter", "misery", "philosophers_mace", "spellbreaker", "starcaller", "stormlander", "sundering_anchor", "terra_blade", "thundercaller", "twilight_gale");
     private static final java.util.Set<String> LOGGED_PART = new java.util.HashSet<>();
 
     /**

@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Whiplash's key. A press throws the spear, or retrieves the one that is out; the line reels on its own once the spear lands. While the
+ * The line launcher's key. A press throws the spear, or retrieves the one that is out; the line reels on its own once the spear lands. While the
  * line it holds is a swing (a block, or a creature too heavy to drag), {@link #winching} makes {@link GrappleSwing} draw the wearer in
  * along it, as holding use does for a grapple in hand. The wearer's momentum stays when the line ends.
  */

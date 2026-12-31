@@ -88,7 +88,7 @@ public final class CoinShot {
     }
 
     /**
-     * A Feedbacker punch (the press with the gauntlet worn and nothing in hand): any of the puncher's coins within reach
+     * A parry press: any of the parrier's coins within reach
      * and in front is knocked back up from where it hangs, its arc and its few ticks of flight starting over.
      */
     public static void punch(ServerPlayer p) {

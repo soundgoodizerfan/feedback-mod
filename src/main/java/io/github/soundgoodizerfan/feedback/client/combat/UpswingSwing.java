@@ -440,16 +440,16 @@ public final class UpswingSwing {
         REMOTE.add(new RemoteStrike(p.entity(), mc.level.getGameTime() + Math.round(p.length() * p.upswing()), p.sound()));
     }
 
-    /** The Feedbacker's punch: the whole clip takes this many ticks, and its strike lands this many in (the window's start, not its end). */
+    /** The sprung plate's punch: the whole clip takes this many ticks, and its strike lands this many in (the window's start, not its end). */
     private static final float PUNCH_LENGTH = 12f, PUNCH_STRIKE = 1.5f;
 
     /**
-     * The Feedbacker's parry, drawn as Better Combat's punch: the fist is not there and then it is, the strike
+     * The sprung plate's parry, drawn as Better Combat's punch: the fist is not there and then it is, the strike
      * landing at the very start of the window, and the draw back is brisk (a short clip, so its second half
      * plays quickly). Its pace is its own, not the window's or the recovery's: the clip is only the look.
      */
     /**
-     * The Knuckleblaster's punch: the same Better Combat punch on the gauntlet's arm, run over the whole punch animation
+     * The blast chamber's punch: the same Better Combat punch on the gauntlet's arm, run over the whole punch animation
      * ({@code PunchTuning.PUNCH_TICKS}) with the strike {@code PUNCH_STRIKE_TICKS} in, where the server lands the hit.
      */
     public static void knucklePunch(AbstractClientPlayer player) {

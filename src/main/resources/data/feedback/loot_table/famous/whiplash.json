@@ -6,7 +6,7 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.03
+          "chance": 0.05
         }
       ],
       "entries": [
@@ -23,9 +23,9 @@
                     "bracer_shell": [
                       {
                         "part": "feedback:bracer_shell",
-                      "variant": "cuff",
+                        "variant": "cuff",
                         "materials": {
-                          "main": "feedback:knuckleblaster"
+                          "main": "feedback:tempered_steel"
                         },
                         "form": "ingot",
                         "count": 3
@@ -40,9 +40,21 @@
                         "form": "leather",
                         "count": 1
                       }
+                    ],
+                    "bracer_fitting": [
+                      {
+                        "part": "feedback:line_launcher",
+                        "materials": {
+                          "main": "feedback:tempered_steel",
+                          "line": "feedback:steel"
+                        },
+                        "form": "ingot",
+                        "count": 4
+                      }
                     ]
                   }
-                }
+                },
+                "feedback:skin": "feedback:whiplash"
               }
             },
             {

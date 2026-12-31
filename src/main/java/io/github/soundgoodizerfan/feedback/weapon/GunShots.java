@@ -1172,7 +1172,7 @@ public final class GunShots {
     }
 
     /**
-     * A return shot (the Feedbacker punching a bullet back): a swept segment from {@code from} along the line to
+     * A return shot (a sprung plate punching a bullet back): a swept segment from {@code from} along the line to
      * {@code toward}, a little past it, hurting the first thing it meets for {@code damage}, attributed to
      * {@code owner}. It never goes through {@link #step}'s parry check, so a returned shot is not parried again.
      */
@@ -1450,7 +1450,7 @@ public final class GunShots {
             // A payload that is hard on the undead or the sea's things hits them harder.
             if (target instanceof LivingEntity victim && !s.flight.perks().isEmpty())
                 damage += io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.bonus(s.flight.perks(), victim);
-            // A Feedbacker in its parry window punches the round back instead of taking it.
+            // A sprung plate in its parry window punches the round back instead of taking it.
             if (target instanceof LivingEntity catcher
                     && Parrying.catchBullet(level, s.shooter, catcher, s.massMu, (float) s.velocity.length(), damage))
                 return false;

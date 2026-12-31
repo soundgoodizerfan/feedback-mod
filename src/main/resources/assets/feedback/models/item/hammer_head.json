@@ -12,19 +12,19 @@
     },
     {
       "predicate": {
-        "feedback:relic_part": 12
+        "feedback:relic_part": 11
       },
       "model": "feedback:item/relic_part/great_hammer"
     },
     {
       "predicate": {
-        "feedback:relic_part": 21
+        "feedback:relic_part": 19
       },
       "model": "feedback:item/relic_part/philosophers_mace"
     },
     {
       "predicate": {
-        "feedback:relic_part": 24
+        "feedback:relic_part": 22
       },
       "model": "feedback:item/relic_part/stormlander"
     }

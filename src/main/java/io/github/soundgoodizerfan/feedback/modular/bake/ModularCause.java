@@ -139,6 +139,8 @@ public final class ModularCause {
                     case FUME_CUT -> s.equals("scarf_cloth");
                     case QUIVER_SLOTS -> s.equals("quiver_case");
                     case GLARE_CUT -> s.equals("spectacle_lens");
+                    case PUNCH_RATING, PUNCH_RETURN, PUNCH_RECOVERY, CHAMBER_PRESSURE, SHOCK_RADIUS, SHOCK_CHARGES, LINE_REACH ->
+                            s.equals("bracer_fitting");
                     case BREATH_FLOOR, FILTER_LIFE, BREATH_DRAG -> s.equals(ModularRespirator.FILTER);
                     case AIR_CAPACITY -> s.equals(ModularRespirator.CYLINDER);
                     case MAGNIFICATION, TELESCOPE_BLUR -> !s.equals(ModularTelescope.TUBE);

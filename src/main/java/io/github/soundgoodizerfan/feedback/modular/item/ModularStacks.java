@@ -97,6 +97,12 @@ public final class ModularStacks {
         return stack.get(FModular.FIGURES.get());
     }
 
+    /** Figure {@code fig} baked on {@code stack}, or {@code absent} when it has none. */
+    public static float figure(ItemStack stack, Fig fig, float absent) {
+        ModularFigures f = figures(stack);
+        return f == null || f.get(fig) <= 0f ? absent : f.get(fig);
+    }
+
     /** Whether the stack is spent: one point from its limit, where it stops. */
     public static boolean broken(ItemStack stack) {
         // A hafted tool is spent only when every head is: the bar shows its most worn head, which may be one of several that still work.
@@ -178,13 +184,18 @@ public final class ModularStacks {
         GearBuild before = build(stack);
         if (type.behaviour().equals("engine") && (before == null || !java.util.Objects.equals(before.fill("spark_plug"), build.fill("spark_plug"))))
             stack.remove(io.github.soundgoodizerfan.feedback.registry.FVehicles.PLUG_WEAR.get());
+        boolean first = figures(stack) == null;
         stack.set(FModular.BUILD.get(), build);
         ModularFigures baked = ModularFit.adjust(new ModularFigures(stats, step), ModularFit.of(stack));
         stack.set(FModular.FIGURES.get(), baked);
         ModularAssembly.keepCredit(stack, build, type, materials);
         // A gun's wear is its bore's (GunCondition), not a bar of uses; a head's is TOOL_CONDITION, worn by the machine; a machine's is its own state.
         if (barred(type)) {
+            // A stack damaged before its first bake (found loot's set_damage) keeps the share of its life it was short, not the points.
+            float spentShare = first ? stack.getDamageValue() / (float) Math.max(1, stack.getMaxDamage()) : 0f;
             stack.set(DataComponents.MAX_DAMAGE, (int) baked.get(Fig.DURABILITY));
+            if (spentShare > 0f)
+                stack.set(DataComponents.DAMAGE, Math.round(spentShare * stack.getMaxDamage()));
             stack.set(DataComponents.DAMAGE, Math.min(stack.getDamageValue(), stack.getMaxDamage() - 1));
         }
         write(stack, build, type, baked, broken(stack));
@@ -529,12 +540,14 @@ public final class ModularStacks {
             // a seated Targeting blob gives Mark and Fire, switched on or not: the cast itself asks the bracer
             if (!broken && io.github.soundgoodizerfan.feedback.suit.WristBlobs.seats(build, io.github.soundgoodizerfan.feedback.suit.WristBlobs.TARGETING))
                 wrist.add(Feedback.id("mark_and_fire"));
+            if (!broken)
+                partGrants(build).stream().filter(g -> !wrist.contains(g)).forEach(wrist::add);
             if (wrist.isEmpty())
                 stack.remove(FDataComponents.GRANTS.get());
             else
                 stack.set(FDataComponents.GRANTS.get(), wrist);
         } else if (List.of("accessory", "jewel", "ornament").contains(type.behaviour()))
-            grants(stack, build, type);
+            grants(stack, build, type, broken);
         Tool tool = broken ? null : tool(build, type, f);
         if (tool == null)
             stack.remove(DataComponents.TOOL);
@@ -544,8 +557,15 @@ public final class ModularStacks {
         io.github.soundgoodizerfan.feedback.compat.irons.IronsGear.apply(stack, build);
     }
 
-    /** The techniques the relic parts in a curio grant. */
-    private static void grants(ItemStack stack, GearBuild build, GearType type) {
+    /** The techniques the build's parts name in their data ({@code GearPart#grants}: a bracer's fitting). */
+    private static List<ResourceLocation> partGrants(GearBuild build) {
+        GearData data = GearData.known();
+        return build.fills().stream().map(f -> data.parts().get(f.part())).filter(java.util.Objects::nonNull)
+                .flatMap(p -> p.grants().stream()).distinct().toList();
+    }
+
+    /** The techniques a curio grants: its relic parts', its jewel's cast, a deflector's and, while it is whole, its parts'. */
+    private static void grants(ItemStack stack, GearBuild build, GearType type, boolean broken) {
         GearData data = GearData.known();
         List<ResourceLocation> out = new ArrayList<>(build.fills().stream().map(f -> MaterialTable.get().materials().get(GearBake.main(f, data)))
                 .filter(java.util.Objects::nonNull).flatMap(m -> m.get(MaterialFacets.RELIC).stream()).flatMap(r -> r.grants().stream()).distinct().toList());
@@ -558,6 +578,8 @@ public final class ModularStacks {
         if (main != null && GearHead.params(main, data).getOrDefault("deflect", 0f) > 0f
                 && !out.contains(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT))
             out.add(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT);
+        if (!broken)
+            partGrants(build).stream().filter(g -> !out.contains(g)).forEach(out::add);
         if (out.isEmpty())
             stack.remove(FDataComponents.GRANTS.get());
         else
@@ -885,6 +907,9 @@ public final class ModularStacks {
 
     /** "Iron Pickaxe": the main part's material and the type, as vanilla named its own. */
     public static Component name(ItemStack stack, Component typeName) {
+        ResourceLocation skin = Skins.of(stack);
+        if (skin != null)
+            return Skins.name(skin);
         GearBuild b = build(stack);
         if (b == null)
             return typeName;

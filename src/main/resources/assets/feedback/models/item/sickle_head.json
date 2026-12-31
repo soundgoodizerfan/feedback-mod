@@ -18,7 +18,7 @@
     },
     {
       "predicate": {
-        "feedback:relic_part": 13
+        "feedback:relic_part": 12
       },
       "model": "feedback:item/relic_part/hellrazor"
     }

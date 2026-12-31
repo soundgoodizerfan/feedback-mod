@@ -1,0 +1,45 @@
+{
+  "answers": [
+    "bracer_fitting",
+    "sprung_plate"
+  ],
+  "item": "feedback:sprung_plate",
+  "cells": 4,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3,
+      "default_material": "feedback:wrought_iron"
+    },
+    "spring": {
+      "takes": [
+        "wire",
+        "rod"
+      ],
+      "needs": [
+        "strength>=fair"
+      ],
+      "share": 1,
+      "default_material": "feedback:steel"
+    }
+  },
+  "axes": {
+    "travel": {
+      "min": 2,
+      "max": 8,
+      "unit": "cm",
+      "default": 4,
+      "step": 1
+    }
+  },
+  "grants": [
+    "feedback:punch_projectiles"
+  ]
+}

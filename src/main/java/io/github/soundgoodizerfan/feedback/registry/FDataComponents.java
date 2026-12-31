@@ -619,6 +619,13 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC)
                     .build());
 
+    /** The skin a found build wears ({@code modular/item/Skins}): a name and a look over it, nothing it does. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.ResourceLocation>> SKIN =
+            COMPONENTS.register("skin", () -> DataComponentType.<net.minecraft.resources.ResourceLocation>builder()
+                    .persistent(net.minecraft.resources.ResourceLocation.CODEC)
+                    .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC)
+                    .build());
+
     /** The block a mote was cut from -- see {@code vehicle/micro/MoteItem}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.ResourceLocation>> MOTE =
             COMPONENTS.register("mote", () -> DataComponentType.<net.minecraft.resources.ResourceLocation>builder()

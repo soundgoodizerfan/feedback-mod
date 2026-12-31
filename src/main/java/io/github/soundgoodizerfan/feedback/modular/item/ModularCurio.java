@@ -57,6 +57,7 @@ public class ModularCurio extends ModularItem {
             for (ResourceLocation id : grants)
                 tooltip.add(Component.translatable("item.feedback.gear.grants", Component.translatable("technique." + id.getNamespace() + "." + id.getPath()))
                         .withStyle(ChatFormatting.GOLD));
+        Skins.tooltip(stack, tooltip);
     }
 
     /** A quiver opens from the hand; nothing else has a use. */

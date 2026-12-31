@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "bracer_fitting",
+    "blast_chamber"
+  ],
+  "item": "feedback:blast_chamber",
+  "cells": 3,
+  "litres": 0.06,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 1,
+      "default_material": "feedback:wrought_iron"
+    }
+  },
+  "axes": {
+    "bore": {
+      "min": 10,
+      "max": 40,
+      "unit": "mm",
+      "default": 20,
+      "step": 5,
+      "scales": true
+    }
+  },
+  "grants": [
+    "feedback:heavy_punch"
+  ]
+}

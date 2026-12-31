@@ -19,8 +19,7 @@
   ],
   "rewards": {
     "recipes": [
-      "feedback:grapple",
-      "feedback:whiplash"
+      "feedback:grapple"
     ]
   }
 }

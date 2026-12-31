@@ -32,9 +32,9 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * The slow heat of a core breech: the one shot that is a projectile, not a beam. Each pellet is a point stepped every tick
- * (no entity), so a Feedbacker punch can find the wielder's own pellets within reach and send them back fast and true,
- * the way it sends a coin up ({@link CoinShot#punch}). A pellet is spent on the first body or block it meets, lights a body
- * it hits, and dies at the end of its short range. A body whose Feedbacker is in its parry window punches a pellet back
+ * (no entity), so a sprung plate's punch can find the wielder's own pellets within reach and send them back fast and true,
+ * the way a parry sends a coin up ({@link CoinShot#punch}). A pellet is spent on the first body or block it meets, lights a body
+ * it hits, and dies at the end of its short range. A body whose sprung plate is in its parry window punches a pellet back
  * through {@link Parrying#catchBullet}.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
@@ -94,7 +94,7 @@ public final class HeatPellets {
     }
 
     /**
-     * A Feedbacker punch (the press with the gauntlet worn): the puncher's own pellets within reach and in front are
+     * A sprung plate's punch (the press with it worn): the puncher's own pellets within reach and in front are
      * sent back along the look, faster and harder, and are not parried again.
      */
     public static void punch(net.minecraft.server.level.ServerPlayer p) {
@@ -116,8 +116,9 @@ public final class HeatPellets {
         if (s.owner != p || s.returned || to.length() > ModularTuning.EGUN_CORE_PARRY_RANGE || to.normalize().dot(look) < 0.3)
             return false;
         s.returned = true;
-        s.vel = look.scale(ModularTuning.EGUN_CORE_SPEED * ParryTuning.FEEDBACKER_SPEED);
-        s.damage *= ParryTuning.FEEDBACKER_SPEED;
+        float boost = Parrying.punchReturn(CombatGear.granting(p, ParryTuning.PUNCH_PROJECTILES));
+        s.vel = look.scale(ModularTuning.EGUN_CORE_SPEED * boost);
+        s.damage *= boost;
         s.life = Math.max(s.life, 12);
         fly(s, false);
         return true;
@@ -127,7 +128,7 @@ public final class HeatPellets {
     public static void onTick(ServerTickEvent.Post event) {
         if (PELLETS.isEmpty())
             return;
-        // A Feedbacker held in its parry window catches the wielder's own pellets as they pass, all of them in one parry.
+        // A sprung plate held in its parry window catches the wielder's own pellets as they pass, all of them in one parry.
         java.util.Set<LivingEntity> caught = new java.util.HashSet<>();
         for (Pellet s : new ArrayList<>(PELLETS))
             if (!s.returned && !caught.contains(s.owner) && inWindow(s.owner))

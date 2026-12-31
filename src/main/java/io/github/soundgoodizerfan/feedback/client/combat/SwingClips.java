@@ -50,7 +50,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * stay in first person, where {@link FirstPersonKick} draws the leg.</li>
  * <li>Roll: cleannrooster's {@code fist_tumble_right}, stretched over the whole roll; the roll's only pose.</li>
  * <li>Spear held in use: {@code spearthrow_charge}, released: {@code spearthrow_throw}.</li>
- * <li>Feedbacker parry (bare hand, gauntlet worn): Better Combat's punch, by {@link UpswingSwing#punchParry}.</li>
+ * <li>Sprung plate parry (bare hand, bracer worn): Better Combat's punch, by {@link UpswingSwing#punchParry}.</li>
  * </ul>
  * Tried and cut by the author after play: {@code cleave}, {@code flourish}, {@code whirl}, {@code stabend},
  * {@code fist_flurry_right}; our own slice, slam and jab clips, which Better Combat's replace.
@@ -150,7 +150,7 @@ public final class SwingClips {
             } else if (phase == CombatPhase.PARRY_ACTIVE && was.phase() != CombatPhase.PARRY_ACTIVE
                     && ParryStats.of(player).map(ParryStats::bare)
                             .orElseGet(() -> !CombatGear.granting(player, ParryTuning.PUNCH_PROJECTILES).isEmpty())) {
-                // A Feedbacker parry is a punch with nothing in hand, landing inside the active window.
+                // A sprung plate parry is a punch with nothing in hand, landing inside the active window.
                 UpswingSwing.punchParry(player);
             } else if (using && !was.using()) {
                 play(player, THROW_CHARGE, THROW_CHARGE.ticks(), true);

@@ -63,7 +63,7 @@ public class GrappleHook extends Projectile {
     public static final int BARB = 4;
     /** A second hook head: using the grapple again with a line out throws a second line. */
     public static final int MULTI = 8;
-    /** Thrown from the Whiplash arm: the line reels at once after the bite until the wearer meets what it holds or presses the key again, the spear also bites items and projectiles, and a coin it passes is knocked up. */
+    /** Thrown from a bracer's line launcher: the line reels at once after the bite until the wearer meets what it holds or presses the key again, the spear also bites items and projectiles, and a coin it passes is knocked up. */
     public static final int WHIP = 16;
 
     private static final EntityDataAccessor<Integer> DATA_FITTINGS = SynchedEntityData.defineId(GrappleHook.class, EntityDataSerializers.INT);
@@ -112,6 +112,13 @@ public class GrappleHook extends Projectile {
     /** The item or projectile a whip's spear caught, or -1: it is fetched on release. */
     private int carriedId = -1;
 
+    /** The length of the line a launcher loaded, blocks; 0 for a grapple's own. */
+    private static final EntityDataAccessor<Float> DATA_REACH = SynchedEntityData.defineId(GrappleHook.class, EntityDataSerializers.FLOAT);
+
+    public void setReach(float blocks) {
+        entityData.set(DATA_REACH, blocks);
+    }
+
     public GrappleHook(EntityType<? extends GrappleHook> type, Level level) {
         super(type, level);
     }
@@ -127,6 +134,7 @@ public class GrappleHook extends Projectile {
         builder.define(DATA_ANCHORED, false);
         builder.define(DATA_FITTINGS, 0);
         builder.define(DATA_SWING_ROPE, 0f);
+        builder.define(DATA_REACH, 0f);
         builder.define(DATA_BENDS, RopeWrap.toTag(java.util.List.of()));
     }
 
@@ -171,6 +179,9 @@ public class GrappleHook extends Projectile {
 
     /** The longest line this hook carries, blocks. */
     public float maxRope() {
+        float reach = entityData.get(DATA_REACH);
+        if (reach > 0f)
+            return reach;
         return has(ROPE) ? ModularTuning.GRAPPLE_ROPE_LONG : ModularTuning.GRAPPLE_ROPE;
     }
 

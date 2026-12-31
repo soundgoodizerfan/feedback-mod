@@ -857,7 +857,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.SAWBLADE.get(), "sawblade");
         for (var part : FModular.PARTS) {
             String id = part.getId().getPath();
-            if (id.equals("pry_head"))
+            if (id.equals("pry_head") || id.equals("sprung_plate") || id.equals("blast_chamber") || id.equals("line_launcher"))
                 info(registration, part.get(), id);
         }
         info(registration, FModular.GALVANIC_CELL.get(), "galvanic_cell");

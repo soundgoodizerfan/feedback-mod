@@ -2,8 +2,10 @@
   "replace": false,
   "entries": [
     "feedback:convert_vanilla",
-    "feedback:feedbacker_relic",
-    "feedback:knuckleblaster_relic",
+    "feedback:famous_feedbacker",
+    "feedback:famous_knuckleblaster",
+    "feedback:famous_whiplash",
+    "feedback:famous_pip_boy",
     "feedback:gun_blueprint",
     "feedback:affixed_gun",
     "feedback:crop_seeds",
