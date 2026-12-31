@@ -220,7 +220,7 @@ Six casts work through a [Module Coil](Exosuit.md#upgrade-modules): Rail Run thr
 
 - They cost stamina and the suit's charge, and heat the suit. With no charge, or with the suit cut out by heat, the cast is refused at no cost.
 - They are refused while you are staggered or riding.
-- The core's metal sets how hard Lodestone pulls, Slow Cooker burns, Jolt shocks, Railcoin hits and Rail Run throws. Iron and steel give full strength, copper less than a third. Thin wiring in the module starves the coil, whatever the core.
+- The core's metal sets how hard Lodestone pulls, Slow Cooker burns, Jolt shocks, Railcoin hits and Rail Run throws. So does the module's wiring: an iron or steel core on four turns of copper wire gives full strength. A copper core, or a single turn of wire, gives half.
 - A long core lets Lodestone, Slow Cooker and Rail Run reach farther. A short one makes Lodestone and Rail Run pull harder.
 
 ### Lodestone
