@@ -199,7 +199,13 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 
 Ram, EMP and Scan pass over [allies](Combat.md#allies).
 
-With the [Uppercut](Skills.md#heavy) skill, a Module Thruster in the chest or the boots also opens [Rocket Uppercut](Skills.md#rocket-uppercut).
+A Module Thruster in the chest or the boots also opens [casts for skills you know](Skills.md#casts-opened-by-gear):
+
+- [Rocket Uppercut](Skills.md#rocket-uppercut), with [Uppercut](Skills.md#heavy).
+- [Scorch](Skills.md#scorch), with [Slam](Skills.md#afflict).
+- [Air Step](Skills.md#air-step), with [Shadow Step](Skills.md#dodge).
+- [Afterburner](Skills.md#afterburner), with [Barge](Skills.md#tank).
+- [Exhaust Seal](Skills.md#exhaust-seal), with [Cauterize](Skills.md#rally).
 
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 

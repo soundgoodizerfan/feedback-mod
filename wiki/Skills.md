@@ -85,24 +85,67 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Two casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars both. Without the skill, the gear's tooltip carries a hint.
+Six casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars all of them except Exhaust Seal. Without the skill, the gear's tooltip carries a hint.
 
 | Cast | Skill | Gear | Tooltip hint without the skill |
 | --- | --- | --- | --- |
 | [Rocket Uppercut](#rocket-uppercut) | [Uppercut](#heavy) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "A brawler would find a use for this thrust." |
+| [Scorch](#scorch) | [Slam](#afflict) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Someone who likes breaking the ground could burn it with this." |
+| [Air Step](#air-step) | [Shadow Step](#dodge) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody quick could sidestep in the air with this." |
+| [Afterburner](#afterburner) | [Barge](#tank) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Someone who charges people down would not have to stop." |
+| [Exhaust Seal](#exhaust-seal) | [Cauterize](#rally) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "A medic would see a hot iron in this exhaust." |
 | [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
+
+The five casts opened by a Module Thruster burn stamina, fuel from your pack and the suit's charge, with the [Jet flight](Exosuit.md#jet-flight) switch on or off. The suit needs a battery bay. With no power, nothing to burn or no air to burn it in, the cast is refused at no cost. Rocket Uppercut, Scorch, Air Step and Afterburner are also refused while you are staggered, riding or in a liquid.
+
+The thrusters in the chest and the boots add their lift together, and a thruster in the legs adds none. A single thruster is weaker than a pair. The heavier you are, the slower you move, and thin air at height gives less thrust.
 
 ### Rocket Uppercut
 
 A held cast: an [Uppercut](#heavy) that, once it lands, carries you and the body up on the suit's thrusters for as long as you hold the key. You lean the way you look. It costs 25 stamina, then 30 a second while you climb, and burns fuel and charge as [Jet flight](Exosuit.md#jet-flight) does. The Jet flight switch can be off.
 
-- The thrusters in the chest and the boots add their lift together. A thruster in the legs adds none. The suit needs a battery bay and power, and your pack needs fuel.
-- The heavier you and the body are together, armor included, the slower you climb. Thin air at height gives less lift. A pair too heavy to lift gets a plain Uppercut, as does letting go before the blow lands.
+- The heavier you and the body are together, armor included, the slower you climb. A pair too heavy to lift gets a plain Uppercut, as does letting go before the blow lands.
 - The climb ends when you let go, run out of stamina, fuel or charge, overheat the suit, are staggered, hit a ceiling, enter water or lava, or fire another cast, such as [Slam](#afflict) or [Home Run](#heavy).
 - A player slips free after 1 second. Someone [Unmoved](#tank) cannot be carried.
 - Nothing breaks your fall: land with your own means.
 
 It leaves the body airborne.
+
+### Scorch
+
+A held cast, only in the air: you hover, drifting the way you look, and burn what is up to 6 blocks below you. It costs 15 stamina, then 6 a second. Rearms on a timer.
+
+- Bodies under you are seared again and again. [Allies](Combat.md#allies) are not.
+- Flammable blocks catch fire, your own wooden roof included. Snow and ice melt, and plain ice leaves water. A claim can refuse the fires and the melting.
+- The suit heats in its own exhaust. A cool suit cuts out after about 9 seconds and you drop.
+- A single or weak thruster sinks slowly while it burns.
+- It ends when you let go, land, run out of stamina, fuel or charge, are staggered or enter a liquid.
+
+### Air Step
+
+A cast, only in the air: a burst of thrust carries you about 5 blocks sideways, the way you are moving, or to your right if you are not moving. It costs 20 stamina.
+
+- It works once until you land, touch water, climb a ladder or mount something, or until a [Rocket Uppercut](#rocket-uppercut) lands.
+- You can still be hit during it, and the fall afterward hurts as usual.
+- A wall stops you.
+
+### Afterburner
+
+A held cast: a charge that goes on until you hit a wall, turning slowly toward where you look. It costs 25 stamina, then 20 a second. Rearms on a timer.
+
+- You carry the body you are holding, or the first one you meet that you can lift. Others you meet while carrying are struck aside.
+- A body too heavy to lift, or someone [Unmoved](#tank), is struck as [Barge](#tank) strikes and ends the charge. A player with [Catch](#tank) can stop you.
+- At a wall, the carried body is staggered and hurt by your speed. An ally, or a player you may not harm, takes neither.
+- A player slips free after 1 second, which ends the charge. A creature stays held for the whole charge.
+- Off an edge, you lose very little height.
+- It also stops when you let go, run out of stamina, fuel or charge, overheat the suit, are staggered or enter a liquid.
+
+### Exhaust Seal
+
+A cast: your exhaust closes a wound, with no hot piece in hand. It heals six hearts to the hurt ally or villager you look at within 3 blocks, and otherwise to you. It costs 15 stamina. Rearms on a timer.
+
+- Whoever is healed takes the burn: two hearts, then fire for about 4 seconds. Fire resistance prevents it, and armor that cuts fire damage softens it.
+- It is refused on a wound of two hearts or less, unless the hurt one is immune to fire or has fire resistance.
 
 ## Heavy and light weapons
 
