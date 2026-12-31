@@ -20,6 +20,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.net.WristPagePayload;
 import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -199,7 +200,7 @@ public final class WristBlobs {
         if (p.tickCount % SYNC_TICKS != 0 || !watched && sent.powered() == powered && sent.suit() == suit)
             return sent;
         int program = WristSyncPayload.NONE;
-        List<String> log = List.of();
+        List<Component> log = List.of();
         if (watched) {
             program = SuitPrograms.state(p, module);
             log = SuitPrograms.log(p);

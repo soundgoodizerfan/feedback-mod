@@ -318,8 +318,12 @@ final class WristScreen extends Screen {
         boxTab = tab;
         boxOf = of;
         List<FormattedCharSequence> out = new ArrayList<>();
-        for (String s : tab == 1 ? WristClient.pages() : WristClient.view().log())
-            out.addAll(font.split(Component.literal(s), IN - 8));
+        if (tab == 1)
+            for (String s : WristClient.pages())
+                out.addAll(font.split(Component.literal(s), IN - 8));
+        else
+            for (Component c : WristClient.view().log())
+                out.addAll(font.split(c, IN - 8));
         box = out;
         scroll = Mth.clamp(scroll, 0, Math.max(0, out.size() - LINES));
     }

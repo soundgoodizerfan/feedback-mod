@@ -12,12 +12,14 @@ import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.cast.MarkAndFire;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
+import io.github.soundgoodizerfan.feedback.control.controller.FeedtapeText;
 import io.github.soundgoodizerfan.feedback.control.feedtape.Runtime;
 import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -118,16 +120,17 @@ public final class SuitPrograms {
         return h.core.program().runnable() ? WristSyncPayload.STOPPED : WristSyncPayload.FAILED;
     }
 
-    /** The last lines the bracer's program printed, oldest first. */
-    static List<String> log(ServerPlayer p) {
+    /** The bracer's program's last messages, oldest first: what it printed, and why it failed. */
+    static List<Component> log(ServerPlayer p) {
         Host h = HOSTS.get(p.getUUID());
         if (h == null || h.seat != Seat.WRIST)
             return List.of();
-        List<String> out = new ArrayList<>();
-        for (Runtime.Line line : h.core.lines())
-            if (line.key() == null)
-                out.add(line.text().length() > WristSyncPayload.LINE_LENGTH ? line.text().substring(0, WristSyncPayload.LINE_LENGTH) : line.text());
-        return out.size() > WristSyncPayload.LOG_LINES ? List.copyOf(out.subList(out.size() - WristSyncPayload.LOG_LINES, out.size())) : out;
+        List<Runtime.Line> lines = h.core.lines();
+        List<Component> out = new ArrayList<>();
+        for (Runtime.Line line : lines.subList(Math.max(0, lines.size() - WristSyncPayload.LOG_LINES), lines.size()))
+            out.add(FeedtapeText.line(line.text().length() <= WristSyncPayload.LINE_LENGTH ? line
+                    : new Runtime.Line(line.key(), line.text().substring(0, WristSyncPayload.LINE_LENGTH), line.line())));
+        return out;
     }
 
     /** One reading of the wearer for a sensor card. */

@@ -7,6 +7,8 @@ import java.util.List;
 import io.github.soundgoodizerfan.feedback.Feedback;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -20,9 +22,9 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * @param suit    whether the worn suit's battery is the one paying
  * @param draw    Eu a tick being drawn now
  * @param program the program's state: 0 none, 1 stopped, 2 running, 3 stopped on an error
- * @param log     the last lines the program printed, oldest first (at most {@link #LOG_LINES})
+ * @param log     the program's last messages, what it printed and why it failed, oldest first (at most {@link #LOG_LINES})
  */
-public record WristSyncPayload(boolean powered, boolean suit, float draw, int program, List<String> log) implements CustomPacketPayload {
+public record WristSyncPayload(boolean powered, boolean suit, float draw, int program, List<Component> log) implements CustomPacketPayload {
 
     public static final int LOG_LINES = 8, LINE_LENGTH = 64;
     public static final int NONE = 0, STOPPED = 1, RUNNING = 2, FAILED = 3;
@@ -36,7 +38,7 @@ public record WristSyncPayload(boolean powered, boolean suit, float draw, int pr
             ByteBufCodecs.BOOL, WristSyncPayload::suit,
             ByteBufCodecs.FLOAT, WristSyncPayload::draw,
             ByteBufCodecs.VAR_INT, WristSyncPayload::program,
-            ByteBufCodecs.stringUtf8(LINE_LENGTH).apply(ByteBufCodecs.list(LOG_LINES)), WristSyncPayload::log,
+            ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list(LOG_LINES)), WristSyncPayload::log,
             WristSyncPayload::new);
 
     @Override
