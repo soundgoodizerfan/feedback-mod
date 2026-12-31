@@ -9871,6 +9871,7 @@
   "gui.feedback.suit.ability.magboots": "Mag boots",
   "gui.feedback.suit.ability.pack": "Jet flight",
   "screen.feedback.suit.fig.slots": "Upgrade slots",
+  "technique.feedback.mark_and_fire": "Mark and Fire (Held); cast with a loaded gun: mark creatures while the key is down, then fire at each",
   "technique.feedback.suit_scan": "Scan; suit cast: sweep the cone ahead for living things and show them on the suit's display",
   "technique.feedback.suit_ram": "Ram; suit cast: a shoulder charge, a short burst of strength that shoves what you hit",
   "technique.feedback.suit_dash": "Dash (Held); suit cast: legs thrust you forward while the key is down, burning fuel",
