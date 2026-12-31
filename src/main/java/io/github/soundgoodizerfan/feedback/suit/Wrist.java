@@ -25,6 +25,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import io.github.soundgoodizerfan.feedback.net.WristPayload;
+import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -61,9 +63,15 @@ public final class Wrist {
         float pending;
         int sinceWrite;
         boolean powered, reel;
+        /** Whether the wearer has the wrist screen open. */
+        boolean watched;
+        /** The view last sent. */
+        WristSyncPayload sent = WristSyncPayload.OFF;
         Winch.Line line;
         /** The baked figures {@link #mod}, {@link #casts} and {@link #wiring} were last read from. */
         ModularFigures figures;
+        /** The {@link WristState} switches they were read with. */
+        int off;
         float[] mod;
         int casts;
         float wiring = 1f;
@@ -184,9 +192,11 @@ public final class Wrist {
     /** Reads the modules' figures again when the bracer's bake has changed. */
     private static void refresh(Run r, ItemStack stack) {
         ModularFigures f = ModularStacks.broken(stack) ? null : ModularStacks.figures(stack);
-        if (f == r.figures)
+        int off = WristState.of(stack).off();
+        if (f == r.figures && off == r.off)
             return;
         r.figures = f;
+        r.off = off;
         r.mod = null;
         r.casts = 0;
         r.wiring = 1f;
@@ -197,7 +207,7 @@ public final class Wrist {
         for (int i = 0; i < Fig.ATTACHMENTS; i++) {
             int mech = Math.round(f.get(Fig.att(i)));
             int function = mech > 0 ? SuitModules.function(mech, SuitModules.WRIST) : 0;
-            if (function <= 0)
+            if (function <= 0 || (off & WristState.module(i)) != 0)
                 continue;
             if (r.mod == null)
                 r.mod = new float[SuitModules.SLOTS];
@@ -278,6 +288,24 @@ public final class Wrist {
         SuitPrograms.forget(p, SuitPrograms.Seat.WRIST);
         RUNS.remove(p.getUUID());
         Feedback.LOGGER.debug("[wrist] {} no longer runs an exo bracer", p.getScoreboardName());
+    }
+
+    /** The wearer's wrist screen asked for something ({@link io.github.soundgoodizerfan.feedback.net.WristPayload}). */
+    public static void handle(ServerPlayer p, byte action, int arg) {
+        Run r = RUNS.get(p.getUUID());
+        ItemStack stack = r == null ? ItemStack.EMPTY : stackIn(p, r.slot);
+        if (!isBracer(stack))
+            return;
+        WristState s = WristState.of(stack), next = switch (action) {
+            case WristPayload.SWITCH -> arg > 0 && arg < 1 << WristState.DISKS + WristState.MODULES && Integer.bitCount(arg) == 1 ? s.flip(arg) : s;
+            case WristPayload.LINE -> s.withLine(arg);
+            case WristPayload.KEY -> s.withKey(arg);
+            default -> s;
+        };
+        if (action == WristPayload.WATCH)
+            r.watched = arg == 1;
+        if (!next.equals(s))
+            stack.set(FDataComponents.WRIST.get(), next);
     }
 
     // --- casts ----------------------------------------------------------------------------------------
