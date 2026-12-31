@@ -39,6 +39,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.UUID;
+
 /**
  * Discus: the shield itself, thrown flat. A springy one that meets something hard comes off it, at the next foe if one is near, and then flies
  * home to the hand it left; any other hits one body and drops there, its thrower's to pick up. The blow is its mass and how hard its rim is.
@@ -48,6 +50,11 @@ public final class Discus extends ThrownWeapon {
     private float blow;
     private boolean springy, bounced, offhand;
     private int last = -1;
+    /** Whose it is, kept apart from the arrow's owner, whom it forgets when they leave. */
+    private UUID whose;
+    /** The body it goes for off a bounce, and how fast: it turns to it at the start of the next tick, so it cannot pass it in the same step. */
+    private LivingEntity next;
+    private double pace;
 
     public Discus(EntityType<? extends Discus> type, Level level) {
         super(type, level);
@@ -55,6 +62,7 @@ public final class Discus extends ThrownWeapon {
 
     private Discus(ServerPlayer p, ItemStack shield, float blow, boolean offhand) {
         super(FEntities.DISCUS.get(), p.level(), p, shield, new Flight(blow, 0f, 0f, 0f, 1f, false, 0f));
+        this.whose = p.getUUID();
         this.blow = blow;
         this.offhand = offhand;
         this.springy = Touch.of(shield).springy();
@@ -100,6 +108,13 @@ public final class Discus extends ThrownWeapon {
 
     @Override
     public void tick() {
+        if (next != null && !level().isClientSide) {
+            if (next.isAlive()) {
+                setDeltaMovement(next.getBoundingBox().getCenter().subtract(position()).normalize().scale(pace));
+                hasImpulse = true;
+            }
+            next = null;
+        }
         super.tick();
         if (!level().isClientSide && !isRemoved() && !isReturning() && tickCount > BareTuning.DISCUS_TICKS)
             fall();
@@ -107,8 +122,8 @@ public final class Discus extends ThrownWeapon {
 
     @Override
     protected boolean canHitEntity(Entity target) {
-        return target.getId() != last && super.canHitEntity(target)
-                && !(getOwner() instanceof Player p && target instanceof LivingEntity e && (Allies.of(p, e) || e instanceof Player other && !p.canHarmPlayer(other)));
+        return getOwner() != null && target.getId() != last && super.canHitEntity(target)
+                && !(getOwner() instanceof Player p && target instanceof LivingEntity e && (Allies.of(p, e) || EmptyCoat.of(p, e) || e instanceof Player other && !p.canHarmPlayer(other)));
     }
 
     @Override
@@ -157,7 +172,6 @@ public final class Discus extends ThrownWeapon {
             return;
         }
         bounced = true;
-        LivingEntity next = null;
         if (getOwner() instanceof ServerPlayer p)
             for (LivingEntity e : Casts.near(p, position(), BareTuning.DISCUS_NEXT))
                 if (e.getId() != last && canHitEntity(e) && e.hasLineOfSight(this) && (next == null || e.distanceToSqr(this) < next.distanceToSqr(this)))
@@ -168,7 +182,8 @@ public final class Discus extends ThrownWeapon {
             home();
             return;
         }
-        setDeltaMovement(next.getBoundingBox().getCenter().subtract(position()).normalize().scale(speed));
+        pace = speed;
+        setDeltaMovement(Vec3.ZERO);
         hasImpulse = true;
     }
 
@@ -183,7 +198,7 @@ public final class Discus extends ThrownWeapon {
         if (isRemoved())
             return;
         if (pickup == Pickup.ALLOWED)
-            Claim.drop(level(), position(), getPickupItem(), getOwner() == null ? null : getOwner().getUUID());
+            Claim.drop(level(), position(), getPickupItem(), whose);
         discard();
     }
 
@@ -201,16 +216,25 @@ public final class Discus extends ThrownWeapon {
         discard();
     }
 
+    /** Only its thrower catches it, and only on its way home. */
+    @Override
+    public void playerTouch(Player player) {
+        if (!level().isClientSide && !isRemoved() && isReturning() && ownedBy(player))
+            catchBy(player);
+    }
+
     @Override
     protected void onBelowWorld() {
-        if (!level().isClientSide && pickup == Pickup.ALLOWED && getOwner() instanceof Player p)
-            Claim.give(p, getPickupItem());
+        if (!level().isClientSide && !isRemoved() && pickup == Pickup.ALLOWED)
+            Claim.rescue(level(), position(), getPickupItem(), whose);
         discard();
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (whose != null)
+            tag.putUUID("whose", whose);
         tag.putFloat("blow", blow);
         tag.putBoolean("springy", springy);
         tag.putBoolean("bounced", bounced);
@@ -220,6 +244,7 @@ public final class Discus extends ThrownWeapon {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        whose = tag.hasUUID("whose") ? tag.getUUID("whose") : null;
         blow = tag.getFloat("blow");
         springy = tag.getBoolean("springy");
         bounced = tag.getBoolean("bounced");

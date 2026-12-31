@@ -11,12 +11,14 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.registry.FCombat;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import io.github.soundgoodizerfan.feedback.weapon.GunShots;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -63,6 +65,8 @@ public final class Toro {
             return false;
         }
         for (LivingEntity e : Casts.near(p, p.position().add(0, 1, 0), BareTuning.TORO_REACH)) {
+            if (!(e instanceof Player) && !(e instanceof Mob m && m.getTarget() == p))
+                continue; // only passing by
             Vec3 to = p.position().subtract(e.position()).multiply(1, 0, 1);
             Vec3 moved = e instanceof ServerPlayer other ? other.getKnownMovement() : new Vec3(e.getX() - e.xo, 0, e.getZ() - e.zo);
             if (to.lengthSqr() > 1e-4 && moved.multiply(1, 0, 1).dot(to.normalize()) >= BareTuning.TORO_CHARGE && p.hasLineOfSight(e)) {
@@ -108,7 +112,8 @@ public final class Toro {
             return;
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof LivingEntity e) || source.getDirectEntity() != e || e == p || Allies.of(p, e) || e instanceof Player other && !p.canHarmPlayer(other)
-                || source.is(DamageTypeTags.IS_PROJECTILE) || source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.BYPASSES_SHIELD))
+                || source.is(DamageTypeTags.IS_PROJECTILE) || source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.BYPASSES_SHIELD)
+                || GunShots.inBullet() || e.distanceTo(p) > BareTuning.TORO_BLOW + e.getBbWidth() / 2)
             return;
         event.setCanceled(true);
         pass(p, e);

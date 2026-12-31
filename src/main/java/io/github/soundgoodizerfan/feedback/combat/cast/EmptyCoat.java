@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +58,11 @@ public final class EmptyCoat extends ArmorStand {
         CastFx.pulse(lv, p.position().add(0, 1, 0), Vec3.ZERO, CastFx.SHADOW, 1.2f, 8);
         CastFx.sound(lv, p.position(), FSounds.CAST_VEIL.get(), 0.9f, 1f);
         return true;
+    }
+
+    /** Whether {@code e} is the cloak {@code p} left standing, which their own casts leave alone. */
+    static boolean of(Player p, LivingEntity e) {
+        return e instanceof EmptyCoat coat && p.getUUID().equals(coat.owner);
     }
 
     public ItemStack cloak() {
@@ -105,9 +111,8 @@ public final class EmptyCoat extends ArmorStand {
     /** Over the edge of the world the cloak goes back to its owner. */
     @Override
     protected void onBelowWorld() {
-        Player by = owner == null ? null : level().getPlayerByUUID(owner);
-        if (by != null && !level().isClientSide)
-            Claim.give(by, cloak());
+        if (!level().isClientSide && !isRemoved())
+            Claim.rescue(level(), position(), cloak(), owner);
         discard();
     }
 

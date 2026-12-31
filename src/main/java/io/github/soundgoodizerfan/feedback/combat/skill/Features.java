@@ -193,7 +193,7 @@ public final class Features {
         return type != null && type.behaviour().equals("shield") && !ModularStacks.broken(stack);
     }
 
-    /** STAND-IN: the reflectivity from which a face throws a clean image of the sun (tin and gold do; iron and steel do not). */
+    /** STAND-IN: the reflectivity from which a face throws a clean image of the sun (brass and gold do; iron and steel do not). */
     private static final float MIRROR = 0.7f;
 
     /** A shield or a chestplate whose face is bright metal or mirror glass, with nothing smeared over it. */

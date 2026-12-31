@@ -12,6 +12,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -38,6 +39,9 @@ public final class Claim {
             return;
         ItemEntity item = new ItemEntity(level, at.x, at.y, at.z, stack);
         item.setInvulnerable(true);
+        item.setUnlimitedLifetime();
+        if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, item.getBlockX(), item.getBlockZ()) <= level.getMinBuildHeight())
+            item.setNoGravity(true); // nothing under it to lie on: it hangs there
         item.setDefaultPickUpDelay();
         if (owner != null) {
             CompoundTag tag = new CompoundTag();
@@ -46,6 +50,15 @@ public final class Claim {
             item.getPersistentData().put(KEY, tag);
         }
         level.addFreshEntity(item);
+    }
+
+    /** {@code stack} has gone over the edge of the world: back to its owner if they live, else it hangs just inside. */
+    static void rescue(Level level, Vec3 at, ItemStack stack, UUID owner) {
+        Player by = owner == null ? null : level.getPlayerByUUID(owner);
+        if (by != null && by.isAlive())
+            give(by, stack);
+        else
+            drop(level, new Vec3(at.x, level.getMinBuildHeight() + 2, at.z), stack, owner);
     }
 
     /** {@code stack} into {@code p}'s hands: a cloak on their shoulders if nothing hangs there, the rest in the inventory, else at their feet. */

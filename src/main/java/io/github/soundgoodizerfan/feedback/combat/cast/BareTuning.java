@@ -11,6 +11,8 @@ final class BareTuning {
     /** Toro: the longest it is held, stamina a tick, the wear a pass costs the cloak, how long who ran past is blind (a player, less), and how near and how fast (blocks a tick) a body is that charges. */
     static final int TORO_TICKS = 40, TORO_WEAR = 2, TORO_BLIND = 40, TORO_BLIND_PLAYER = 20;
     static final float TORO_DRAIN = 0.25f;
+    /** The farthest off a blow is still the body's own. */
+    static final double TORO_BLOW = 6;
     static final double TORO_REACH = 2.4, TORO_CHARGE = 0.28;
     /** How far past the fighter a body is sent, the speed that covers a block on the ground, and the most of it. */
     static final double TORO_PAST = 2.5, TORO_PER_BLOCK = 0.46, TORO_TOP = 2;

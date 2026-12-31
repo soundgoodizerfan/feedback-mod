@@ -635,7 +635,7 @@ public final class Casts {
     /** {@link #near} with the players {@code p} may not harm: for a cast that helps. */
     static List<LivingEntity> around(ServerPlayer p, Vec3 at, double radius) {
         return p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(radius),
-                e -> e != p && e.isAlive() && !e.isSpectator() && !Allies.of(p, e));
+                e -> e != p && e.isAlive() && !e.isSpectator() && !Allies.of(p, e) && !EmptyCoat.of(p, e));
     }
 
     /** Sends {@code e} off at {@code v} blocks a tick, unless it is {@link Unmoved}. */
