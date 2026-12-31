@@ -67,6 +67,8 @@ final class LsoInsulation {
         float sum = 0f;
         int count = 0;
         for (GearBuild.Fill part : design.fills()) {
+            if (!part.held().isEmpty())
+                continue; // a whole item it carries is no layer of it
             int n = Math.max(1, part.count());
             Material material = table.get(GearBake.main(part, GearData.known()));
             sum += n * (material == null ? 0f : insulation(material));

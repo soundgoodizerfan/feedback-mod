@@ -118,7 +118,7 @@ public final class BotaniaPerks {
             // The star falls from above the target: a column of sparks, then the blow, credited to the wielder with no direct entity so no perk fires again on it.
             for (int i = 0; i < 8; i++)
                 level.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY() + 1 + i, target.getZ(), 1, 0.1, 0.0, 0.1, 0.0);
-            target.hurt(level.damageSources().indirectMagic(null, player), damage);
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(player, weapon, () -> target.hurt(level.damageSources().indirectMagic(null, player), damage));
         }
     }
 }

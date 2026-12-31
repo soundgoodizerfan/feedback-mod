@@ -238,7 +238,7 @@ public final class ElectricMechanism implements GunMechanism {
         if (blasted && spec.pumpLever() < 1f)
             GunCondition.misuse(gun, ModularTuning.EGUN_PUMP_LEVER_WEAR * (1f - spec.pumpLever()));
         if (blasted)
-            pumpBlast(level, shooter, ModularTuning.EGUN_PUMP_BLAST_MULT * spec.damage(spec.delivered(work)));
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(shooter, gun, () -> pumpBlast(level, shooter, ModularTuning.EGUN_PUMP_BLAST_MULT * spec.damage(spec.delivered(work))));
         else if (spec.seat() == Seat.CORE_BREECH) {
             // The one seat whose shot is a slow gout of heat, not a beam: pellets with a splitter, else one big one.
             float widen = 1f + ModularTuning.EGUN_PUMP_SPREAD * pumps;

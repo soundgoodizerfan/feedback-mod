@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Billhook implements ModularTrait {
 
-    private record Bleed(LivingEntity victim, long end, float damage, int stacks, @Nullable UUID cause) {
+    private record Bleed(LivingEntity victim, long end, float damage, int stacks, @Nullable UUID cause, ItemStack weapon) {
     }
 
     private static final Map<UUID, Bleed> BLEEDS = new ConcurrentHashMap<>();
@@ -39,13 +39,18 @@ public final class Billhook implements ModularTrait {
     @Override
     public void onAttack(LivingIncomingDamageEvent event, LivingEntity attacker, ItemStack weapon, Params params) {
         event.setAmount(event.getAmount() * params.get("hit_mult", 0.8f));
-        open(event.getEntity(), attacker, params.get("bleed_seconds", 5f), params.get("bleed_damage", 1f));
+        open(event.getEntity(), attacker, params.get("bleed_seconds", 5f), params.get("bleed_damage", 1f), weapon);
     }
 
     /** Opens a bleed on {@code victim}, unless one is already running (claws on a glove use it too); {@code cause} is credited with the damage and a kill, or null for none. */
     public static void open(LivingEntity victim, @Nullable Entity cause, float seconds, float damage) {
+        open(victim, cause, seconds, damage, ItemStack.EMPTY);
+    }
+
+    /** The same, opened by {@code weapon}, whose Kill Counter a death by it moves. */
+    public static void open(LivingEntity victim, @Nullable Entity cause, float seconds, float damage, ItemStack weapon) {
         BLEEDS.putIfAbsent(victim.getUUID(), new Bleed(victim, victim.level().getGameTime() + (long) (seconds * FTuning.TICKS_PER_SECOND), damage, 1,
-                cause == null ? null : cause.getUUID()));
+                cause == null ? null : cause.getUUID(), weapon));
     }
 
     /** Whether {@code victim} has a bleed running. */
@@ -59,7 +64,7 @@ public final class Billhook implements ModularTrait {
         if (b == null)
             return false;
         BLEEDS.put(victim.getUUID(), new Bleed(victim, Math.max(b.end, victim.level().getGameTime() + (long) (seconds * FTuning.TICKS_PER_SECOND)),
-                b.damage, Math.min(max, b.stacks + 1), b.cause));
+                b.damage, Math.min(max, b.stacks + 1), b.cause, b.weapon));
         return true;
     }
 
@@ -77,7 +82,7 @@ public final class Billhook implements ModularTrait {
             // Cause set, direct entity null: a kill is credited, but the hit is no melee blow, so no weapon trait runs on it.
             Entity cause = b.cause == null || !(b.victim.level() instanceof ServerLevel server) ? null : server.getEntity(b.cause);
             DamageSource source = cause == null ? b.victim.damageSources().generic() : new DamageSource(b.victim.damageSources().generic().typeHolder(), null, cause);
-            b.victim.hurt(source, b.damage * b.stacks);
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(cause instanceof LivingEntity by ? by : null, b.weapon, () -> b.victim.hurt(source, b.damage * b.stacks));
         }
     }
 }

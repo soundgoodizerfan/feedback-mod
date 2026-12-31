@@ -152,6 +152,11 @@ public final class ModularTooltip {
             int flaw = Math.min(io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm.MAX_FLAW, p.flawed());
             if (flaw > 0)
                 named = Component.translatable("modular.feedback.flaw." + flaw, named);
+            // A whole item it carries (a Kill Counter, a spell core) goes by its own name.
+            if (!p.held().isEmpty()) {
+                out.append(p.held().getHoverName());
+                continue;
+            }
             ResourceLocation material = p.material();
             out.append(Component.translatable("tooltip.feedback.modular.part",
                     io.github.soundgoodizerfan.feedback.process.Material.name(material), named));

@@ -13,6 +13,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.suit.SuitMounts;
+import io.github.soundgoodizerfan.feedback.weapon.GrenadeEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.damagesource.DamageSource;
@@ -69,12 +71,28 @@ public final class KillCounter {
         }
     }
 
+    /** The weapon {@link #by} names now, for an effect that hurts later (a bleed); empty when none is named. */
+    public static ItemStack sending() {
+        return sent == null ? ItemStack.EMPTY : sent.weapon();
+    }
+
     /** A cancelled death (a second wind) is no kill, so this hears it last. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getSource().getEntity() instanceof Player player) || player.level().isClientSide || player == event.getEntity())
             return;
         ItemStack weapon = weapon(player, event.getSource());
+        if (weapon.isEmpty() && sent != null && sent.owner() == player && SuitMounts.gripped(sent.weapon())) {
+            // An exosuit mount fires a copy of its gun and writes that back: the copy counts, and so does the gun in its module.
+            SuitMounts.tally(player, sent.weapon());
+            tally(sent.weapon());
+            return;
+        }
+        tally(weapon);
+    }
+
+    /** One more kill on {@code weapon}'s counter, if it has one. */
+    public static void tally(ItemStack weapon) {
         int kills = count(weapon);
         if (kills < 0)
             return;
@@ -99,6 +117,8 @@ public final class KillCounter {
             ItemStack held = Stances.bare(player) ? ItemStack.EMPTY : StrikeSource.weapon(player, source);
             return held.isEmpty() ? glove(player) : held;
         }
+        if (direct instanceof GrenadeEntity)
+            return ItemStack.EMPTY;
         // A spell or a blast is no blow of the sword in hand, but a staff is what casts.
         for (ItemStack held : List.of(player.getMainHandItem(), player.getOffhandItem()))
             if (behaviour(held).equals("staff"))
@@ -133,11 +153,14 @@ public final class KillCounter {
         for (int i = 0; i < pack.getContainerSize(); i++)
             if (same(pack.getItem(i), weapon))
                 return pack.getItem(i);
+        for (ItemStack worn : CombatGear.worn(player))
+            if (worn == weapon)
+                return worn;
         return ItemStack.EMPTY;
     }
 
     /** Whether two weapons are one build, wear and the count apart. */
-    private static boolean same(ItemStack a, ItemStack b) {
+    public static boolean same(ItemStack a, ItemStack b) {
         return a.is(b.getItem()) && count(a) >= count(b) && bare(ModularStacks.build(a)).equals(bare(ModularStacks.build(b)));
     }
 

@@ -132,7 +132,8 @@ public final class PulseShot {
                 final int bodies = left, bouncesLeft = bounces;
                 io.github.soundgoodizerfan.feedback.core.Later.in(GunFuTuning.COIN_HOLD_TICKS, () -> {
                     if (!shooter.isRemoved())
-                        trace(level, shooter, gun, plan, resume, resumeDir, resumeWork, seen, went, bodies, bouncesLeft);
+                        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(shooter, gun, () ->
+                                trace(level, shooter, gun, plan, resume, resumeDir, resumeWork, seen, went, bodies, bouncesLeft));
                 });
                 return;
             }

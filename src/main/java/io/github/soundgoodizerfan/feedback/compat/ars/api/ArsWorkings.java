@@ -450,6 +450,8 @@ final class ArsWorkings {
         float sum = 0f;
         int count = 0;
         for (var part : design.fills()) {
+            if (!part.held().isEmpty())
+                continue; // a whole item it carries is not its metal
             Material material = materials.get(GearBake.main(part, GearData.known()));
             count += Math.max(1, part.count());
             if (material != null && !past(material, tu))
@@ -469,6 +471,8 @@ final class ArsWorkings {
         float sum = 0f;
         int count = 0;
         for (var part : design.fills()) {
+            if (!part.held().isEmpty())
+                continue; // a whole item it carries is not its metal
             count += Math.max(1, part.count());
             sum += Diamagnetism.of(materials.get(GearBake.main(part, GearData.known()))) * Math.max(1, part.count());
         }

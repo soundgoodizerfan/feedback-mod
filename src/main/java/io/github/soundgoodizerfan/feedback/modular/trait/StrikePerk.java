@@ -29,7 +29,7 @@ public final class StrikePerk implements ModularTrait {
     @Override
     public void onAttack(LivingIncomingDamageEvent event, LivingEntity attacker, ItemStack weapon, Params params) {
         if (attacker.level() instanceof ServerLevel level)
-            effect.hit(level, event.getEntity(), attacker);
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(attacker, weapon, () -> effect.hit(level, event.getEntity(), attacker));
     }
 
     @Override

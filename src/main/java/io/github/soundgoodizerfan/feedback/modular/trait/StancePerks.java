@@ -127,7 +127,7 @@ public final class StancePerks {
             bursting = true;
             try {
                 PerkEffects.beside(level, victim, attacker, ModularTuning.PERK_SHARD_BLOCKS)
-                        .forEach(near -> near.hurt(level.damageSources().indirectMagic(null, attacker), cut));
+                        .forEach(near -> io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(attacker, weapon, () -> near.hurt(level.damageSources().indirectMagic(null, attacker), cut)));
             } finally {
                 bursting = false;
             }

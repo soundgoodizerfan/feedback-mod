@@ -51,7 +51,7 @@ public final class FistStances {
         io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.wetUse(glove, p);
         var plate = ModularGlove.plateParams(glove);
         if (plate.containsKey("bleed_damage")) {
-            Billhook.open(target, p, plate.getOrDefault("bleed_seconds", 5f), plate.get("bleed_damage"));
+            Billhook.open(target, p, plate.getOrDefault("bleed_seconds", 5f), plate.get("bleed_damage"), glove);
         }
     }
 }
