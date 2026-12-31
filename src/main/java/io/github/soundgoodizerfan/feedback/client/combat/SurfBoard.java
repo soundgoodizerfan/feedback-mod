@@ -66,6 +66,10 @@ public final class SurfBoard {
         ItemStack shield = e.getItemInHand(Surfing.hand(e.getData(FCombat.SURF)));
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(event.getPartialTick(), e.yBodyRotO, e.yBodyRot)));
+        if (e.getData(FCombat.PLOW)) { // the nose is up
+            pose.translate(0f, 3 * TEXEL, 0f);
+            pose.mulPose(Axis.XP.rotationDegrees(-22f));
+        }
         // the model's rim reaches three texels toward its face: laid face down, raised by that it rests on the ground
         pose.translate(0f, 3 * TEXEL, 0f);
         pose.mulPose(Axis.XP.rotationDegrees(90f));

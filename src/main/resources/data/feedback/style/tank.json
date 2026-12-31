@@ -12,7 +12,7 @@
     {"stat": "carry", "amount": 8, "skill": {"id": "grit_teeth", "rearm": "time"}},
     {"stat": "footing", "amount": 0.05, "skill": {"id": "break_free", "rearm": "time"}},
     {"stat": "health", "amount": 1, "modifier": "ironfoot"},
-    {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "barge", "rearm": "time", "leaves": ["staggered", "airborne"], "moves_you": true, "opens": [{"id": "afterburner", "rearm": "time", "needs_feature": "thrust", "leaves": ["pinned"], "moves_you": true}]}},
+    {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "barge", "rearm": "time", "leaves": ["staggered", "airborne"], "moves_you": true, "opens": [{"id": "afterburner", "rearm": "time", "needs_feature": "thrust", "leaves": ["pinned"], "moves_you": true}, {"id": "snowplow", "rearm": "time", "needs_feature": "shield", "leaves": ["staggered", "airborne"], "moves_you": true}]}},
     {"stat": "carry", "amount": 8, "skill": {"id": "pick_on_me", "rearm": "time"}},
     {"stat": "footing", "amount": 0.05},
     {"stat": "health", "amount": 1, "skill": {"id": "shield_wall", "rearm": "time", "leaves": ["staggered"]}},

@@ -75,7 +75,7 @@ public record Touch(ItemStack piece, boolean sticky, boolean springy) {
     }
 
     /** A smear stands in for the piece's own material. */
-    private static Touch of(ItemStack piece) {
+    static Touch of(ItemStack piece) {
         Smear smear = piece.get(FDataComponents.SMEAR.get());
         Material material = smear == null ? Boot.wearingMaterial(piece) : MaterialIngredient.materialsNow().get(smear.material());
         return new Touch(piece, Smear.sticky(material), Smear.springy(material));

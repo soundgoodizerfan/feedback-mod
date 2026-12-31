@@ -63,7 +63,7 @@ public final class SunField {
     }
 
     /** The share of a full sun that falls on open ground at {@code pos}: 1 at noon, 0 at night, in rain, under a roof or where no sun shines. */
-    static float sunAt(Level level, BlockPos pos) {
+    public static float sunAt(Level level, BlockPos pos) {
         if (!level.dimensionType().hasSkyLight() || level.dimensionType().hasCeiling() || level.isRaining() || !level.canSeeSky(pos))
             return 0f;
         return Math.max(0f, (float) sunward(level, 1f).y);

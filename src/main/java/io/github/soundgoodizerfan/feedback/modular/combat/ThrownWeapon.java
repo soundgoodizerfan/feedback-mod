@@ -109,7 +109,12 @@ public class ThrownWeapon extends AbstractArrow {
     }
 
     public ThrownWeapon(Level level, LivingEntity thrower, ItemStack stack, Flight flight) {
-        super(FEntities.THROWN_WEAPON.get(), thrower, level, stack, null);
+        this(FEntities.THROWN_WEAPON.get(), level, thrower, stack, flight);
+    }
+
+    /** One of another type, for a weapon that flies its own way. */
+    protected ThrownWeapon(EntityType<? extends ThrownWeapon> type, Level level, LivingEntity thrower, ItemStack stack, Flight flight) {
+        super(type, thrower, level, stack, null);
         this.flight = flight;
         this.origin = position();
         entityData.set(DATA_STACK, stack.copy());
@@ -401,14 +406,14 @@ public class ThrownWeapon extends AbstractArrow {
         setXRot(lerpRotation(xRotO, pitch));
     }
 
-    private void catchBy(Entity owner) {
+    protected void catchBy(Entity owner) {
         if (owner instanceof Player player && pickup == Pickup.ALLOWED && !player.getInventory().add(getPickupItem()))
             player.drop(getPickupItem(), false);
         discard();
     }
 
     /** The weapon leaves the air as the item it is. */
-    private void fall() {
+    protected void fall() {
         if (pickup == Pickup.ALLOWED)
             spawnAtLocation(getPickupItem(), 0.1F);
         discard();

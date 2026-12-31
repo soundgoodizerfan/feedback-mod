@@ -17,6 +17,7 @@ import io.github.soundgoodizerfan.feedback.combat.cast.PickOnMe;
 import io.github.soundgoodizerfan.feedback.combat.cast.ScarTissue;
 import io.github.soundgoodizerfan.feedback.combat.cast.StaffGuard;
 import io.github.soundgoodizerfan.feedback.combat.cast.StepIn;
+import io.github.soundgoodizerfan.feedback.combat.cast.Toro;
 import io.github.soundgoodizerfan.feedback.combat.hit.FistStances;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.parry.Parrying;
@@ -86,7 +87,7 @@ public final class DamageResolver {
         }
     }
 
-    private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Sliding::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Parrying::onIncoming,
+    private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Sliding::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Toro::onIncoming, Parrying::onIncoming,
             Catching::onIncoming,
             JewelCharms::onHurt);
     private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(StepIn::onIncoming, HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,

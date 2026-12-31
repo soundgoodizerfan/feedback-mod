@@ -50,15 +50,20 @@ final class Afterimage extends ArmorStand {
         ServerLevel lv = p.serverLevel();
         Afterimage copy = new Afterimage(p);
         lv.addFreshEntity(copy);
-        for (LivingEntity e : Casts.near(p, p.position(), REACH))
-            if (e instanceof Mob m && m.getTarget() == p) {
-                Evade.lose(m, p, TICKS);
-                m.setTarget(copy);
-                if (m.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED))
-                    m.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, copy);
-            }
+        lure(p, copy, TICKS, REACH);
         CastFx.pulse(lv, p.position().add(0, 1, 0), Vec3.ZERO, CastFx.SHADOW, 1.2f, 8);
         CastFx.sound(lv, p.position(), FSounds.CAST_VEIL.get(), 0.8f, 1.4f);
+    }
+
+    /** Every creature after {@code p} within {@code reach} goes for {@code decoy} instead, for {@code ticks}. */
+    static void lure(ServerPlayer p, LivingEntity decoy, int ticks, double reach) {
+        for (LivingEntity e : Casts.near(p, p.position(), reach))
+            if (e instanceof Mob m && m.getTarget() == p) {
+                Evade.lose(m, p, ticks);
+                m.setTarget(decoy);
+                if (m.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED))
+                    m.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, decoy);
+            }
     }
 
     @Override

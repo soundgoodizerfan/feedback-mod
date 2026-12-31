@@ -21,6 +21,16 @@ public final class FEntities {
             () -> EntityType.Builder.<ThrownWeapon>of(ThrownWeapon::new, MobCategory.MISC).sized(0.5f, 0.5f)
                     .clientTrackingRange(8).updateInterval(1).build("thrown_weapon"));
 
+    /** A shield thrown flat; see {@code combat/cast/Discus}. */
+    public static final DeferredHolder<EntityType<?>, EntityType<io.github.soundgoodizerfan.feedback.combat.cast.Discus>> DISCUS = ENTITIES.register("discus",
+            () -> EntityType.Builder.<io.github.soundgoodizerfan.feedback.combat.cast.Discus>of(io.github.soundgoodizerfan.feedback.combat.cast.Discus::new, MobCategory.MISC)
+                    .sized(0.7f, 0.25f).clientTrackingRange(8).updateInterval(1).build("discus"));
+
+    /** A cloak left standing; see {@code combat/cast/EmptyCoat}. */
+    public static final DeferredHolder<EntityType<?>, EntityType<io.github.soundgoodizerfan.feedback.combat.cast.EmptyCoat>> EMPTY_COAT = ENTITIES.register("empty_coat",
+            () -> EntityType.Builder.<io.github.soundgoodizerfan.feedback.combat.cast.EmptyCoat>of(io.github.soundgoodizerfan.feedback.combat.cast.EmptyCoat::new, MobCategory.MISC)
+                    .sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("empty_coat"));
+
     /** A shield stood in the ground as cover; see {@code entity/PlantedShield}. */
     public static final DeferredHolder<EntityType<?>, EntityType<io.github.soundgoodizerfan.feedback.entity.PlantedShield>> PLANTED_SHIELD =
             ENTITIES.register("planted_shield", () -> EntityType.Builder
@@ -68,5 +78,7 @@ public final class FEntities {
 
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
+                event.put(EMPTY_COAT.get(), net.minecraft.world.entity.decoration.ArmorStand.createAttributes().build()));
     }
 }

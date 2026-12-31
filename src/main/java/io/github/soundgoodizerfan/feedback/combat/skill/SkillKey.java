@@ -92,11 +92,16 @@ public final class SkillKey {
     public static final String WITH_ME = "with_me";
 
     public static final String CATCH = "catch";
+    public static final String EMPTY_COAT = "empty_coat";
+    public static final String DISCUS = "discus";
     public static final String FRIENDLY_FIRE = "friendly_fire";
     public static final String PASS_ALONG = "pass_along";
     public static final String PICK_ON_ME = "pick_on_me";
     public static final String SLIDE = "slide";
+    public static final String SNOWPLOW = "snowplow";
     public static final String STARE_DOWN = "stare_down";
+    public static final String TORO = "toro";
+    public static final String SUN_FLASH = "sun_flash";
     public static final String WRECKING_BALL = "wrecking_ball";
 
     /** Ids that only worn gear grants, so no style teaches them. */

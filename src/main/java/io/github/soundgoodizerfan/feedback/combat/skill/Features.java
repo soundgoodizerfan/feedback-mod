@@ -49,6 +49,8 @@ public final class Features {
             case "hook" -> hook(main);
             case "blade" -> "blade".equals(io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(main)) && !ModularStacks.broken(main);
             case "shield" -> shield(main) || shield(who.getOffhandItem());
+            case "cloak" -> who instanceof Player p && !worn(p).isEmpty();
+            case "mirror" -> mirror(main) || mirror(who.getOffhandItem()) || mirror(who.getItemBySlot(EquipmentSlot.CHEST));
             case "staff" -> staff(main);
             case "thrust" -> who instanceof Player p && thrust(p);
             case "winch" -> who instanceof Player p && WinchDrive.fitted(p);
@@ -63,6 +65,8 @@ public final class Features {
     public static boolean carries(ItemStack stack, String feature) {
         return switch (feature) {
             case "shield" -> shield(stack);
+            case "cloak" -> cloak(stack);
+            case "mirror" -> mirror(stack);
             case "thrust" -> thruster(stack);
             case "winch" -> winch(stack);
             default -> false;
@@ -187,6 +191,53 @@ public final class Features {
         GearBuild d = ModularStacks.build(stack);
         GearType type = d == null ? null : GearData.known().types().get(d.type());
         return type != null && type.behaviour().equals("shield") && !ModularStacks.broken(stack);
+    }
+
+    /** STAND-IN: the reflectivity from which a face throws a clean image of the sun (tin and gold do; iron and steel do not). */
+    private static final float MIRROR = 0.7f;
+
+    /** A shield or a chestplate whose face is bright metal, with nothing smeared over it. */
+    public static boolean mirror(ItemStack stack) {
+        GearBuild d = ModularStacks.build(stack);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        if (type == null || !type.behaviour().equals("shield") && !type.equip().equals("chest") || ModularStacks.broken(stack)
+                || stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SMEAR.get()))
+            return false;
+        var face = io.github.soundgoodizerfan.feedback.combat.kick.Boot.wearingMaterial(stack);
+        return face != null && face.separation().reflectivity().orElse(0f) >= MIRROR;
+    }
+
+    /** Loose cloth hung from the shoulders. */
+    public static boolean cloak(ItemStack stack) {
+        GearBuild d = ModularStacks.build(stack);
+        return d != null && d.fill("cloak_cloth") != null && !ModularStacks.broken(stack);
+    }
+
+    private static java.util.Optional<top.theillusivec4.curios.api.SlotResult> hung(Player p) {
+        return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).flatMap(inv -> inv.findFirstCurio(Features::cloak));
+    }
+
+    /** The cloak {@code p} wears, or empty: the worn stack itself. */
+    public static ItemStack worn(Player p) {
+        return hung(p).map(top.theillusivec4.curios.api.SlotResult::stack).orElse(ItemStack.EMPTY);
+    }
+
+    /** Takes the worn cloak off {@code p}. @return it, or empty with none worn */
+    public static ItemStack takeCloak(Player p) {
+        var found = hung(p).orElse(null);
+        if (found == null)
+            return ItemStack.EMPTY;
+        ItemStack cloak = found.stack().copy();
+        top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p)
+                .ifPresent(inv -> inv.setEquippedCurio(found.slotContext().identifier(), found.slotContext().index(), ItemStack.EMPTY));
+        return cloak;
+    }
+
+    /** Wears {@code p}'s cloak by {@code amount}, never to its end. */
+    public static void wearCloak(Player p, int amount) {
+        ItemStack cloak = worn(p);
+        if (!cloak.isEmpty() && !p.hasInfiniteMaterials())
+            cloak.setDamageValue(cloak.getDamageValue() + ModularStacks.cap(cloak, amount));
     }
 
     private static boolean face(ItemStack weapon, Predicate<GearBuild.Fill> test) {

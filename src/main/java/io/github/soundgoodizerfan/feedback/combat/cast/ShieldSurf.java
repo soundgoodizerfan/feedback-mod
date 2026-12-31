@@ -146,6 +146,13 @@ public final class ShieldSurf {
         p.setDeltaMovement(r.way.x * r.speed, p.getDeltaMovement().y, r.way.z * r.speed);
     }
 
+    /** Whoever the ride has met may be met again. */
+    static void forget(ServerPlayer p) {
+        Ride r = HELD.get(p.getUUID());
+        if (r != null)
+            r.met.clear();
+    }
+
     /** Why {@code p} cannot be on a shield now, or null. */
     private static String barred(ServerPlayer p) {
         CombatPhase phase = CombatState.of(p).phase();
@@ -185,6 +192,7 @@ public final class ShieldSurf {
         if (step != null)
             step.removeModifier(STEP);
         Ride r = HELD.get(p.getUUID());
+        Snowplow.end(p, r == null ? Vec3.ZERO : r.way);
         Feedback.LOGGER.info("[surf] {} off: {}, {} blocks", p.getScoreboardName(), why, r == null ? 0 : Math.round(r.distance));
     }
 
@@ -243,6 +251,7 @@ public final class ShieldSurf {
             wear(p, r, shield); // the last point breaks nothing: the next tick finds no shield and steps off
         if (r.blown == null)
             keep(p, r);
+        Snowplow.tick(p, r.way, r.speed);
     }
 
     /** A face of blocks ahead that no step gets over. */
@@ -281,8 +290,9 @@ public final class ShieldSurf {
             double speed = r.speed;
             float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(e) + BodyMass.worn(e);
             boolean stops = Unmoved.on(e) || theirs > mine * DefenceTuning.SURF_RAM_STOP;
+            boolean carried = !stops && Snowplow.takes(p, e);
             io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(p, p.getItemInHand(Surfing.hand(p.getData(FCombat.SURF))),
-                    () -> strike(p, e, way, speed, mine, theirs));
+                    () -> strike(p, e, way, speed, mine, theirs, carried));
             double left = stops ? 0 : speed * mine / (mine + theirs * DefenceTuning.SURF_RAM_DRAG);
             send(p, r, left);
             Feedback.LOGGER.info("[surf] {} rams {}: {} Mu into {} Mu, speed {} to {}", p.getScoreboardName(), e.getName().getString(),
@@ -295,12 +305,14 @@ public final class ShieldSurf {
         return false;
     }
 
-    private static void strike(ServerPlayer p, LivingEntity t, Vec3 way, double speed, float mine, float theirs) {
+    private static void strike(ServerPlayer p, LivingEntity t, Vec3 way, double speed, float mine, float theirs, boolean carried) {
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p),
                 (float) (DefenceTuning.SURF_RAM_DAMAGE * speed * Mth.clamp(mine / ParryTuning.PLAYER_MASS, 1f, 2f)));
         if (Casts.stagger(p, t, new Work((float) (mine * speed * FTuning.GRAVITY_BLOCKS_PER_S2))))
             StateMoves.land(p, "shield_surf", t);
+        if (carried)
+            return;
         // mostly off the line, to whichever side the body already is
         Vec3 aside = new Vec3(-way.z, 0, way.x);
         if (t.position().subtract(p.position()).dot(aside) < 0)

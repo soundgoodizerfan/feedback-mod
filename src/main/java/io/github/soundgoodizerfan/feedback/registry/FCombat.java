@@ -45,6 +45,12 @@ public final class FCombat {
     public static final Supplier<AttachmentType<Integer>> SURF = ATTACHMENTS.register("surf",
             () -> AttachmentType.builder(() -> 0).sync(net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
 
+    /** Whether the nose of the surfed shield is up (Snowplow), and whether the cloak is held out (Toro): synced to every watcher, transient. */
+    public static final Supplier<AttachmentType<Boolean>> PLOW = ATTACHMENTS.register("plow",
+            () -> AttachmentType.builder(() -> false).sync(net.minecraft.network.codec.ByteBufCodecs.BOOL).build());
+    public static final Supplier<AttachmentType<Boolean>> TORO = ATTACHMENTS.register("toro",
+            () -> AttachmentType.builder(() -> false).sync(net.minecraft.network.codec.ByteBufCodecs.BOOL).build());
+
     // --- skill pools (own block) ---
     /** Points per tree, bought nodes, recent awards: persisted, kept on death, synced to the owner only. */
     public static final Supplier<AttachmentType<io.github.soundgoodizerfan.feedback.combat.skill.SkillPools>> SKILLS =

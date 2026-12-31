@@ -398,7 +398,8 @@ final class CurioGeo {
                     + Mth.sin(Mth.lerp(partialTick, player.walkDistO, player.walkDist) * 6f) * 32f * Mth.lerp(partialTick, player.oBob, player.bob);
             back = Mth.clamp((float) (dx * sin + dz * cos) * 100f, 0f, 150f) / 2f;
         }
-        float[] out = {back + lift, 0f, 0f};
+        float[] out = wearer.getData(io.github.soundgoodizerfan.feedback.registry.FCombat.TORO) ? new float[] {25f, 0f, 70f} // held out to one side
+                : new float[] {back + lift, 0f, 0f};
         if (Feedback.LOGGER.isDebugEnabled())
             Feedback.LOGGER.debug("Cloak swing x {} y {} z {}", out[0], out[1], out[2]);
         return out;

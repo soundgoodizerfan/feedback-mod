@@ -140,6 +140,8 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.FEAST.get(), io.github.soundgoodizerfan.feedback.client.render.FeastRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.SHEAVE.get(), io.github.soundgoodizerfan.feedback.client.combat.HoistRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.WINCH.get(), io.github.soundgoodizerfan.feedback.client.combat.LineRenderer::new);
+        event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.DISCUS.get(), io.github.soundgoodizerfan.feedback.client.combat.DiscusRenderer::new);
+        event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.EMPTY_COAT.get(), io.github.soundgoodizerfan.feedback.client.item.EmptyCoatRenderer::new);
         event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.THROWN_WEAPON.get(),
                 ThrownWeaponRenderer::new);
         event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.GRAPPLE_HOOK.get(),
