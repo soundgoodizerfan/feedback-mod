@@ -3,7 +3,7 @@
   "half": "defence",
   "order": 1,
   "levels": [
-    {"stat": "health", "amount": 1, "skill": {"id": "grab", "rearm": "time", "leaves": ["pinned"]}},
+    {"stat": "health", "amount": 1, "skill": {"id": "grab", "rearm": "time", "leaves": ["pinned"], "opens": [{"id": "reel_in", "rearm": "time", "needs_feature": "winch", "leaves": ["pinned"]}]}},
     {"stat": "knockback_resistance", "amount": 0.05},
     {"stat": "carry", "amount": 8, "skill": {"id": "brace", "rearm": "time"}},
     {"stat": "footing", "amount": 0.05},

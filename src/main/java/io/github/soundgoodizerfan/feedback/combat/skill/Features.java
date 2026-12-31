@@ -16,6 +16,8 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.suit.ExoSuit;
 import io.github.soundgoodizerfan.feedback.suit.SuitModules;
 import io.github.soundgoodizerfan.feedback.suit.SuitServer;
+import io.github.soundgoodizerfan.feedback.suit.WinchDrive;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.GunLayout;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
@@ -49,6 +51,7 @@ public final class Features {
             case "shield" -> shield(main) || shield(who.getOffhandItem());
             case "staff" -> staff(main);
             case "thrust" -> who instanceof Player p && thrust(p);
+            case "winch" -> who instanceof Player p && WinchDrive.fitted(p);
             case "heavy" -> heavy(struck(who));
             case "quick" -> quick(who);
             case "light" -> !struck(who).isEmpty() && quick(who);
@@ -61,6 +64,7 @@ public final class Features {
         return switch (feature) {
             case "shield" -> shield(stack);
             case "thrust" -> thruster(stack);
+            case "winch" -> winch(stack);
             default -> false;
         };
     }
@@ -73,6 +77,18 @@ public final class Features {
         if (!p.level().isClientSide)
             return SuitServer.lifts(p);
         return ExoSuit.hasBay(p.getItemBySlot(EquipmentSlot.CHEST)) && ExoSuit.of(p).lifts();
+    }
+
+    /** A winch module, or a chestplate or exo bracer with one fitted. */
+    private static boolean winch(ItemStack stack) {
+        GearBuild d = ModularStacks.build(stack);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        if (type == null || ModularStacks.broken(stack))
+            return false;
+        ModularFigures f = ModularStacks.figures(stack);
+        if (type.behaviour().equals("held_module"))
+            return f != null && Math.round(f.get(Fig.SUIT_ATT_1)) == SuitModules.WINCH;
+        return (type.equip().equals("chest") || stack.is(FModular.EXO_BRACER.get())) && SuitModules.has(stack, SuitModules.WINCH);
     }
 
     /** A thruster module, or a chestplate or boots with one fitted: a thruster on the legs only dashes. */

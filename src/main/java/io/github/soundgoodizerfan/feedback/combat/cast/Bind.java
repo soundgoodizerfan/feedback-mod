@@ -43,6 +43,16 @@ public final class Bind {
             PARRIED.put(p.getUUID(), foe);
     }
 
+    /** Whose blow {@code p} parried by hand a moment ago, or null. */
+    static LivingEntity parried(ServerPlayer p) {
+        return PARRIED.get(p.getUUID());
+    }
+
+    /** That parry is spent. */
+    static void forget(ServerPlayer p) {
+        PARRIED.remove(p.getUUID());
+    }
+
     static boolean act(ServerPlayer p) {
         LivingEntity foe = PARRIED.get(p.getUUID());
         if (foe == null || !foe.isAlive() || foe.level() != p.level() || foe.distanceTo(p) > REACH)

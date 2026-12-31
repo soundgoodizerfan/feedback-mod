@@ -194,6 +194,12 @@ public final class Grabbing {
         io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, move, target);
     }
 
+    /** Ticks {@code player} has held the body in their hands. */
+    public static int heldFor(ServerPlayer player) {
+        Hold h = HOLDS.get(player.getUUID());
+        return h == null ? 0 : h.ticks();
+    }
+
     /** A creature {@code player} holds stays held while something carries both along; a player's time still runs out. */
     public static void keep(ServerPlayer player) {
         Hold h = HOLDS.get(player.getUUID());

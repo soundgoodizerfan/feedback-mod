@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.suit;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -669,5 +671,16 @@ public final class SuitModules {
         AABB box = pl.getBoundingBox().inflate(3, 1, 3);
         for (LivingEntity e : pl.level().getEntitiesOfClass(LivingEntity.class, box, x -> x.isAlive() && !Allies.of(pl, x)))
             e.hurt(pl.damageSources().playerAttack(pl), dmg);
+    }
+
+    /** Whether {@code stack}, a worn piece, carries a working {@code mechanism}. */
+    public static boolean has(ItemStack stack, int mechanism) {
+        var f = ModularStacks.figures(stack);
+        if (f == null || ModularStacks.broken(stack))
+            return false;
+        for (int i = 0; i < Fig.ATTACHMENTS; i++)
+            if (Math.round(f.get(Fig.att(i))) == mechanism && f.get(Fig.pow(i)) > 0f)
+                return true;
+        return false;
     }
 }

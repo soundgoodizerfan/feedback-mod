@@ -370,6 +370,17 @@ public final class Wrist {
             stopReel(p, r);
     }
 
+    /** The module figures of the bracer's winch under power, or null. */
+    static float[] winch(ServerPlayer p) {
+        Run r = RUNS.get(p.getUUID());
+        return r == null || !r.powered || (r.casts & SuitCast.REEL.bit()) == 0 || r.mod == null ? null : r.mod;
+    }
+
+    /** Whether {@code p} wears a bracer with a winch, from the stack itself: a client has no run. */
+    static boolean winched(Player p) {
+        return SuitModules.has(worn(p), SuitModules.WINCH);
+    }
+
     /** A cast from the bracer's modules; it fails costing nothing with no supply, on a cooldown, or with no bottle or target. */
     static boolean cast(ServerPlayer p, SuitCast c) {
         Run r = RUNS.get(p.getUUID());

@@ -673,6 +673,24 @@ public final class SuitServer {
         return blast(p, 1);
     }
 
+    /** The module figures of a chest winch under power, or null. */
+    static float[] winch(ServerPlayer p) {
+        if (!live(p) || !gives(p, SuitCast.REEL))
+            return null;
+        float[] m = ExoSuit.of(p).mod();
+        return m == null || m[SuitModules.REEL] <= 0f ? null : m;
+    }
+
+    /** {@code eu} of winding on the chest winch: its charge and its heat, with the next tick's. */
+    static boolean wind(ServerPlayer p, float eu) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null)
+            return false;
+        r.liftDraw += eu;
+        r.liftWaste += eu * ExoSuit.of(p).lossOf(SuitModules.CHEST);
+        return true;
+    }
+
     /** Heat from outside the servos goes into {@code p}'s suit, toward its cut-out. */
     public static void warm(ServerPlayer p, float tu) {
         Run r = RUNS.get(p.getUUID());

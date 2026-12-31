@@ -94,6 +94,9 @@ final class Affliction {
             for (LivingEntity other : Casts.near(s.by(), e.getBoundingBox().getCenter(), e.getBbWidth() / 2 + 2))
                 if (other != e && other.getBoundingBox().intersects(e.getBoundingBox().inflate(AfflictTuning.TOUCH)) && pass(e, other, s.by()))
                     SICK.putIfAbsent(other.getUUID(), new Sick(other, s.by(), s.until()));
+            LivingEntity tied = ChainGang.partner(e);
+            if (tied != null && pass(e, tied, s.by()))
+                SICK.putIfAbsent(tied.getUUID(), new Sick(tied, s.by(), s.until()));
         }
     }
 

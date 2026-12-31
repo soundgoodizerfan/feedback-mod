@@ -3,7 +3,7 @@
   "half": "offence",
   "order": 3,
   "levels": [
-    {"stat": "marked_damage", "amount": 0.03, "skill": {"id": "size_up", "rearm": "time", "leaves": ["marked"]}},
+    {"stat": "marked_damage", "amount": 0.03, "skill": {"id": "size_up", "rearm": "time", "leaves": ["marked"], "opens": [{"id": "string_up", "rearm": "time", "needs_feature": "winch", "leaves": ["pinned"]}]}},
     {"stat": "mark_time", "amount": 40},
     {"stat": "bank_share", "amount": 0.04, "skill": {"id": "exploit", "rearm": "strike", "needs": ["marked"], "consumes": true}},
     {"stat": "marked_damage", "amount": 0.03},

@@ -113,7 +113,12 @@ public final class FightStates {
     }
 
     private static boolean tethered(LivingEntity b) {
-        return b.hasData(FCombat.TETHERS) && !b.getData(FCombat.TETHERS).all().isEmpty();
+        if (!b.hasData(FCombat.TETHERS))
+            return false;
+        for (var t : b.getData(FCombat.TETHERS).all())
+            if (t.holds())
+                return true;
+        return false;
     }
 
     /** Stuck in a block that slows it (cobweb, powder snow, berry bush: the stuck multiplier the block set last move), or standing on one that

@@ -47,7 +47,7 @@ final class Fastball {
     private static final int LONGEST = 100;
 
     /** The throw's own fall does not hurt, however steep or long: until they land, however the flight itself ends. */
-    private static void carry(ServerPlayer p, LivingEntity ally, int ticks) {
+    static void carry(ServerPlayer p, LivingEntity ally, int ticks) {
         ally.resetFallDistance();
         if (ticks < LONGEST && ally.isAlive() && (ticks < 4 || !ally.onGround() && !ally.isInWater()))
             Casts.later(p, 1, () -> carry(p, ally, ticks + 1));

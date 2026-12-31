@@ -10,7 +10,7 @@
     {"stat": "sprint", "amount": 0.04, "skill": {"id": "pocket_sand", "rearm": "time", "leaves": ["disordered"]}},
     {"stat": "safe_fall", "amount": 1},
     {"stat": "quiet", "amount": 0.12, "skill": {"id": "slide", "rearm": "time", "moves_you": true, "opens": [{"id": "shield_surf", "rearm": "time", "needs_feature": "shield", "moves_you": true}]}},
-    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "vault", "rearm": "time", "leaves": ["unaware"], "moves_you": true}},
+    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "vault", "rearm": "time", "leaves": ["unaware"], "moves_you": true, "opens": [{"id": "slingshot", "rearm": "time", "needs_feature": "winch", "moves_you": true}]}},
     {"stat": "sprint", "amount": 0.04, "modifier": "low_guard"},
     {"stat": "safe_fall", "amount": 1, "skill": {"id": "hamstring", "rearm": "time", "needs_feature": "quick", "leaves": ["pinned"]}},
     {"stat": "quiet", "amount": 0.12, "skill": {"id": "follow_through", "rearm": "time"}},
