@@ -15602,7 +15602,7 @@
   "skill.feedback.move.reel_in.desc": "Cast: your winch snaps a line to the body you look at, up to ten blocks off, and pulls it into your hands. One heavier than you brings you to it instead, and you hold nothing. Costs stamina and the winch's charge.",
   "skill.feedback.move.reel_in.hint": "A Tank would pull people in with this.",
   "skill.feedback.move.wrecking_ball": "Wrecking Ball",
-  "skill.feedback.move.wrecking_ball.desc": "Cast, with a foe in your hands: hold to swing them round you on the line, faster for three seconds, into everyone near. Let go and they fly the way you look. A wall stops them and hurts them. You are slow meanwhile, and a player slips free after a second. Costs stamina and the winch's charge.",
+  "skill.feedback.move.wrecking_ball.desc": "Cast, with a foe in your hands: hold to swing them round you on the line, faster for three seconds, into everyone near. Let go, or wait the three seconds out, and they fly the way you look. A wall stops them and hurts them. You are slow meanwhile, and a player slips free after a second. Costs stamina and the winch's charge.",
   "skill.feedback.move.wrecking_ball.hint": "A brawler would swing somebody on this line.",
   "skill.feedback.move.slingshot": "Slingshot",
   "skill.feedback.move.slingshot.desc": "Cast: hook a body up to eight blocks off and swing half round it. You leave with the speed you came with, so run first. A wall ends it. Costs stamina and the winch's charge.",
