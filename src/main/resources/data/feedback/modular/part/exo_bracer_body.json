@@ -20,18 +20,18 @@
   },
   "variants": [
     {
-      "name": "exo_bracer_slim",
-      "cells": 2,
-      "params": {
-        "bays": 1,
-        "upgrades": 2
-      }
-    },
-    {
       "name": "exo_bracer_standard",
       "cells": 3,
       "params": {
         "bays": 2,
+        "upgrades": 2
+      }
+    },
+    {
+      "name": "exo_bracer_slim",
+      "cells": 2,
+      "params": {
+        "bays": 1,
         "upgrades": 2
       }
     },
