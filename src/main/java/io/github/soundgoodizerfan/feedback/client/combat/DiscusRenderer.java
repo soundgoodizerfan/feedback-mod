@@ -22,14 +22,20 @@ public class DiscusRenderer extends EntityRenderer<Discus> {
     /** Degrees a tick. */
     private static final float SPIN = 40f;
 
+    /** Ticks after the throw that its thrower does not see it. */
+    private static final int UNSEEN = 3;
+
     public DiscusRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
     public void render(Discus entity, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        // it leaves from the eye: not drawn while it would fill the thrower's view
+        if (entity.tickCount < UNSEEN && entityRenderDispatcher.camera.getEntity() == entity.getOwner())
+            return;
         pose.pushPose();
-        pose.translate(0f, 0.12f, 0f);
+        pose.translate(0f, -0.1f, 0f);
         pose.mulPose(Axis.YP.rotationDegrees((entity.tickCount + partial) * SPIN));
         pose.mulPose(Axis.XP.rotationDegrees(-90f)); // face up, the grip under it
         pose.translate(0.5f, 0.5f, 0.5f); // the item renderer draws from a corner
