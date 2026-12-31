@@ -85,7 +85,7 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Eighteen casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf, Snowplow and Slingshot. Without the skill, the gear's tooltip carries a hint.
+Twenty-four casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf, Snowplow, Slingshot and Rail Run. Without the skill, the gear's tooltip carries a hint.
 
 | Cast | Skill | Gear | Tooltip hint without the skill |
 | --- | --- | --- | --- |
@@ -101,6 +101,12 @@ Eighteen casts open when you know a skill and have the gear that suits it. They 
 | [Chain Gang](#chain-gang) | [Drag In](#afflict) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A cruel mind would tie two people together with this." |
 | [Rescue Line](#rescue-line) | [Step In](#rally) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A medic would pull people out with this." |
 | [Disarm](#disarm) | [Riposte](#parry) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A duelist would take weapons away with this." |
+| [Lodestone](#lodestone) | [Pick on Me](#tank) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "A Tank would pull everyone in iron over with this." |
+| [Slow Cooker](#slow-cooker) | [Flashpoint](#afflict) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "Somebody who likes fire could cook a knight with this." |
+| [Jolt](#jolt) | [On Your Feet](#rally) | An [Exosuit](Exosuit.md) with a Module Coil in the chest, with a cell | "Somebody who looks after people could jump-start a friend with this." |
+| [Railcoin](#railcoin) | [Coin Flip](#finisher) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "Somebody who flips coins would try one down this." |
+| [Catch Field](#catch-field) | [Return Fire](#parry) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "Somebody good at parrying could stop bullets with this." |
+| [Rail Run](#rail-run) | [Wall Kick](#dodge) | An [Exosuit](Exosuit.md) with a Module Coil in the boots | "Somebody who kicks off walls could fly off iron ones in these." |
 | [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
 | [Snowplow](#snowplow) | Shield Surf | A shield in either hand | "Somebody surfing on this could take everyone along." |
 | [Discus](#discus) | [Throw](#heavy) | A shield in either hand | "A brawler could throw this." |
@@ -207,6 +213,67 @@ Within 2 seconds of parrying a blow struck by hand, takes the weapon out of the 
 
 - A creature loses the weapon for good. It comes to you only as often as the creature would have dropped it, and otherwise breaks.
 - A player's weapon goes into their pack and cannot be used for 3 seconds. With a full pack it stays in their hand, unusable for that time.
+
+### Coil casts
+
+Six casts work through a [Module Coil](Exosuit.md#upgrade-modules): Rail Run through the one in the boots, the other five through the one in the chest. The Electromagnet and Mag boots switches can be off.
+
+- They cost stamina and the suit's charge, and heat the suit. With no charge, or with the suit cut out by heat, the cast is refused at no cost.
+- They are refused while you are staggered or riding.
+- The core's metal sets how hard Lodestone pulls, Slow Cooker burns, Jolt shocks, Railcoin hits and Rail Run throws. Iron and steel give full strength, copper less than a third. Thin wiring in the module starves the coil, whatever the core.
+- A long core lets Lodestone, Slow Cooker and Rail Run reach farther. A short one makes Lodestone and Rail Run pull harder.
+
+### Lodestone
+
+Drags every foe within about 10 blocks who wears iron, steel or other magnetic armor to you, harder the more they wear. Creatures made of metal, such as iron golems, are taken too. It costs 25 stamina. Rearms on a timer.
+
+- One heavier than you drags you to it instead.
+- A player is dragged for 1 second at most.
+- Whoever it takes counts as hit by you for [Pick on Me](#tank).
+- [Allies](Combat.md#allies) and anyone [Unmoved](#tank) stay where they are.
+- Leather, or armor of a metal no magnet holds, gives it nothing to grip.
+
+### Slow Cooker
+
+A held cast, up to 4 seconds, on one body in metal armor within about 8 blocks. The metal heats and burns the wearer, from half a heart a second up to two hearts a second with a full iron set and an iron-cored coil. It costs 15 stamina, then 5 a second. Rearms on a timer.
+
+- The more metal they wear, the harder it burns. Iron and steel heat most, gold and other metals less, and a bare body or leather not at all.
+- Armor does not reduce the burn. It goes on for about 3 seconds after you stop, fading.
+- Taking the armor off stops it.
+- Keep looking at the body: after half a second out of your sight or reach, the hold ends.
+- It does not work on someone [Unmoved](#tank).
+
+### Jolt
+
+A shock from your coil, up to 4 blocks. It needs a cell in the module. It costs 15 stamina. Rearms on a timer.
+
+- On an ally, villager or unowned golem you look at who is staggered, it ends the stagger. A player also gets 30 stamina back.
+- On a foe it does a small damage that armor does not stop, and staggers one who is wet.
+
+### Railcoin
+
+Fires a metal [coin](Lathe.md) from your pack where you look. The coin is gone. It costs 20 stamina. Rearms on a timer. Leaves marked.
+
+- Iron, nickel and other magnetic metals leave fastest, then good conductors such as copper and gold.
+- A heavier coin hits harder.
+
+### Catch Field
+
+A held cast, up to 2 seconds: tridents, and iron or steel bullets, arrows and thrown weapons, that come at you from ahead stop in the air. Let go, or wait out the 2 seconds, and they fly where you look at the speed they came. You walk slowly. It costs 15 stamina, then 5 a second. Rearms on a timer.
+
+- Each shot stopped costs charge by how hard it hits. If the charge runs out, or you are staggered or roll, they fall.
+- Lead, copper and stone shot, and plain flint arrows, pass through.
+- A caught explosive shell keeps its fuse running.
+- A weapon or trident a player threw stays theirs.
+
+### Rail Run
+
+Near an iron or steel block, the coil in your boots throws you off it, about twice as far as a [Wall Kick](#dodge). It takes the block you look at within about 3 blocks, or else one underfoot or beside you. It costs 15 stamina. Rearms on a timer.
+
+- Off a floor it throws you up and ahead.
+- Each block throws you once until you land.
+- The throw cancels the fall you have built up.
+- It is refused while you are [Unmoved](#tank).
 
 ### Toro
 

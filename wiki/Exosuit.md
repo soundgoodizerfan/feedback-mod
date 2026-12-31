@@ -217,6 +217,15 @@ A powered Module Winch in the chest also opens [casts for skills you know](Skill
 - [Rescue Line](Skills.md#rescue-line), with [Step In](Skills.md#rally).
 - [Disarm](Skills.md#disarm), with [Riposte](Skills.md#parry).
 
+A powered Module Coil also opens [casts for skills you know](Skills.md#coil-casts). They heat the suit and draw its charge:
+
+- [Lodestone](Skills.md#lodestone), chest, with [Pick on Me](Skills.md#tank).
+- [Slow Cooker](Skills.md#slow-cooker), chest, with [Flashpoint](Skills.md#afflict).
+- [Jolt](Skills.md#jolt), chest with a cell, with [On Your Feet](Skills.md#rally).
+- [Railcoin](Skills.md#railcoin), chest, with [Coin Flip](Skills.md#finisher).
+- [Catch Field](Skills.md#catch-field), chest, with [Return Fire](Skills.md#parry).
+- [Rail Run](Skills.md#rail-run), boots, with [Wall Kick](Skills.md#dodge).
+
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
 A module fitted to a piece where its mechanism does nothing gives nothing there, and the diagnostic screen lists it as idle.

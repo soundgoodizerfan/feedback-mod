@@ -31,7 +31,7 @@ final class Jolt {
         LivingEntity ally = Casts.friend(p, CoilTuning.JOLT_REACH, e -> Allies.tends(p, e)
                 && (OnYourFeet.down(e) || e instanceof ServerPlayer s && Stamina.get(s) < Stamina.max(s)));
         LivingEntity t = ally != null ? ally : Casts.ahead(p, CoilTuning.JOLT_REACH, 0.8);
-        if (t == null || !p.hasLineOfSight(t))
+        if (t == null || ally == null && Allies.tends(p, t) || !p.hasLineOfSight(t)) // one it would help, and who needs none, is not shocked
             return Casts.refuse(p, "coil_aim");
         c.run(p, CoilTuning.JOLT_EU);
         Vec3 at = t.getBoundingBox().getCenter();
