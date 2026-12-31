@@ -1070,7 +1070,6 @@ Log every file here. Row: path, Soundza id, creator and title, download date, `a
 | `assets/feedback/textures/entity/feedbacker_skin.png` | a Minecraft skin supplied by the author; only its right arm is drawn, as the Feedbacker's sleeve | Author's own supply; creator and licence not recorded. Confirm before any public release. |
 | `assets/feedback/textures/entity/knuckleblaster_skin.png` | the left arm (base and outer layer) of a V2 ULTRAKILL Minecraft skin from Planet Minecraft (`V2-Ultrakill-on-planetminecraft-com.png`), supplied by the author; only the left arm is kept, drawn as the Knuckleblaster's sleeve | Creator and licence not recorded. Confirm before any public release. |
 | `assets/feedback/textures/entity/whiplash_skin.png` | the Knuckleblaster's skin arm (above) with every saturated pixel's hue turned a third of the way round the wheel, so red reads green; no pixel redrawn | As the Knuckleblaster's skin: creator and licence not recorded. Confirm before any public release. |
-| `assets/feedback/textures/entity/pip_boy_skin.png`, `assets/feedback/textures/item/pip_boy.png` | drawn for Feedback in pxl; the idea of a wrist computer is Fallout's, no asset of it is used | Original art |
 
 ### cleannrooster/forg-cleannrooster-assets (skill tree icons, 2026-10-23)
 
