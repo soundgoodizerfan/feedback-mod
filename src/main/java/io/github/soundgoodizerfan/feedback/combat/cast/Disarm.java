@@ -3,16 +3,20 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.Transient;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.suit.WinchDrive;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +24,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -43,6 +50,8 @@ final class Disarm {
         LivingEntity foe = Bind.parried(p);
         if (foe == null || !foe.isAlive() || foe.level() != p.level() || foe.distanceTo(p) > LineTuning.DISARM_REACH * w.line() || !p.hasLineOfSight(foe))
             return Casts.refuse(p, "disarm");
+        if (Allies.of(p, foe) || foe instanceof Player other && !p.canHarmPlayer(other))
+            return Casts.refuse(p, "disarm");
         ItemStack held = foe.getMainHandItem();
         if (held.isEmpty() || Unmoved.on(foe) || !(foe instanceof Mob) && !(foe instanceof ServerPlayer))
             return Casts.refuse(p, "disarm_bare");
@@ -65,7 +74,8 @@ final class Disarm {
 
     private static void take(ServerPlayer p, Mob foe, ItemStack held) {
         // Over 1 is a weapon it picked up, which vanilla always gives back as it is.
-        float chance = foe.getEquipmentDropChance(EquipmentSlot.MAINHAND);
+        // A fox holds what it picked up in its mouth and always drops it, whatever its chance says.
+        float chance = foe instanceof Fox ? 2f : foe.getEquipmentDropChance(EquipmentSlot.MAINHAND);
         ItemStack drop = held.copy();
         foe.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         if (foe.getRandom().nextFloat() >= chance) {
@@ -75,42 +85,82 @@ final class Disarm {
         if (chance <= 1f && drop.isDamageableItem()) // worn as a dead creature's weapon is
             drop.setDamageValue(drop.getMaxDamage() - foe.getRandom().nextInt(1 + foe.getRandom().nextInt(Math.max(drop.getMaxDamage() - 3, 1))));
         Vec3 from = foe.getEyePosition().add(0, -0.3, 0), way = p.position().add(0, 0.5, 0).subtract(from);
-        ItemEntity item = new ItemEntity(foe.level(), from.x, from.y, from.z, drop, way.x * 0.12, LineTuning.DISARM_FLY, way.z * 0.12);
+        ItemEntity item = new ItemEntity(foe.level(), from.x, from.y, from.z, drop, way.x * LineTuning.DISARM_COME, LineTuning.DISARM_FLY, way.z * LineTuning.DISARM_COME);
         item.setPickUpDelay(10);
         foe.level().addFreshEntity(item);
     }
 
-    /** The weapon goes to a free place in the pack; with none it stays where it is, and {@link #onTick} keeps the hand off it. */
+    /** The weapon goes to a free place in the pack; with none it stays where it is, and nothing can be done with it. */
     private static void pack(ServerPlayer other) {
-        Inventory inv = other.getInventory();
-        ItemStack held = inv.getSelected();
-        for (int i = Inventory.getSelectionSize(); i < inv.items.size(); i++)
-            if (inv.items.get(i).isEmpty()) {
-                inv.items.set(i, held);
-                inv.items.set(inv.selected, ItemStack.EMPTY);
-                break;
-            }
+        ItemStack held = other.getMainHandItem();
         TAKEN.put(other.getUUID(), held.copy());
         other.getCooldowns().addCooldown(held.getItem(), LineTuning.DISARM_TICKS);
-        other.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.feedback.disarmed", held.getHoverName()), true);
-        off(other, held);
+        other.displayClientMessage(Component.translatable("message.feedback.disarmed", held.getHoverName()), true);
+        stow(other, EquipmentSlot.MAINHAND);
+        off(other);
     }
 
-    /** Moves {@code other}'s hand to a place that does not hold {@code weapon}. */
-    private static void off(Player other, ItemStack weapon) {
-        Inventory inv = other.getInventory();
-        for (int i = 0; i < Inventory.getSelectionSize() && ItemStack.isSameItemSameComponents(inv.getSelected(), weapon); i++)
+    /** Moves what is in {@code hand} to a free place in the pack, if there is one. */
+    private static void stow(ServerPlayer who, EquipmentSlot hand) {
+        Inventory inv = who.getInventory();
+        for (int i = Inventory.getSelectionSize(); i < inv.items.size(); i++)
+            if (inv.items.get(i).isEmpty()) {
+                inv.items.set(i, who.getItemBySlot(hand));
+                who.setItemSlot(hand, ItemStack.EMPTY);
+                return;
+            }
+    }
+
+    /** Moves {@code who}'s hand to a place that does not hold the weapon they lost. */
+    private static void off(ServerPlayer who) {
+        Inventory inv = who.getInventory();
+        for (int i = 0; i < Inventory.getSelectionSize() && taken(who, inv.getSelected()); i++)
             inv.selected = (inv.selected + 1) % Inventory.getSelectionSize();
-        if (other instanceof ServerPlayer s)
-            s.connection.send(new ClientboundSetCarriedItemPacket(inv.selected));
+        who.connection.send(new ClientboundSetCarriedItemPacket(inv.selected));
+    }
+
+    /** Whether {@code stack} is the weapon {@code who} has just lost: by what it is built of, since its charge, heat and wear go on changing. */
+    private static boolean taken(Player who, ItemStack stack) {
+        ItemStack lost = TAKEN.size() == 0 || stack.isEmpty() ? null : TAKEN.get(who.getUUID());
+        if (lost == null || !ItemStack.isSameItem(lost, stack))
+            return false;
+        var build = ModularStacks.build(lost);
+        return build == null || build.equals(ModularStacks.build(stack));
     }
 
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         if (TAKEN.size() == 0 || !(event.getEntity() instanceof ServerPlayer p))
             return;
-        ItemStack weapon = TAKEN.get(p.getUUID());
-        if (weapon != null && ItemStack.isSameItemSameComponents(p.getMainHandItem(), weapon))
-            off(p, weapon);
+        if (taken(p, p.getMainHandItem()))
+            off(p);
+        if (taken(p, p.getOffhandItem()))
+            stow(p, EquipmentSlot.OFFHAND);
+    }
+
+    // The hand is moved once a tick; these stop a blow or a use that comes before it, and one with nowhere to move to.
+
+    @SubscribeEvent
+    public static void onAttack(AttackEntityEvent event) {
+        if (taken(event.getEntity(), event.getEntity().getMainHandItem()))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onUse(PlayerInteractEvent.RightClickItem event) {
+        if (taken(event.getEntity(), event.getItemStack()))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (taken(event.getEntity(), event.getItemStack()))
+            event.setUseItem(TriState.FALSE);
+    }
+
+    @SubscribeEvent
+    public static void onUseOn(PlayerInteractEvent.EntityInteract event) {
+        if (taken(event.getEntity(), event.getItemStack()))
+            event.setCanceled(true);
     }
 }

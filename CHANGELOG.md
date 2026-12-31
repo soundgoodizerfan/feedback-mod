@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-31
 
+- Seven casts opened by a winch in an exosuit's chest or an Exo Bracer: Reel In (Grab) pulls a foe into your hands, Wrecking Ball (Throw) swings the one you hold round you, Slingshot (Vault) swings you round a foe, String Up (Size Up) hangs a marked body from the ceiling, Chain Gang (Drag In) ties two foes together, Rescue Line (Step In) pulls an ally out, Disarm (Riposte) takes a weapon after a parry (see Skills, Casts opened by gear).
 - Four casts opened by an exosuit's thrusters: Scorch (Slam) hovers and burns what is below, Air Step (Shadow Step) sidesteps in the air, Afterburner (Barge) charges until a wall, Exhaust Seal (Cauterize) closes a wound on the exhaust (see Skills, Casts opened by gear).
 - A bracer or Exo Bracer takes one fitting: a Sprung Plate punches projectiles back, a Blast Chamber gives a heavy punch and a shockwave that burns powder, a Line Launcher throws a barbed spear on a line (see Bracer Fittings).
 - The Feedbacker, Knuckleblaster and Whiplash are found bracers with a look of their own, in nether fortresses, woodland mansions and desert temples, and no longer crafted relics. The Pip-Boy, an Exo Bracer, joins them in trial chambers and ancient cities (see Special Loot).

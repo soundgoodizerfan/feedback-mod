@@ -57,7 +57,7 @@ final class Slingshot {
         @Override
         boolean tick() {
             if (!hub.isAlive() || hub.isRemoved() || hub.level() != by.level() || Lines.busy(by) || ticks > LineTuning.SLING_TICKS
-                    || ticks > 1 && by.horizontalCollision || !WinchDrive.run(by, 1))
+                    || !WinchDrive.run(by, 1))
                 return false;
             // Steered from where they are, not from where they should be: a player's own client moves them, a few ticks behind.
             Vec3 out = by.position().subtract(hub.position()).multiply(1, 0, 1);
@@ -70,6 +70,9 @@ final class Slingshot {
                 by.hurtMarked = true;
                 return false;
             }
+            // Looked for ahead: the server never sees a player run into a wall, only stop.
+            if (!by.level().noBlockCollision(by, by.getBoundingBox().inflate(-0.05).move(along.scale(speed))))
+                return false;
             double near = LineTuning.SLING_NEAR + hub.getBbWidth() / 2;
             arm = arm > near ? Math.max(near, arm - Math.min(wind, speed) * 0.7) : arm;
             // The pull that bends a straight run into the circle, and what brings them onto it.

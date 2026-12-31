@@ -49,7 +49,7 @@ final class ReelIn {
     }
 
     private static void snap(ServerPlayer p, LivingEntity t, WinchDrive w, boolean friend) {
-        boolean mine = Lines.mass(t) > Lines.mass(p) || t.isPassenger();
+        boolean mine = Lines.mass(t) > Lines.mass(p) || t.isPassenger() || t.isVehicle();
         LivingEntity body = mine ? p : t, end = mine ? t : p;
         Lines.out(new Draw(p, body, end, Lines.rate(w, body), friend), new Tether.Anchor.OnEntity(end.getId()), p.distanceTo(t));
         CastFx.streak(p.serverLevel(), p.position().add(0, 1.1, 0), t.getBoundingBox().getCenter(), friend ? CastFx.GOLD : CastFx.STEEL, 0.06f, 6);
@@ -88,6 +88,11 @@ final class ReelIn {
             Vec3 way = body.position().subtract(end.position());
             Lines.draw(body, end.position().add(way.scale((near - 0.3) / way.length())), speed);
             return true;
+        }
+
+        @Override
+        float kind() {
+            return friend || body == by ? Tether.CARRY : 0f;
         }
 
         private void arrive() {

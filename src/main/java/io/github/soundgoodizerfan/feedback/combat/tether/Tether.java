@@ -19,7 +19,7 @@ import java.util.UUID;
  * @param sourceId      the thing that made it (the harpoon entity's uuid); one tether per source
  * @param anchor        what the line is fixed to; the held body is reeled toward it
  * @param ropeLength    the line's length in blocks
- * @param reelRate      blocks per tick the line draws the body in; 0 for none, {@link #TIE} for a tie
+ * @param reelRate      blocks per tick the line draws the body in; 0 for none, {@link #TIE} for a tie, {@link #CARRY} for a carry
  * @param vulnerability damage-taken multiplier while held
  * @param release       when the source lets go on its own
  */
@@ -28,9 +28,12 @@ public record Tether(UUID sourceId, Anchor anchor, float ropeLength, float reelR
     /** The {@link #reelRate} of a tie: it keeps two bodies near each other and holds neither. */
     public static final float TIE = -1f;
 
-    /** Whether the line holds the body, rather than only tying it to another. */
+    /** The {@link #reelRate} of a line that carries the body for its own good: nothing to break free of. */
+    public static final float CARRY = -2f;
+
+    /** Whether the line holds the body, rather than tying it to another or carrying it. */
     public boolean holds() {
-        return reelRate != TIE;
+        return reelRate >= 0f;
     }
 
     /** What the line is fixed to. */

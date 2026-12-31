@@ -48,9 +48,9 @@ final class Lines {
         /** Works one tick. @return whether the line stays out. */
         abstract boolean tick();
 
-        /** Whether it only ties its body to another. */
-        boolean tie() {
-            return false;
+        /** How the line takes its body: the {@link Tether#reelRate} it is drawn with. */
+        float kind() {
+            return body == by ? Tether.CARRY : 0f;
         }
 
         /** The line is gone, for whatever reason. */
@@ -67,8 +67,12 @@ final class Lines {
     private Lines() {
     }
 
-    /** Whether {@code p} has a winch under power to cast {@code cast} with; says why not. */
+    /** Whether {@code p} has a winch under power to cast {@code cast} with; says why not, as it does for one staggered or riding. */
     static WinchDrive drive(ServerPlayer p, String cast) {
+        if (busy(p)) {
+            p.displayClientMessage(Component.translatable("message.feedback.cast_refused.winch_busy", Component.translatable("skill.feedback.move." + cast)), true);
+            return null;
+        }
         WinchDrive w = WinchDrive.of(p);
         if (w == null)
             p.displayClientMessage(Component.translatable("message.feedback.cast_refused.winch_power", Component.translatable("skill.feedback.move." + cast)), true);
@@ -87,7 +91,7 @@ final class Lines {
     /** Puts {@code line} out on its body, fixed to {@code anchor}. */
     static void out(Line line, Tether.Anchor anchor, double length) {
         cut(line.by);
-        Tethers.add(line.body, new Tether(line.id, anchor, (float) Math.max(LineTuning.SHORTEST, length), line.tie() ? Tether.TIE : 0f, 1f, new Tether.Release(0, LineTuning.LONGEST)));
+        Tethers.add(line.body, new Tether(line.id, anchor, (float) Math.max(LineTuning.SHORTEST, length), line.kind(), 1f, new Tether.Release(0, LineTuning.LONGEST)));
         OUT.put(line.by.getUUID(), line);
     }
 

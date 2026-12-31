@@ -51,7 +51,8 @@ final class WreckingBall {
     private static void letGo(ServerPlayer p) {
         if (Lines.of(p) instanceof Ball b) {
             Lines.cut(p);
-            b.hurl();
+            if (p.isAlive() && !p.hasDisconnected() && !Lines.busy(p)) // else the line only drops it
+                b.hurl();
         }
     }
 
@@ -102,7 +103,7 @@ final class WreckingBall {
         private void strike() {
             Vec3 way = new Vec3(-Math.sin(angle), 0, Math.cos(angle));
             for (LivingEntity e : Casts.near(by, body.getBoundingBox().getCenter(), body.getBbWidth() + 2)) {
-                if (e == body || !e.getBoundingBox().intersects(body.getBoundingBox().inflate(LineTuning.BALL_STRIKE)) || ticks < met.getOrDefault(e.getUUID(), 0))
+                if (e == body || !body.hasLineOfSight(e) || !e.getBoundingBox().intersects(body.getBoundingBox().inflate(LineTuning.BALL_STRIKE)) || ticks < met.getOrDefault(e.getUUID(), 0))
                     continue;
                 met.put(e.getUUID(), ticks + LineTuning.BALL_AGAIN);
                 float hurt = (float) Math.min(LineTuning.BALL_MOST, LineTuning.BALL_HURT * speed * Lines.mass(body) / 100);

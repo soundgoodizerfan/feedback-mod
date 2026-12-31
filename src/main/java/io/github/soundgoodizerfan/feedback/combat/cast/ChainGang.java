@@ -33,10 +33,10 @@ final class ChainGang {
         if (w == null)
             return false;
         LivingEntity a = Casts.ahead(p, LineTuning.REACH * w.line(), LineTuning.AIM);
-        if (a == null || !p.hasLineOfSight(a))
+        if (a == null || !p.hasLineOfSight(a) || a.isPassenger())
             return Casts.refuse(p, "winch_nobody");
         LivingEntity b = Casts.near(p, a.position(), LineTuning.CHAIN_NEAR).stream()
-                .filter(e -> e != a && e.distanceTo(a) <= LineTuning.CHAIN_NEAR && a.hasLineOfSight(e)).min(Comparator.comparingDouble(a::distanceToSqr)).orElse(null);
+                .filter(e -> e != a && !e.isPassenger() && e.distanceTo(a) <= LineTuning.CHAIN_NEAR && a.hasLineOfSight(e)).min(Comparator.comparingDouble(a::distanceToSqr)).orElse(null);
         if (b == null)
             return Casts.refuse(p, "chain_gang");
         if (!WinchDrive.run(p, LineTuning.CHAIN_WIND))
@@ -48,11 +48,14 @@ final class ChainGang {
         return true;
     }
 
-    /** The body {@code e} is tied to, or null. */
+    /** The body {@code e} is tied to, in sight of it, or null. */
     static LivingEntity partner(LivingEntity e) {
         for (Lines.Line l : Lines.all())
             if (l instanceof Tie t && (t.body == e || t.other == e))
-                return t.body == e ? t.other : t.body;
+{
+                LivingEntity far = t.body == e ? t.other : t.body;
+                return e.hasLineOfSight(far) ? far : null;
+            }
         return null;
     }
 
@@ -86,7 +89,7 @@ final class ChainGang {
             way = way.scale(1 / gap);
             // Taut: the speed they part with is shared out by their masses, and the line draws them back.
             double ma = Lines.mass(body), mb = Lines.mass(other);
-            Vec3 va = body.getDeltaMovement(), vb = other.getDeltaMovement();
+            Vec3 va = going(body), vb = going(other);
             double pull = Math.max(0, vb.subtract(va).dot(way)) + Math.min(1, over * LineTuning.CHAIN_PULL);
             boolean fastA = Unmoved.on(body), fastB = Unmoved.on(other);
             double sa = fastB ? 1 : mb / (ma + mb), sb = fastA ? 1 : ma / (ma + mb);
@@ -96,8 +99,13 @@ final class ChainGang {
         }
 
         @Override
-        boolean tie() {
-            return true;
+        float kind() {
+            return Tether.TIE;
+        }
+
+        /** A player's own client moves them, and the server's speed for them is stale. */
+        private static Vec3 going(LivingEntity e) {
+            return e instanceof Player ? e.getKnownMovement() : e.getDeltaMovement();
         }
 
         private static void tug(LivingEntity e, Vec3 v) {

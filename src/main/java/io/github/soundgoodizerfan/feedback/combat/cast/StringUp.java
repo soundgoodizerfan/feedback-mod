@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.skill.Weakness;
@@ -31,7 +32,8 @@ final class StringUp {
             return false;
         LivingEntity t = Weakness.look(p);
         if (t == null || !Weakness.marked(p, t.getUUID()) || t.distanceTo(p) > LineTuning.STRING_REACH * w.line()
-                || t instanceof Player other && !p.canHarmPlayer(other) || Unmoved.on(t))
+                || Allies.of(p, t)
+                || t instanceof Player other && !p.canHarmPlayer(other) || Unmoved.on(t) || t.isPassenger() || t.isVehicle())
             return Casts.refuse(p, "string_up_mark");
         Vec3 top = t.position().add(0, t.getBbHeight(), 0);
         var hit = p.level().clip(new ClipContext(top, top.add(0, LineTuning.STRING_ABOVE, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, t));
@@ -46,22 +48,23 @@ final class StringUp {
             return true;
         }
         BlockPos beam = hit.getBlockPos();
-        double high = Math.min(t.getY() + LineTuning.STRING_HIGH, hit.getLocation().y - t.getBbHeight() - 0.1);
+        double roof = hit.getLocation().y - t.getBbHeight() - 0.1;
         int span = t instanceof Player ? LineTuning.STRING_PLAYER : Disorder.lasts(p, Casts.span(p, LineTuning.STRING_TICKS));
-        Lines.out(new Hang(p, t, beam, high, Lines.rate(w, t), span), new Tether.Anchor.OnBlock(beam), hit.getLocation().y - top.y);
+        Lines.out(new Hang(p, t, beam, roof, Lines.rate(w, t), span), new Tether.Anchor.OnBlock(beam), hit.getLocation().y - top.y);
         StateMoves.land(p, SkillKey.STRING_UP, t);
         return true;
     }
 
     private static final class Hang extends Lines.Line {
         private final BlockPos beam;
-        private final double x, z, high, speed;
+        private final double x, z, high, roof, speed;
         private final int span;
 
-        Hang(ServerPlayer p, LivingEntity t, BlockPos beam, double high, double speed, int span) {
+        Hang(ServerPlayer p, LivingEntity t, BlockPos beam, double roof, double speed, int span) {
             super(p, t);
             this.beam = beam;
-            this.high = high;
+            this.roof = roof;
+            this.high = Math.min(t.getY() + LineTuning.STRING_HIGH, roof);
             this.speed = speed;
             this.span = span;
             this.x = t.getX();
@@ -72,7 +75,9 @@ final class StringUp {
         boolean tick() {
             if (ticks >= span || Unmoved.on(body) || body.level().getBlockState(beam).getCollisionShape(body.level(), beam).isEmpty())
                 return false;
-            Casts.fling(body, Mth.clamp((x - body.getX()) * 0.3, -0.3, 0.3), Mth.clamp(high - body.getY(), -0.3, speed), Mth.clamp((z - body.getZ()) * 0.3, -0.3, 0.3));
+            // In reach of a blade until the last moment, then hauled up to the beam, and let go.
+            double to = span - ticks <= LineTuning.STRING_HAUL ? roof : high;
+            Casts.fling(body, Mth.clamp((x - body.getX()) * 0.3, -0.3, 0.3), Mth.clamp(to - body.getY(), -0.3, speed), Mth.clamp((z - body.getZ()) * 0.3, -0.3, 0.3));
             body.resetFallDistance();
             CombatTicker.hold(body, 2, ParryTuning.STAGGER_SLOW);
             return true;

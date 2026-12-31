@@ -24,9 +24,9 @@ final class LineTuning {
     static final double SLING_REACH = 8, SLING_LEAST = 0.55, SLING_MOST = 1.2, SLING_NEAR = 2.5, SLING_TURN = Math.PI, SLING_HOP = 0.2, SLING_HOLD = 0.4;
     static final int SLING_TICKS = 40;
 
-    /** String Up: reach to the body, how far up it may be tied, how high it hangs, mass hoisted for each unit of pull, ticks, a stagger for one too heavy. */
+    /** String Up: reach to the body, how far up it may be tied, how high it hangs, mass hoisted for each unit of pull, ticks, a stagger for one too heavy, the last ticks, hauled to the top. */
     static final double STRING_REACH = 12, STRING_ABOVE = 8, STRING_HIGH = 2, HOIST = 2;
-    static final int STRING_TICKS = 100, STRING_PLAYER = 20, STRING_TRIP = 15;
+    static final int STRING_TICKS = 100, STRING_PLAYER = 20, STRING_TRIP = 15, STRING_HAUL = 12;
 
     /**
      * Wrecking Ball: ticks to full speed and the longest it is swung, the arm it starts and ends with, blocks a tick at full speed, its height,
@@ -44,7 +44,7 @@ final class LineTuning {
     static final double CHAIN_NEAR = 8, CHAIN_ROPE = 4, CHAIN_PULL = 0.3;
     static final int CHAIN_TICKS = 160, CHAIN_PLAYER = 60, CHAIN_WIND = 20;
 
-    /** Disarm: how far the parried foe may be, ticks a player's weapon cannot be drawn, winding it costs, the speed it flies at. */
-    static final double DISARM_REACH = 8, DISARM_FLY = 0.35;
+    /** Disarm: how far the parried foe may be, ticks a player's weapon cannot be drawn, winding it costs, how high it hops, how fast it comes for each block. */
+    static final double DISARM_REACH = 8, DISARM_FLY = 0.3, DISARM_COME = 0.06;
     static final int DISARM_TICKS = 60, DISARM_WIND = 10;
 }
