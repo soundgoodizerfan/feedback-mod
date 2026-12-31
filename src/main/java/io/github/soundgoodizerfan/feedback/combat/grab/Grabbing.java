@@ -194,6 +194,13 @@ public final class Grabbing {
         io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(player, move, target);
     }
 
+    /** A creature {@code player} holds stays held while something carries both along; a player's time still runs out. */
+    public static void keep(ServerPlayer player) {
+        Hold h = HOLDS.get(player.getUUID());
+        if (h != null && !(held(player) instanceof Player))
+            HOLDS.put(player.getUUID(), new Hold(h.target(), 0, h.sticky(), h.delay(), h.then()));
+    }
+
     private static void denied(ServerPlayer player) {
         player.playNotifySound(FSounds.PRESS_DENIED.get(), SoundSource.PLAYERS, FeelTuning.DENY_VOLUME, FeelTuning.DENY_PITCH);
     }

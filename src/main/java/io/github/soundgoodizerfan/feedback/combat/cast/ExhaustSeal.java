@@ -9,6 +9,7 @@ import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.suit.SuitServer;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -42,7 +43,8 @@ final class ExhaustSeal {
         return true;
     }
 
+    /** Whether {@code e}'s wound is bigger than what the fire takes after it is closed, or sealing it would cost more than it gives. */
     private static boolean hurt(LivingEntity e) {
-        return e.getHealth() < e.getMaxHealth();
+        return e.getMaxHealth() - e.getHealth() > (e.fireImmune() || e.hasEffect(MobEffects.FIRE_RESISTANCE) ? 0 : HotContact.band(Exhaust.HEAT).igniteSeconds);
     }
 }

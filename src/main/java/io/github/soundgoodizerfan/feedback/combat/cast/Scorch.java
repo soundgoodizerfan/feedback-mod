@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
+import io.github.soundgoodizerfan.feedback.core.HandlessBreak;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.suit.SuitServer;
 
@@ -21,12 +22,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.IceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.EventHooks;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -51,7 +56,7 @@ final class Scorch {
     static boolean act(ServerPlayer p) {
         if (p.onGround() || p.isInWater())
             return Casts.refuse(p, "scorch_ground");
-        if (!Exhaust.lights(p, SkillKey.SCORCH))
+        if (!Exhaust.carries(p, SkillKey.SCORCH))
             return false;
         TICKS.put(p.getUUID(), 0);
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_WHOOSH.get(), 1f, 0.5f);
@@ -106,20 +111,30 @@ final class Scorch {
     /** One spot of the ground below: snow and ice melt, what burns is lit. */
     private static void ground(ServerPlayer p, ServerLevel lv, Vec3 from) {
         double r = AfflictTuning.SCORCH_RADIUS, turn = lv.random.nextDouble() * Mth.TWO_PI, off = r * Math.sqrt(lv.random.nextDouble());
-        BlockHitResult hit = clip(p, from.add(Math.cos(turn) * off, 0, Math.sin(turn) * off));
+        Vec3 spot = from.add(Math.cos(turn) * off, 0, Math.sin(turn) * off);
+        // Not from inside a wall beside the fighter, nor from behind it.
+        if (lv.clip(new ClipContext(from, spot, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() != HitResult.Type.MISS)
+            return;
+        BlockHitResult hit = clip(p, spot);
         BlockPos at = hit.getBlockPos();
         if (hit.getType() == HitResult.Type.MISS || !lv.mayInteract(p, at))
             return;
         BlockState s = lv.getBlockState(at);
         if (s.is(BlockTags.SNOW) || s.is(BlockTags.ICE)) {
+            if (!HandlessBreak.allowed(lv, p, List.of(at)))
+                return;
             // Only plain ice leaves water, as it does by a torch; packed ice and snow are gone.
-            boolean water = s.is(Blocks.ICE) && !lv.dimensionType().ultraWarm();
+            boolean water = s.getBlock() instanceof IceBlock && !lv.dimensionType().ultraWarm();
             lv.setBlockAndUpdate(at, water ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState());
             CastFx.sound(lv, Vec3.atCenterOf(at), SoundEvents.FIRE_EXTINGUISH, 0.3f, 1.2f);
             return;
         }
         BlockPos over = at.relative(hit.getDirection());
-        if (s.isFlammable(lv, at, hit.getDirection()) && lv.getBlockState(over).isAir() && BaseFireBlock.canBePlacedAt(lv, over, Direction.UP))
-            lv.setBlockAndUpdate(over, BaseFireBlock.getState(lv, over));
+        if (s.isFlammable(lv, at, hit.getDirection()) && lv.getBlockState(over).isAir() && BaseFireBlock.canBePlacedAt(lv, over, Direction.UP)) {
+            BlockSnapshot before = BlockSnapshot.create(lv.dimension(), lv, over);
+            // A claim can refuse the fire as it would refuse a flint and steel.
+            if (lv.setBlockAndUpdate(over, BaseFireBlock.getState(lv, over)) && EventHooks.onBlockPlace(p, before, hit.getDirection()))
+                before.restore();
+        }
     }
 }

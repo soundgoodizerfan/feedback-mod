@@ -35,7 +35,7 @@ final class AirStep {
             return Casts.refuse(p, "air_step_ground");
         if (STEPPED.contains(p.getUUID()))
             return Casts.refuse(p, "air_step_again");
-        if (!Exhaust.lights(p, SkillKey.AIR_STEP))
+        if (!Exhaust.carries(p, SkillKey.AIR_STEP))
             return false;
         float lift = SuitServer.blast(p, DefenceTuning.AIR_STEP_BURN);
         if (lift <= 0f)

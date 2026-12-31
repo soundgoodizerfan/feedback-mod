@@ -58,6 +58,7 @@ final class RocketUppercut {
         CLIMBS.put(p.getUUID(), c);
         Consumer<LivingEntity> plain = Uppercut.rising(p);
         Uppercut.strike(p, t -> {
+            AirStep.again(p);
             if (CLIMBS.get(p.getUUID()) != c) {
                 plain.accept(t); // the key is up
                 return;
@@ -71,7 +72,6 @@ final class RocketUppercut {
                 plain.accept(t);
                 return;
             }
-            AirStep.again(p);
             credit(p, t);
         }, () -> CLIMBS.remove(p.getUUID(), c));
         return true;

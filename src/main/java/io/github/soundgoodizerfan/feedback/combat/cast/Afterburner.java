@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.Allies;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -13,6 +14,7 @@ import io.github.soundgoodizerfan.feedback.suit.SuitServer;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -46,7 +48,7 @@ final class Afterburner {
     private static final Map<UUID, Charge> CHARGES = new HashMap<>();
 
     static boolean act(ServerPlayer p) {
-        if (!Exhaust.lights(p, SkillKey.AFTERBURNER))
+        if (!Exhaust.carries(p, SkillKey.AFTERBURNER))
             return false;
         Charge c = new Charge();
         c.way = Vec3.directionFromRotation(0f, p.getYRot());
@@ -71,6 +73,8 @@ final class Afterburner {
     private static String step(ServerPlayer p, Charge c) {
         if (Exhaust.broken(p))
             return "broken off";
+        if (c.body == null)
+            c.body = Grabbing.held(p); // grabbed on the way
         if (c.body != null && Grabbing.held(p) != c.body)
             return "body slipped free";
         if (c.ticks > 1 && (p.horizontalCollision || walled(p, c.way) || c.body != null && walled(c.body, c.way))) {
@@ -104,6 +108,7 @@ final class Afterburner {
 
     private static void carry(ServerPlayer p, Charge c) {
         Barge.ram(p);
+        Grabbing.keep(p);
         Vec3 to = p.position().add(c.way.scale(1.2)).subtract(c.body.position());
         c.body.setDeltaMovement(c.way.x * c.speed + to.x * 0.5, to.y * 0.5, c.way.z * c.speed + to.z * 0.5);
         c.body.hurtMarked = true;
@@ -154,6 +159,8 @@ final class Afterburner {
             return;
         t.setDeltaMovement(0, 0, 0);
         t.hurtMarked = true;
+        if (Allies.of(p, t) || t instanceof Player other && !p.canHarmPlayer(other))
+            return; // carried, not rammed
         Casts.stagger(p, t, new Work((BodyMass.of(p) + BodyMass.worn(p)) * FTuning.GRAVITY_BLOCKS_PER_S2));
         Casts.ownWeight(p, t, (float) (c.speed * DefenceTuning.AFTER_WALL));
     }
