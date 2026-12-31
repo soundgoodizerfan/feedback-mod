@@ -36,8 +36,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The exo bracer's wrist display: charge and who pays, a switch for each seated module and each disk, Deadman's two settings, and a small
- * box with the running program's log or the pages received. It asks for the live view only while open. Figures read in words unless a
- * worn suit's gauge (or a debug helmet) gives numbers, as on the suit's own screen ({@link SuitReadout}).
+ * box with the running program's log or the pages received. It asks for the live view only while open. The gauge the bracer is built
+ * with is this screen, so it always reads in figures.
  */
 final class WristScreen extends Screen {
 

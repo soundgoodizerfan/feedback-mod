@@ -176,13 +176,16 @@ public final class MarkAndFire {
                     return;
                 LivingEntity t = c.get(at);
                 boolean sure = action == 5;
-                if (sure && !(Skills.unlocked(p, SkillKey.DEAD_TO_RIGHTS) && Combo.spend(p, 1)))
+                if (sure && !(Skills.unlocked(p, SkillKey.DEAD_TO_RIGHTS) && Combo.count(p) >= 1))
                     return;
                 // without the skill, every mark is bought from the bracer's charge
                 if (!skilled(p) && !WristBlobs.payMark(p)) {
                     Casts.refuse(p, "targeting");
                     return;
                 }
+                // the combo step goes only with a mark that is laid
+                if (sure)
+                    Combo.spend(p, 1);
                 m.marks.add(new Mark(t.getId(), m.part, sure));
                 CastFx.gather(p.serverLevel(), t.getBoundingBox().getCenter(), CastFx.CRIMSON, 1f, 6);
                 CastFx.sound(p.serverLevel(), p.getEyePosition(), FSounds.CAST_LOCK.get(), 0.8f, 0.8f + 0.1f * m.marks.size());

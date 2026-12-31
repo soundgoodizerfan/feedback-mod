@@ -83,6 +83,9 @@ public class ModularExoBracer extends ModularCurio {
         if (other.isEmpty()) {
             if (held.isEmpty())
                 return false;
+            // a slot that takes no battery leaves it in the bracer
+            if (!slot.mayPlace(held))
+                return true;
             ExoSuit.setBattery(bracer, ItemStack.EMPTY);
             slot.safeInsert(held);
             return true;

@@ -86,6 +86,12 @@ public final class Wrist {
 
     private static final Map<UUID, Run> RUNS = new HashMap<>();
 
+    /** What a bracer taken off still had to wait for: putting it back on is no way round a cooldown. Gone at logout. */
+    private record Rest(int[] cool, int[] used, long[] usedAt, long since) {
+    }
+
+    private static final Map<UUID, Rest> RESTS = new HashMap<>();
+
     // --- reads ----------------------------------------------------------------------------------------
 
     private static boolean isBracer(ItemStack stack) {
@@ -264,6 +270,7 @@ public final class Wrist {
         if (r.reel && (!powered || (r.casts & SuitCast.REEL.bit()) == 0 || !Winch.pull(p, r.line)))
             stopReel(p, r);
         float drawn = powered ? (r.reel ? SuitTuning.REEL_AMPS : 0f) + SuitModules.heater(r.mod) + r.blobs.draw() : 0f;
+        boolean suit = powered && SuitServer.powered(p) && (ownLeft(stack, r) <= 0f || ownLeft(stack, r) < drawn);
         // the last of the bracer's own charge goes when neither battery can pay a whole tick
         if (drawn > 0f && !pay(p, r, stack, drawn))
             r.pending += Math.max(0f, ownLeft(stack, r));
@@ -272,7 +279,7 @@ public final class Wrist {
             SuitPrograms.tick(p, SuitPrograms.Seat.WRIST, stack);
         else
             SuitPrograms.forget(p, SuitPrograms.Seat.WRIST);
-        r.sent = WristBlobs.sync(p, r.sent, powered, powered && ownLeft(stack, r) <= 0f, r.watched, drawn,
+        r.sent = WristBlobs.sync(p, r.sent, powered, suit, r.watched, drawn,
                 r.mod != null && r.mod[SuitModules.PROGRAM_FN] > 0f);
         if (++r.sinceWrite >= SuitTuning.WRITE_TICKS)
             write(stack, r);
@@ -283,6 +290,15 @@ public final class Wrist {
         if (r == null) {
             r = new Run();
             RUNS.put(p.getUUID(), r);
+            Rest rest = RESTS.remove(p.getUUID());
+            if (rest != null) {
+                long gone = p.level().getGameTime() - rest.since();
+                for (int i = 0; i < r.cool.length; i++) {
+                    r.cool[i] = (int) Math.max(0L, rest.cool()[i] - gone);
+                    r.used[i] = rest.used()[i];
+                    r.usedAt[i] = rest.usedAt()[i];
+                }
+            }
             Feedback.LOGGER.debug("[wrist] {} put on an exo bracer", p.getScoreboardName());
         }
         r.slot = slot;
@@ -308,6 +324,7 @@ public final class Wrist {
         r.blobs.leave(p);
         SuitPrograms.forget(p, SuitPrograms.Seat.WRIST);
         RUNS.remove(p.getUUID());
+        RESTS.put(p.getUUID(), new Rest(r.cool, r.used, r.usedAt, p.level().getGameTime()));
         PacketDistributor.sendToPlayer(p, WristSyncPayload.OFF);
         Feedback.LOGGER.debug("[wrist] {} no longer runs an exo bracer", p.getScoreboardName());
     }
@@ -442,8 +459,10 @@ public final class Wrist {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p)
+        if (event.getEntity() instanceof ServerPlayer p) {
             detach(p);
+            RESTS.remove(p.getUUID());
+        }
     }
 
     /** Settled before the drops are made. */
@@ -458,5 +477,6 @@ public final class Wrist {
         for (ServerPlayer p : event.getServer().getPlayerList().getPlayers())
             detach(p);
         RUNS.clear();
+        RESTS.clear();
     }
 }
