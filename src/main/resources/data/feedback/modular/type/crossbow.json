@@ -59,6 +59,13 @@
       "wants": "stabiliser",
       "on": "prod",
       "optional": true
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "prod",
+      "optional": true
     }
   },
   "carry": {
@@ -113,7 +120,8 @@
           "bow.spread",
           "bow.draw",
           "mass"
-        ]
+        ],
+        "counter": []
       }
     },
     "blueprint": true,

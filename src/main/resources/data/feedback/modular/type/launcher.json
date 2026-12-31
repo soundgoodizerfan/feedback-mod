@@ -44,6 +44,13 @@
         "layer": 4
       }
     },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "receiver",
+      "optional": true
+    },
     "spell_core": {
       "wants": {
         "item": "spell_core"
@@ -106,6 +113,7 @@
       "W": "launcher_seat",
       "F": "fuse_control",
       "x": "spell_core",
+      "k": "counter",
       "G": "grip"
     },
     "macros": {

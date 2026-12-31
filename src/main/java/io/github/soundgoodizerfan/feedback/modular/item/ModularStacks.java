@@ -907,6 +907,10 @@ public final class ModularStacks {
 
     /** "Iron Pickaxe": the main part's material and the type, as vanilla named its own. */
     public static Component name(ItemStack stack, Component typeName) {
+        return io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.ranked(stack, plainName(stack, typeName));
+    }
+
+    private static Component plainName(ItemStack stack, Component typeName) {
         ResourceLocation skin = Skins.of(stack);
         if (skin != null)
             return Skins.name(skin);

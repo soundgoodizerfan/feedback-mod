@@ -75,6 +75,13 @@
         "layer": 5,
         "at": 0.05
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "receiver",
+      "optional": true
     }
   },
   "carry": {
@@ -118,7 +125,8 @@
         "stock": [
           "brace_kick",
           "brace_spread"
-        ]
+        ],
+        "counter": []
       },
       "addons": {
         "stock": [
@@ -191,7 +199,8 @@
       "G": "grip",
       "K": "action",
       "i": "stock",
-      "x": "spell_core"
+      "x": "spell_core",
+      "k": "counter"
     }
   }
 }

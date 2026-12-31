@@ -40,6 +40,13 @@
       "carry": {
         "layer": 3
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "rod",
+      "optional": true
     }
   },
   "carry": {
@@ -132,7 +139,8 @@
           "magic.nature",
           "magic.eldritch",
           "magic.nuclear"
-        ]
+        ],
+        "counter": []
       },
       "addons": {
         "B": [

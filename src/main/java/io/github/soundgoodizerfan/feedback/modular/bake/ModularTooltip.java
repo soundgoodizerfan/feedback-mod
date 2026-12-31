@@ -61,6 +61,7 @@ public final class ModularTooltip {
         MaterialPerks.of(stack).forEach((perk, level) -> tooltip.add(Component.translatable(
                 "tooltip.feedback.modular.perk." + perk.getSerializedName(), level).withStyle(ChatFormatting.GOLD)));
         attuned(design, tooltip);
+        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.tooltip(stack, tooltip);
         if (ModularStacks.broken(stack))
             tooltip.add(Component.translatable("tooltip.feedback.modular.broken").withStyle(ChatFormatting.RED));
         else if (f.step() > 0)

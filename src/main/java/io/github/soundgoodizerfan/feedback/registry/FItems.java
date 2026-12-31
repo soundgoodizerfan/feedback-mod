@@ -118,6 +118,9 @@ public class FItems {
     /** Late medium: a floppy disk, erased and written again by the Programmer. */
     public static final DeferredItem<Item> FLOPPY_DISK =
             ITEMS.registerItem("floppy_disk", Item::new, new Item.Properties());
+    /** A geared counter fitted to a weapon; it keeps the weapon's kills. */
+    public static final DeferredItem<Item> KILL_COUNTER =
+            ITEMS.registerItem("kill_counter", io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.CounterItem::new, new Item.Properties());
     /** End medium: a USB drive, erased and written again by the Programmer. */
     public static final DeferredItem<Item> USB_DRIVE =
             ITEMS.registerItem("usb_drive", Item::new, new Item.Properties());

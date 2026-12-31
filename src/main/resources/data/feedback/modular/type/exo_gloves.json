@@ -99,6 +99,13 @@
       "carry": {
         "layer": 7
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "frame",
+      "optional": true
     }
   },
   "carry": {
@@ -167,7 +174,8 @@
         "forearm_spike": [
           "fist",
           "mass"
-        ]
+        ],
+        "counter": []
       }
     },
     "minigame": "feedback:fitting",

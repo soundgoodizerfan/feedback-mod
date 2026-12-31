@@ -40,6 +40,13 @@
       "wants": "stabiliser",
       "on": "limbs",
       "optional": true
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "limbs",
+      "optional": true
     }
   },
   "carry": {
@@ -82,7 +89,8 @@
           "bow.spread",
           "bow.draw",
           "mass"
-        ]
+        ],
+        "counter": []
       }
     },
     "minigame": "feedback:fitting",

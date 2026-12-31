@@ -278,6 +278,13 @@
         "layer": 13,
         "at": 0.05
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "receiver",
+      "optional": true
     }
   },
   "carry": {
@@ -411,7 +418,8 @@
         "foregrip": [
           "kick",
           "spread"
-        ]
+        ],
+        "counter": []
       },
       "addons": {
         "stock": [
@@ -1022,7 +1030,8 @@
       "W": "foregrip",
       "g": "thermal_fitting",
       "h": "fire_control",
-      "x": "spell_core"
+      "x": "spell_core",
+      "k": "counter"
     },
     "gun_kind": "powder",
     "hot": [

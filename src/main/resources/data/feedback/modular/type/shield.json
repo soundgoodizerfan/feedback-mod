@@ -36,6 +36,13 @@
       "wants": "shield_strap",
       "on": "grip",
       "optional": true
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "face",
+      "optional": true
     }
   },
   "carry": {
@@ -76,7 +83,8 @@
         ],
         "strap": [
           "capacity"
-        ]
+        ],
+        "counter": []
       }
     },
     "minigame": "feedback:fitting",

@@ -132,6 +132,13 @@
       "carry": {
         "at": 0.12
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "haft",
+      "optional": true
     }
   },
   "carry": {
@@ -212,7 +219,8 @@
           "hardness_third",
           "edge_toughness_third",
           "durability_c"
-        ]
+        ],
+        "counter": []
       },
       "addons": {
         "J": [
@@ -852,7 +860,8 @@
       "R": "spring",
       "Y": "lanyard",
       "Z": "edge_guard",
-      "W": "ratchet"
+      "W": "ratchet",
+      "k": "counter"
     }
   }
 }

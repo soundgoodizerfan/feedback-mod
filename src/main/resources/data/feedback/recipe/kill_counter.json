@@ -1,0 +1,39 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "W": {
+      "item": "feedback:pivot_arm_short"
+    },
+    "C": {
+      "item": "feedback:small_cog"
+    },
+    "E": {
+      "item": "feedback:escapement"
+    },
+    "P": {
+      "item": "feedback:brass_plate"
+    }
+  },
+  "pattern": [
+    "W  ",
+    "ECC",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:kill_counter"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  }
+}

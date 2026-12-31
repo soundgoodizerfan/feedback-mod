@@ -136,7 +136,8 @@ public final class Kicking {
                 * GearTuning.saturate(boot.hardness(), GearTuning.HARDNESS_HALF));
         Feedback.LOGGER.info("[kick] hit target={} bootMass={} bootHardness={} struck={} impact={} damage={}",
                 target.getScoreboardName(), boot.mass(), boot.hardness(), hardness, impact, damage);
-        target.hurt(player.damageSources().playerAttack(player), damage);
+        // the boot's kill, not the hand's weapon's
+        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(player, net.minecraft.world.item.ItemStack.EMPTY, () -> target.hurt(player.damageSources().playerAttack(player), damage));
         meet(player, boot, hardness, impact);
         AABB box = target.getBoundingBox();
         KickFx.ring(lv, new Vec3(struck.x - dir.x * target.getBbWidth() / 2, Mth.clamp(player.getY() + KickTuning.WAIST, box.minY, box.maxY),

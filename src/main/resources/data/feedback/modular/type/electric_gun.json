@@ -252,6 +252,13 @@
         "at": 0.1,
         "ahead": 0.5
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "receiver",
+      "optional": true
     }
   },
   "carry": {
@@ -626,7 +633,8 @@
       "u": "heat_gauge",
       "j": "shock_lead",
       "t": "tether_lead",
-      "k": "heat_sink"
+      "k": "heat_sink",
+      "U": "counter"
     },
     "gun_kind": "pulse",
     "hot": [

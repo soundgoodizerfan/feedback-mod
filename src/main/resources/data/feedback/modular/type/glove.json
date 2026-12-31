@@ -40,6 +40,13 @@
       "carry": {
         "layer": 4
       }
+    },
+    "counter": {
+      "wants": {
+        "item": "kill_counter"
+      },
+      "on": "body",
+      "optional": true
     }
   },
   "carry": {
@@ -87,7 +94,8 @@
           "mass",
           "magic.capacity",
           "magic.flow"
-        ]
+        ],
+        "counter": []
       }
     },
     "wear_litres": 0.3,
