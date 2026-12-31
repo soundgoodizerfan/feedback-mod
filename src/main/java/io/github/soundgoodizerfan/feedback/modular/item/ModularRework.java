@@ -140,10 +140,11 @@ public final class ModularRework {
                 return mended;
         }
         // Repair: the stuff the wearing part is made of puts its share of the durability back.
-        if (mode.mend && !type.behaviour().equals("swung") && wearing != null && wearing.material().equals(what.id()) && wearTakes) {
+        // A shaped part (a bracer's shell, a breastplate) is judged on its form, as a head is: no raw stock fills its socket whole.
+        if (mode.mend && !type.behaviour().equals("swung") && wearing != null && wearing.material().equals(what.id()) && (wearTakes || madeFrom(wearing, what, data))) {
             if (tool.getDamageValue() == 0)
                 return Optional.empty();
-            int share = tool.getMaxDamage() / Math.max(1, wearing.count());
+            int share = tool.getMaxDamage() / Math.max(wearing.count(), ModularAssembly.units(wearing.withCount(1), data));
             float cells = 0;
             for (ItemStack o : stock)
                 cells += o.getCount() * (float) io.github.soundgoodizerfan.feedback.registry.FormItems.volume(what.form()) / ModularTuning.CELL_MB;
@@ -251,7 +252,7 @@ public final class ModularRework {
         return Optional.of(out);
     }
 
-    /** Whether {@code face}'s main material is taken in the form {@code what} is (an ingot for a head made of lumps, say). */
+    /** Whether the main material of {@code face}, a shaped part, is taken in the form {@code what} is (an ingot for a head made of lumps, say). */
     private static boolean madeFrom(GearBuild.Fill face, Material.Located what, GearData data) {
         var part = data.parts().get(face.part());
         if (part == null || part.materials().isEmpty())

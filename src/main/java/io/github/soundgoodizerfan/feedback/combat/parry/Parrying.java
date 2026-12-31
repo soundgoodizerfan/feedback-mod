@@ -262,7 +262,9 @@ public final class Parrying {
         // The press opened the full window; this spell is turned only if it lands inside the share this shell gives its element side.
         int pad = defender instanceof ServerPlayer p ? Mth.clamp(p.connection.latency() / 50, 0, ParryTuning.PING_CAP) : 0;
         int gear = CombatGear.of(defender).windowTicks();
-        int full = ParryTuning.DEFLECT_WINDOW_MAX + gear + pad;
+        // a sprung plate on the same bracer opens its own, shorter window (begin)
+        int opened = CombatGear.granting(defender, ParryTuning.PUNCH_PROJECTILES).isEmpty() ? ParryTuning.DEFLECT_WINDOW_MAX : ParryTuning.SPRUNG_WINDOW;
+        int full = opened + gear + pad;
         int allowed = MagicDeflection.allowed(bracer, source);
         int elapsed = full - CombatState.of(defender).ticksLeft();
         Feedback.LOGGER.debug("deflect: {} elapsed {} of allowed {} (share {})", source.getMsgId(), elapsed, allowed + gear + pad,

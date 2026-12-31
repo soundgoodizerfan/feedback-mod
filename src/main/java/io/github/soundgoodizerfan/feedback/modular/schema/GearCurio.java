@@ -139,8 +139,9 @@ final class GearCurio {
         }
         if (axes.containsKey("bore")) {
             float bore = part.axis("bore") / axes.get("bore").def();
+            // the metal and wall alone: wear on the shell must not turn ordinary powder into misuse
             f.put("chamber_pressure", CurioTuning.CHAMBER_PRESSURE
-                    * (float) Math.sqrt(ModularBake.strength(part.material()) / CurioTuning.FITTING_REF_STRENGTH) * worn);
+                    * (float) Math.sqrt(ModularBake.strength(part.material()) / CurioTuning.FITTING_REF_STRENGTH));
             f.put("shock_radius", CurioTuning.CHAMBER_RADIUS * (0.5f + 0.5f * bore));
             f.put("shock_charges", (float) Math.max(1, Math.round(bore * bore)));
         }
