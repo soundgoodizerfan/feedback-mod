@@ -1,0 +1,50 @@
+{
+  "answers": [
+    "exo_bracer_body"
+  ],
+  "item": "feedback:exo_bracer_body",
+  "cells": 3,
+  "litres": 0.12,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ],
+      "default_material": "feedback:wrought_iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "exo_bracer_standard",
+      "cells": 3,
+      "params": {
+        "bays": 2,
+        "upgrades": 2
+      }
+    },
+    {
+      "name": "exo_bracer_slim",
+      "cells": 2,
+      "params": {
+        "bays": 1,
+        "upgrades": 2
+      }
+    },
+    {
+      "name": "exo_bracer_broad",
+      "cells": 4,
+      "params": {
+        "bays": 3,
+        "upgrades": 1
+      }
+    }
+  ],
+  "params": {
+    "armour_share": 0.05
+  }
+}

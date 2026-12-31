@@ -14,7 +14,7 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, co
 | Body | 1 | [cloak](#cloak) |
 | Back | 1 | [back plate](#back-plate), [quiver](#quiver), [back ornament](#back-ornament), [Backpack](Backpack.md) |
 | Belt | 1 | [waist belt](#waist-belt) |
-| Bracer | 1 | [bracer](#bracer) |
+| Bracer | 1 | [bracer](#bracer), [Exo Bracer](Exo_Bracer.md) |
 | Bracelet | 2 | [bangle](#bangle), [bead strand](#bead-strand), [instrument](#instrument) |
 | Hands | 1 | [glove](#glove), [Exo Gloves](Exosuit.md#exo-gloves) |
 | Ring | 2 | [ring](#ring) |

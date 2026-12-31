@@ -523,7 +523,17 @@ public final class ModularStacks {
             else
                 stack.set(FDataComponents.GRANTS.get(), suit);
         }
-        if (List.of("accessory", "jewel", "ornament").contains(type.behaviour()))
+        if (type.behaviour().equals("accessory") && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f) {
+            // a curio with module slots (the exo bracer) grants its modules' casts while whole
+            List<ResourceLocation> wrist = broken ? new ArrayList<>() : new ArrayList<>(io.github.soundgoodizerfan.feedback.suit.SuitCasts.wrist(f));
+            // a seated Targeting blob gives Mark and Fire, switched on or not: the cast itself asks the bracer
+            if (!broken && io.github.soundgoodizerfan.feedback.suit.WristBlobs.seats(build, io.github.soundgoodizerfan.feedback.suit.WristBlobs.TARGETING))
+                wrist.add(Feedback.id("mark_and_fire"));
+            if (wrist.isEmpty())
+                stack.remove(FDataComponents.GRANTS.get());
+            else
+                stack.set(FDataComponents.GRANTS.get(), wrist);
+        } else if (List.of("accessory", "jewel", "ornament").contains(type.behaviour()))
             grants(stack, build, type);
         Tool tool = broken ? null : tool(build, type, f);
         if (tool == null)

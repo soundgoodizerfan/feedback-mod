@@ -56,6 +56,8 @@ public final class SuitModules {
 
     // --- pieces ---------------------------------------------------------------------------------------
     public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3, HANDS = 4;
+    /** The exo bracer's place ({@link Wrist}): not part of the suit's rig, so {@link ExoSuit} never reads it. */
+    public static final int WRIST = 5;
 
     // --- functions: what a mechanism does on a piece ---------------------------------------------------
     public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11, MOUNT_FN = 12, PROGRAM_FN = 13, PACK = 14, BLADE_FN = 15, GRIP_FN = 16;
@@ -68,15 +70,16 @@ public final class SuitModules {
     /** The function mechanism {@code mech} has on piece {@code piece} ({@link #HEAD} ..), 0 where the real mechanism would not work. */
     public static int function(int mech, int piece) {
         return switch (mech) {
-            case OPTIC -> piece == HEAD ? LENS : 0;
+            // on the wrist the optic is its scan alone: the lens switches are the suit's, and the bracer has none
+            case OPTIC -> piece == HEAD || piece == WRIST ? LENS : 0;
             case ACTUATOR -> piece == CHEST ? STRENGTH : piece == LEGS ? STRIDE : piece == HANDS ? GRIP_FN : 0;
             case THRUSTER -> piece == CHEST ? PACK : piece == LEGS ? DASH : piece == FEET ? JET : 0;
             case COIL -> piece == CHEST ? MAGNET : piece == FEET ? MAGBOOT : 0;
             case HEATPUMP -> piece == CHEST ? PUMP : 0;
             case MASK -> piece == CHEST ? CLOAK : 0;
-            case DISPENSER -> piece == CHEST ? DOSE : 0;
-            case WINCH -> piece == CHEST ? REEL : 0;
-            case PROGRAM -> piece == HEAD ? PROGRAM_FN : 0;
+            case DISPENSER -> piece == CHEST || piece == WRIST ? DOSE : 0;
+            case WINCH -> piece == CHEST || piece == WRIST ? REEL : 0;
+            case PROGRAM -> piece == HEAD || piece == WRIST ? PROGRAM_FN : 0;
             // a blade slides along the forearm, so only the hands piece holds one
             case BLADE -> piece == HANDS ? BLADE_FN : 0;
             case MOUNT -> piece == CHEST || piece == LEGS || piece == HANDS ? MOUNT_FN : 0;

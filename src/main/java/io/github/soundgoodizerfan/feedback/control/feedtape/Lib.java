@@ -24,7 +24,7 @@ public final class Lib {
     public static final int PRINT = 0, LEN = 1, SUB = 2, UPPER = 3, LOWER = 4, CONTAINS = 5, SPLIT = 6, PAD = 7, ADD = 8, REMOVE = 9,
             HAS = 10, SORT = 11, MIN = 12, MAX = 13, TYPE = 14, UNITOF = 15, ABS = 16, CLAMP = 17, ROUND = 18, FLOOR = 19, CEIL = 20,
             SQRT = 21, LERP = 22, MAP = 23, RANDOM = 24, NUM = 25, TEXT = 26, SLEEP = 27, ASSERT = 28, PCALL = 29, ERROR = 30,
-            SHARE = 31, LINK = 32, FIND = 33, AVG = 34, DELTA = 35;
+            SHARE = 31, LINK = 32, FIND = 33, AVG = 34, DELTA = 35, PAGE = 36;
 
     static final Fn[] ALL = {
             new Fn(PRINT, "print", 0, 16, Ret.NONE),
@@ -63,6 +63,7 @@ public final class Lib {
             new Fn(FIND, "find", 0, 1, Ret.TABLE),
             new Fn(AVG, "avg", 2, 2, Ret.NUM),
             new Fn(DELTA, "delta", 2, 2, Ret.NUM),
+            new Fn(PAGE, "page", 1, 1, Ret.BOOL),
     };
 
     private static final Map<String, Fn> BY_NAME = new HashMap<>();
@@ -90,7 +91,8 @@ public final class Lib {
     /** Whether library function {@code name} gives no value, so the editor offers it as a statement. */
     public static boolean statement(String name) {
         Fn f = BY_NAME.get(name);
-        return f != null && f.ret() == Ret.NONE;
+        // page() answers whether it went, and is mostly written for the sending
+        return f != null && (f.ret() == Ret.NONE || f.id() == PAGE);
     }
 
     /** Every library name, for the editor's completion. */

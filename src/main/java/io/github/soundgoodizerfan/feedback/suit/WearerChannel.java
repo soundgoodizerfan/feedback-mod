@@ -20,7 +20,10 @@ public enum WearerChannel {
     MAGBOOTS_ON(false, true), CLOAK_ON(false, true), PACK_ON(false, true),
     SWITCH_LENS(true, true), SWITCH_NIGHT(true, true), SWITCH_THERMAL(true, true), SWITCH_STRIDE(true, true), SWITCH_MAGNET(true, true),
     SWITCH_MAGBOOTS(true, true), SWITCH_CLOAK(true, true), SWITCH_PACK(true, true),
-    CAST_1(true, true), CAST_2(true, true), CAST_3(true, true), CAST_4(true, true), CAST_5(true, true);
+    CAST_1(true, true), CAST_2(true, true), CAST_3(true, true), CAST_4(true, true), CAST_5(true, true),
+    MARK_PREV(true, true), MARK_NEXT(true, true), MARK_HEAD(true, true), MARK_CHEST(true, true), MARK_LEGS(true, true), MARK_FEET(true, true),
+    MARK_LAY(true, true), MARK_FIRE(true, true), MARK_PICKED(false, true), MARK_DISTANCE(false, false), MARK_CHANCE(false, false),
+    MARK_COUNT(false, false), BRACER_CHARGE(false, false);
 
     private final boolean actuator, bool;
 

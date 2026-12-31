@@ -580,6 +580,15 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.SuitPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.SuitPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.SuitPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.WristPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.WristPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.WristPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.WristSyncPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.WristSyncPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.WristSyncPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.WristPagePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.WristPagePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.WristPagePayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.SuitSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.SuitSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.SuitSyncPayload::handle)

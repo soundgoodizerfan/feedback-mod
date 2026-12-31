@@ -39,6 +39,14 @@ public interface Host {
     void self(String method, Args args, Out out);
 
     /**
+     * {@code page(text)}: sends a line to the wrist of whoever wears the exo bracer paired with a linked Data Port. Whether it went; a host
+     * with no links never sends.
+     */
+    default boolean page(String text) {
+        return false;
+    }
+
+    /**
      * Starts history for a reading at a call site ({@code avg(sensor.temperature(), 10s)}): the host feeds
      * {@link Runtime#sample} from then on at the instrument's publish rate. Returns that rate in ticks, or -1 if the
      * device is lost now.

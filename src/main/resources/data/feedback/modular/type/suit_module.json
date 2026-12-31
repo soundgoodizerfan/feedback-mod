@@ -35,10 +35,11 @@
         "item": "circuit"
       },
       "on": "mechanism",
+      "optional": true,
       "carry": {
         "layer": 20
       },
-      "when": "needs_controller"
+      "when": "takes_controller"
     },
     "cell": {
       "wants": {

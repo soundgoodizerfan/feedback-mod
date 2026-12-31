@@ -179,6 +179,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.suit.SuitState.STREAM_CODEC)
                     .build());
 
+    /** What an exo bracer remembers: its switches and its Deadman setting. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.suit.WristState>> WRIST =
+            COMPONENTS.register("wrist", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.suit.WristState>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.suit.WristState.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.suit.WristState.STREAM_CODEC)
+                    .build());
+
     /** A conveyor belt's band (material, grip, heat limit, cleat) and condition, carried by the item and the block alike. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> BELT =
             COMPONENTS.register("belt", () -> DataComponentType.<net.minecraft.nbt.CompoundTag>builder()

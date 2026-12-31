@@ -170,7 +170,7 @@ public final class CombatGear {
         return Math.min(1f, glove(who, Fig.GRIP) + io.github.soundgoodizerfan.feedback.suit.SuitServer.handGrip(who));
     }
 
-    private static List<ItemStack> worn(LivingEntity who) {
+    public static List<ItemStack> worn(LivingEntity who) {
         List<ItemStack> out = new ArrayList<>(4);
         CuriosApi.getCuriosInventory(who).ifPresent(inv ->
                 inv.findCurios(s -> s.has(FDataComponents.GRANTS.get()) || s.getItem() instanceof ModularGlove

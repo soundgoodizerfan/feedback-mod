@@ -139,6 +139,9 @@ final class CurioGeo {
             Map.entry("overgarment", Map.of("A", "overgarment_accent", "B", "overgarment_belt", "C", "overgarment_cloth", "L", "overgarment_lining")),
             Map.entry("exo_gloves", Map.of("A", "glove_accent", "B", "underglove", "C", "wrist_cuff", "F", "finger_plates", "K", "knuckle_plates", "M", "frame", "O", "palm_boss", "S", "forearm_spike", "U", "upgrade", "V", "upgrade_2")));
 
+    /** Types drawn from another type's greyscale sheet, their pieces being that type's. */
+    private static final Map<String, String> SHEET_OF = Map.of("exo_bracer", "bracer");
+
     private static String socket(String type, String letter) {
         return SOCKETS.getOrDefault(type, Map.of()).getOrDefault(letter, letter);
     }
@@ -269,7 +272,8 @@ final class CurioGeo {
         GearBuild.Fill main = design.fill(type.primary());
         if (pieces == null || main == null)
             return;
-        ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
+        String path = design.type().getPath();
+        ResourceLocation sheet = Feedback.id("textures/models/curio/" + SHEET_OF.getOrDefault(path, path) + ".png");
         boolean chest = wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
         // gloves sit on the hand, below the plates, so they only clear the sleeve
         boolean pauldrons = chest && !design.type().getPath().equals("glove") && wearsPauldrons(wearer.getItemBySlot(EquipmentSlot.CHEST));

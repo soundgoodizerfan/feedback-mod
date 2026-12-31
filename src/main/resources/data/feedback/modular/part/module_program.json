@@ -2,6 +2,7 @@
   "answers": [
     "mechanism",
     "module_program",
+    "takes_controller",
     "needs_controller",
     "takes_card"
   ],

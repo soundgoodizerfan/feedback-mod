@@ -2,17 +2,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.suit;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
+import io.github.soundgoodizerfan.feedback.combat.cast.MarkAndFire;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
+import io.github.soundgoodizerfan.feedback.control.controller.FeedtapeText;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Runtime;
+import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -28,14 +35,22 @@ public final class SuitPrograms {
     private SuitPrograms() {
     }
 
+    /** Which worn thing holds the program module. A wearer runs one program: the helm's when both hold one. */
+    enum Seat {
+        HELM, WRIST
+    }
+
     private static final class Host implements ControllerCore.Locals {
         final ServerPlayer player;
+        final Seat seat;
         final boolean[] on = new boolean[WearerChannel.values().length];
         final ControllerCore core;
 
-        Host(ServerPlayer player) {
+        Host(ServerPlayer player, Seat seat) {
             this.player = player;
-            this.core = new ControllerCore(() -> player.level(), () -> { }, this, () -> SuitServer.powered(player), s -> s.is(FTags.PUNCH_CARDS))
+            this.seat = seat;
+            this.core = new ControllerCore(() -> player.level(), () -> { }, this,
+                    seat == Seat.HELM ? () -> SuitServer.powered(player) : () -> Wrist.powered(player), s -> s.is(FTags.PUNCH_CARDS))
                     .withCircuitSlot(false);
         }
 
@@ -69,10 +84,54 @@ public final class SuitPrograms {
                 Casts.fire(player, key);
             else if (key >= 0)
                 Casts.release(player, key);
+            else if (value)
+                mark(player, c);
         }
     }
 
     private static final Map<UUID, Host> HOSTS = new HashMap<>();
+
+    /** A program working Mark and Fire; {@link MarkAndFire} refuses a wearer with neither the skill nor a Targeting blob. */
+    private static void mark(ServerPlayer p, WearerChannel c) {
+        switch (c) {
+            case MARK_PREV -> MarkAndFire.programPick(p, -1);
+            case MARK_NEXT -> MarkAndFire.programPick(p, 1);
+            case MARK_HEAD -> MarkAndFire.programPart(p, 0);
+            case MARK_CHEST -> MarkAndFire.programPart(p, 1);
+            case MARK_LEGS -> MarkAndFire.programPart(p, 2);
+            case MARK_FEET -> MarkAndFire.programPart(p, 3);
+            case MARK_LAY -> MarkAndFire.programLay(p);
+            case MARK_FIRE -> MarkAndFire.programFire(p);
+            default -> {
+            }
+        }
+    }
+
+    /** What the bracer's program is doing, as {@link WristSyncPayload} numbers it; {@code module} says a program module is on it. */
+    static int state(ServerPlayer p, boolean module) {
+        Host h = HOSTS.get(p.getUUID());
+        if (h == null || h.seat != Seat.WRIST)
+            return module ? WristSyncPayload.STOPPED : WristSyncPayload.NONE;
+        Runtime r = h.core.runtime();
+        if (r != null)
+            return r.stopped() ? WristSyncPayload.FAILED : r.finished() ? WristSyncPayload.STOPPED : WristSyncPayload.RUNNING;
+        if (h.core.program() == null)
+            return WristSyncPayload.NONE;
+        return h.core.program().runnable() ? WristSyncPayload.STOPPED : WristSyncPayload.FAILED;
+    }
+
+    /** The bracer's program's last messages, oldest first: what it printed, and why it failed. */
+    static List<Component> log(ServerPlayer p) {
+        Host h = HOSTS.get(p.getUUID());
+        if (h == null || h.seat != Seat.WRIST)
+            return List.of();
+        List<Runtime.Line> lines = h.core.lines();
+        List<Component> out = new ArrayList<>();
+        for (Runtime.Line line : lines.subList(Math.max(0, lines.size() - WristSyncPayload.LOG_LINES), lines.size()))
+            out.add(FeedtapeText.line(line.text().length() <= WristSyncPayload.LINE_LENGTH ? line
+                    : new Runtime.Line(line.key(), line.text().substring(0, WristSyncPayload.LINE_LENGTH), line.line())));
+        return out;
+    }
 
     /** One reading of the wearer for a sensor card. */
     static float read(ServerPlayer p, WearerChannel c) {
@@ -90,18 +149,41 @@ public final class SuitPrograms {
             case ON_FIRE -> p.isOnFire() ? 1f : 0f;
             case SCAN_HOSTILES -> SuitScan.lastHostile(p);
             case SCAN_NEAREST -> SuitScan.lastNearest(p);
+            case MARK_PICKED -> MarkAndFire.picked(p) ? 1f : 0f;
+            case MARK_DISTANCE -> MarkAndFire.pickDistance(p);
+            case MARK_CHANCE -> MarkAndFire.pickChance(p);
+            case MARK_COUNT -> MarkAndFire.marked(p);
+            case BRACER_CHARGE -> Wrist.chargeShare(p);
             default -> 0f;
         };
     }
 
-    /** Steps a wearer's program one tick: seats the card and circuit the module holds, then lets the core run. */
-    static void tick(ServerPlayer p, float[] m) {
-        Host h = HOSTS.computeIfAbsent(p.getUUID(), id -> new Host(p));
-        ItemStack card = held(p, "program_card");
+    /**
+     * Steps a wearer's program one tick from the module on {@code piece} (the helm or the exo bracer, as {@code seat} says): seats the card
+     * and circuit the module holds, then lets the core run. The helm takes the program from the bracer; the bracer waits while the helm has it.
+     */
+    static void tick(ServerPlayer p, Seat seat, ItemStack piece) {
+        Host h = HOSTS.get(p.getUUID());
+        // the wearer is a new player object after a relog or a respawn: the program starts again on it
+        if (h != null && h.player != p) {
+            forget(p, h.seat);
+            h = null;
+        }
+        if (h != null && h.seat != seat) {
+            if (seat == Seat.WRIST)
+                return;
+            forget(p, h.seat);
+            h = null;
+        }
+        if (h == null) {
+            h = new Host(p, seat);
+            HOSTS.put(p.getUUID(), h);
+        }
+        ItemStack card = held(piece, "program_card");
         ControllerCore core = h.core;
         if (!ItemStack.matches(core.getItem(0), card))
             core.setItem(0, card.copy());
-        ItemStack circuit = held(p, "controller");
+        ItemStack circuit = held(piece, "controller");
         if (!ItemStack.matches(core.circuit(), circuit)) {
             if (circuit.isEmpty() && !core.circuit().isEmpty())
                 core.takeCircuit();
@@ -111,9 +193,8 @@ public final class SuitPrograms {
         core.tickServer();
     }
 
-    /** The stack held in role {@code roleName} of the first module worn on the helm that has one, or empty. */
-    private static ItemStack held(ServerPlayer p, String roleName) {
-        ItemStack piece = p.getItemBySlot(EquipmentSlot.HEAD);
+    /** The stack held in role {@code roleName} of the first module in {@code piece} that has one, or empty. */
+    private static ItemStack held(ItemStack piece, String roleName) {
         GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
         if (d == null)
             return ItemStack.EMPTY;
@@ -133,10 +214,11 @@ public final class SuitPrograms {
     }
 
     /** A program stops when the module goes: switches it held are let go and the core forgotten. */
-    static void forget(ServerPlayer p) {
-        Host h = HOSTS.remove(p.getUUID());
-        if (h == null)
+    static void forget(ServerPlayer p, Seat seat) {
+        Host h = HOSTS.get(p.getUUID());
+        if (h == null || h.seat != seat)
             return;
+        HOSTS.remove(p.getUUID());
         for (WearerChannel c : WearerChannel.values())
             if (h.on[c.ordinal()])
                 h.write(c.ordinal(), false);

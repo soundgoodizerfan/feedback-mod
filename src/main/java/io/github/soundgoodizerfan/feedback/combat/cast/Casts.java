@@ -277,6 +277,25 @@ public final class Casts {
         }
     }
 
+    /**
+     * Starts the held cast {@code id} for something other than its key (a wearer's program), with every check and price a press has.
+     * A key press with it slotted lets it go. @return whether it is held now
+     */
+    static boolean begin(ServerPlayer p, String id) {
+        Cast c = find(id);
+        if (c == null || c.hold() == null || p.isSpectator() || p.isPassenger() || !Skills.unlocked(p, id) || Modifiers.refuses(p, id))
+            return false;
+        Holding h = HOLDING.get(p.getUUID());
+        if (h != null && h.cast() == c)
+            return true;
+        if (!canFire(p, c) || !complete(p, c, 1f, false))
+            return false;
+        if (h != null)
+            letGo(p);
+        HOLDING.put(p.getUUID(), new Holding(-1, c));
+        return true;
+    }
+
     /** A skill's own cast that is pressed and spent: what the Form modifiers change, and not a held one, a free one, a jewel's or a suit's. */
     private static boolean plain(Cast c) {
         return c.hold() == null && c.rearms() && !JewelCasts.is(c.id()) && !io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id());

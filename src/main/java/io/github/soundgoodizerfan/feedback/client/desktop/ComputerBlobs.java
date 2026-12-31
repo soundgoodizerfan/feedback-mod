@@ -62,7 +62,11 @@ final class ComputerBlobs {
             new Blob("cardtable", "gui.feedback.computer.cardtable", Glyph.GAME, true, true, CardTableWindow::new),
             new Blob("edutainment", "gui.feedback.computer.edutainment", Glyph.LIBRARY, true, true, EdutainmentWindow::new),
             new Blob("blueprint", "gui.feedback.computer.blueprint", Glyph.BLUEPRINT, true, true, BlueprintWindow::new),
-            new Blob("network", "gui.feedback.computer.network", Glyph.NETWORK, true, true, NetworkWindow::new)));
+            new Blob("network", "gui.feedback.computer.network", Glyph.NETWORK, true, true, NetworkWindow::new),
+            new Blob("targeting", "gui.feedback.computer.targeting", Glyph.APP, true, true, s -> new BracerBlobWindow("targeting")),
+            new Blob("pager", "gui.feedback.computer.pager", Glyph.APP, true, true, s -> new BracerBlobWindow("pager")),
+            new Blob("breadcrumbs", "gui.feedback.computer.breadcrumbs", Glyph.APP, true, true, s -> new BracerBlobWindow("breadcrumbs")),
+            new Blob("deadman", "gui.feedback.computer.deadman", Glyph.APP, true, true, s -> new BracerBlobWindow("deadman"))));
         return List.copyOf(all);
     }
 }

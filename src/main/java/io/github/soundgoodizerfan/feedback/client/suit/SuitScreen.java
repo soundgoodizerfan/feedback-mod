@@ -58,6 +58,8 @@ final class SuitScreen extends Screen {
     private static boolean assembled;
     private float assembleAt = Float.NEGATIVE_INFINITY;
     private final GuiStyle.Flash flash = new GuiStyle.Flash(1);
+    /** To the exo bracer's screen, shown only while one is worn. */
+    private Button wrist;
 
     SuitScreen() {
         super(Component.translatable("screen.feedback.suit"));
@@ -79,6 +81,9 @@ final class SuitScreen extends Screen {
         }
         assembled = true;
         opening.start();
+        wrist = addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.feedback.suit.wrist"),
+                b -> minecraft.setScreen(new WristScreen()), px() + W - 70, py() + 5, 60, 14));
+        wrist.visible = bracerWorn();
         int x = px() + COL_X, y = py() + H - 12 - 5 * 16;
         Ability[] all = SuitClient.shown();
         for (int i = 0; i < all.length; i++) {
@@ -117,6 +122,11 @@ final class SuitScreen extends Screen {
     public void tick() {
         if (!SuitClient.worn())
             opening.close();
+        wrist.visible = bracerWorn();
+    }
+
+    private boolean bracerWorn() {
+        return minecraft.player != null && !io.github.soundgoodizerfan.feedback.suit.Wrist.worn(minecraft.player).isEmpty();
     }
 
     // --- drawing ------------------------------------------------------------------------------

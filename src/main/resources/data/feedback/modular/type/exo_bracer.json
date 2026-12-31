@@ -1,0 +1,169 @@
+{
+  "behaviour": "accessory",
+  "school": "exosuits:1",
+  "sockets": {
+    "exo_bracer_body": {
+      "wants": "exo_bracer_body",
+      "wears": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 0
+      }
+    },
+    "bracer_strap": {
+      "wants": "bracer_strap",
+      "on": "exo_bracer_body",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "screen": {
+      "wants": "gauge",
+      "on": "exo_bracer_body",
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "battery": {
+      "wants": "battery_bay",
+      "on": "exo_bracer_body",
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 4
+      }
+    },
+    "disk": {
+      "wants": {
+        "item": "blob_disk"
+      },
+      "on": "screen",
+      "optional": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 5
+      }
+    },
+    "disk_2": {
+      "wants": {
+        "item": "blob_disk"
+      },
+      "on": "screen",
+      "optional": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "disk_3": {
+      "wants": {
+        "item": "blob_disk"
+      },
+      "on": "screen",
+      "optional": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 7
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "exo_bracer_body",
+      "optional": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 10
+      }
+    },
+    "upgrade_2": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "exo_bracer_body",
+      "optional": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 11
+      }
+    },
+    "endernet": {
+      "wants": {
+        "item": "endernet_pair"
+      },
+      "on": "exo_bracer_body",
+      "optional": true,
+      "school": "exosuits:1",
+      "carry": {
+        "layer": 12
+      }
+    },
+    "bracer_accent": {
+      "wants": "trim",
+      "on": "exo_bracer_body",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "armour",
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "exo_bracer_body": [
+          "armour",
+          "durability",
+          "mass"
+        ],
+        "bracer_strap": [
+          "mass"
+        ],
+        "screen": [
+          "mass"
+        ],
+        "battery": [
+          "mass"
+        ],
+        "disk": [],
+        "disk_2": [],
+        "disk_3": [],
+        "upgrade": [
+          "mass"
+        ],
+        "upgrade_2": [
+          "mass"
+        ],
+        "endernet": [],
+        "bracer_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "bracer_strap",
+      "upgrade"
+    ],
+    "armour_max": 8,
+    "wear_litres": 0.2,
+    "primary": "exo_bracer_body",
+    "defaults": {
+      "exo_bracer_body": "feedback:wrought_iron",
+      "bracer_strap": "feedback:leather",
+      "screen": "feedback:quartz_glass",
+      "battery": "feedback:copper"
+    },
+    "lever": 0.45
+  }
+}

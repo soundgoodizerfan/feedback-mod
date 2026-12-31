@@ -2,6 +2,9 @@
  "gun": {
   "mode": "model"
  },
+ "exo_bracer": {
+  "mode": "model"
+ },
  "flintlock": {
   "mode": "model"
  },

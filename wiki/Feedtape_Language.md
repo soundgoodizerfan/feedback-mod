@@ -74,6 +74,9 @@ Conditions are checked when a reading changes. There is no built-in deadband: wr
 | Flow | `sleep`, `assert`, `pcall`, `error`, `print` |
 | Devices | `link`, `find` |
 | History | `avg(reading, 10s)`, `delta(reading, 10s)` |
+| Paging | `page(text)` |
+
+`page(text)` sends a line to the wearer of an [Exo Bracer](Exo_Bracer.md#pager) paired with a linked [Data Port](Data_Port.md), and gives `true` when it went.
 
 A measured value in text shows no more digits than its instrument can resolve.
 
@@ -114,7 +117,7 @@ A reading is the last value the instrument published, at that instrument's own r
 
 `argv` is a table of the words typed after the program's name when a Computer's Terminal started it (`run heat 400 fast` gives `argv[1]` as `"400"`); it is empty otherwise.
 
-On a [robot](Robots.md) or a suit's [program host](Exosuit.md#program-host), `self` also holds the body's channels, named in lower case with underscores: `self.walk()` or `self.turn_left(false)` act, and `self.solid_ahead()` or `self.charge()` read.
+On a [robot](Robots.md) or a [program host](Exosuit.md#program-host) on a suit or [Exo Bracer](Exo_Bracer.md), `self` also holds the body's channels, named in lower case with underscores: `self.walk()` or `self.turn_left(false)` act, and `self.solid_ahead()` or `self.charge()` read.
 
 ## Errors
 

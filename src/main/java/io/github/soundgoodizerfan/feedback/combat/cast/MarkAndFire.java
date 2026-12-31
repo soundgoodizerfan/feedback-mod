@@ -6,6 +6,10 @@ import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.suit.WristBlobs;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
@@ -95,11 +99,30 @@ public final class MarkAndFire {
         return MARKS.containsKey(p.getUUID());
     }
 
+    /** This cast's technique id. */
+    private static final String ID = "mark_and_fire";
+
+    /** Whether {@code p} has the skill itself, rather than only the grant of an exo bracer's Targeting blob. */
+    private static boolean skilled(ServerPlayer p) {
+        // a curio with module slots is the exo bracer: its grant is the blob's, and the blob is asked on its own
+        return Skills.ownedWithout(p, ID, s -> {
+            var f = ModularStacks.figures(s);
+            return f != null && s.getItem() instanceof ModularCurio && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f;
+        });
+    }
+
+    /** Whether {@code p} may lay marks at all: a Targeting blob running, or the skill. */
+    private static boolean able(ServerPlayer p) {
+        return WristBlobs.targeting(p) || skilled(p);
+    }
+
     static boolean act(ServerPlayer p) {
         ItemStack gun = p.getMainHandItem();
         int rounds = gun.getItem() instanceof GunItem ? GunAmmo.count(gun) : 0;
         if (rounds < 1)
             return false;
+        if (!able(p))
+            return Casts.refuse(p, "targeting");
         MARKS.put(p.getUUID(), new Marking(Math.min(rounds, MARKS_MOST), p.level().getGameTime()));
         var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         speed.removeModifier(SLOW);
@@ -153,8 +176,16 @@ public final class MarkAndFire {
                     return;
                 LivingEntity t = c.get(at);
                 boolean sure = action == 5;
-                if (sure && !(Skills.unlocked(p, SkillKey.DEAD_TO_RIGHTS) && Combo.spend(p, 1)))
+                if (sure && !(Skills.unlocked(p, SkillKey.DEAD_TO_RIGHTS) && Combo.count(p) >= 1))
                     return;
+                // without the skill, every mark is bought from the bracer's charge
+                if (!skilled(p) && !WristBlobs.payMark(p)) {
+                    Casts.refuse(p, "targeting");
+                    return;
+                }
+                // the combo step goes only with a mark that is laid
+                if (sure)
+                    Combo.spend(p, 1);
                 m.marks.add(new Mark(t.getId(), m.part, sure));
                 CastFx.gather(p.serverLevel(), t.getBoundingBox().getCenter(), CastFx.CRIMSON, 1f, 6);
                 CastFx.sound(p.serverLevel(), p.getEyePosition(), FSounds.CAST_LOCK.get(), 0.8f, 0.8f + 0.1f * m.marks.size());
@@ -164,6 +195,68 @@ public final class MarkAndFire {
             default -> {
             }
         }
+    }
+
+    // --- a wearer's program (suit/SuitPrograms) ---------------------------------------------------------
+    // The same volley and the same picks as the keys. A step, a part or a mark with none being laid starts the cast first, with its
+    // stamina and its wait; without the skill or a running Targeting blob every one of these does nothing and reads 0.
+
+    private static Marking volley(ServerPlayer p) {
+        if (!able(p) || !active(p) && !Casts.begin(p, ID))
+            return null;
+        return MARKS.get(p.getUUID());
+    }
+
+    /** Steps the sights to the next creature to the right ({@code step} 1) or left (-1). */
+    public static void programPick(ServerPlayer p, int step) {
+        if (volley(p) != null)
+            input(p, step > 0 ? 1 : 0);
+    }
+
+    /** Aims the next mark at part 0 head, 1 chest, 2 legs or 3 feet. */
+    public static void programPart(ServerPlayer p, int part) {
+        Marking m = volley(p);
+        if (m != null)
+            m.part = Mth.clamp(part, 0, 3);
+    }
+
+    /** Lays a mark on the pick. */
+    public static void programLay(ServerPlayer p) {
+        if (volley(p) != null)
+            input(p, 4);
+    }
+
+    /** Fires the marks laid; starts nothing. */
+    public static void programFire(ServerPlayer p) {
+        if (active(p) && able(p))
+            execute(p);
+    }
+
+    private static LivingEntity pick(ServerPlayer p) {
+        Marking m = MARKS.get(p.getUUID());
+        return m != null && p.serverLevel().getEntity(m.sel) instanceof LivingEntity t && able(p) ? t : null;
+    }
+
+    public static boolean picked(ServerPlayer p) {
+        return pick(p) != null;
+    }
+
+    /** Blocks to the picked creature, 0 with none. */
+    public static float pickDistance(ServerPlayer p) {
+        LivingEntity t = pick(p);
+        return t == null ? 0f : p.distanceTo(t);
+    }
+
+    /** The chance a round finds the chosen part of the pick, 0 to 1. */
+    public static float pickChance(ServerPlayer p) {
+        LivingEntity t = pick(p);
+        return t == null ? 0f : chance(p, t, MARKS.get(p.getUUID()).part);
+    }
+
+    /** Marks laid in the volley under way. */
+    public static int marked(ServerPlayer p) {
+        Marking m = MARKS.get(p.getUUID());
+        return m == null || !able(p) ? 0 : m.marks.size();
     }
 
     @SubscribeEvent

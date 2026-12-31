@@ -1,0 +1,7 @@
+{
+  "title": "Laying marks",
+  "subject": "minecraft:target",
+  "eureka": {"kind": "crafted", "item": "minecraft:target", "threshold": 1, "ink": 3},
+  "goal": "TARGETS",
+  "words": ["TARGETS", "BEARING", "RETICLE", "LOCKING", "MARKERS", "RANGING", "LEADING", "VOLLEYS", "SIGHTED", "TRACKED", "SCOPING"]
+}

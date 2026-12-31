@@ -87,6 +87,8 @@ Each of the four themed disks is drawn as the desktop it imitates, on any Comput
 
 Which of these runs is whichever disk is installed, the Desktop disk first, then KOBALD, KED Plaster, Honeycrisp and Portholez EXP. Without a [color screen](#color-screen) the same looks are drawn in the screen's two tones; the color screen adds the colors, the Light and Dark skins and the named palettes. A blob disk is not a program medium: the Computer cannot edit, run or copy onto it, and a [Programmer](Programming.md) will not take it. In a Drive window a blob disk shows that it runs while in a drive. The creative tab lists each blob disk.
 
+The **Targeting**, **Pager**, **Breadcrumbs** and **Deadman Blob Disks** run on an [Exo Bracer](Exo_Bracer.md#blob-disks). On a Computer their window only says so.
+
 Three **file manager disks** replace the Files window with a different way of seeing the same folders and doing the same things (open, run, edit, delete, drag a drive icon to browse it). They take effect when you open the Computer's screen, and the first installed in this order wins:
 
 - **Dusk Commander Blob Disk**: two panes side by side. Pick a file in one and press **Copy** or **Move** to send it to the folder shown in the other; double-click a folder to go in, or the `..` row to go up.

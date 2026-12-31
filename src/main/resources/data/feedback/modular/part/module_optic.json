@@ -1,7 +1,8 @@
 {
   "answers": [
     "mechanism",
-    "module_optic"
+    "module_optic",
+    "takes_controller"
   ],
   "item": "feedback:module_optic",
   "cells": 1,
