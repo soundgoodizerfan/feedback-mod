@@ -30,10 +30,12 @@ import net.minecraft.util.ExtraCodecs;
  * @param stockFills the plain stock that fills this part as it is, so a stick reads exactly as a bench-made haft of wood.
  * @param school     the treatise volume ({@code domain:tier}) that gates it; empty for none.
  * @param carry      keys of the old model not yet placed in this one; shortcut: emptied as each reader is ported, then removed.
+ * @param grants     technique ids it gives whoever wears the whole thing it is part of.
  */
 public record GearPart(List<String> answers, String item, float cells, float litres, Map<String, Material> materials, List<Variant> variants,
                        Map<String, GearAxis> axes, Map<String, Curve> quantities, List<String> features, Map<String, Float> params,
-                       List<String> requires, Optional<StockFill> stockFills, String school, Optional<JsonElement> carry) {
+                       List<String> requires, Optional<StockFill> stockFills, String school, Optional<JsonElement> carry,
+                       List<net.minecraft.resources.ResourceLocation> grants) {
 
     public static final Codec<GearPart> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.listOf().fieldOf("answers").forGetter(GearPart::answers),
@@ -49,7 +51,8 @@ public record GearPart(List<String> answers, String item, float cells, float lit
             Codec.STRING.listOf().optionalFieldOf("requires", List.of()).forGetter(GearPart::requires),
             StockFill.CODEC.optionalFieldOf("stock_fills").forGetter(GearPart::stockFills),
             Codec.STRING.optionalFieldOf("school", "").forGetter(GearPart::school),
-            ExtraCodecs.JSON.optionalFieldOf("carry").forGetter(GearPart::carry)
+            ExtraCodecs.JSON.optionalFieldOf("carry").forGetter(GearPart::carry),
+            net.minecraft.resources.ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(GearPart::grants)
     ).apply(i, GearPart::new));
 
     /** The variant named {@code name}, if the part has it. */

@@ -33,7 +33,7 @@ public final class CastFx {
 
     /**
      * A parry landed by {@code who}: a ring facing along their look, a burst of shards and the guard's clang, in steel and
-     * gold for a blow and pale blue for a turned spell. The Feedbacker's punch has its own staging and does not call this.
+     * gold for a blow and pale blue for a turned spell. The sprung plate's punch has its own staging and does not call this.
      */
     public static void parry(net.minecraft.world.entity.LivingEntity who, boolean spell) {
         if (!(who.level() instanceof ServerLevel l))

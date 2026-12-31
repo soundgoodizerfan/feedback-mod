@@ -66,7 +66,7 @@ The team is an ordinary scoreboard team. A player on a team made with `/team` ca
 
 Press **G** to open a short window in which a blow aimed at you is turned aside.
 
-**What can parry:** a blade, hammer or [staff](Staff.md#parrying) that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return Fire](Skills.md#parry) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Accessories.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed. Spells (damage of the magic kind) are parried by the [deflector bracer shell](Accessories.md#deflector-shell) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
+**What can parry:** a blade, hammer or [staff](Staff.md#parrying) that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return Fire](Skills.md#parry) skill any shield parries projectiles. With a [Sprung Plate](Bracer_Fittings.md#sprung-plate) bracer worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Accessories.md#glove) (melee blows only). The plate has its own window and recovery, and punches any projectile back. Spells (damage of the magic kind) are parried by the [deflector bracer shell](Accessories.md#deflector-shell) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
 
 A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a raised shield, and part of its blow lands.
 
@@ -81,7 +81,7 @@ Heavier and longer weapons have a wider window and a longer recovery. The window
 
 **When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is stopped, and with [Return Fire](Skills.md#parry) it is turned back at 1.5× its speed.
 
-A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove) and the [deflector bracer shell](Accessories.md#deflector-shell). A projectile punched back by the [Feedbacker](Special_Loot.md#feedbacker) has the gauntlet's own effect and sound.
+A successful parry shows a ring in front of the parrier and a burst of shards, with a guard clang: steel and gold for a blow or projectile, pale blue for a turned spell. This covers weapons, shields, a [staff and its guard](Staff.md#parrying), a [fighting glove](Accessories.md#glove) and the [deflector bracer shell](Accessories.md#deflector-shell). A projectile punched back by a [Sprung Plate](Bracer_Fittings.md#sprung-plate) has its own effect and sound.
 
 **What it costs:** a clean parry takes **1 point** of wear on your weapon. If the blow was heavier than the weapon's joint is built for (60 Work per Mu of its own mass) it takes 4 more for every whole multiple it was over. A parry that misses leaves you in recovery, open. If you press at a bad moment (still recovering, or on the roll's cooldown) you get a small click and nothing happens.
 
@@ -318,7 +318,7 @@ A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the b
 
 ## See also
 
-[Skills](Skills.md) · [Accessories and Jewelry](Accessories.md) · [Feedbacker](Special_Loot.md#feedbacker) · [Knuckleblaster](Special_Loot.md#knuckleblaster) · [Whiplash](Special_Loot.md#whiplash) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md) · [Better Combat](Mod_Better_Combat.md)
+[Skills](Skills.md) · [Accessories and Jewelry](Accessories.md) · [Bracer Fittings](Bracer_Fittings.md) · [Special Loot](Special_Loot.md) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md) · [Better Combat](Mod_Better_Combat.md)
 
 
 ## The upswing

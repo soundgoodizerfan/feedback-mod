@@ -18,7 +18,9 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
 import io.github.soundgoodizerfan.feedback.combat.skill.Style.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
+import io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FCombat;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -60,7 +62,7 @@ public final class Parrying {
     private Parrying() {
     }
 
-    /** A press. Does nothing unless the fighter is free and holds something that parries (or wears a Feedbacker). */
+    /** A press. Does nothing unless the fighter is free and holds something that parries (or wears a sprung plate). */
     public static void begin(ServerPlayer player) {
         CombatState s = CombatState.of(player);
         if (!s.ready() || player.isSpectator() || player.getData(io.github.soundgoodizerfan.feedback.registry.FCombat.STAFF_GUARD)
@@ -77,8 +79,9 @@ public final class Parrying {
             recovery = stats.get().recovery();
             hand = stats.get().hand();
         } else if (!CombatGear.granting(player, ParryTuning.PUNCH_PROJECTILES).isEmpty()) {
-            window = ParryTuning.FEEDBACKER_WINDOW + CombatGear.of(player).windowTicks();
-            recovery = ParryTuning.FEEDBACKER_RECOVERY;
+            window = ParryTuning.SPRUNG_WINDOW + CombatGear.of(player).windowTicks();
+            recovery = (int) ModularStacks.figure(CombatGear.granting(player, ParryTuning.PUNCH_PROJECTILES), Fig.PUNCH_RECOVERY,
+                    CurioTuning.SPRUNG_RECOVERY);
             hand = io.github.soundgoodizerfan.feedback.combat.punch.Punching.hand(player); // the left arm, where the gauntlet is worn
             io.github.soundgoodizerfan.feedback.weapon.HeatPellets.punch(player); // or the wielder's own slow heat pellets
         } else if (!MagicDeflection.worn(player).isEmpty()) {
@@ -94,7 +97,7 @@ public final class Parrying {
     }
 
     /**
-     * The Feedbacker (plan 0): a wearer in the active window punches any projectile about to land, through the
+     * The sprung plate: a wearer in the active window punches any projectile about to land, through the
      * impact event rather than the damage event, because a fireball explodes on impact whatever the damage does.
      * A weapon in hand still parries melee the plain way. The punch is gated by the
      * {@code feedback:punch_projectiles} grant, never by what the projectile is.
@@ -105,7 +108,7 @@ public final class Parrying {
         if (!(event.getRayTraceResult() instanceof EntityHitResult hit) || !(hit.getEntity() instanceof LivingEntity defender)
                 || defender.level().isClientSide || projectile.getOwner() == defender || !defender.hasData(FCombat.STATE)
                 || CombatState.of(defender).phase() != CombatPhase.PARRY_ACTIVE
-                || !inCone(defender, projectile.position(), ParryTuning.FEEDBACKER_CONE_DEG))
+                || !inCone(defender, projectile.position(), ParryTuning.SPRUNG_CONE_DEG))
             return;
         ItemStack gauntlet = CombatGear.granting(defender, ParryTuning.PUNCH_PROJECTILES);
         if (gauntlet.isEmpty())
@@ -116,13 +119,19 @@ public final class Parrying {
         float speedIn = Math.max(0.5f, (float) projectile.getDeltaMovement().length());
         wear(defender, gauntlet, projectile.getBbWidth() * projectile.getBbWidth() * projectile.getBbHeight() * ParryTuning.BBOX_DENSITY, speedIn);
 
-        turn(defender, projectile, speedIn * ParryTuning.FEEDBACKER_SPEED);
+        float boost = punchReturn(gauntlet);
+        turn(defender, projectile, speedIn * boost, boost);
+    }
+
+    /** A punched projectile's speed over its incoming speed, off the sprung plate {@code gauntlet} wears. */
+    public static float punchReturn(ItemStack gauntlet) {
+        return ModularStacks.figure(gauntlet, Fig.PUNCH_RETURN, CurioTuning.SPRUNG_RETURN);
     }
 
     /**
      * A bullet about to hit {@code defender}: a wearer of the gauntlet in the active window inside its cone
      * punches it back (negated, then {@link GunShots#strike} along the line to the shooter at
-     * {@link ParryTuning#FEEDBACKER_SPEED} times the damage, attributed to the wearer). Bullets are swept
+     * {@link #punchReturn} times the damage, attributed to the wearer). Bullets are swept
      * segments with no entity, so this is called by {@code GunShots} rather than heard as an event.
      * Only the gauntlet turns a bullet: a weapon parry ignores it (see {@link #onIncoming}).
      * @return whether the bullet was caught and must not land.
@@ -133,19 +142,19 @@ public final class Parrying {
         ItemStack gauntlet = CombatGear.granting(defender, ParryTuning.PUNCH_PROJECTILES);
         if (gauntlet.isEmpty())
             return false;
-        if (!inCone(defender, shooter.position(), ParryTuning.FEEDBACKER_CONE_DEG))
+        if (!inCone(defender, shooter.position(), ParryTuning.SPRUNG_CONE_DEG))
             return false;
         CombatState.set(defender, new CombatState(CombatPhase.IDLE, 0, 0, CombatState.of(defender).iFrames()));
         io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.parried(defender, GunShots.attack(level, shooter));
         Rearms.on(defender, Rearm.PARRY);
         wear(defender, gauntlet, massMu, speed);
         GunShots.strike(level, defender, defender.getEyePosition(), shooter.getBoundingBox().getCenter(),
-                damage * ParryTuning.FEEDBACKER_SPEED);
+                damage * punchReturn(gauntlet));
         return true;
     }
 
     /**
-     * A Feedbacker punching the wielder's own slow shot back: the same parry as catching a bullet (the window is spent, the
+     * A sprung plate punching the wielder's own slow shot back: the same parry as catching a bullet (the window is spent, the
      * skills and rearm hear it, the gauntlet wears and the feel fires), with no shooter to aim at.
      */
     public static void punchedOwn(ServerLevel level, LivingEntity defender, float massMu, float speed) {
@@ -164,9 +173,10 @@ public final class Parrying {
      * point and never past it. Also fires the feel.
      */
     private static void wear(LivingEntity defender, ItemStack gauntlet, float mass, float speed) {
-        float ratio = mass * speed / (ParryTuning.FEEDBACKER_RATING * (1f + CombatGear.of(defender).joint()));
-        int cost = ParryTuning.WEAR_CLEAN + Math.round(ratio * ParryTuning.FEEDBACKER_WEAR_PER_RATING)
-                + (ratio > 1f ? ParryTuning.FEEDBACKER_WRECK_WEAR : 0);
+        float rating = ModularStacks.figure(gauntlet, Fig.PUNCH_RATING, CurioTuning.SPRUNG_RATING);
+        float ratio = mass * speed / (rating * (1f + CombatGear.of(defender).joint()));
+        int cost = ParryTuning.WEAR_CLEAN + Math.round(ratio * ParryTuning.SPRUNG_WEAR_PER_RATING)
+                + (ratio > 1f ? ParryTuning.SPRUNG_WRECK_WEAR : 0);
         gauntlet.hurtAndBreak(ModularStacks.cap(gauntlet, cost), defender, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         if (defender instanceof ServerPlayer player) {
             CombatCues.everyone(player, FSounds.FEEDBACKER_PARRY.get(), 1f, 1f);
@@ -176,6 +186,11 @@ public final class Parrying {
 
     /** Hand {@code projectile} to {@code defender} and send it along their look at {@code speed}, at the end of the tick. */
     public static void turn(LivingEntity defender, Projectile projectile, float speed) {
+        turn(defender, projectile, speed, CurioTuning.SPRUNG_RETURN);
+    }
+
+    /** As {@link #turn(LivingEntity, Projectile, float)}, a driven projectile's acceleration rising {@code boost} times. */
+    private static void turn(LivingEntity defender, Projectile projectile, float speed, float boost) {
         Vec3 look = defender.getLookAngle();
         projectile.setOwner(defender);
         // The projectile's own tick runs on after the hit and would overwrite a velocity set now.
@@ -184,7 +199,7 @@ public final class Parrying {
                 return;
             if (projectile instanceof AbstractHurtingProjectile hurting) {
                 // A fireball is driven by its acceleration as well as its velocity: the shot below points the velocity along the look.
-                hurting.accelerationPower *= ParryTuning.FEEDBACKER_SPEED;
+                hurting.accelerationPower *= boost;
             }
             projectile.shoot(look.x, look.y, look.z, speed, ParryTuning.REDIRECT_INACCURACY);
             projectile.hurtMarked = true;
@@ -247,7 +262,9 @@ public final class Parrying {
         // The press opened the full window; this spell is turned only if it lands inside the share this shell gives its element side.
         int pad = defender instanceof ServerPlayer p ? Mth.clamp(p.connection.latency() / 50, 0, ParryTuning.PING_CAP) : 0;
         int gear = CombatGear.of(defender).windowTicks();
-        int full = ParryTuning.DEFLECT_WINDOW_MAX + gear + pad;
+        // a sprung plate on the same bracer opens its own, shorter window (begin)
+        int opened = CombatGear.granting(defender, ParryTuning.PUNCH_PROJECTILES).isEmpty() ? ParryTuning.DEFLECT_WINDOW_MAX : ParryTuning.SPRUNG_WINDOW;
+        int full = opened + gear + pad;
         int allowed = MagicDeflection.allowed(bracer, source);
         int elapsed = full - CombatState.of(defender).ticksLeft();
         Feedback.LOGGER.debug("deflect: {} elapsed {} of allowed {} (share {})", source.getMsgId(), elapsed, allowed + gear + pad,

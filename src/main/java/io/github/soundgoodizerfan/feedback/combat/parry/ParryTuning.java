@@ -67,21 +67,17 @@ public final class ParryTuning {
     /** A redirected projectile's speed over its incoming speed, and its inaccuracy (vanilla bow is 1). */
     public static final float REDIRECT_SPEED = 1.5f, REDIRECT_INACCURACY = 2f;
 
-    /** Technique id the Feedbacker grants: a parry that punches any projectile back. */
+    /** Technique id a sprung plate grants: a parry that punches any projectile back. */
     public static final net.minecraft.resources.ResourceLocation PUNCH_PROJECTILES = Feedback.id("punch_projectiles");
-    /** The Feedbacker's window and recovery, ticks, and the half-angle of its cone (a bare fist: no weapon heft to read). */
-    public static final int FEEDBACKER_WINDOW = 5, FEEDBACKER_RECOVERY = 20;
-    public static final float FEEDBACKER_CONE_DEG = 75f;
-    /** A punched projectile's speed over its incoming speed (a plain parry turns it at {@link #REDIRECT_SPEED}). */
-    public static final float FEEDBACKER_SPEED = 2.5f;
+    /** A sprung plate's window, ticks, and the half-angle of its cone (a bare fist: no weapon heft to read). */
+    public static final int SPRUNG_WINDOW = 5;
+    public static final float SPRUNG_CONE_DEG = 75f;
     /**
-     * Impulse (Mu blocks/tick; STAND-IN projectile mass as for {@link #BBOX_DENSITY}) the gauntlet's joints take
-     * before they are over their build, times 1 plus the worn gear's joint share. An arrow is about 45, a ghast
-     * fireball about 120 to 150, a heavier body far over.
+     * Wear per punch: extra per whole rating of impulse (on top of {@link #WEAR_CLEAN}), and the wreck when over the rating. The
+     * rating is the plate's baked {@code punch_rating}, in Mu blocks/tick (STAND-IN projectile mass as for {@link #BBOX_DENSITY}),
+     * times 1 plus the worn gear's joint share: an arrow is about 45, a ghast fireball about 120 to 150, a heavier body far over.
      */
-    public static final float FEEDBACKER_RATING = 150f;
-    /** Wear per punch: extra per whole rating of impulse (on top of {@link #WEAR_CLEAN}), and the wreck when over the rating. */
-    public static final int FEEDBACKER_WEAR_PER_RATING = 12, FEEDBACKER_WRECK_WEAR = 150;
+    public static final int SPRUNG_WEAR_PER_RATING = 12, SPRUNG_WRECK_WEAR = 150;
 
     /** Technique id the deflector bracer grants: a parry that turns any {@code #feedback:magic} damage, whatever mod it comes from. */
     public static final net.minecraft.resources.ResourceLocation MAGIC_DEFLECT = Feedback.id("magic_deflect");

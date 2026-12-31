@@ -99,6 +99,14 @@
         "layer": 12
       }
     },
+    "bracer_fitting": {
+      "wants": "bracer_fitting",
+      "on": "exo_bracer_body",
+      "optional": true,
+      "carry": {
+        "layer": 13
+      }
+    },
     "bracer_accent": {
       "wants": "trim",
       "on": "exo_bracer_body",
@@ -113,6 +121,13 @@
     "measures": {
       "show": [
         "armour",
+        "punch_rating",
+        "punch_return",
+        "punch_recovery",
+        "chamber_pressure",
+        "shock_radius",
+        "shock_charges",
+        "line_reach",
         "durability",
         "mass",
         "magic.capacity",
@@ -143,6 +158,16 @@
           "mass"
         ],
         "endernet": [],
+        "bracer_fitting": [
+          "punch_rating",
+          "punch_return",
+          "punch_recovery",
+          "chamber_pressure",
+          "shock_radius",
+          "shock_charges",
+          "line_reach",
+          "mass"
+        ],
         "bracer_accent": [
           "mass",
           "magic.capacity",
@@ -153,6 +178,7 @@
     "minigame": "feedback:fitting",
     "fit_order": [
       "bracer_strap",
+      "bracer_fitting",
       "upgrade"
     ],
     "armour_max": 8,

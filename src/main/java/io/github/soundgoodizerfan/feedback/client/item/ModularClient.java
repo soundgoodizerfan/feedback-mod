@@ -30,6 +30,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.item.FamousBuilds;
 
 /** Tints each layer of a modular item by the material of the part it draws (layer n is the type's nth role), and a shaped part by its own. */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -46,8 +47,15 @@ public final class ModularClient {
             // A relic's drawn head is painted whole: no material tints it.
             if (made == null || relicPart(stack) > 0)
                 return 0xFFFFFFFF;
-            // Of the parts only a loose armour plate or frame has a second layer, the lining it does not hold yet.
-            return layer == 0 ? 0xFF000000 | MaterialColors.of(made) : layer == 1 ? GearModels.DEFAULT_SUIT : 0xFFFFFFFF;
+            if (layer == 0)
+                return 0xFF000000 | MaterialColors.of(made);
+            // Layer n of a part is its nth material. A loose armour plate or frame has a second layer and one material: the lining it does not hold yet.
+            GearPart part = GearData.known().parts().get(made.part());
+            List<String> slots = part == null ? List.of() : List.copyOf(part.materials().keySet());
+            if (layer >= slots.size())
+                return layer == 1 ? GearModels.DEFAULT_SUIT : 0xFFFFFFFF;
+            var material = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.material(part, made, slots.get(layer));
+            return material == null ? 0xFFFFFFFF : 0xFF000000 | (made.dye() != GearBuild.UNDYED ? made.dye() : MaterialColors.of(material));
         }, FModular.PARTS.stream().map(p -> (net.minecraft.world.item.Item) p.get()).toArray(net.minecraft.world.item.Item[]::new));
     }
 
@@ -281,9 +289,9 @@ public final class ModularClient {
                         GearType t = d == null ? null : GearData.known().types().get(d.type());
                         return t != null && order(t).size() > 1 && d.fill(order(t).get(1)) != null ? 1f : 0f;
                     }));
-            // A bracer whose shell is a relic with a sprite of its own (Feedbacker, Knuckleblaster, Whiplash) shows that sprite.
-            net.minecraft.client.renderer.item.ItemProperties.register(FModular.curio("bracer"), Feedback.id("relic"),
-                    (stack, level, entity, seed) -> relicSprite(stack));
+            // A skinned bracer shows its skin's sprite.
+            FamousBuilds.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
+                    item, Feedback.id("skin"), (stack, level, entity, seed) -> skinSprite(stack)));
             // A part made of a relic material (a Frozen Blade's blade) shows the relic's drawn head, as it does on the built tool.
             FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
                     part.get(), Feedback.id("relic_part"), (stack, level, entity, seed) -> relicPart(stack)));
@@ -415,7 +423,7 @@ public final class ModularClient {
      * {@code scripts/relic_part_models.py} writes the models that read it and checks this list.
      */
     private static final List<String> RELIC_PARTS = List.of(
-            "amethyst_rapier", "blade_of_ender", "bonehead_hammer", "boreal_blade", "candy_cane_sword", "dark_scythe", "death_scythe", "enchanters_sword", "feedbacker", "flaming_sword", "frozen_blade", "great_hammer", "hellrazor", "holy_sword", "keeper_flamberge", "knuckleblaster", "legionnaire_flamberge", "lightning_sword", "magehunter", "misery", "philosophers_mace", "spellbreaker", "starcaller", "stormlander", "sundering_anchor", "terra_blade", "thundercaller", "twilight_gale", "whiplash");
+            "amethyst_rapier", "blade_of_ender", "bonehead_hammer", "boreal_blade", "candy_cane_sword", "dark_scythe", "death_scythe", "enchanters_sword", "flaming_sword", "frozen_blade", "great_hammer", "hellrazor", "holy_sword", "keeper_flamberge", "legionnaire_flamberge", "lightning_sword", "magehunter", "misery", "philosophers_mace", "spellbreaker", "starcaller", "stormlander", "sundering_anchor", "terra_blade", "thundercaller", "twilight_gale");
     private static final java.util.Set<String> LOGGED_PART = new java.util.HashSet<>();
 
     /**
@@ -435,21 +443,10 @@ public final class ModularClient {
         return at + 1;
     }
 
-    private static final java.util.Set<Integer> LOGGED_RELIC = new java.util.HashSet<>();
-
-    /**
-     * {@code feedback:relic} of a bracer: 1 Feedbacker, 2 Knuckleblaster, 3 Whiplash (read off the grants its relic shell gives, as the worn
-     * render does), 0 for any other bracer. The item model's overrides pick the relic's own sprite at 1 to 3.
-     */
-    private static float relicSprite(ItemStack stack) {
-        var grants = stack.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.GRANTS.get(), List.<net.minecraft.resources.ResourceLocation>of());
-        int sprite = grants.isEmpty() ? 0
-                : grants.contains(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES) ? 1
-                : grants.contains(io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning.HEAVY_PUNCH) ? 2
-                : grants.contains(io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH) ? 3 : 0;
-        if (sprite > 0 && LOGGED_RELIC.add(sprite))
-            Feedback.LOGGER.debug("Relic bracer icon: {} grants {} -> relic sprite {}", stack.getItem(), grants, sprite);
-        return sprite;
+    /** {@code feedback:skin} of a bracer: the number its model overrides pick the skin's sprite by ({@link SkinLooks}), 0 for a plain one. */
+    private static float skinSprite(ItemStack stack) {
+        SkinLooks.Look look = SkinLooks.of(stack);
+        return look == null ? 0 : look.icon();
     }
 
     /** The dish last tinted and its layers' colours: the game asks once for every quad of a sprite, many times running for one stack. */
@@ -498,8 +495,8 @@ public final class ModularClient {
     }
 
     private static int tint(ItemStack stack, int layer) {
-        // A relic's own sprite is painted whole: no material tints it.
-        if (stack.is(FModular.curio("bracer")) && relicSprite(stack) > 0)
+        // A skin's sprite is painted whole: no material tints it.
+        if (skinSprite(stack) > 0)
             return 0xFFFFFFFF;
         // A named dish's own sprite (salsa, FoodNames) is painted whole too.
         if (stack.has(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA))

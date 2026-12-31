@@ -15,6 +15,14 @@
         "layer": 1
       }
     },
+    "bracer_fitting": {
+      "wants": "bracer_fitting",
+      "on": "bracer_shell",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
     "bracer_accent": {
       "wants": "trim",
       "on": "bracer_shell",
@@ -31,6 +39,13 @@
         "parry_window",
         "weapon_joint",
         "armour",
+        "punch_rating",
+        "punch_return",
+        "punch_recovery",
+        "chamber_pressure",
+        "shock_radius",
+        "shock_charges",
+        "line_reach",
         "durability",
         "mass",
         "magic.capacity",
@@ -47,6 +62,16 @@
         "bracer_strap": [
           "mass"
         ],
+        "bracer_fitting": [
+          "punch_rating",
+          "punch_return",
+          "punch_recovery",
+          "chamber_pressure",
+          "shock_radius",
+          "shock_charges",
+          "line_reach",
+          "mass"
+        ],
         "bracer_accent": [
           "mass",
           "magic.capacity",
@@ -54,6 +79,10 @@
         ]
       }
     },
+    "fit_order": [
+      "bracer_strap",
+      "bracer_fitting"
+    ],
     "wear_litres": 0.2,
     "primary": "bracer_shell",
     "defaults": {

@@ -8,11 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
-import io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 
 import net.minecraft.client.Minecraft;
@@ -46,14 +42,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RenderArmEvent;
+import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
 
 /**
  * Worn combat gear and gloves on the body, placeholder boxes: a bracer on the left forearm, a sash round the waist, the back piece on the back,
- * gloves on both hands. The Feedbacker is not a box: it shows the right arm of a skin, mirrored onto the left arm ({@link FeedbackerArm},
- * and {@link FirstPerson} for the wearer's own view). Each box is one cube riding a limb of the humanoid model, so it follows
+ * gloves on both hands. A skinned bracer is not a box: it shows its skin's arm on the left arm ({@link Bracer}, and {@link FirstPerson}
+ * for the wearer's own view). Each box is one cube riding a limb of the humanoid model, so it follows
  * sneaking and swings, drawn in the shared grey plate sprite and tinted by the gear's shell material
  * ({@link MaterialColors}, as {@link FormTint} does for items). A non-humanoid wearer draws nothing.
  */
@@ -85,7 +82,7 @@ public final class CurioRenderers {
     public static void register(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             for (var curio : io.github.soundgoodizerfan.feedback.registry.FModular.CURIOS)
-                reg(curio.get(), curio.getId().getPath().equals("bracer") ? Bracer::new : ModularCurioRenderer::new);
+                reg(curio.get(), curio.getId().getPath().endsWith("bracer") ? Bracer::new : ModularCurioRenderer::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.GLOVE.get(), Gloves::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.EXO_GLOVES.get(), Gloves::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.RESPIRATOR.get(), Mask::new);
@@ -100,25 +97,19 @@ public final class CurioRenderers {
 
     private enum Limb { LEFT_ARM, BODY }
 
-    /** A modular bracer: a relic shell wears its skin arm, any other the boxes of its parts. */
+    /** A modular bracer or exo bracer: a skinned one wears its skin's arm ({@link SkinLooks}), any other the boxes of its parts. */
     private static final class Bracer implements ICurioRenderer {
         private final ICurioRenderer boxes = new ModularCurioRenderer();
-        private ICurioRenderer feedbacker, knuckleblaster, whiplash;
 
         @Override
         public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
                 RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
                 float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (feedbacker == null) {
-                feedbacker = new FeedbackerArm();
-                knuckleblaster = new KnuckleblasterArm();
-                whiplash = new WhiplashArm();
-            }
-            var grants = stack.getOrDefault(FDataComponents.GRANTS.get(), java.util.List.<ResourceLocation>of());
-            ICurioRenderer worn = grants.contains(ParryTuning.PUNCH_PROJECTILES) ? feedbacker
-                    : grants.contains(PunchTuning.HEAVY_PUNCH) ? knuckleblaster
-                    : grants.contains(io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH) ? whiplash : boxes;
-            worn.render(stack, slot, pose, parent, buffer, light, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch);
+            SkinLooks.Look look = SkinLooks.of(stack);
+            if (look == null)
+                boxes.render(stack, slot, pose, parent, buffer, light, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch);
+            else if (parent.getModel() instanceof HumanoidModel<?> m)
+                drawSkinArm(pose, buffer, m.leftArm, look);
         }
     }
 
@@ -134,133 +125,59 @@ public final class CurioRenderers {
         pose.popPose();
     }
 
-    private static final ResourceLocation SKIN = Feedback.id("textures/entity/feedbacker_skin.png");
-    private static final ResourceLocation LEFT_SKIN = Feedback.id("textures/entity/knuckleblaster_skin.png");
-    private static final ResourceLocation WHIP_SKIN = Feedback.id("textures/entity/whiplash_skin.png");
-    private static ModelPart skinArm, leftSkinArm;
+    private static ModelPart rightSheetArm, leftSheetArm;
 
     /**
-     * The left arm of the Knuckleblaster's skin: the same box at the skin's left-arm UVs (base at 32,48, outer layer at 48,48), drawn
-     * over the wearer's own left arm as {@link #skinArm()} is over the right. The left arm's box starts a pixel in from its pivot.
+     * Vanilla's 4x12x4 arm box for a skin's arm: the base grown 0.3 (off the player's own 0.25 sleeve, which z-fought at 0.25), the
+     * outer layer grown 0.55, so it covers the wearer's own left arm and sleeve, slim arms included. A sheet painted for the right arm
+     * is read at its right-arm UVs and mirrored; a left arm's box starts a pixel in from its pivot. Pivot is left at zero: the caller
+     * rides it on the humanoid model's left arm.
      */
-    private static ModelPart leftSkinArm() {
-        if (leftSkinArm == null) {
-            MeshDefinition mesh = new MeshDefinition();
-            mesh.getRoot().addOrReplaceChild("p", CubeListBuilder.create()
-                    .texOffs(32, 48).addBox(-1f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.3f))
-                    .texOffs(48, 48).addBox(-1f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.55f)), PartPose.ZERO);
-            leftSkinArm = LayerDefinition.create(mesh, 64, 64).bakeRoot().getChild("p");
+    private static ModelPart armBox(boolean mirrored) {
+        if (rightSheetArm == null) {
+            rightSheetArm = armBox(true, 40, 16, 40, 32);
+            leftSheetArm = armBox(false, 32, 48, 48, 48);
         }
-        return leftSkinArm;
+        return mirrored ? rightSheetArm : leftSheetArm;
     }
 
-    /**
-     * The Feedbacker's skin arm: vanilla's 4x12x4 arm box at the skin's right-arm UVs (base at
-     * 40,16 grown 0.3 (off the player's own 0.25 sleeve, which z-fought at 0.25), outer layer at 40,32 grown 0.55), mirrored and
-     * placed as a left arm's box, so it covers the wearer's own left arm and sleeve, slim arms included. Pivot is left at zero: the
-     * caller rides it on the humanoid model's left arm.
-     */
-    private static ModelPart skinArm() {
-        if (skinArm == null) {
-            MeshDefinition mesh = new MeshDefinition();
-            mesh.getRoot().addOrReplaceChild("p", CubeListBuilder.create()
-                    .texOffs(40, 16).mirror().addBox(-1f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.3f))
-                    .texOffs(40, 32).addBox(-1f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.55f)), PartPose.ZERO);
-            skinArm = LayerDefinition.create(mesh, 64, 64).bakeRoot().getChild("p");
-        }
-        return skinArm;
+    private static ModelPart armBox(boolean mirror, int u, int v, int outerU, int outerV) {
+        MeshDefinition mesh = new MeshDefinition();
+        mesh.getRoot().addOrReplaceChild("p", CubeListBuilder.create()
+                .texOffs(u, v).mirror(mirror).addBox(-1f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.3f))
+                .texOffs(outerU, outerV).addBox(-1f, -2f, -2f, 4f, 12f, 4f, new CubeDeformation(0.55f)), PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64).bakeRoot().getChild("p");
     }
 
-    /** Draws the skin arm in the current pose space, translucent (the outer layer has clear pixels), full light, no tint. */
-    private static void drawSkinArm(PoseStack pose, MultiBufferSource buffer, ModelPart limb) {
+    /** Draws a skin's arm in the current pose space, translucent (its sheet has clear pixels), full light, no tint. */
+    private static void drawSkinArm(PoseStack pose, MultiBufferSource buffer, ModelPart limb, SkinLooks.Look look) {
         pose.pushPose();
         limb.translateAndRotate(pose);
-        skinArm().render(pose, buffer.getBuffer(RenderType.entityTranslucent(SKIN)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        armBox(look.mirrored()).render(pose, buffer.getBuffer(RenderType.entityTranslucent(look.arm())), LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
         pose.popPose();
     }
 
-    /** Draws the left skin arm in the current pose space, as {@link #drawSkinArm}. */
-    private static void drawLeftSkinArm(PoseStack pose, MultiBufferSource buffer, ModelPart limb) {
-        drawLeftSkinArm(pose, buffer, limb, LEFT_SKIN);
-    }
-
-    private static void drawLeftSkinArm(PoseStack pose, MultiBufferSource buffer, ModelPart limb, ResourceLocation skin) {
-        pose.pushPose();
-        limb.translateAndRotate(pose);
-        leftSkinArm().render(pose, buffer.getBuffer(RenderType.entityTranslucent(skin)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
-        pose.popPose();
-    }
-
-    /** Third person, self and others: the Knuckleblaster's skin arm riding the left arm. */
-    private static final class KnuckleblasterArm implements ICurioRenderer {
-        @Override
-        public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
-                RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
-                float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (parent.getModel() instanceof HumanoidModel<?> m)
-                drawLeftSkinArm(pose, buffer, m.leftArm);
-        }
-    }
-
-    /** Third person, self and others: the Whiplash's skin arm riding the left arm. */
-    private static final class WhiplashArm implements ICurioRenderer {
-        @Override
-        public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
-                RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
-                float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (parent.getModel() instanceof HumanoidModel<?> m)
-                drawLeftSkinArm(pose, buffer, m.leftArm, WHIP_SKIN);
-        }
-    }
-
-    /** Third person, self and others: the skin arm riding the left arm. */
-    private static final class FeedbackerArm implements ICurioRenderer {
-        @Override
-        public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
-                RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
-                float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (parent.getModel() instanceof HumanoidModel<?> m)
-                drawSkinArm(pose, buffer, m.leftArm);
-        }
+    /** The look of the skinned bracer {@code who} wears in a curio slot, or null. */
+    private static SkinLooks.Look worn(LivingEntity who) {
+        return CuriosApi.getCuriosInventory(who).flatMap(inv -> inv.findFirstCurio(s -> SkinLooks.of(s) != null))
+                .map(found -> SkinLooks.of(found.stack())).orElse(null);
     }
 
     /**
-     * First person: the bare-arm draw is cancelled for the local player's left arm while the gauntlet is
-     * worn and the skin arm is drawn in its place, posed as {@code PlayerRenderer.renderLeftHand} poses the
-     * vanilla one. The event only fires for the empty-hand arm, so a held item still renders by its own path.
+     * First person: the skin arm is drawn on the local player's left arm, posed as {@code PlayerRenderer.renderLeftHand} poses the
+     * vanilla one. A skin that covers the arm cancels the bare-arm draw; one that does not leaves it to draw beneath. The event only
+     * fires for the empty-hand arm, so a held item still renders by its own path.
      */
     @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
     public static final class FirstPerson {
         @SubscribeEvent
         public static void onArm(RenderArmEvent event) {
             AbstractClientPlayer player = event.getPlayer();
-            if (event.getArm() != HumanoidArm.LEFT || player != Minecraft.getInstance().player
-                    || CombatGear.granting(player, ParryTuning.PUNCH_PROJECTILES).isEmpty())
+            if (event.getArm() != HumanoidArm.LEFT || player != Minecraft.getInstance().player)
                 return;
-            if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer r))
-                return;
-            PlayerModel<AbstractClientPlayer> model = r.getModel();
-            model.attackTime = 0f;
-            model.crouching = false;
-            model.swimAmount = 0f;
-            model.setupAnim(player, 0f, 0f, 0f, 0f, 0f);
-            model.leftArm.xRot = 0f;
-            drawSkinArm(event.getPoseStack(), event.getMultiBufferSource(), model.leftArm);
-            event.setCanceled(true);
-        }
-    }
-
-    /** First person: the same replacement for the left arm while a Knuckleblaster is worn. */
-    @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
-    public static final class FirstPersonLeft {
-        @SubscribeEvent
-        public static void onArm(RenderArmEvent event) {
-            AbstractClientPlayer player = event.getPlayer();
-            boolean whip = !CombatGear.granting(player, io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH).isEmpty();
-            if (event.getArm() != HumanoidArm.LEFT || player != Minecraft.getInstance().player
-                    || CombatGear.granting(player, PunchTuning.HEAVY_PUNCH).isEmpty() && !whip)
-                return;
-            if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer r))
+            SkinLooks.Look look = worn(player);
+            if (look == null || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer r))
                 return;
             PlayerModel<AbstractClientPlayer> model = r.getModel();
             model.attackTime = 0f;
@@ -268,8 +185,9 @@ public final class CurioRenderers {
             model.swimAmount = 0f;
             model.setupAnim(player, 0f, 0f, 0f, 0f, 0f);
             model.leftArm.xRot = 0f;
-            drawLeftSkinArm(event.getPoseStack(), event.getMultiBufferSource(), model.leftArm, whip ? WHIP_SKIN : LEFT_SKIN);
-            event.setCanceled(true);
+            drawSkinArm(event.getPoseStack(), event.getMultiBufferSource(), model.leftArm, look);
+            if (look.coversArm())
+                event.setCanceled(true);
         }
     }
 
@@ -278,7 +196,7 @@ public final class CurioRenderers {
      * place of the vanilla hand (so {@link RenderArmEvent} never fires) and keeps only layers that are a
      * {@code PlayerItemInHandLayer}, which drops the curio renderer too. This layer is one such, so the skin
      * arm survives the filter; it draws nothing else, and nothing outside that pass (third person is
-     * {@link FeedbackerArm}'s).
+     * {@link Bracer}'s).
      */
     private static final class FirstPersonSkinLayer extends PlayerItemInHandLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
         FirstPersonSkinLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, ItemInHandRenderer items) {
@@ -288,15 +206,11 @@ public final class CurioRenderers {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer player, float limbSwing,
                 float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (FirstPersonMode.isFirstPersonPass() && player == Minecraft.getInstance().player
-                    && !CombatGear.granting(player, ParryTuning.PUNCH_PROJECTILES).isEmpty())
-                drawSkinArm(pose, buffer, getParentModel().leftArm);
-            if (FirstPersonMode.isFirstPersonPass() && player == Minecraft.getInstance().player
-                    && !CombatGear.granting(player, PunchTuning.HEAVY_PUNCH).isEmpty())
-                drawLeftSkinArm(pose, buffer, getParentModel().leftArm);
-            if (FirstPersonMode.isFirstPersonPass() && player == Minecraft.getInstance().player
-                    && !CombatGear.granting(player, io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH).isEmpty())
-                drawLeftSkinArm(pose, buffer, getParentModel().leftArm, WHIP_SKIN);
+            if (!FirstPersonMode.isFirstPersonPass() || player != Minecraft.getInstance().player)
+                return;
+            SkinLooks.Look look = worn(player);
+            if (look != null)
+                drawSkinArm(pose, buffer, getParentModel().leftArm, look);
         }
     }
 

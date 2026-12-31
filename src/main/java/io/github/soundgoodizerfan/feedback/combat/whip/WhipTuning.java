@@ -5,15 +5,13 @@ package io.github.soundgoodizerfan.feedback.combat.whip;
 import io.github.soundgoodizerfan.feedback.Feedback;
 
 /**
- * The Whiplash's figures. Every number is a placeholder to be felt in play. Ticks are server ticks (20 a second). The line itself
- * (length, reel, rating, bites) is {@code GrappleHook}'s and {@code ModularTuning}'s {@code GRAPPLE_*}: the arm throws a grapple hook.
+ * A line launcher's figures. Every number is a placeholder to be felt in play. Ticks are server ticks (20 a second). The line itself
+ * (reel, rating, bites) is {@code GrappleHook}'s and {@code ModularTuning}'s {@code GRAPPLE_*}: the arm throws a grapple hook.
  */
 public final class WhipTuning {
 
-    /** Technique id the Whiplash grants: throw a barbed spear on its own key; the line reels at once, a second press retrieves it. */
+    /** Technique id a line launcher grants: throw a barbed spear on its own key; the line reels at once, a second press retrieves it. */
     public static final net.minecraft.resources.ResourceLocation WHIPLASH = Feedback.id("whiplash");
-    /** The bracer's strap role: the whip's line is made of it. */
-    public static final String LINE_ROLE = "T";
 
     /** Ticks before the next throw, and the stamina a throw spends. */
     public static final int COOLDOWN = 10;

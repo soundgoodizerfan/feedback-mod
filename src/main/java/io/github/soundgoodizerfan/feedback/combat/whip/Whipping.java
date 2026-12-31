@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.whip;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -13,7 +10,13 @@ import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.punch.Punching;
 import io.github.soundgoodizerfan.feedback.combat.tether.GrappleHook;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.server.level.ServerLevel;
@@ -24,12 +27,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The Whiplash, server side: a worn arm granting {@link WhipTuning#WHIPLASH}. Its own key throws a barbed {@link GrappleHook} from the arm
- * (the hands stay free for a sword or a gun). The spear lands where it likes and the line reels at once, until wearer and spear are
+ * A line launcher, server side: a worn bracer granting {@link WhipTuning#WHIPLASH}. Its own key throws a barbed {@link GrappleHook} from
+ * the arm (the hands stay free for a sword or a gun). The spear lands where it likes and the line reels at once, until wearer and spear are
  * together: a creature lighter than the wearer is dragged in, a heavier one or a block pulls the wearer to it, an item is fetched, a
  * projectile is carried back and sent along the look, and a coin the spear touches is knocked back up. Pressing the key with a line out
- * only retrieves that spear; a further press throws a new one. The line is the arm's strap material, so its rating is that metal's, as any
- * grapple line's. Throws spend stamina and wear the arm. The client only says the key went down.
+ * only retrieves that spear; a further press throws a new one. The line is the launcher's own, so its rating is that material's, as any
+ * grapple line's, and its length is the launcher's. Throws spend stamina and wear the arm. The client only says the key went down.
  */
 public final class Whipping {
 
@@ -72,18 +75,24 @@ public final class Whipping {
             return;
         }
         LAST.put(player.getUUID(), now);
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(arm);
-        var strap = design == null ? null : design == null ? null : design.fill("bracer_strap");
         GrappleHook hook = new GrappleHook(level, player);
         hook.setFittings(GrappleHook.WHIP | GrappleHook.BARB | GrappleHook.WINCH);
-        // The whip's line is its bracer's strap.
-        if (strap != null)
-            hook.setLine(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(strap, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
+        load(hook, arm);
         hook.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, ModularTuning.GRAPPLE_SPEED, 0f);
         level.addFreshEntity(hook);
         player.swing(Punching.hand(player), true);
         level.playSound(null, player, SoundEvents.FISHING_BOBBER_THROW, SoundSource.PLAYERS, 0.8f, 1.3f);
         arm.hurtAndBreak(WhipTuning.WEAR_THROW, player, EquipmentSlot.MAINHAND);
+    }
+
+    /** Gives {@code hook} the launcher's line: its material, which sets its load as a grapple line's does, and its length. */
+    private static void load(GrappleHook hook, ItemStack arm) {
+        hook.setReach(ModularStacks.figure(arm, ModularFigures.Fig.LINE_REACH, ModularTuning.GRAPPLE_ROPE));
+        GearBuild design = ModularStacks.build(arm);
+        GearBuild.Fill launcher = design == null ? null : design.fill("bracer_fitting");
+        GearPart part = launcher == null ? null : GearData.known().parts().get(launcher.part());
+        if (part != null)
+            hook.setLine(GearBake.material(part, launcher, "line"));
     }
 
     /** A punch cancels the reel, keeping the wearer's momentum: the lines let go. */

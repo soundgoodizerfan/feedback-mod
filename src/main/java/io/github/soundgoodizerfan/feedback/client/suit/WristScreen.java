@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.suit;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.item.Skins;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,13 +43,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 final class WristScreen extends Screen {
 
-    private static final GuiSkin SKIN = GuiSkin.SUIT;
     private static final String[] MODULE_SOCKETS = {"upgrade", "upgrade_2"};
     private static final int W = 176, IN = W - 16, ROW = 16, LINES = 5, LINE_H = 9, BOX_H = LINES * LINE_H + 4;
     /** Where the module rows start, under the title, the charge bar and its three lines. */
     private static final int TOP = 64;
 
-    private final Opening opening = new Opening(SKIN);
+    /** The display's look, the worn bracer's when the screen opens. */
+    private final GuiSkin skin;
+    private final Opening opening;
     /** The worn bracer, re-read each tick. */
     private ItemStack bracer = ItemStack.EMPTY;
     /** What the widgets were built from: when it changes they are built again. */
@@ -73,6 +76,14 @@ final class WristScreen extends Screen {
 
     WristScreen() {
         super(Component.translatable("screen.feedback.wrist"));
+        var player = Minecraft.getInstance().player;
+        skin = skinOf(player == null ? ItemStack.EMPTY : Wrist.worn(player));
+        opening = new Opening(skin);
+    }
+
+    /** A Pip-Boy reads as a phosphor terminal, any other bracer as the suit does. */
+    static GuiSkin skinOf(ItemStack bracer) {
+        return Feedback.id("pip_boy").equals(Skins.of(bracer)) ? GuiSkin.TERMINAL : GuiSkin.SUIT;
     }
 
     private int px() {
@@ -116,10 +127,10 @@ final class WristScreen extends Screen {
             y += ROW;
             if ("deadman".equals(blobs[i])) {
                 int half = IN / 2 - 1;
-                addRenderableWidget(GuiStyle.stepper(SKIN, x, y + 1, half, 14, "<", ">",
+                addRenderableWidget(GuiStyle.stepper(skin, x, y + 1, half, 14, "<", ">",
                         () -> Component.translatable("screen.feedback.wrist.line", WristState.of(bracer).line()).getString(),
                         d -> send(WristPayload.LINE, WristState.of(bracer).line() + d * WristState.LINE_STEP), true, null));
-                addRenderableWidget(GuiStyle.stepper(SKIN, x + half + 2, y + 1, half, 14, "<", ">",
+                addRenderableWidget(GuiStyle.stepper(skin, x + half + 2, y + 1, half, 14, "<", ">",
                         () -> Component.translatable("screen.feedback.wrist.key", WristState.of(bracer).key() + 1).getString(),
                         d -> send(WristPayload.KEY, Math.floorMod(WristState.of(bracer).key() + d, WristState.KEYS)), true, null));
                 y += ROW;
@@ -128,7 +139,7 @@ final class WristScreen extends Screen {
         if (!pager)
             tab = 0;
         else
-            addRenderableWidget(GuiStyle.tabs(SKIN, x, py() + programY + 11, IN, 13,
+            addRenderableWidget(GuiStyle.tabs(skin, x, py() + programY + 11, IN, 13,
                     List.of(Component.translatable("screen.feedback.wrist.log"), Component.translatable("screen.feedback.wrist.pages")),
                     () -> tab, t -> {
                         tab = t;
@@ -140,7 +151,7 @@ final class WristScreen extends Screen {
 
     /** A switch, its label saying when it is off. */
     private void add(int x, int y, int bit, Component name) {
-        switches.add(new Switch(bit, name, addRenderableWidget(GuiStyle.toggle(SKIN, label(bit, name), () -> WristState.of(bracer).on(bit),
+        switches.add(new Switch(bit, name, addRenderableWidget(GuiStyle.toggle(skin, label(bit, name), () -> WristState.of(bracer).on(bit),
                 b -> send(WristPayload.SWITCH, bit), x, y, IN))));
     }
 
@@ -239,15 +250,15 @@ final class WristScreen extends Screen {
 
     private void body(GuiGraphics g, int mx, int my, float partial) {
         int x = px() + 8, y = py();
-        SKIN.panel(g, px(), y, W, h);
-        g.drawString(font, title, x, y + 8, SKIN.ink() | 0xFF000000, false);
+        skin.panel(g, px(), y, W, h);
+        g.drawString(font, title, x, y + 8, skin.ink() | 0xFF000000, false);
         charge(g, x, y);
         boolean anyModule = false;
         for (Component m : modules)
             anyModule |= m != null;
         int row = y + TOP;
         if (!anyModule) {
-            g.drawString(font, Component.translatable("screen.feedback.wrist.no_modules"), x, row + 2, SKIN.dim() | 0xFF000000, false);
+            g.drawString(font, Component.translatable("screen.feedback.wrist.no_modules"), x, row + 2, skin.dim() | 0xFF000000, false);
             row += 12;
         } else
             for (Component m : modules)
@@ -256,7 +267,7 @@ final class WristScreen extends Screen {
         for (int i = 0; i < bays; i++) {
             if (!WristBlobs.runs(blobs[i]))
                 g.drawString(font, blobs[i] == null ? Component.translatable("screen.feedback.wrist.bay_empty", i + 1)
-                        : Component.translatable("screen.feedback.wrist.computer_only", i + 1), x + 16, row + 4, SKIN.dim() | 0xFF000000, false);
+                        : Component.translatable("screen.feedback.wrist.computer_only", i + 1), x + 16, row + 4, skin.dim() | 0xFF000000, false);
             row += "deadman".equals(blobs[i]) ? 2 * ROW : ROW;
         }
         program(g, x, y + programY);
@@ -268,46 +279,46 @@ final class WristScreen extends Screen {
         CompoundTag battery = BatteryStack.state(ExoSuit.battery(bracer));
         float share = minecraft.player == null ? 0f : Wrist.chargeShare(minecraft.player);
         // the bracer's screen is its gauge, so it always reads in figures
-        Gauge.of(() -> share).lead(() -> share < 0.25f ? SKIN.warn() : SKIN.accent()).render(g, SKIN, x + 1, y + 21, IN - 2, 5);
+        Gauge.of(() -> share).lead(() -> share < 0.25f ? skin.warn() : skin.accent()).render(g, skin, x + 1, y + 21, IN - 2, 5);
         Component charge = battery == null ? Component.translatable("screen.feedback.wrist.no_battery")
                 : Component.literal(Math.round(100f * share) + "%");
-        line(g, x, y + 30, "screen.feedback.wrist.charge", charge, SKIN.ink());
+        line(g, x, y + 30, "screen.feedback.wrist.charge", charge, skin.ink());
         line(g, x, y + 40, "screen.feedback.wrist.paid_by",
                 Component.translatable("screen.feedback.wrist.pays." + (!view.powered() ? "none" : view.suit() ? "suit" : "own")),
-                view.powered() ? SKIN.ink() : SKIN.warn());
+                view.powered() ? skin.ink() : skin.warn());
         float draw = view.draw();
         Component drawn = draw <= 0.001f ? Component.translatable("screen.feedback.wrist.draw.none")
                 : Component.literal(Math.round(draw * 10f) / 10f + " A");
-        line(g, x, y + 50, "screen.feedback.wrist.draw", drawn, SKIN.ink());
+        line(g, x, y + 50, "screen.feedback.wrist.draw", drawn, skin.ink());
     }
 
     private void line(GuiGraphics g, int x, int y, String key, Component value, int colour) {
-        g.drawString(font, Component.translatable(key), x, y, SKIN.dim() | 0xFF000000, false);
+        g.drawString(font, Component.translatable(key), x, y, skin.dim() | 0xFF000000, false);
         g.drawString(font, value, x + IN - font.width(value), y, colour | 0xFF000000, false);
     }
 
     private void program(GuiGraphics g, int x, int y) {
         WristSyncPayload view = WristClient.view();
         g.drawString(font, Component.translatable("screen.feedback.wrist.program." + Mth.clamp(view.program(), 0, 3)), x, y,
-                (view.program() == WristSyncPayload.FAILED ? SKIN.warn() : SKIN.ink()) | 0xFF000000, false);
+                (view.program() == WristSyncPayload.FAILED ? skin.warn() : skin.ink()) | 0xFF000000, false);
         if (!pager)
-            g.drawString(font, Component.translatable("screen.feedback.wrist.log"), x, y + 14, SKIN.dim() | 0xFF000000, false);
+            g.drawString(font, Component.translatable("screen.feedback.wrist.log"), x, y + 14, skin.dim() | 0xFF000000, false);
         int top = y + 25;
-        SKIN.inset(g, x, top, IN, BOX_H);
+        skin.inset(g, x, top, IN, BOX_H);
         wrap();
         if (box.isEmpty()) {
             String key = tab == 1 ? "no_pages" : view.program() == WristSyncPayload.NONE ? "no_program" : "no_log";
             int ty = top + 3;
             for (FormattedCharSequence s : font.split(Component.translatable("screen.feedback.wrist." + key), IN - 8)) {
-                g.drawString(font, s, x + 3, ty, SKIN.dim() | 0xFF000000, false);
+                g.drawString(font, s, x + 3, ty, skin.dim() | 0xFF000000, false);
                 ty += LINE_H;
             }
             return;
         }
         int first = Math.max(0, box.size() - LINES - scroll);
         for (int i = 0; i < LINES && first + i < box.size(); i++)
-            g.drawString(font, box.get(first + i), x + 3, top + 3 + i * LINE_H, SKIN.ink() | 0xFF000000, false);
-        SKIN.scrollbar(g, x + IN - 3, top + 1, BOX_H - 2, box.size(), LINES, first);
+            g.drawString(font, box.get(first + i), x + 3, top + 3 + i * LINE_H, skin.ink() | 0xFF000000, false);
+        skin.scrollbar(g, x + IN - 3, top + 1, BOX_H - 2, box.size(), LINES, first);
     }
 
     /** Wraps the box's lines again when the tab or what it shows has changed. */

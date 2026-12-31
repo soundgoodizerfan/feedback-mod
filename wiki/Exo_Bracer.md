@@ -1,6 +1,6 @@
 # Exo Bracer
 
-A forearm computer worn in the Curios bracer slot. It runs some [suit modules](Exosuit.md#upgrade-modules) and its own [blob disks](#blob-disks), with or without an [Exosuit](Exosuit.md). It takes the place of a [bracer](Accessories.md#bracer) or [relic bracer](Special_Loot.md#relic-bracers) in the slot.
+A forearm computer worn in the Curios bracer slot. It runs some [suit modules](Exosuit.md#upgrade-modules) and its own [blob disks](#blob-disks), with or without an [Exosuit](Exosuit.md). It takes the place of a [bracer](Accessories.md#bracer) in the slot. One is also found ready-made: the [Pip-Boy](Special_Loot.md#pip-boy).
 
 ## Crafting
 
@@ -23,9 +23,9 @@ feedback:exo_bracer_body
 | Broad | 3 | 1 | 4 |
 
 - **Strap** (hide, mat or cord), **screen** (a lens or gem) and **battery bay** (2 plates of a good electrical conductor) are required.
-- **Blob disks**, **Suit Modules**, one bonded [Endernet Upgrade](Endernet_Upgrade.md) and a [Trim Plate](Trim_Plate.md) accent are optional. Add disks and modules to empty sockets on the [Fit tab](Engineering_Table.md#fit-tab); take the bracer apart to change them.
+- **Blob disks**, **Suit Modules**, one bonded [Endernet Upgrade](Endernet_Upgrade.md) and a [Trim Plate](Trim_Plate.md) accent are optional, as is one [fitting](Bracer_Fittings.md): a Sprung Plate, Blast Chamber or Line Launcher. Add disks, modules and the fitting to empty sockets on the [Fit tab](Engineering_Table.md#fit-tab); take the bracer apart to change disks and modules.
 
-The body gives a little armor, more from a more competent metal. The bracer's weight slows your swings, and it gives no parry window.
+The body gives a little armor, more from a more competent metal. The bracer's weight slows your swings, and it has no parry window of its own.
 
 ## Using it
 

@@ -29,6 +29,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import io.github.soundgoodizerfan.feedback.modular.item.FamousBuilds;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -95,9 +98,11 @@ public class FCreativeTabs {
             FItems.PHOTOMULTIPLIER, FItems.MANOMETER, FItems.BOURDON_STANDARD, FItems.MULTIMETER, FItems.LEAF_DETECTOR, FItems.SCINTILLATION_COUNTER,
             FItems.ANALYTICAL_BALANCE, FItems.INDENTER, FItems.FLYBALL_TACHOMETER, FItems.STROBE_TACHOMETER, FItems.TORQUE_ARM);
 
+    private static final DeferredItem<?> BRACER = FModular.CURIOS.stream().filter(c -> c.getId().getPath().equals("bracer")).findFirst().orElseThrow();
+
     /** Worn, head to foot, then what the wearer carries. */
     private static final List<DeferredItem<?>> WORN = of(FModular.HELMET, FModular.CHESTPLATE, FModular.LEGGINGS,
-            FModular.BOOTS, FModular.EXO_HELM, FModular.EXO_CHEST, FModular.EXO_LEGS, FModular.EXO_BOOTS, FModular.EXO_GLOVES, FModular.EXO_BRACER, FModular.RESPIRATOR, FModular.SUIT_MODULE, FModular.BACKPACK, FModular.BED);
+            FModular.BOOTS, FModular.EXO_HELM, FModular.EXO_CHEST, FModular.EXO_LEGS, FModular.EXO_BOOTS, FModular.EXO_GLOVES, BRACER, FModular.EXO_BRACER, FModular.RESPIRATOR, FModular.SUIT_MODULE, FModular.BACKPACK, FModular.BED);
 
     /** Knowledge: blank, then written, then what holds it. */
     private static final List<DeferredItem<?>> KNOWLEDGE = of(FModular.BLANK_TREATISE, FModular.SPENT_PROTOTYPE, FModular.BLANK_RITE, FModular.BLUEPRINT, FModular.DISH_CARD,
@@ -630,6 +635,21 @@ public class FCreativeTabs {
     public static void register(IEventBus modBus) {
         TABS.register(modBus);
         modBus.addListener(FCreativeTabs::buildOperatorTab);
+        modBus.addListener(FCreativeTabs::addFamousBuilds);
+    }
+
+    /** The found builds, whole, after the bracers, in the Tools tab. */
+    private static void addFamousBuilds(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTab() != TOOLS.get())
+            return;
+        ItemStack after = new ItemStack(FModular.EXO_BRACER.get());
+        for (ItemStack stack : FamousBuilds.stacks(event.getParameters().holders()).values()) {
+            GearBuild build = ModularStacks.build(stack);
+            if (build != null)
+                ModularStacks.assemble(stack, build, io.github.soundgoodizerfan.feedback.process.ClientMaterials.known());
+            event.insertAfter(after, stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            after = stack;
+        }
     }
 
     /**

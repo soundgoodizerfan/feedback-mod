@@ -61,7 +61,7 @@ public final class CombatKeys {
     }
 
     private static boolean jumpHeld;
-    /** Ticks the punch key has stayed down since a Knuckleblaster punch, or -1 when no punch is following. */
+    /** Ticks the punch key has stayed down since a heavy punch, or -1 when no punch is following. */
     private static int punchHold = -1;
     /** Whether the punch key was down last tick, so a held key's repeats never throw another punch. */
     private static boolean punchDown;
@@ -105,7 +105,7 @@ public final class CombatKeys {
                 && io.github.soundgoodizerfan.feedback.combat.cast.WallRun.wallBeside(player))
             PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.combat.roll.WallKickPayload());
         jumpHeld = jump;
-        // The Knuckleblaster's press is the punch key too: a tap throws the heavy punch, and holding on after it fires the shells.
+        // A blast chamber's press is the punch key too: a tap throws the heavy punch, and holding on after it fires the shells.
         boolean fist = ParryStats.of(player).isEmpty() && !io.github.soundgoodizerfan.feedback.combat.gear.CombatGear
                 .granting(player, io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning.HEAVY_PUNCH).isEmpty();
         if (fist) {
@@ -135,7 +135,7 @@ public final class CombatKeys {
         punchDown = PARRY.isDown();
         while (!fist && PARRY.consumeClick()) {
             var stats = ParryStats.of(player);
-            // A worn Feedbacker parries with nothing in hand, so a weapon is not the only way to press.
+            // A worn sprung plate parries with nothing in hand, so a weapon is not the only way to press.
             boolean gauntlet = stats.isEmpty() && (!io.github.soundgoodizerfan.feedback.combat.gear.CombatGear
                     .granting(player, io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES).isEmpty()
                     || !io.github.soundgoodizerfan.feedback.combat.gear.CombatGear

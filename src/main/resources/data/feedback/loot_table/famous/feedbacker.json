@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "feedback:bracer",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "feedback:gear_build": {
+                  "type": "feedback:bracer",
+                  "sockets": {
+                    "bracer_shell": [
+                      {
+                        "part": "feedback:bracer_shell",
+                        "variant": "cuff",
+                        "materials": {
+                          "main": "feedback:tempered_steel"
+                        },
+                        "form": "ingot",
+                        "count": 3
+                      }
+                    ],
+                    "bracer_strap": [
+                      {
+                        "part": "feedback:bracer_strap",
+                        "materials": {
+                          "main": "feedback:leather"
+                        },
+                        "form": "leather",
+                        "count": 1
+                      }
+                    ],
+                    "bracer_fitting": [
+                      {
+                        "part": "feedback:sprung_plate",
+                        "materials": {
+                          "main": "feedback:tempered_steel",
+                          "spring": "feedback:tempered_steel"
+                        },
+                        "form": "plate",
+                        "count": 4
+                      }
+                    ]
+                  }
+                },
+                "feedback:skin": "feedback:feedbacker"
+              }
+            },
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.3,
+                "max": 0.7
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

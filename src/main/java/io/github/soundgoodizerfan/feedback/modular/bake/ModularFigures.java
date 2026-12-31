@@ -323,7 +323,21 @@ public record ModularFigures(Map<String, Float> stats, int step) {
         /** Share of a blow's attunement and perks a glove's plate carries into a bare-handed hit, 0 to 1. */
         ATTUNE,
         /** Share a glove's body adds to the heat that reaches the hand (1 is a standard glove; a fingerless one is above, a cuffed one below). */
-        HEAT_LEAK;
+        HEAT_LEAK,
+        /** A sprung plate: the impulse it punches back within. */
+        PUNCH_RATING,
+        /** A sprung plate: a punched projectile's speed over its incoming speed. */
+        PUNCH_RETURN,
+        /** A sprung plate: ticks of recovery after its parry. */
+        PUNCH_RECOVERY,
+        /** A blast chamber: the powder pressure it holds without harm, Pu. */
+        CHAMBER_PRESSURE,
+        /** A blast chamber: the shockwave's radius on stock powder, blocks. */
+        SHOCK_RADIUS,
+        /** A blast chamber: powder charges a shockwave burns. */
+        SHOCK_CHARGES,
+        /** A line launcher: the line it carries, blocks. */
+        LINE_REACH;
 
         /** Most upgrade slots one piece carries (the harness chest). */
         public static final int ATTACHMENTS = 4;

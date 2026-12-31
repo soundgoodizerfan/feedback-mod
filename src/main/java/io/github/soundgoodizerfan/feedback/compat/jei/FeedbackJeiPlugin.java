@@ -176,6 +176,9 @@ public class FeedbackJeiPlugin implements IModPlugin {
             }
         };
         registration.registerSubtypeInterpreter(FItems.MASS_PROBE.get(), cut);
+        // A found build is told from a plain bracer by its skin.
+        for (var bracer : io.github.soundgoodizerfan.feedback.modular.item.FamousBuilds.items())
+            registration.registerSubtypeInterpreter(bracer, component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SKIN.get()));
         io.github.soundgoodizerfan.feedback.registry.FormItems.all().stream()
                 .filter(g -> g.form().equals("crystal_plate") && g.block() == null)
                 .forEach(g -> registration.registerSubtypeInterpreter(g.item().get(), cut));
@@ -484,6 +487,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(FModular.RESPIRATOR.get(), Component.translatable("feedback.jei.info.respirator"));
         for (var curio : FModular.CURIOS)
             info(registration, curio.get(), curio.getId().getPath());
+        var world = net.minecraft.client.Minecraft.getInstance().level;
+        if (world != null)
+            io.github.soundgoodizerfan.feedback.modular.item.FamousBuilds.stacks(world.registryAccess()).forEach((name, stack) ->
+                    registration.addItemStackInfo(stack, Component.translatable("feedback.jei.info.famous." + name)));
         info(registration, FModular.TELESCOPE.get(), "telescope");
         registration.addIngredientInfo(FItems.IMPACT_PENDULUM.get(), Component.translatable("feedback.jei.info.impact_pendulum"));
         registration.addIngredientInfo(FItems.STRIKE_POST.get(), Component.translatable("feedback.jei.info.strike_post"));
@@ -857,7 +864,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.SAWBLADE.get(), "sawblade");
         for (var part : FModular.PARTS) {
             String id = part.getId().getPath();
-            if (id.equals("pry_head"))
+            if (id.equals("pry_head") || id.equals("sprung_plate") || id.equals("blast_chamber") || id.equals("line_launcher"))
                 info(registration, part.get(), id);
         }
         info(registration, FModular.GALVANIC_CELL.get(), "galvanic_cell");

@@ -36,85 +36,85 @@
     },
     {
       "predicate": {
-        "feedback:relic_part": 10
+        "feedback:relic_part": 9
       },
       "model": "feedback:item/relic_part/flaming_sword"
     },
     {
       "predicate": {
-        "feedback:relic_part": 11
+        "feedback:relic_part": 10
       },
       "model": "feedback:item/relic_part/frozen_blade"
     },
     {
       "predicate": {
-        "feedback:relic_part": 14
+        "feedback:relic_part": 13
       },
       "model": "feedback:item/relic_part/holy_sword"
     },
     {
       "predicate": {
-        "feedback:relic_part": 15
+        "feedback:relic_part": 14
       },
       "model": "feedback:item/relic_part/keeper_flamberge"
     },
     {
       "predicate": {
-        "feedback:relic_part": 17
+        "feedback:relic_part": 15
       },
       "model": "feedback:item/relic_part/legionnaire_flamberge"
     },
     {
       "predicate": {
-        "feedback:relic_part": 18
+        "feedback:relic_part": 16
       },
       "model": "feedback:item/relic_part/lightning_sword"
     },
     {
       "predicate": {
-        "feedback:relic_part": 19
+        "feedback:relic_part": 17
       },
       "model": "feedback:item/relic_part/magehunter"
     },
     {
       "predicate": {
-        "feedback:relic_part": 20
+        "feedback:relic_part": 18
       },
       "model": "feedback:item/relic_part/misery"
     },
     {
       "predicate": {
-        "feedback:relic_part": 22
+        "feedback:relic_part": 20
       },
       "model": "feedback:item/relic_part/spellbreaker"
     },
     {
       "predicate": {
-        "feedback:relic_part": 23
+        "feedback:relic_part": 21
       },
       "model": "feedback:item/relic_part/starcaller"
     },
     {
       "predicate": {
-        "feedback:relic_part": 25
+        "feedback:relic_part": 23
       },
       "model": "feedback:item/relic_part/sundering_anchor"
     },
     {
       "predicate": {
-        "feedback:relic_part": 26
+        "feedback:relic_part": 24
       },
       "model": "feedback:item/relic_part/terra_blade"
     },
     {
       "predicate": {
-        "feedback:relic_part": 27
+        "feedback:relic_part": 25
       },
       "model": "feedback:item/relic_part/thundercaller"
     },
     {
       "predicate": {
-        "feedback:relic_part": 28
+        "feedback:relic_part": 26
       },
       "model": "feedback:item/relic_part/twilight_gale"
     }
