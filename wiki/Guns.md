@@ -78,7 +78,7 @@ A gun's **traits** are read from its parts, and it has as many as its parts show
 
 ### Names
 
-The **name** on the tooltip, and beside the type name in the Blueprint Table, is read by rule from the frame, action, feed, barrel finish, gauge and traits. The full list, and what gives each name, is under [Guns](Designations.md#guns) on the Designations page.
+The **name** on the tooltip, and beside the type name in the Blueprint Table, is read by rule from the frame, action, feed, barrel finish, gauge and traits. The full list, and what gives each name, is under [Guns](Designations.md#guns) on the Designations page. A fitted [Kill Counter](Kill_Counter.md) puts its rank word before the name and shows the gun's kills on the tooltip.
 
 ## Controls
 

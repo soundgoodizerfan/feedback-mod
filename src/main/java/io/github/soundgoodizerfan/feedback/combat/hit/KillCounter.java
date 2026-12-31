@@ -95,7 +95,8 @@ public final class KillCounter {
         if (direct instanceof Projectile shot && shot.getWeaponItem() != null)
             return live(player, shot.getWeaponItem());
         if (direct == player && !source.is(Tags.DamageTypes.IS_MAGIC)) {
-            ItemStack held = StrikeSource.weapon(player, source);
+            // In the Bare hands grip a fist strikes, whatever the hand holds.
+            ItemStack held = Stances.bare(player) ? ItemStack.EMPTY : StrikeSource.weapon(player, source);
             return held.isEmpty() ? glove(player) : held;
         }
         // A spell or a blast is no blow of the sword in hand, but a staff is what casts.

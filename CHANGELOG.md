@@ -7,6 +7,7 @@ Newest first. Player-facing changes only.
 - A bracer or Exo Bracer takes one fitting: a Sprung Plate punches projectiles back, a Blast Chamber gives a heavy punch and a shockwave that burns powder, a Line Launcher throws a barbed spear on a line (see Bracer Fittings).
 - The Feedbacker, Knuckleblaster and Whiplash are found bracers with a look of their own, in nether fortresses, woodland mansions and desert temples, and no longer crafted relics. The Pip-Boy, an Exo Bracer, joins them in trial chambers and ancient cities (see Special Loot).
 - Worn armor, bracers, gloves and exosuit pieces can be repaired with stock of their own material.
+- Kill Counter: a part for any weapon that counts what you kill with it and puts a rank in its name, from Blooded to Steve's Own. The count stays on the counter when you move it (see Kill Counter).
 
 ## 2026-12-30
 
