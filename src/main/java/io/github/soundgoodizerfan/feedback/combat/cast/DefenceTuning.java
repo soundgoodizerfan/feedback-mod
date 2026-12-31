@@ -77,11 +77,11 @@ public final class DefenceTuning {
     /** A player is after you if they face you this nearly (degrees). */
     public static final float STARE_CONE = 45f;
 
-    /** STAND-IN: the fighter's own mass in a suit that a lift of 1 moves at the speeds below; a heavier load is slower in proportion. */
-    static final io.github.soundgoodizerfan.feedback.core.unit.Mu THRUST_BODY = new io.github.soundgoodizerfan.feedback.core.unit.Mu(130f);
+    /** STAND-IN: the mass a lift of 1 moves at the speeds below; a heavier load is slower in proportion. A suit's plain thruster in the chest and another in the boots lift 0.58 between them at sea level. */
+    static final io.github.soundgoodizerfan.feedback.core.unit.Mu THRUST_BODY = new io.github.soundgoodizerfan.feedback.core.unit.Mu(200f);
 
-    /** Air Step: blocks a tick, for how many ticks, the share of it kept after, the speed under which the fighter is going nowhere, and the ticks of thrust it burns at once. */
-    static final double AIR_STEP_SPEED = 1, AIR_STEP_KEEP = 0.25, AIR_STEP_STILL = 0.05;
+    /** Air Step: blocks a tick, the least and the most of it, for how many ticks, the share of it kept after, the speed under which the fighter is going nowhere, and the ticks of thrust it burns at once. */
+    static final double AIR_STEP_SPEED = 1, AIR_STEP_LEAST = 0.5, AIR_STEP_MOST = 1.2, AIR_STEP_KEEP = 0.25, AIR_STEP_STILL = 0.05;
     static final int AIR_STEP_TICKS = 4, AIR_STEP_BURN = 8;
 
     /**

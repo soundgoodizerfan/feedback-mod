@@ -45,7 +45,7 @@ final class AirStep {
         Vec3 going = p.getKnownMovement().multiply(1, 0, 1);
         Vec3 way = going.length() < DefenceTuning.AIR_STEP_STILL ? Vec3.directionFromRotation(0f, p.getYRot() + 90f) : going.normalize();
         double speed = Mth.clamp(DefenceTuning.AIR_STEP_SPEED * lift * DefenceTuning.THRUST_BODY.value() / (BodyMass.of(p) + BodyMass.worn(p)),
-                DefenceTuning.AIR_STEP_SPEED / 2, DefenceTuning.AIR_STEP_SPEED * 1.2);
+                DefenceTuning.AIR_STEP_LEAST, DefenceTuning.AIR_STEP_MOST);
         CastFx.ghost(p, CastFx.EMBER, 14);
         CastFx.trail(p.serverLevel(), p, new Vec3(0, 0.3, 0), CastFx.EMBER, 0.2f, DefenceTuning.AIR_STEP_TICKS + 4);
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_WHOOSH.get(), 1f, 1.4f);
