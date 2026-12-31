@@ -86,8 +86,8 @@ public final class DefenceTuning {
 
     /**
      * Afterburner: blocks a tick of the fighter alone, the most, what each tick adds, the share of the way that turns to the look each tick, the
-     * sink off an edge, the height that is a step and no wall, damage per block a tick at the wall, stamina a tick.
+     * sink off an edge, the height that is a step and no wall, how near a body must be to be taken (well inside where a hold breaks), damage per block a tick at the wall, stamina a tick.
      */
-    static final double AFTER_SPEED = 1, AFTER_TOP = 1.2, AFTER_GAIN = 0.15, AFTER_TURN = 0.12, AFTER_SINK = 0.05, AFTER_STEP = 0.6, AFTER_WALL = 14;
+    static final double AFTER_SPEED = 1, AFTER_TOP = 1.2, AFTER_GAIN = 0.15, AFTER_TURN = 0.12, AFTER_SINK = 0.05, AFTER_STEP = 0.6, AFTER_ARMS = 2.2, AFTER_WALL = 14;
     static final float AFTER_DRAIN = 1f;
 }

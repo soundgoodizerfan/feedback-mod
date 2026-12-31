@@ -131,6 +131,10 @@ final class Afterburner {
                 Barge.strike(p, e, null, c.way);
                 return "met somebody too heavy or fast on their feet";
             }
+            if (e.distanceTo(p) > DefenceTuning.AFTER_ARMS) {
+                c.met.remove(e.getUUID()); // not in arm's reach yet
+                continue;
+            }
             Grabbing.hold(p, e, SkillKey.AFTERBURNER);
             c.body = e;
             c.took = true;
