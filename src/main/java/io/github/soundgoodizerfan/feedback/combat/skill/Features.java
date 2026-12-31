@@ -196,7 +196,7 @@ public final class Features {
     /** STAND-IN: the reflectivity from which a face throws a clean image of the sun (tin and gold do; iron and steel do not). */
     private static final float MIRROR = 0.7f;
 
-    /** A shield or a chestplate whose face is bright metal, with nothing smeared over it. */
+    /** A shield or a chestplate whose face is bright metal or mirror glass, with nothing smeared over it. */
     public static boolean mirror(ItemStack stack) {
         GearBuild d = ModularStacks.build(stack);
         GearType type = d == null ? null : GearData.known().types().get(d.type());
@@ -204,7 +204,10 @@ public final class Features {
                 || stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.SMEAR.get()))
             return false;
         var face = io.github.soundgoodizerfan.feedback.combat.kick.Boot.wearingMaterial(stack);
-        return face != null && face.separation().reflectivity().orElse(0f) >= MIRROR;
+        // white cloth and paper throw as much light back, but scatter it
+        var kind = face == null ? null : face.kind().orElse(null);
+        return (kind == io.github.soundgoodizerfan.feedback.process.Material.Kind.METAL || kind == io.github.soundgoodizerfan.feedback.process.Material.Kind.GLASS)
+                && face.separation().reflectivity().orElse(0f) >= MIRROR;
     }
 
     /** Loose cloth hung from the shoulders. */

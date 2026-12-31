@@ -66,12 +66,23 @@ final class Afterimage extends ArmorStand {
             }
     }
 
+    /** {@code decoy} is about to go: whatever was after it looks for somebody else. */
+    static void release(LivingEntity decoy, double reach) {
+        for (Mob m : decoy.level().getEntitiesOfClass(Mob.class, decoy.getBoundingBox().inflate(reach * 2))) {
+            if (m.getTarget() == decoy)
+                m.setTarget(null);
+            if (m.getBrain().getMemoryInternal(MemoryModuleType.ATTACK_TARGET) instanceof java.util.Optional<LivingEntity> o && o.orElse(null) == decoy)
+                m.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
+        }
+    }
+
     @Override
     public void tick() {
         super.tick();
         if (tickCount < TICKS)
             return;
         CastFx.shards((ServerLevel) level(), position().add(0, 1, 0), CastFx.SHADOW, 1.2f, 6);
+        release(this, REACH);
         discard();
     }
 

@@ -85,6 +85,7 @@ public final class EmptyCoat extends ArmorStand {
             return;
         ItemStack cloak = cloak();
         CastFx.shards((ServerLevel) level(), position().add(0, 1, 0), CastFx.SHADOW, 1f, 6);
+        Afterimage.release(this, BareTuning.COAT_REACH);
         discard();
         Claim.drop(level(), position().add(0, 0.5, 0), cloak, owner);
     }
@@ -122,6 +123,7 @@ public final class EmptyCoat extends ArmorStand {
             return InteractionResult.PASS;
         if (!level().isClientSide && !isRemoved()) {
             ItemStack cloak = cloak();
+            Afterimage.release(this, BareTuning.COAT_REACH);
             discard();
             Claim.give(player, cloak);
         }
