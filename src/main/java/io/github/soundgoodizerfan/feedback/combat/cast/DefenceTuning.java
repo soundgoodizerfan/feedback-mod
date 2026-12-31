@@ -76,4 +76,18 @@ public final class DefenceTuning {
     public static final int STARE_TICKS = 30;
     /** A player is after you if they face you this nearly (degrees). */
     public static final float STARE_CONE = 45f;
+
+    /** STAND-IN: the fighter's own mass in a suit that a lift of 1 moves at the speeds below; a heavier load is slower in proportion. */
+    static final io.github.soundgoodizerfan.feedback.core.unit.Mu THRUST_BODY = new io.github.soundgoodizerfan.feedback.core.unit.Mu(130f);
+
+    /** Air Step: blocks a tick, for how many ticks, the share of it kept after, the speed under which the fighter is going nowhere, and the ticks of thrust it burns at once. */
+    static final double AIR_STEP_SPEED = 1, AIR_STEP_KEEP = 0.25, AIR_STEP_STILL = 0.05;
+    static final int AIR_STEP_TICKS = 4, AIR_STEP_BURN = 8;
+
+    /**
+     * Afterburner: blocks a tick of the fighter alone, the most, what each tick adds, the share of the way that turns to the look each tick, the
+     * sink off an edge, the height that is a step and no wall, damage per block a tick at the wall, stamina a tick.
+     */
+    static final double AFTER_SPEED = 1, AFTER_TOP = 1.2, AFTER_GAIN = 0.15, AFTER_TURN = 0.12, AFTER_SINK = 0.05, AFTER_STEP = 0.6, AFTER_WALL = 14;
+    static final float AFTER_DRAIN = 1f;
 }

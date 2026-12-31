@@ -40,4 +40,13 @@ public final class AfflictTuning {
     /** Hands Off: how much longer what you leave on a body lasts, and the share your own blows lose. */
     static final float HANDS_TIME = 1.5f;
     public static final float HANDS_LOSS = 0.25f;
+
+    /**
+     * Scorch: how far down and round the exhaust burns, the mass in a suit that a lift of 1 holds up, the sink per share of weight not carried, the
+     * lean along the look, ticks between burns of a body and of the ground, spots of ground each time, stamina a tick.
+     */
+    static final double SCORCH_REACH = 6, SCORCH_RADIUS = 1.5, SCORCH_SINK = 0.4, SCORCH_LEAN = 0.2;
+    static final io.github.soundgoodizerfan.feedback.core.unit.Mu SCORCH_BODY = new io.github.soundgoodizerfan.feedback.core.unit.Mu(150f);
+    static final int SCORCH_EVERY = 15, SCORCH_GROUND_EVERY = 5, SCORCH_BLOCKS = 4;
+    static final float SCORCH_DRAIN = 0.5f;
 }

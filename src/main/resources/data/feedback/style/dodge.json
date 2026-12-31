@@ -3,7 +3,7 @@
   "half": "defence",
   "order": 2,
   "levels": [
-    {"stat": "sprint", "amount": 0.04, "skill": {"id": "shadow_step", "rearm": "time", "moves_you": true}},
+    {"stat": "sprint", "amount": 0.04, "skill": {"id": "shadow_step", "rearm": "time", "moves_you": true, "opens": [{"id": "air_step", "rearm": "time", "needs_feature": "thrust", "moves_you": true}]}},
     {"stat": "safe_fall", "amount": 1},
     {"stat": "quiet", "amount": 0.12, "skill": {"id": "slip_through", "rearm": "time", "leaves": ["unaware"]}},
     {"stat": "roll_rest", "amount": 0.05},

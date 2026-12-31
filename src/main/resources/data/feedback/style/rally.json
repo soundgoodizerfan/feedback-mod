@@ -7,7 +7,7 @@
     {"stat": "healing_taken", "amount": 0.05},
     {"stat": "loose_time", "amount": 6, "skill": {"id": "bounce_back", "rearm": "time"}},
     {"stat": "healing_given", "amount": 0.05},
-    {"stat": "bandaging", "amount": 0.05, "skill": {"id": "cauterize", "rearm": "time"}},
+    {"stat": "bandaging", "amount": 0.05, "skill": {"id": "cauterize", "rearm": "time", "opens": [{"id": "exhaust_seal", "rearm": "time", "needs_feature": "thrust"}]}},
     {"stat": "healing_taken", "amount": 0.05},
     {"stat": "loose_time", "amount": 6, "skill": {"id": "on_your_feet", "rearm": "time"}},
     {"stat": "healing_given", "amount": 0.05, "skill": {"id": "share_dose", "rearm": "time"}},

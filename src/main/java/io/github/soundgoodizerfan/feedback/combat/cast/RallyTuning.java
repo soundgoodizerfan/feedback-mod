@@ -52,4 +52,8 @@ public final class RallyTuning {
     /** Lifeline: how much stronger healing is, the share that goes to the ally, and how near they must be. */
     public static final float LINE_POWER = 1.5f, LINE_SHARE = 0.5f;
     public static final double LINE_REACH = 8;
+
+    /** Exhaust Seal: how far the ally may be, and the ticks of thrust it burns at once. */
+    static final double SEAL_REACH = 3;
+    static final int SEAL_BURN = 10;
 }

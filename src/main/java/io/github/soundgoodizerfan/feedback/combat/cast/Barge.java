@@ -29,7 +29,8 @@ public final class Barge {
 
     /** STAND-INS: ticks and blocks a tick of the charge, how far off a body is met, the speed (m/s) a body flies per unit of your mass over its, the most, and the ram's hurt. */
     private static final int TICKS = 9;
-    private static final double SPEED = 0.8, REACH = 1.5;
+    private static final double SPEED = 0.8;
+    static final double REACH = 1.5;
     private static final float SPEED_PER_RATIO = 16f, MAX_SPEED = 32f, RAM_DAMAGE = 4f;
     /** Who is charging with somebody held: the grab leaves the held body's movement to the charge. */
     private static final Transient<Boolean> RAMMING = Transient.create(3);
@@ -39,6 +40,11 @@ public final class Barge {
 
     public static boolean ramming(ServerPlayer p) {
         return RAMMING.size() > 0 && RAMMING.get(p.getUUID()) != null;
+    }
+
+    /** {@code p} moves the body they hold, this tick and the next few. */
+    static void ram(ServerPlayer p) {
+        RAMMING.put(p.getUUID(), true);
     }
 
     static boolean act(ServerPlayer p) {
@@ -60,7 +66,7 @@ public final class Barge {
         p.hurtMarked = true;
         Vec3 front = p.position().add(way).add(0, 0.9, 0);
         if (ram) {
-            RAMMING.put(p.getUUID(), true);
+            ram(p);
             Vec3 to = p.position().add(way.scale(1.2)).subtract(held.position());
             held.setDeltaMovement(way.x * SPEED + to.x * 0.5, held.getDeltaMovement().y, way.z * SPEED + to.z * 0.5);
             held.hurtMarked = true;
@@ -85,7 +91,8 @@ public final class Barge {
             body.cool(p.level(), Cauterize.SPENT);
     }
 
-    private static void strike(ServerPlayer p, LivingEntity t, LivingEntity ram, Vec3 way) {
+    /** The charge meets {@code t}, with {@code ram} in hand or null. */
+    static void strike(ServerPlayer p, LivingEntity t, LivingEntity ram, Vec3 way) {
         float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(t) + BodyMass.worn(t);
         if (ram != null) {
             mine += BodyMass.of(ram) + BodyMass.worn(ram);

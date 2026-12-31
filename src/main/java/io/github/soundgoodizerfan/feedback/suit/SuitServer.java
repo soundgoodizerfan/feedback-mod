@@ -293,7 +293,7 @@ public final class SuitServer {
             // jump held in the air with the pack switch on flies on every lifting thruster: the boot bells and the chest pack pool their lift, the pack alone steers
             if (r.jet && (on & Ability.PACK.bit()) != 0 && m != null && m[SuitModules.JET] + m[SuitModules.PACK] > 0f && !p.onGround()
                     && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger() && p.level().getGameTime() - r.climbTick > 1) {
-                Burn b = lifters(p, r, m);
+                Burn b = lifters(p, r, m, 1);
                 float thrust = SuitPulses.jet(p, b.lift(), b.packLift(), r.steer, air(p));
                 if (thrust > 0f)
                     thrusting(p, r, rig, b, thrust);
@@ -630,10 +630,10 @@ public final class SuitServer {
     private record Burn(boolean boots, boolean pack, float lift, float packLift, float bootShare) {
     }
 
-    private static Burn lifters(ServerPlayer p, Run r, float[] m) {
+    private static Burn lifters(ServerPlayer p, Run r, float[] m, int ticks) {
         float boot = m[SuitModules.JET] > 0f ? SuitModules.throat(m, SuitModules.JET) : 0f;
         float pack = m[SuitModules.PACK] > 0f ? SuitModules.throat(m, SuitModules.PACK) : 0f;
-        float flame = burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * (boot + pack));
+        float flame = burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * (boot + pack) * ticks);
         float booted = m[SuitModules.JET] * boot, packed = m[SuitModules.PACK] * pack;
         return new Burn(boot > 0f, pack > 0f, (booted + packed) * flame, packed * flame, booted / Math.max(1e-4f, booted + packed));
     }
@@ -670,6 +670,11 @@ public final class SuitServer {
      * nothing burning.
      */
     public static float lift(ServerPlayer p) {
+        return blast(p, 1);
+    }
+
+    /** {@code ticks} ticks of {@link #lift} burned in one: their fuel, charge and heat for one hard push. */
+    public static float blast(ServerPlayer p, int ticks) {
         Run r = RUNS.get(p.getUUID());
         if (r == null || !live(p))
             return 0f;
@@ -678,10 +683,10 @@ public final class SuitServer {
         if (!rig.lifts() || density <= 0.05f)
             return 0f;
         r.climbTick = p.level().getGameTime();
-        Burn b = lifters(p, r, rig.mod());
+        Burn b = lifters(p, r, rig.mod(), ticks);
         if (b.lift() <= 0f)
             return 0f;
-        thrusting(p, r, rig, b, density);
+        thrusting(p, r, rig, b, density * ticks);
         return b.lift() * density;
     }
 

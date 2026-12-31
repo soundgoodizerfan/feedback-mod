@@ -5,7 +5,7 @@
   "levels": [
     {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "whirl", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "cast_reach", "amount": 0.04},
-    {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "slam", "rearm": "time", "leaves": ["staggered"]}},
+    {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "slam", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "scorch", "rearm": "time", "needs_feature": "thrust", "moves_you": true}]}},
     {"stat": "affliction_stamina", "amount": 1},
     {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "uproot", "rearm": "time", "leaves": ["staggered", "disordered"]}},
     {"stat": "cast_reach", "amount": 0.04},

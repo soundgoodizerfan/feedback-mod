@@ -13,7 +13,9 @@ public final class SkillKey {
     private SkillKey() {
     }
 
+    public static final String AFTERBURNER = "afterburner";
     public static final String AFTERIMAGE = "afterimage";
+    public static final String AIR_STEP = "air_step";
     public static final String ANSWER = "answer";
     public static final String BOWLING = "bowling";
     public static final String BRACE = "brace";
@@ -26,6 +28,7 @@ public final class SkillKey {
     public static final String DOUBLE_BOOKED = "double_booked";
     public static final String DOUBLE_DOWN = "double_down";
     public static final String EXECUTE = "execute";
+    public static final String EXHAUST_SEAL = "exhaust_seal";
     public static final String EXPLOIT = "exploit";
     public static final String FIELD_DRESSING = "field_dressing";
     public static final String FLURRY = "flurry";
@@ -52,6 +55,7 @@ public final class SkillKey {
     public static final String RIPOSTE = "riposte";
     public static final String RISING_TEMPO = "rising_tempo";
     public static final String ROCKET_UPPERCUT = "rocket_uppercut";
+    public static final String SCORCH = "scorch";
     public static final String SHADOW_STEP = "shadow_step";
     public static final String SHIELD_SURF = "shield_surf";
     public static final String SHIELD_WALL = "shield_wall";

@@ -18,6 +18,7 @@ import io.github.soundgoodizerfan.feedback.combat.state.FightState;
 import io.github.soundgoodizerfan.feedback.combat.state.FightStates;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.suit.SuitServer;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -51,10 +52,8 @@ final class RocketUppercut {
     private static final Map<UUID, Climb> CLIMBS = new HashMap<>();
 
     static boolean act(ServerPlayer p) {
-        if (!SuitServer.live(p))
-            return Casts.refuse(p, "rocket_uppercut_power");
-        if (!SuitServer.burns(p))
-            return Casts.refuse(p, "rocket_uppercut_fuel");
+        if (!Exhaust.lights(p, SkillKey.ROCKET_UPPERCUT))
+            return false;
         Climb c = new Climb();
         CLIMBS.put(p.getUUID(), c);
         Consumer<LivingEntity> plain = Uppercut.rising(p);
@@ -72,6 +71,7 @@ final class RocketUppercut {
                 plain.accept(t);
                 return;
             }
+            AirStep.again(p);
             credit(p, t);
         }, () -> CLIMBS.remove(p.getUUID(), c));
         return true;
