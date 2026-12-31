@@ -31,7 +31,7 @@ public class DiscusRenderer extends EntityRenderer<Discus> {
         pose.pushPose();
         pose.translate(0f, 0.12f, 0f);
         pose.mulPose(Axis.YP.rotationDegrees((entity.tickCount + partial) * SPIN));
-        pose.mulPose(Axis.XP.rotationDegrees(90f));
+        pose.mulPose(Axis.XP.rotationDegrees(-90f)); // face up, the grip under it
         pose.translate(0.5f, 0.5f, 0.5f); // the item renderer draws from a corner
         Minecraft.getInstance().getItemRenderer().renderStatic(entity.stack(), ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, pose, buffers, entity.level(), entity.getId());
         pose.popPose();
