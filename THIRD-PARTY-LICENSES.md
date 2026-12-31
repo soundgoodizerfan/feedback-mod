@@ -872,7 +872,7 @@ MIT notice (Silent Gear): (The MIT License) Copyright (c) 2018 SilentChaos512. P
 
 ### Exception: cleannrooster/forg-cleannrooster-assets (MIT)
 
-The 114 skill-tree node icons `textures/gui/skill/*.png` are copies from that repository's `spell/` folders, unmodified except for the 45 that stand on the style ladders, which are tinted into their style's hue; the per-file tables and the animation clip are in the two cleannrooster sections further down. Credit: cleannrooster.
+The 113 skill-tree node icons `textures/gui/skill/*.png` are copies from that repository's `spell/` folders, unmodified except for the 45 that stand on the style ladders, which are tinted into their style's hue; the per-file tables and the animation clip are in the two cleannrooster sections further down. Credit: cleannrooster.
 
 ### Exception: Minecraft's own textures (Mojang)
 
@@ -1135,7 +1135,6 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/quake_leap.png` | `spell/64/flame_geyser.png` |
 | `textures/gui/skill/brand.png` | `spell/64/combustion.png` |
 | `textures/gui/skill/overheat.png` | `spell/64/greater_combust.png` |
-| `textures/gui/skill/scorch.png` | `spell/64/scorching_agony.png` |
 | `textures/gui/skill/pin_down.png` | `spell/64/snare.png` |
 | `textures/gui/skill/muzzle_flash.png` | `spell/64/arcane_nova.png` |
 | `textures/gui/skill/dazzle.png` | `spell/soulwarden/soulflare.png` |
