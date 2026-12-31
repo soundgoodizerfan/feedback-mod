@@ -33,8 +33,12 @@ public final class SuitCasts {
         SuitCast c = SuitCast.of(id);
         if (c == null)
             return null;
-        return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, false, p -> SuitServer.cast(p, c),
-                c.held() ? new Casts.Hold(0, p -> SuitServer.holding(p, c), p -> SuitServer.letGo(p, c)) : null));
+        // the suit is asked first, then the exo bracer
+        return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, false, p -> SuitServer.cast(p, c) || Wrist.cast(p, c),
+                c.held() ? new Casts.Hold(0, p -> SuitServer.holding(p, c) || Wrist.holding(p, c), p -> {
+                    SuitServer.letGo(p, c);
+                    Wrist.letGo(p, c);
+                }) : null));
     }
 
     /** The suit technique ids a wearer's worn pieces grant, for the equip screen. */
@@ -46,10 +50,14 @@ public final class SuitCasts {
         return out;
     }
 
-    /** The cooldown {@code Casts} shows for {@code id} ({@link SuitServer#wait}): 0 when ready. */
+    /** The cooldown {@code Casts} shows for {@code id}: 0 when ready. With both the suit and the bracer giving it, the sooner of the two. */
     public static int wait(net.minecraft.server.level.ServerPlayer p, String id) {
         SuitCast c = SuitCast.of(id);
-        return c == null ? 0 : SuitServer.wait(p, c);
+        if (c == null)
+            return 0;
+        if (!Wrist.gives(p, c))
+            return SuitServer.wait(p, c);
+        return SuitServer.gives(p, c) ? Math.min(SuitServer.wait(p, c), Wrist.wait(p, c)) : Wrist.wait(p, c);
     }
 
     /** The cast bits the modules fitted in a piece's upgrade slots give on the piece worn in {@code slot}, from its baked figures. */
@@ -83,6 +91,11 @@ public final class SuitCasts {
     /** The technique ids a worn piece grants from its baked figures. */
     public static List<ResourceLocation> grantsOf(ModularFigures f, EquipmentSlot slot) {
         return SuitCast.grants(mask(f, slot));
+    }
+
+    /** The technique ids an exo bracer grants from its baked figures. */
+    public static List<ResourceLocation> wrist(ModularFigures f) {
+        return SuitCast.grants(mask(f, SuitModules.WRIST));
     }
 
     /** The technique ids an exo glove grants from its baked figures. */

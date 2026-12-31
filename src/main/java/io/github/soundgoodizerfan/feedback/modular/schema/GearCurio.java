@@ -43,6 +43,9 @@ final class GearCurio {
                 return belt(placed, table, f, main, worn);
             }
             case "bracer_shell" -> bracer(f, main, worn);
+            case "exo_bracer_body" -> {
+                return exoBracer(type, placed, f, main, worn);
+            }
             case "backplate_slab" -> {
                 f.put("water_drag", CurioTuning.BACKPLATE_WATER_DRAG * main.share("span") * worn);
                 f.put("carried_mass", total);
@@ -113,6 +116,26 @@ final class GearCurio {
         f.put("roll_dodge", buckle == null ? 0f : GearTuning.SASH_I_FRAMES * light
                 * 2f * ModularBake.hard(buckle.material()) * worn);
         f.put("sneak_slow", CurioTuning.BELT_TAIL_SNEAK * (tailed ? tail : 0f));
+        return true;
+    }
+
+    /**
+     * The exo bracer: its body's armour share, as an exo plate addon gives it, and the modules held in its upgrade sockets. The body says
+     * how many disk bays and upgrade slots it has; a disk or module past them is refused.
+     */
+    private static boolean exoBracer(GearType type, List<Placed> placed, Map<String, Float> f, Made body, float worn) {
+        float upgrades = body.param("upgrades", 1f), bays = body.param("bays", 1f);
+        List<String> slots = type.sockets().keySet().stream().filter(n -> n.startsWith("upgrade")).toList();
+        List<String> disks = type.sockets().keySet().stream().filter(n -> n.startsWith("disk")).toList();
+        for (Placed p : placed) {
+            int slot = slots.indexOf(p.name());
+            if (slot + 1 > Math.round(upgrades) || disks.indexOf(p.name()) + 1 > Math.round(bays))
+                return false;
+            GearWorn.module(f, p, slot);
+        }
+        f.put("suit_slots", upgrades);
+        f.put("armour", GearBake.number(GearBake.carry(type.carry()), "armour_max", 0f) * body.param("armour_share", 0f)
+                * ModularTuning.armourShare(ModularBake.competence(body.material())) * worn);
         return true;
     }
 

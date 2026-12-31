@@ -28,14 +28,22 @@ public final class SuitPrograms {
     private SuitPrograms() {
     }
 
+    /** Which worn thing holds the program module. A wearer runs one program: the helm's when both hold one. */
+    enum Seat {
+        HELM, WRIST
+    }
+
     private static final class Host implements ControllerCore.Locals {
         final ServerPlayer player;
+        final Seat seat;
         final boolean[] on = new boolean[WearerChannel.values().length];
         final ControllerCore core;
 
-        Host(ServerPlayer player) {
+        Host(ServerPlayer player, Seat seat) {
             this.player = player;
-            this.core = new ControllerCore(() -> player.level(), () -> { }, this, () -> SuitServer.powered(player), s -> s.is(FTags.PUNCH_CARDS))
+            this.seat = seat;
+            this.core = new ControllerCore(() -> player.level(), () -> { }, this,
+                    seat == Seat.HELM ? () -> SuitServer.powered(player) : () -> Wrist.powered(player), s -> s.is(FTags.PUNCH_CARDS))
                     .withCircuitSlot(false);
         }
 
@@ -94,14 +102,32 @@ public final class SuitPrograms {
         };
     }
 
-    /** Steps a wearer's program one tick: seats the card and circuit the module holds, then lets the core run. */
-    static void tick(ServerPlayer p, float[] m) {
-        Host h = HOSTS.computeIfAbsent(p.getUUID(), id -> new Host(p));
-        ItemStack card = held(p, "program_card");
+    /**
+     * Steps a wearer's program one tick from the module on {@code piece} (the helm or the exo bracer, as {@code seat} says): seats the card
+     * and circuit the module holds, then lets the core run. The helm takes the program from the bracer; the bracer waits while the helm has it.
+     */
+    static void tick(ServerPlayer p, Seat seat, ItemStack piece) {
+        Host h = HOSTS.get(p.getUUID());
+        // the wearer is a new player object after a relog or a respawn: the program starts again on it
+        if (h != null && h.player != p) {
+            forget(p, h.seat);
+            h = null;
+        }
+        if (h != null && h.seat != seat) {
+            if (seat == Seat.WRIST)
+                return;
+            forget(p, h.seat);
+            h = null;
+        }
+        if (h == null) {
+            h = new Host(p, seat);
+            HOSTS.put(p.getUUID(), h);
+        }
+        ItemStack card = held(piece, "program_card");
         ControllerCore core = h.core;
         if (!ItemStack.matches(core.getItem(0), card))
             core.setItem(0, card.copy());
-        ItemStack circuit = held(p, "controller");
+        ItemStack circuit = held(piece, "controller");
         if (!ItemStack.matches(core.circuit(), circuit)) {
             if (circuit.isEmpty() && !core.circuit().isEmpty())
                 core.takeCircuit();
@@ -111,9 +137,8 @@ public final class SuitPrograms {
         core.tickServer();
     }
 
-    /** The stack held in role {@code roleName} of the first module worn on the helm that has one, or empty. */
-    private static ItemStack held(ServerPlayer p, String roleName) {
-        ItemStack piece = p.getItemBySlot(EquipmentSlot.HEAD);
+    /** The stack held in role {@code roleName} of the first module in {@code piece} that has one, or empty. */
+    private static ItemStack held(ItemStack piece, String roleName) {
         GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
         if (d == null)
             return ItemStack.EMPTY;
@@ -133,10 +158,11 @@ public final class SuitPrograms {
     }
 
     /** A program stops when the module goes: switches it held are let go and the core forgotten. */
-    static void forget(ServerPlayer p) {
-        Host h = HOSTS.remove(p.getUUID());
-        if (h == null)
+    static void forget(ServerPlayer p, Seat seat) {
+        Host h = HOSTS.get(p.getUUID());
+        if (h == null || h.seat != seat)
             return;
+        HOSTS.remove(p.getUUID());
         for (WearerChannel c : WearerChannel.values())
             if (h.on[c.ordinal()])
                 h.write(c.ordinal(), false);

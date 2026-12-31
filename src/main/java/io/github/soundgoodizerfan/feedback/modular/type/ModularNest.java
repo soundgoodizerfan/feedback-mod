@@ -31,7 +31,8 @@ public final class ModularNest {
     }
 
     /** The forms of components a role reads the state of, as against a finished modular item held for what it is. */
-    public static final java.util.Set<String> COMPONENT_FORMS = java.util.Set.of("circuit", "power_cell", "motor", "spell_core", "mounted_gun", "punch_card");
+    public static final java.util.Set<String> COMPONENT_FORMS = java.util.Set.of("circuit", "power_cell", "motor", "spell_core", "mounted_gun", "punch_card",
+            "blob_disk", "endernet_pair");
 
     /** The nest form of {@code stack}, or empty if it is not a finished item that can be held. */
     public static String form(ItemStack stack) {
@@ -46,6 +47,12 @@ public final class ModularNest {
         // a punch card is held for its printed program, read off the card itself
         if (stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.PUNCH_CARDS))
             return "punch_card";
+        // a blob disk is held for its blob, a bonded endernet upgrade for its pair; both read off the stack
+        if (io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.isApp(stack))
+            return "blob_disk";
+        if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.EndernetUpgradeItem
+                && io.github.soundgoodizerfan.feedback.item.EndernetUpgradeItem.pairOf(stack) != null)
+            return "endernet_pair";
         GearBuild build = ModularStacks.build(stack);
         if (build == null)
             return "";
@@ -75,7 +82,8 @@ public final class ModularNest {
         String form = form(stack);
         if (form.isEmpty())
             return Optional.empty();
-        if (form.equals("circuit") || form.equals("spell_core") || form.equals("punch_card"))
+        if (form.equals("circuit") || form.equals("spell_core") || form.equals("punch_card") || form.equals("blob_disk")
+                || form.equals("endernet_pair"))
             return placeholder(materials).map(e -> new Material.Located(e.getKey(), e.getValue(), form));
         GearBuild build = ModularStacks.build(stack);
         GearData data = GearData.known();

@@ -626,18 +626,6 @@
    "exo_pauldron.slab": [
     "add_exo_pauldron_slab"
    ],
-   "exo_bracer.round": [
-    "add_exo_bracer_round"
-   ],
-   "exo_bracer.finned": [
-    "add_exo_bracer_finned"
-   ],
-   "exo_bracer.ribbed": [
-    "add_exo_bracer_ribbed"
-   ],
-   "exo_bracer.block": [
-    "add_exo_bracer_block"
-   ],
    "neck_ring": [
     "add_neck_ring"
    ],

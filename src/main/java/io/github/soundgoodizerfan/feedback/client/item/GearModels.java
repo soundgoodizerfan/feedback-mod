@@ -66,12 +66,13 @@ public final class GearModels {
     /** The roles whose material colours an overlay. */
     private static final String STUDS = "studs", ACCENT = "accent", UNDERLAYER = "underlayer";
     /** The extras of an exosuit frame that are the suit under the plate take the underlayer's colour (this dark when there is none). */
-    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_", EXO_BRACER = "exo_bracer", VIEW = "view";
+    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_", VIEW = "view";
 
     /** Whether the wearer has a bracer curio on with its Curios render toggle on. */
     private static boolean bracerShown(LivingEntity wearer) {
         return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(wearer)
-                .map(inv -> inv.findCurios(s -> s.is(FModular.curio("bracer"))).stream().anyMatch(r -> r.slotContext().visible()))
+                .map(inv -> inv.findCurios(s -> s.is(FModular.curio("bracer")) || s.is(FModular.EXO_BRACER.get())).stream()
+                        .anyMatch(r -> r.slotContext().visible()))
                 .orElse(false);
     }
     static final int DEFAULT_SUIT = 0xFF2A3040;
@@ -354,9 +355,6 @@ public final class GearModels {
             for (var entry : design.sockets().entrySet()) for (GearBuild.Fill part : entry.getValue()) {
                 String roleName = entry.getKey();
                 if (!roleName.startsWith("upgrade")) {
-                    // an exo bracer steps aside under a shown bracer curio, as the frame's vambraces do
-                    if (roleName.equals(EXO_BRACER) && bracer(wearer))
-                        continue;
                     // a plain part or addon draws under its role, a shaped one also under its shape, a banded axis under its band (a crest's height)
                     int colour = 0xFF000000 | MaterialColors.of(part);
                     plainLook(slotName, roleName, colour, roleName);

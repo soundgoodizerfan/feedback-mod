@@ -23,7 +23,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -76,9 +75,10 @@ public final class SuitServer {
         /** Ticks left before each cast may fire again, by {@link SuitCast} ordinal; how many of its pooled charges are spent; the game time of the last spend. */
         final int[] cool = new int[SuitCast.values().length], used = new int[SuitCast.values().length];
         final long[] usedAt = new long[SuitCast.values().length];
-        /** What the winch holds a line to, if it is reeling: the body carrying the tether. */
-        java.util.UUID reeling;
-        int reelBody = -1;
+        /** The winch's line, if it is reeling. */
+        Winch.Line line;
+        /** The casts the suit's modules give ({@link SuitCast} bits). */
+        int casts;
         float[] mods, pas;
         int toggles, sinceWrite, fxSig = -1, stun;
         /** The wearer's movement keys while jump is held ({@link SuitPayload#FLY} bits past the first): what the pack steers by. */
@@ -209,6 +209,8 @@ public final class SuitServer {
         if (r != null)
             flush(event.getEntity().getItemBySlot(EquipmentSlot.CHEST), r);
         ThermalScan.forget(event.getEntity().getUUID());
+        if (event.getEntity() instanceof ServerPlayer p)
+            SuitPrograms.forget(p, SuitPrograms.Seat.HELM);
     }
 
     private static void tick(ServerPlayer p) {
@@ -226,12 +228,13 @@ public final class SuitServer {
             r = run(p, rig);
         r.pas = rig.pas();
         r.lifts = rig.lifts();
+        r.casts = rig.casts();
         SuitMounts.tick(p);
         // a prototype suit runs no program: it is worked by hand only
         if (rig.mod() != null && rig.mod()[SuitModules.PROGRAM_FN] > 0f && !prototype(p))
-            SuitPrograms.tick(p, rig.mod());
+            SuitPrograms.tick(p, SuitPrograms.Seat.HELM, p.getItemBySlot(EquipmentSlot.HEAD));
         else
-            SuitPrograms.forget(p);
+            SuitPrograms.forget(p, SuitPrograms.Seat.HELM);
 
         CompoundTag bt = BatteryStack.state(ExoSuit.battery(chest));
         boolean ready = bt != null && BatteryStack.ready(bt);
@@ -424,6 +427,12 @@ public final class SuitServer {
 
     // --- casts ----------------------------------------------------------------------------------------
 
+    /** Whether a module of the worn suit gives {@code c}, powered or not. */
+    static boolean gives(ServerPlayer p, SuitCast c) {
+        Run r = RUNS.get(p.getUUID());
+        return r != null && (r.casts & c.bit()) != 0;
+    }
+
     /** Ticks before cast {@code c} may fire for {@code p}; 0 when it is ready (the cast bar's wait). */
     public static int wait(ServerPlayer p, SuitCast c) {
         Run r = RUNS.get(p.getUUID());
@@ -479,7 +488,12 @@ public final class SuitServer {
                 return true;
             }
             case REEL -> {
-                return startReel(p, r, m);
+                Winch.Line line = Winch.start(p, m);
+                if (line == null)
+                    return false;
+                r.line = line;
+                r.reel = true;
+                return true;
             }
             case BLADE -> {
                 if (r.blade || !SuitBlades.extend(p))
@@ -531,54 +545,6 @@ public final class SuitServer {
         }
     }
 
-    /**
-     * The winch: finds what the wearer aims at (a body within range, else a block) and puts a line on it. A body lighter than the wearer comes to
-     * them, a heavier one (or a block) brings the wearer to it; the speed is the drum's, the pull the drive against the mass moved.
-     */
-    private static boolean startReel(ServerPlayer p, Run r, float[] m) {
-        float power = m[SuitModules.REEL], drum = SuitModules.arg(m, SuitModules.REEL), line = Math.max(0.1f, SuitModules.extra(m, SuitModules.REEL));
-        double range = SuitTuning.REEL_RANGE * Math.min(1.5f, line);
-        net.minecraft.world.phys.Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        LivingEntity target = null;
-        double best = range * range;
-        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(eye, eye.add(look.scale(range))).inflate(2),
-                e -> e != p && e.isAlive() && !e.isSpectator())) {
-            net.minecraft.world.phys.Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
-            double d = to.lengthSqr();
-            if (d < best && to.normalize().dot(look) > 0.97) {
-                best = d;
-                target = e;
-            }
-        }
-        float speed = SuitTuning.REEL_SPEED * power * (0.3f + drum), force = SuitTuning.REEL_PULL * power * (1.2f - drum);
-        UUID src = p.getUUID();
-        int maxTicks = 20 * 20;
-        if (target != null) {
-            float mt = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(target) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(target);
-            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(p);
-            float dist = (float) Math.sqrt(best);
-            LivingEntity body = mt < mp ? target : p;
-            LivingEntity anchor = body == p ? target : p;
-            float rate = Math.min(speed, force / Math.max(1f, Math.min(mt, mp)));
-            io.github.soundgoodizerfan.feedback.combat.tether.Tethers.add(body, new io.github.soundgoodizerfan.feedback.combat.tether.Tether(src,
-                    new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Anchor.OnEntity(anchor.getId()), dist + 2f, rate, 1f,
-                    new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Release(1.8, maxTicks)));
-            r.reelBody = body.getId();
-        } else {
-            var hit = p.pick(range, 1f, false);
-            if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || bh.getType() == net.minecraft.world.phys.HitResult.Type.MISS)
-                return false;
-            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.worn(p);
-            io.github.soundgoodizerfan.feedback.combat.tether.Tethers.add(p, new io.github.soundgoodizerfan.feedback.combat.tether.Tether(src,
-                    new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Anchor.OnBlock(bh.getBlockPos()), (float) eye.distanceTo(bh.getLocation()) + 2f,
-                    Math.min(speed, force / Math.max(1f, mp)), 1f, new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Release(1.8, maxTicks)));
-            r.reelBody = p.getId();
-        }
-        r.reel = true;
-        r.reeling = src;
-        return true;
-    }
-
     /** The blades go back into their housings. */
     private static void stopBlade(ServerPlayer p, Run r) {
         r.blade = false;
@@ -586,11 +552,9 @@ public final class SuitServer {
     }
 
     private static void stopReel(ServerPlayer p, Run r) {
-        if (r.reeling != null && r.reelBody >= 0 && p.level().getEntity(r.reelBody) instanceof LivingEntity body)
-            io.github.soundgoodizerfan.feedback.combat.tether.Tethers.remove(body, r.reeling);
+        Winch.stop(p, r.line);
         r.reel = false;
-        r.reeling = null;
-        r.reelBody = -1;
+        r.line = null;
     }
 
     /**
@@ -824,7 +788,7 @@ public final class SuitServer {
         if (r.nv)
             dropNightSight(p);
         SuitMounts.forget(p.getUUID());
-        SuitPrograms.forget(p);
+        SuitPrograms.forget(p, SuitPrograms.Seat.HELM);
         RUNS.remove(p.getUUID());
         PacketDistributor.sendToPlayer(p, SuitSyncPayload.OFF);
     }

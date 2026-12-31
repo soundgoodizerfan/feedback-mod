@@ -5806,5 +5806,37 @@
     }
    ]
   }
+ ],
+ "exo_bracer": [
+  {
+   "extra": "br_cuff_first",
+   "role": "exo_bracer_body",
+   "side": "first"
+  },
+  {
+   "extra": "br_cuff_second",
+   "role": "exo_bracer_body",
+   "side": "second"
+  },
+  {
+   "extra": "br_cuff_strap_first",
+   "role": "bracer_strap",
+   "side": "first"
+  },
+  {
+   "extra": "br_cuff_strap_second",
+   "role": "bracer_strap",
+   "side": "second"
+  },
+  {
+   "extra": "br_cuff_trim_first",
+   "role": "bracer_accent",
+   "side": "first"
+  },
+  {
+   "extra": "br_cuff_trim_second",
+   "role": "bracer_accent",
+   "side": "second"
+  }
  ]
 }

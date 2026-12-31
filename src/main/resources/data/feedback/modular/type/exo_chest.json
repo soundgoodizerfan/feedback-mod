@@ -138,12 +138,6 @@
       "optional": true,
       "school": "exosuits:1"
     },
-    "exo_bracer": {
-      "wants": "exo_bracer",
-      "on": "frame",
-      "optional": true,
-      "school": "exosuits:1"
-    },
     "neck_ring": {
       "wants": "neck_ring",
       "on": "frame",
@@ -219,10 +213,6 @@
           "armour_toughness",
           "mass"
         ],
-        "exo_bracer": [
-          "armour",
-          "mass"
-        ],
         "neck_ring": [
           "pierce_resist",
           "mass"
@@ -272,7 +262,6 @@
           "name": "exo_chest_stark",
           "is": {
             "variant": "exo_chest_slim",
-            "exo_bracer": "fitted",
             "module_thruster": "fitted",
             "module_mount": "fitted"
           }
@@ -309,7 +298,6 @@
           "is": {
             "variant": "exo_chest_tiered",
             "exo_pauldron": "fitted",
-            "exo_bracer": "fitted",
             "module_actuator": "fitted"
           }
         },
