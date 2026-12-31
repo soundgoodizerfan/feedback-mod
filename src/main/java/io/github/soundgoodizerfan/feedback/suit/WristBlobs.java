@@ -52,6 +52,11 @@ public final class WristBlobs {
     private int pressed = -1;
     private long nextPage;
 
+    /** Whether blob {@code id} runs on a bracer; any other disk seated in one does nothing. */
+    public static boolean runs(@Nullable String id) {
+        return TARGETING.equals(id) || PAGER.equals(id) || BREADCRUMBS.equals(id) || DEADMAN.equals(id);
+    }
+
     /** Whether {@code design} has the disk of blob {@code id} in a bay. */
     public static boolean seats(GearBuild design, String id) {
         for (String socket : Wrist.DISKS) {
