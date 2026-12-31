@@ -134,7 +134,7 @@ final class GearCurio {
             GearWorn.module(f, p, slot);
         }
         f.put("suit_slots", upgrades);
-        f.put("armour", GearBake.number(GearBake.carry(type.carry()), "armour_max", 0f) * body.param("armour_share", 0f)
+        f.put("armour", GearBake.number(GearBake.carry(type.carry()), "armour_max", 0f) * body.view().part().params().getOrDefault("armour_share", 0f)
                 * ModularTuning.armourShare(ModularBake.competence(body.material())) * worn);
         return true;
     }

@@ -9,9 +9,11 @@ import javax.annotation.Nullable;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tether;
 import io.github.soundgoodizerfan.feedback.combat.tether.Tethers;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -27,8 +29,8 @@ final class Winch {
     private Winch() {
     }
 
-    /** A line that is out: the tether's source and the entity id of the body carrying it. */
-    record Line(UUID src, int body) {
+    /** A line that is out: the tether's source, the entity id of the body carrying it and the game time it was thrown. */
+    record Line(UUID src, int body, long since) {
     }
 
     /** Puts a line on what the wearer aims at, with the winch figures of module array {@code m}; null when there is nothing to catch. */
@@ -59,7 +61,7 @@ final class Winch {
             LivingEntity anchor = body == p ? target : p;
             float rate = Math.min(speed, force / Math.max(1f, Math.min(mt, mp)));
             Tethers.add(body, new Tether(src, new Tether.Anchor.OnEntity(anchor.getId()), dist + 2f, rate, 1f, new Tether.Release(1.8, maxTicks)));
-            return new Line(src, body.getId());
+            return new Line(src, body.getId(), p.level().getGameTime());
         }
         var hit = p.pick(range, 1f, false);
         if (!(hit instanceof BlockHitResult bh) || bh.getType() == HitResult.Type.MISS)
@@ -67,7 +69,39 @@ final class Winch {
         float mp = BodyMass.of(p) + BodyMass.worn(p);
         Tethers.add(p, new Tether(src, new Tether.Anchor.OnBlock(bh.getBlockPos()), (float) eye.distanceTo(bh.getLocation()) + 2f,
                 Math.min(speed, force / Math.max(1f, mp)), 1f, new Tether.Release(1.8, maxTicks)));
-        return new Line(src, p.getId());
+        return new Line(src, p.getId(), p.level().getGameTime());
+    }
+
+    /** Draws the held body one tick along its line; false once it has arrived, run its time or lost an end, when the caller lets go. */
+    static boolean pull(ServerPlayer p, @Nullable Line line) {
+        if (line == null || !(p.level().getEntity(line.body()) instanceof LivingEntity body) || !body.isAlive())
+            return false;
+        Tether t = Tethers.of(body, line.src());
+        if (t == null || p.level().getGameTime() - line.since() > t.release().maxTicks())
+            return false;
+        Vec3 to;
+        if (t.anchor() instanceof Tether.Anchor.OnEntity on) {
+            var end = p.level().getEntity(on.entityId());
+            if (end == null || !end.isAlive())
+                return false;
+            to = end.position();
+        } else if (t.anchor() instanceof Tether.Anchor.OnBlock on) {
+            if (p.level().getBlockState(on.pos()).isAir())
+                return false;
+            to = Vec3.atCenterOf(on.pos());
+        } else
+            return false;
+        Vec3 way = to.subtract(body.position());
+        if (way.length() <= t.release().stopDistance())
+            return false;
+        float speed = t.reelRate();
+        if (body != p)
+            speed *= 1f - (float) body.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+        Vec3 v = way.normalize().scale(speed);
+        body.setDeltaMovement(v.x, v.y + ModularTuning.REEL_LIFT * speed, v.z);
+        body.fallDistance = 0f;
+        body.hurtMarked = true;
+        return true;
     }
 
     /** Lets a line go; nothing for a null one. */

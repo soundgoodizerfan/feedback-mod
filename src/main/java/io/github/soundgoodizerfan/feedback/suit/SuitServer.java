@@ -254,7 +254,7 @@ public final class SuitServer {
         // a held cast ends when the suit stops being able to carry it
         if (r.dash && (!powered || !rig.can(SuitCast.DASH)))
             r.dash = false;
-        if (r.reel && (!powered || !rig.can(SuitCast.REEL)))
+        if (r.reel && (!powered || !rig.can(SuitCast.REEL) || !Winch.pull(p, r.line)))
             stopReel(p, r);
         if (r.blade && (!powered || !rig.can(SuitCast.BLADE)))
             stopBlade(p, r);

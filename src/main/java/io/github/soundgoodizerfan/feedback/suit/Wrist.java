@@ -261,7 +261,7 @@ public final class Wrist {
         if (powered != r.powered)
             Feedback.LOGGER.debug("[wrist] {} powered {}: own {} Eu, suit {}", p.getScoreboardName(), powered, ownLeft(stack, r), SuitServer.powered(p));
         r.powered = powered;
-        if (r.reel && (!powered || (r.casts & SuitCast.REEL.bit()) == 0))
+        if (r.reel && (!powered || (r.casts & SuitCast.REEL.bit()) == 0 || !Winch.pull(p, r.line)))
             stopReel(p, r);
         float drawn = powered ? (r.reel ? SuitTuning.REEL_AMPS : 0f) + SuitModules.heater(r.mod) + r.blobs.draw() : 0f;
         // the last of the bracer's own charge goes when neither battery can pay a whole tick
