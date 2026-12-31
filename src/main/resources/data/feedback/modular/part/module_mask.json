@@ -2,6 +2,7 @@
   "answers": [
     "mechanism",
     "module_mask",
+    "takes_controller",
     "needs_controller"
   ],
   "item": "feedback:module_mask",

@@ -20,9 +20,6 @@ public final class WristPageHud {
 
     private static final GuiSkin SKIN = GuiSkin.SUIT;
     private static final long SHOWN_MS = 5000;
-    /** Up from the screen's foot: clear of the suit card and its overload warning. */
-    private static final int RISE = 92;
-
     /** The line as drawn, rebuilt when a page arrives or the window's width changes. */
     private static String line = "";
     private static int builtFor, builtWidth;
@@ -47,7 +44,8 @@ public final class WristPageHud {
             int room = builtWidth - 20;
             line = font.width(full) <= room ? full : font.plainSubstrByWidth(full, room - font.width("...")) + "...";
         }
-        int x = 6, y = g.guiHeight() - RISE;
+        // the top left corner: chat and the suit's card hold the foot
+        int x = 6, y = 6;
         SKIN.plaque(g, x, y, font.width(line) + 8, 13);
         g.drawString(font, line, x + 4, y + 3, SKIN.ink() | 0xFF000000, false);
     }

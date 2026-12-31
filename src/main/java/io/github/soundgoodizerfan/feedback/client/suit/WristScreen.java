@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.Opening;
 import io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -17,6 +18,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.net.WristPayload;
 import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 import io.github.soundgoodizerfan.feedback.suit.ExoSuit;
+import io.github.soundgoodizerfan.feedback.suit.SuitModules;
 import io.github.soundgoodizerfan.feedback.suit.Wrist;
 import io.github.soundgoodizerfan.feedback.suit.WristBlobs;
 import io.github.soundgoodizerfan.feedback.suit.WristState;
@@ -146,6 +148,13 @@ final class WristScreen extends Screen {
         return WristState.of(bracer).on(bit) ? name : Component.translatable("screen.feedback.wrist.off", name);
     }
 
+    /** A module by what it is (Optic, Winch): every module's item name is only its material's, and too long for a switch. */
+    private static Component moduleName(ItemStack module) {
+        ModularFigures f = ModularStacks.figures(module);
+        String key = f == null ? "" : SuitModules.key(Math.round(f.get(ModularFigures.Fig.SUIT_ATT_1)));
+        return key.isEmpty() ? module.getHoverName() : Component.translatable("gui.feedback.blueprint_table.suit." + key + ".label");
+    }
+
     private static void send(byte action, int arg) {
         PacketDistributor.sendToServer(new WristPayload(action, arg));
     }
@@ -163,7 +172,7 @@ final class WristScreen extends Screen {
             return;
         for (int i = 0; i < modules.length; i++) {
             GearBuild.Fill fill = design.fill(MODULE_SOCKETS[i]);
-            modules[i] = fill == null || fill.held().isEmpty() ? null : fill.held().getHoverName();
+            modules[i] = fill == null || fill.held().isEmpty() ? null : moduleName(fill.held());
         }
         GearBuild.Fill body = design.fill("exo_bracer_body");
         GearBake.View view = body == null ? null : GearBake.View.of(body, GearData.get());
