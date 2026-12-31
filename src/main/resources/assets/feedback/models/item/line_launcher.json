@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/curio/bracer_shell"
+    "layer0": "feedback:item/modular/curio/line_launcher_0",
+    "layer1": "feedback:item/modular/curio/line_launcher_1"
   }
 }

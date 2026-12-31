@@ -8,21 +8,27 @@
   "overrides": [
     {
       "predicate": {
-        "feedback:relic": 1
+        "feedback:skin": 1
       },
       "model": "feedback:item/feedbacker"
     },
     {
       "predicate": {
-        "feedback:relic": 2
+        "feedback:skin": 2
       },
       "model": "feedback:item/knuckleblaster"
     },
     {
       "predicate": {
-        "feedback:relic": 3
+        "feedback:skin": 3
       },
       "model": "feedback:item/whiplash"
+    },
+    {
+      "predicate": {
+        "feedback:skin": 4
+      },
+      "model": "feedback:item/pip_boy"
     }
   ]
 }
