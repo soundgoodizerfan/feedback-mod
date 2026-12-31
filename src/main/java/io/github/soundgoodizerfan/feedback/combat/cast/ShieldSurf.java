@@ -281,7 +281,8 @@ public final class ShieldSurf {
             double speed = r.speed;
             float mine = BodyMass.of(p) + BodyMass.worn(p), theirs = BodyMass.of(e) + BodyMass.worn(e);
             boolean stops = Unmoved.on(e) || theirs > mine * DefenceTuning.SURF_RAM_STOP;
-            strike(p, e, way, speed, mine, theirs);
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(p, p.getItemInHand(Surfing.hand(p.getData(FCombat.SURF))),
+                    () -> strike(p, e, way, speed, mine, theirs));
             double left = stops ? 0 : speed * mine / (mine + theirs * DefenceTuning.SURF_RAM_DRAG);
             send(p, r, left);
             Feedback.LOGGER.info("[surf] {} rams {}: {} Mu into {} Mu, speed {} to {}", p.getScoreboardName(), e.getName().getString(),

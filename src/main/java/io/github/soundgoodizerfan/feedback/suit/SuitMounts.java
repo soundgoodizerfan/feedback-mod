@@ -289,6 +289,19 @@ public final class SuitMounts {
         return true;
     }
 
+    /** A kill by {@code fired}, the copy a mount shot with: counted on the gun in the module it came from. */
+    public static void tally(net.minecraft.world.entity.player.Player player, ItemStack fired) {
+        if (!(player instanceof ServerPlayer p))
+            return;
+        for (Mount m : mounts(p))
+            if (io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.count(m.gun) >= 0 && io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.same(m.gun, fired)) {
+                ItemStack gun = m.gun.copy();
+                io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.tally(gun);
+                writeBack(m, gun);
+                return;
+            }
+    }
+
     /** Whether the glove {@code piece} carries a palm boss addon. */
     private static boolean palmBoss(ItemStack piece) {
         GearBuild d = ModularStacks.build(piece);

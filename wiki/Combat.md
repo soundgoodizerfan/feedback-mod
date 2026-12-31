@@ -318,8 +318,7 @@ A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the b
 
 ## See also
 
-[Skills](Skills.md) · [Accessories and Jewelry](Accessories.md) · [Bracer Fittings](Bracer_Fittings.md) · [Special Loot](Special_Loot.md) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md) · [Better Combat](Mod_Better_Combat.md)
-
+[Skills](Skills.md) · [Accessories and Jewelry](Accessories.md) · [Bracer Fittings](Bracer_Fittings.md) · [Special Loot](Special_Loot.md) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md) · [Better Combat](Mod_Better_Combat.md) · [Kill Counter](Kill_Counter.md)
 
 ## The upswing
 

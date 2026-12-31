@@ -460,6 +460,13 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
                     .build());
 
+    /** Kills on a Kill Counter's drums ({@code combat/hit/KillCounter}); absent is none. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> KILLS =
+            COMPONENTS.register("kills", () -> DataComponentType.<Integer>builder()
+                    .persistent(com.mojang.serialization.Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT)
+                    .build());
+
     /** A coat electroplated onto the item -- see {@code process/Plating}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Plating>> PLATING =
             COMPONENTS.register("plating", () -> DataComponentType.<Plating>builder()

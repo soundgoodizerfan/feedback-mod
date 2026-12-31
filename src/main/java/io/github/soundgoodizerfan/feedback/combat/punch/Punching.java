@@ -117,7 +117,8 @@ public final class Punching {
         LivingEntity target = picked.get();
         float impact = ParryTuning.standInMass(player) * PunchTuning.WORK_PER_PUNCHER_MU + PunchTuning.DAMAGE * ParryTuning.WORK_PER_DAMAGE;
         float mass = ParryTuning.standInMass(target);
-        target.hurt(player.damageSources().playerAttack(player), PunchTuning.DAMAGE);
+        // The bracer strikes, not what the hand holds.
+        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(player, net.minecraft.world.item.ItemStack.EMPTY, () -> target.hurt(player.damageSources().playerAttack(player), PunchTuning.DAMAGE));
         float knock = Mth.clamp(impact / mass * PunchTuning.KNOCK_PER_SPECIFIC_IMPACT, PunchTuning.KNOCK_MIN, PunchTuning.KNOCK_MAX);
         target.knockback(knock, -dir.x, -dir.z);
         target.hurtMarked = true;
@@ -231,7 +232,7 @@ public final class Punching {
                 Vec3 away = target.position().subtract(player.position());
                 Vec3 flat = new Vec3(away.x, 0, away.z);
                 flat = flat.lengthSqr() < 1e-6 ? new Vec3(look.x, 0, look.z) : flat.normalize();
-                target.hurt(player.damageSources().playerAttack(player), PunchTuning.SHOCK_DAMAGE);
+                io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(player, net.minecraft.world.item.ItemStack.EMPTY, () -> target.hurt(player.damageSources().playerAttack(player), PunchTuning.SHOCK_DAMAGE));
                 float mass = ParryTuning.standInMass(target);
                 target.knockback(blast * Mth.clamp(impact / mass * PunchTuning.KNOCK_PER_SPECIFIC_IMPACT * PunchTuning.SHOCK_KNOCK, PunchTuning.KNOCK_MIN, PunchTuning.KNOCK_MAX), -flat.x, -flat.z);
                 if (impact / mass > 1f)

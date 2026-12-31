@@ -980,7 +980,9 @@ public final class GunShots {
             return;
         for (Iterator<Shot> it = shots.iterator(); it.hasNext(); ) {
             Shot s = it.next();
-            if (!step(level, s)) {
+            boolean[] flying = new boolean[1];
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(s.shooter, s.gun, () -> flying[0] = step(level, s));
+            if (!flying[0]) {
                 io.github.soundgoodizerfan.feedback.net.GunTracerPayload.send(level, s.id, true, s.stopAt != null ? s.stopAt : s.pos, s.velocity, s.argb, s.dragMult);
                 it.remove();
             }

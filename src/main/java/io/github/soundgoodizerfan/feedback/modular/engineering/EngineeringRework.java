@@ -333,7 +333,8 @@ public final class EngineeringRework {
         if (Prototypes.is(specimen))
             return new LearnGame(EngineeringMinigames.DESIGN_FIX, designParts(specimen).size());
         GearBuild design = ModularStacks.build(specimen);
-        int rounds = design == null ? ModularTuning.NOTES_WHOLE_ROUNDS : Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, design.fills().size()));
+        int rounds = design == null ? ModularTuning.NOTES_WHOLE_ROUNDS : Math.min(ModularTuning.NOTES_MAX_PARTS, Math.max(1, (int) design.fills().stream()
+                .filter(f -> !io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.FORM.equals(f.part().getPath())).count()));
         return new LearnGame(EngineeringMinigames.NOTES, rounds);
     }
 

@@ -505,6 +505,8 @@ The plate's metal also counts in the glove's **Corrosion** figure, mixed with th
 
 Heat protection comes from the body and lining. A broken glove does nothing.
 
+A glove or Exo Gloves can take a [Kill Counter](Kill_Counter.md). Kills with an empty hand count on the worn glove.
+
 ### Grip and padding
 
 The body's and lining's friction sets the glove's **grip**. A [grapple](Grapple.md) line held under more load than the hand grips (about 120 Mu bare-handed, up to three times that with a perfect grip) burns the hand and shows a red action bar message; the line still holds. After a disarming shot, the dropped weapon cannot be picked up for about 2 seconds bare-handed, sooner with grip and at once with a perfect grip. A [bracer's](#bracer) vambrace still stops a disarm outright. A [Module Actuator](Exosuit.md#grip) in an Exo Glove adds to the grip.

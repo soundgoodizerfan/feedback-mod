@@ -238,13 +238,13 @@ public final class ElectricMechanism implements GunMechanism {
         if (blasted && spec.pumpLever() < 1f)
             GunCondition.misuse(gun, ModularTuning.EGUN_PUMP_LEVER_WEAR * (1f - spec.pumpLever()));
         if (blasted)
-            pumpBlast(level, shooter, ModularTuning.EGUN_PUMP_BLAST_MULT * spec.damage(spec.delivered(work)));
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(shooter, gun, () -> pumpBlast(level, shooter, ModularTuning.EGUN_PUMP_BLAST_MULT * spec.damage(spec.delivered(work))));
         else if (spec.seat() == Seat.CORE_BREECH) {
             // The one seat whose shot is a slow gout of heat, not a beam: pellets with a splitter, else one big one.
             float widen = 1f + ModularTuning.EGUN_PUMP_SPREAD * pumps;
             int beams = spec.beams() > 0 ? spec.beams() + Math.round(spec.beams() * ModularTuning.EGUN_PUMP_BEAMS * pumps) : 1;
             float cone = beams > 1 ? ModularTuning.EGUN_SPLIT_DEG_PER_BEAM * beams * widen : figures.spreadDeg() * widen;
-            HeatPellets.launch(level, shooter, spec.delivered(work), spec.cutoff(p.zoomShare()) * ModularTuning.EGUN_CORE_RANGE, beams, cone, yaw, pitch, ModularElectricGun.colourOf(gun), spec.malefic() ? band : null);
+            HeatPellets.launch(level, shooter, gun, spec.delivered(work), spec.cutoff(p.zoomShare()) * ModularTuning.EGUN_CORE_RANGE, beams, cone, yaw, pitch, ModularElectricGun.colourOf(gun), spec.malefic() ? band : null);
         } else {
             // Each pump widens the spread; a splitter also throws more beams, the way buckshot throws more pellets.
             float widen = 1f + ModularTuning.EGUN_PUMP_SPREAD * pumps;

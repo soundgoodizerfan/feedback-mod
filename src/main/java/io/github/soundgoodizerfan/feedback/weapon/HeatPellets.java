@@ -43,6 +43,7 @@ public final class HeatPellets {
     private static final class Pellet {
         final ServerLevel level;
         final LivingEntity owner;
+        final net.minecraft.world.item.ItemStack gun;
         Vec3 pos, vel;
         float damage;
         int life;
@@ -51,9 +52,10 @@ public final class HeatPellets {
         /** The cell's band when a malefic lens is fitted (the pellet blows where it lands), else null. */
         final io.github.soundgoodizerfan.feedback.core.unit.VoltageBand malefic;
 
-        Pellet(ServerLevel level, LivingEntity owner, Vec3 pos, Vec3 vel, float damage, int life, int rgb,
+        Pellet(ServerLevel level, LivingEntity owner, net.minecraft.world.item.ItemStack gun, Vec3 pos, Vec3 vel, float damage, int life, int rgb,
                io.github.soundgoodizerfan.feedback.core.unit.VoltageBand malefic) {
             this.malefic = malefic;
+            this.gun = gun;
             this.rgb = rgb;
             this.level = level;
             this.owner = owner;
@@ -75,7 +77,7 @@ public final class HeatPellets {
      * Throws {@code beams} pellets from {@code shooter}'s eye within a cone of {@code coneDeg}, sharing {@code work}
      * between them (a splitter's share), each flying {@code range} blocks at most.
      */
-    public static void launch(ServerLevel level, LivingEntity shooter, float work, float range, int beams, float coneDeg, float yaw, float pitch, int rgb,
+    public static void launch(ServerLevel level, LivingEntity shooter, net.minecraft.world.item.ItemStack gun, float work, float range, int beams, float coneDeg, float yaw, float pitch, int rgb,
                               io.github.soundgoodizerfan.feedback.core.unit.VoltageBand malefic) {
         int n = Math.max(1, beams);
         float each = n > 1 ? work * ModularTuning.EGUN_SPLIT_TOTAL / n : work;
@@ -84,7 +86,7 @@ public final class HeatPellets {
         for (int i = 0; i < n; i++) {
             float r = coneDeg * Mth.sqrt(level.random.nextFloat()), theta = level.random.nextFloat() * Mth.TWO_PI;
             Vec3 dir = Vec3.directionFromRotation(Mth.clamp(pitch + r * Mth.sin(theta), -90f, 90f), yaw + r * Mth.cos(theta));
-            Pellet s = new Pellet(level, shooter, eye.add(dir.scale(0.4)), dir.scale(ModularTuning.EGUN_CORE_SPEED),
+            Pellet s = new Pellet(level, shooter, gun, eye.add(dir.scale(0.4)), dir.scale(ModularTuning.EGUN_CORE_SPEED),
                     each * ModularTuning.EGUN_DAMAGE_PER_WORK, life, rgb, malefic);
             PELLETS.add(s);
             fly(s, false);
@@ -137,7 +139,9 @@ public final class HeatPellets {
             if (bounceAll(owner) && owner.level() instanceof ServerLevel level)
                 Parrying.punchedOwn(level, owner, ModularTuning.EGUN_CORE_PELLET_MU, ModularTuning.EGUN_CORE_SPEED);
         PELLETS.removeIf(s -> {
-            if (!step(s))
+            boolean[] spent = new boolean[1];
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(s.owner, s.gun, () -> spent[0] = step(s));
+            if (!spent[0])
                 return false;
             fly(s, true);
             return true;

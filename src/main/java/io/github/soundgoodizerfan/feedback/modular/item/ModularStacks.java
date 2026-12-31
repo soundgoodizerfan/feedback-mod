@@ -199,8 +199,9 @@ public final class ModularStacks {
             stack.set(DataComponents.DAMAGE, Math.min(stack.getDamageValue(), stack.getMaxDamage() - 1));
         }
         write(stack, build, type, baked, broken(stack));
-        // An assembly survives lava only as far as its lowest-melting part does.
-        boolean fireproof = !build.fills().isEmpty() && build.fills().stream().map(f -> GearBake.main(f, data)).map(m -> m == null ? null : materials.get(m))
+        // An assembly survives lava only as far as its lowest-melting part does; a Kill Counter changes nothing about its weapon.
+        boolean fireproof = !build.fills().isEmpty() && build.fills().stream()
+                .filter(f -> !(f.held().getItem() instanceof io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.CounterItem)).map(f -> GearBake.main(f, data)).map(m -> m == null ? null : materials.get(m))
                 .allMatch(m -> m != null && m.survivesLava());
         if (fireproof)
             stack.set(DataComponents.FIRE_RESISTANT, net.minecraft.util.Unit.INSTANCE);
@@ -907,6 +908,10 @@ public final class ModularStacks {
 
     /** "Iron Pickaxe": the main part's material and the type, as vanilla named its own. */
     public static Component name(ItemStack stack, Component typeName) {
+        return io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.ranked(stack, plainName(stack, typeName));
+    }
+
+    private static Component plainName(ItemStack stack, Component typeName) {
         ResourceLocation skin = Skins.of(stack);
         if (skin != null)
             return Skins.name(skin);

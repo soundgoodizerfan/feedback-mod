@@ -87,7 +87,7 @@ A Fine build can be placed only as a voxel in [finespace](Finespace.md#machines-
 
 ## Fit tab
 
-Put a finished item in the **Item** slot and up to sixteen extras in the **Attachments** grid, one attachment to a slot: a tip, a pommel, a lining, a spring, a magazine, an addon. **Apply** fits them all, in grid order, each onto the item the last made, so extras that clash are refused as they are one at a time. It is all or nothing, and a hammer in the tool row loses a point. A type with a school needs its volume held first.
+Put a finished item in the **Item** slot and up to sixteen extras in the **Attachments** grid, one attachment to a slot: a tip, a pommel, a lining, a spring, a magazine, an addon, a [Kill Counter](Kill_Counter.md). **Apply** fits them all, in grid order, each onto the item the last made, so extras that clash are refused as they are one at a time. It is all or nothing, and a hammer in the tool row loses a point. A type with a school needs its volume held first.
 
 ## Repair tab
 

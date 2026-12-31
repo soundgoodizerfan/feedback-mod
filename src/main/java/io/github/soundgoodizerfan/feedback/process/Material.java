@@ -1337,11 +1337,12 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * item, {@code pickaxe_head}), anything else by its item.
      */
     public static Optional<Located> find(Map<ResourceLocation, Material> materials, net.minecraft.world.item.ItemStack stack) {
-        // A thing another item holds whole (a suit module, a live circuit, a spell core, a blob disk, a bonded Endernet upgrade) is found by its nest form.
+        // A thing another item holds whole (a suit module, a live circuit, a spell core, a blob disk, a bonded Endernet upgrade, a Kill Counter) is found by its nest form.
         if (stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get())
                 || stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT.get())
                 || stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.APP.get())
                 || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.EndernetUpgradeItem
+                || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.CounterItem
                 || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem) {
             Optional<Located> held = io.github.soundgoodizerfan.feedback.modular.type.ModularNest.locate(materials, stack);
             if (held.isPresent())

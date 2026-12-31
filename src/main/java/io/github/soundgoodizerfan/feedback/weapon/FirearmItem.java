@@ -41,9 +41,10 @@ public class FirearmItem extends GunItem {
 
     @Override
     public Component getName(ItemStack stack) {
+        // super.getName ranks the plain name itself
         return GunSpec.of(stack).flatMap(spec -> GunDesignation.of(stack, spec).map(name ->
-                (Component) Component.translatable("item.feedback.modular_name", GunTooltip.name(spec.material()),
-                        Component.translatable("gun.feedback.designation." + name)))).orElseGet(() -> super.getName(stack));
+                io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.ranked(stack, Component.translatable("item.feedback.modular_name", GunTooltip.name(spec.material()),
+                        Component.translatable("gun.feedback.designation." + name))))).orElseGet(() -> super.getName(stack));
     }
 
     @Override

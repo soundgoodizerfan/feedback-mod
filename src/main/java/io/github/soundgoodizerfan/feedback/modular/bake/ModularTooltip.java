@@ -61,6 +61,7 @@ public final class ModularTooltip {
         MaterialPerks.of(stack).forEach((perk, level) -> tooltip.add(Component.translatable(
                 "tooltip.feedback.modular.perk." + perk.getSerializedName(), level).withStyle(ChatFormatting.GOLD)));
         attuned(design, tooltip);
+        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.tooltip(stack, tooltip);
         if (ModularStacks.broken(stack))
             tooltip.add(Component.translatable("tooltip.feedback.modular.broken").withStyle(ChatFormatting.RED));
         else if (f.step() > 0)
@@ -151,6 +152,11 @@ public final class ModularTooltip {
             int flaw = Math.min(io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm.MAX_FLAW, p.flawed());
             if (flaw > 0)
                 named = Component.translatable("modular.feedback.flaw." + flaw, named);
+            // A whole item it carries (a Kill Counter, a spell core) goes by its own name.
+            if (!p.held().isEmpty()) {
+                out.append(p.held().getHoverName());
+                continue;
+            }
             ResourceLocation material = p.material();
             out.append(Component.translatable("tooltip.feedback.modular.part",
                     io.github.soundgoodizerfan.feedback.process.Material.name(material), named));

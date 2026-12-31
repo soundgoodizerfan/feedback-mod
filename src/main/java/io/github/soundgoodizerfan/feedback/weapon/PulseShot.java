@@ -82,6 +82,7 @@ public final class PulseShot {
         float cone = beams > 1 ? ModularTuning.EGUN_SPLIT_DEG_PER_BEAM * beams * plan.widen() : plan.spreadDeg();
         Vec3 origin = GunShots.origin(shooter);
         Set<Integer> seen = new HashSet<>();
+        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(shooter, gun, () -> {
         for (int k = 0; k < beams; k++) {
             float r = cone * Mth.sqrt(level.random.nextFloat());
             float theta = level.random.nextFloat() * Mth.TWO_PI;
@@ -93,6 +94,7 @@ public final class PulseShot {
         }
         if (plan.fork() && shooter.isInWaterOrRain())
             wetArc(level, shooter, gun, plan);
+        });
     }
 
     // --- the beam ----------------------------------------------------------------------------
@@ -130,7 +132,8 @@ public final class PulseShot {
                 final int bodies = left, bouncesLeft = bounces;
                 io.github.soundgoodizerfan.feedback.core.Later.in(GunFuTuning.COIN_HOLD_TICKS, () -> {
                     if (!shooter.isRemoved())
-                        trace(level, shooter, gun, plan, resume, resumeDir, resumeWork, seen, went, bodies, bouncesLeft);
+                        io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(shooter, gun, () ->
+                                trace(level, shooter, gun, plan, resume, resumeDir, resumeWork, seen, went, bodies, bouncesLeft));
                 });
                 return;
             }

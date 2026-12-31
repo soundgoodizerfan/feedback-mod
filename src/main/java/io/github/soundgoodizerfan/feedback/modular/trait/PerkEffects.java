@@ -47,13 +47,15 @@ public final class PerkEffects {
         final ServerLevel level;
         final UUID target;
         final UUID by;
+        final net.minecraft.world.item.ItemStack weapon;
         int left;
         long next;
 
-        Bleed(ServerLevel level, UUID target, UUID by, int left, long next) {
+        Bleed(ServerLevel level, UUID target, UUID by, net.minecraft.world.item.ItemStack weapon, int left, long next) {
             this.level = level;
             this.target = target;
             this.by = by;
+            this.weapon = weapon;
             this.left = left;
             this.next = next;
         }
@@ -148,7 +150,7 @@ public final class PerkEffects {
     /** A bleed: damage in pulses, ignoring the hit's own invulnerable frames; one per target, restarted by each blow. {@link PerkEvents} ticks them. */
     public static void rend(ServerLevel level, LivingEntity target, LivingEntity striker) {
         BLEEDS.removeIf(b -> b.target.equals(target.getUUID()));
-        BLEEDS.add(new Bleed(level, target.getUUID(), striker == null ? null : striker.getUUID(),
+        BLEEDS.add(new Bleed(level, target.getUUID(), striker == null ? null : striker.getUUID(), io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.sending(),
                 ModularTuning.PERK_REND_PULSES, level.getGameTime() + ModularTuning.PERK_REND_GAP_TICKS));
     }
 
@@ -170,7 +172,8 @@ public final class PerkEffects {
             target.invulnerableTime = 0;
             // Credited to whoever opened the wound (no direct entity, so no perk of theirs fires on a pulse).
             net.minecraft.world.entity.Entity by = b.by == null ? null : b.level.getEntity(b.by);
-            target.hurt(by == null ? b.level.damageSources().generic() : b.level.damageSources().indirectMagic(null, by), ModularTuning.PERK_REND_DAMAGE);
+            io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(by instanceof LivingEntity striker ? striker : null, b.weapon, () -> target.hurt(
+                    by == null ? b.level.damageSources().generic() : b.level.damageSources().indirectMagic(null, by), ModularTuning.PERK_REND_DAMAGE));
             b.level.sendParticles(net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY(0.6), target.getZ(), 3, 0.2, 0.3, 0.2, 0.0);
             b.next = now + ModularTuning.PERK_REND_GAP_TICKS;
             return --b.left <= 0;

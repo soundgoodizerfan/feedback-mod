@@ -88,7 +88,7 @@ public final class BlowPerks {
             PerkEffects.start(COOL, attacker, ModularTuning.PERK_ARC_COOLDOWN_TICKS);
             // No direct entity on the arc's damage (credit still goes to the wielder), so none of the wielder's perks fires again on it.
             for (LivingEntity victim : next) {
-                victim.hurt(level.damageSources().indirectMagic(null, attacker), event.getAmount() * ModularTuning.PERK_ARC_SHARE);
+                io.github.soundgoodizerfan.feedback.combat.hit.KillCounter.by(attacker, weapon, () -> victim.hurt(level.damageSources().indirectMagic(null, attacker), event.getAmount() * ModularTuning.PERK_ARC_SHARE));
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY(0.6), victim.getZ(), 10, 0.3, 0.4, 0.3, 0.2);
             }
         }

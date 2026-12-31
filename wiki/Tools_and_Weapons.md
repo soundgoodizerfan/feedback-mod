@@ -51,6 +51,7 @@ You can add:
 - A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns: more wraps and a stronger binding give a stronger joint and a longer-lasting tool. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A pommel's weight sits behind the hand and slows the swing, more the heavier it is. A binding, spring, edge guard and lanyard sit at their own places on the tool and change the swing by their weight and distance from the hand. A **tip**'s **thickness** is an axis too. The wrap on each of these is a standard leather ([Composed Parts](Composed_Parts.md)).
 - A **tip** part, below.
 - Armor and shields can take a **grip** or **lining**.
+- A hafted tool, bow, crossbow or shield can take a [Kill Counter](Kill_Counter.md), which counts its kills.
 
 A plain sword guard is drawn as a thin cross bar centered on the haft. The **crossguard** variant is a thick solid bar with quillons turned toward the blade, so a sword that can block looks different from a plain one: hold use to raise the blade across your body and the bar catches part of a blow from the front, at a point of wear a blow.
 
@@ -138,7 +139,7 @@ The stock cools as you play. Notes struck while it is too cold (or still too hot
 
 ### Names
 
-A finished tool or weapon is named by rule from its blade, head, face or limb: its shape and the bands its axes sit in. Perks come from the parts, the bands and the shapes. Every name, the figure each band covers and what gives each one is on [Designations](Designations.md#swords-axes-and-other-hafted-tools); shields and bows are under [Shields and bows](Designations.md#shields-and-bows). What the shield names do in a fight is under [Shields](Combat.md#shields).
+A finished tool or weapon is named by rule from its blade, head, face or limb: its shape and the bands its axes sit in. Perks come from the parts, the bands and the shapes. Every name, the figure each band covers and what gives each one is on [Designations](Designations.md#swords-axes-and-other-hafted-tools); shields and bows are under [Shields and bows](Designations.md#shields-and-bows). A fitted [Kill Counter](Kill_Counter.md) puts its rank word before the name. What the shield names do in a fight is under [Shields](Combat.md#shields).
 
 ## How each one fights
 
