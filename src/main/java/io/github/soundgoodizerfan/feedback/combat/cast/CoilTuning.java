@@ -38,4 +38,6 @@ final class CoilTuning {
     static final int FIELD_TICKS = 40;
     static final double FIELD_REACH = 3.5, FIELD_AHEAD = 0.15, FIELD_AIM = 64;
     static final float FIELD_DRAIN = 0.25f, FIELD_EU = 2f, FIELD_STOP_EU = 5f;
+    /** Mu of an arrow, which states no mass of its own. */
+    static final float ARROW_MU = 0.05f;
 }

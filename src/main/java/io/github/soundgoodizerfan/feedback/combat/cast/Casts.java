@@ -735,6 +735,8 @@ public final class Casts {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
+        if (p.onGround())
+            RailRun.landed(p);
         Winding w = WINDING.get(p.getUUID());
         if (w != null)
             wind(p, w);

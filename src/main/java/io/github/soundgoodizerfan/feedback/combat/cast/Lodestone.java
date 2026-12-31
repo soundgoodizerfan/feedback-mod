@@ -40,7 +40,7 @@ final class Lodestone {
         }
         LivingEntity anchor = heavy;
         taken.removeIf(e -> Coils.mass(e) > Coils.mass(p));
-        CastFx.gather(p.serverLevel(), p.position().add(0, 1, 0), CastFx.STEEL, (float) CoilTuning.LODE_REACH, 10);
+        CastFx.gather(p.serverLevel(), p.position().add(0, 1, 0), CastFx.STEEL, (float) (CoilTuning.LODE_REACH * c.reach()), 10);
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_SURGE.get(), 1f, 0.7f);
         draw(p, taken, anchor, c.pull() * Casts.power(p), 0);
         return true;

@@ -27,6 +27,8 @@ final class SlowCooker {
     private static final class Pot {
         final LivingEntity body;
         int held, lost;
+        /** The coil's, as it last was. */
+        float power;
 
         Pot(LivingEntity body) {
             this.body = body;
@@ -76,11 +78,12 @@ final class SlowCooker {
             return false;
         }
         c.run(p, CoilTuning.COOK_EU);
+        pot.power = Math.min(1f, c.power());
         if (!on)
             return true;
         pot.held++;
         if (pot.held % CoilTuning.COOK_EVERY == 0)
-            burn(p, t, pot.heat(), Math.min(1.5f, c.power()));
+            burn(p, t, pot.heat(), pot.power);
         if (pot.held % 4 == 0)
             CastFx.line(p.serverLevel(), ParticleTypes.ELECTRIC_SPARK, p.position().add(0, 1.2, 0), t.getBoundingBox().getCenter(), 1.2);
         return true;
@@ -90,15 +93,15 @@ final class SlowCooker {
         Pot pot = POTS.get(p.getUUID());
         POTS.remove(p.getUUID());
         if (pot != null && pot.held > 0)
-            linger(p, pot.body, pot.heat(), CoilTuning.COOK_LINGER);
+            linger(p, pot.body, pot.heat(), pot.power, CoilTuning.COOK_LINGER);
     }
 
     /** The metal goes on burning while it cools, {@code left} more times. */
-    private static void linger(ServerPlayer p, LivingEntity t, float heat, int left) {
+    private static void linger(ServerPlayer p, LivingEntity t, float heat, float power, int left) {
         if (left > 0)
             Casts.later(p, CoilTuning.COOK_EVERY, () -> {
-                if (t.isAlive() && t.level() == p.level() && burn(p, t, heat * left / CoilTuning.COOK_LINGER, 1f))
-                    linger(p, t, heat, left - 1);
+                if (t.isAlive() && t.level() == p.level() && burn(p, t, heat * left / CoilTuning.COOK_LINGER, power))
+                    linger(p, t, heat, power, left - 1);
             });
     }
 

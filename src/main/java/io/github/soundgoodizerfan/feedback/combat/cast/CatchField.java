@@ -12,9 +12,11 @@ import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.Allies;
+import io.github.soundgoodizerfan.feedback.combat.gear.WornLoad;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
+import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.modular.attunement.LodeKinds;
 import io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -27,9 +29,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -53,10 +58,12 @@ public final class CatchField {
 
     private static final class Field {
         final long since;
+        final Level level;
         final List<Hung> hung = new ArrayList<>();
 
-        Field(long since) {
-            this.since = since;
+        Field(ServerPlayer p) {
+            level = p.level();
+            since = level.getGameTime();
         }
     }
 
@@ -71,7 +78,7 @@ public final class CatchField {
         if (c == null || CombatState.of(p).phase() != CombatPhase.IDLE)
             return false;
         p.stopUsingItem();
-        UP.put(p.getUUID(), new Field(p.level().getGameTime()));
+        UP.put(p.getUUID(), new Field(p));
         var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null)
             speed.addOrUpdateTransientModifier(new AttributeModifier(Feedback.id("catch_field"), -CastTuning.GUARD_SLOW, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
@@ -83,7 +90,7 @@ public final class CatchField {
         Field f = UP.get(p.getUUID());
         CoilDrive c = CoilDrive.of(p, false);
         CombatPhase phase = CombatState.of(p).phase();
-        if (f == null || c == null || !p.isAlive() || p.isPassenger() || phase == CombatPhase.STAGGER || phase == CombatPhase.ROLL) {
+        if (f == null || c == null || f.level != p.level() || !p.isAlive() || p.isPassenger() || phase == CombatPhase.STAGGER || phase == CombatPhase.ROLL) {
             end(p, false);
             return false;
         }
@@ -115,6 +122,7 @@ public final class CatchField {
             speed.removeModifier(Feedback.id("catch_field"));
         if (f == null)
             return;
+        send &= f.level == p.level();
         Vec3 aim = send ? aim(p) : null;
         int n = GunShots.release(p, aim);
         for (Hung h : f.hung) {
@@ -125,7 +133,7 @@ public final class CatchField {
             if (aim == null)
                 a.setDeltaMovement(0, -0.1, 0);
             else {
-                a.setOwner(p);
+                own(a, p);
                 a.setDeltaMovement(aim.subtract(a.position()).normalize().scale(h.came.length()));
             }
             a.hurtMarked = true;
@@ -136,6 +144,15 @@ public final class CatchField {
             CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_WHOOSH.get(), 1f, 1.5f);
         }
         Feedback.LOGGER.info("[catch] {} lets {} shots {}", p.getScoreboardName(), n, send ? "fly" : "fall");
+    }
+
+    /** {@code a} is {@code p}'s shot now, though no more theirs to pick up than it was. What a player threw by hand stays the thrower's, since it goes back to them. */
+    private static void own(AbstractArrow a, ServerPlayer p) {
+        if (a.getOwner() instanceof Player && (a instanceof ThrownWeapon || a instanceof ThrownTrident))
+            return;
+        AbstractArrow.Pickup before = a.pickup;
+        a.setOwner(p);
+        a.pickup = before;
     }
 
     /** The point {@code p} looks at: the body or the block under the crosshair, else far off. */
@@ -170,18 +187,31 @@ public final class CatchField {
     @Nullable
     public static Stopped meets(net.minecraft.server.level.ServerLevel level, @Nullable Entity shooter, Vec3 from, Vec3 to, float momentum) {
         for (UUID id : UP.keySet()) {
-            if (!(level.getPlayerByUUID(id) instanceof ServerPlayer p) || shooter == p || shooter instanceof LivingEntity s && Allies.of(p, s))
-                continue;
-            Vec3 at = enters(p, from, to);
-            CoilDrive c = at == null ? null : CoilDrive.of(p, false);
-            if (c == null)
-                continue;
-            c.run(p, momentum * CoilTuning.FIELD_STOP_EU);
-            CastFx.shards(level, at, CastFx.ICE, 0.5f, 5);
-            CastFx.sound(level, at, FSounds.CAST_LOCK.get(), 0.7f, 1.6f);
-            return new Stopped(p, at);
+            Stopped s = level.getPlayerByUUID(id) instanceof ServerPlayer p ? stops(p, shooter, from, to, momentum) : null;
+            if (s != null)
+                return s;
         }
         return null;
+    }
+
+    /** {@link #meets} for {@code p}'s field alone. {@code momentum} in kg m/s. */
+    @Nullable
+    private static Stopped stops(ServerPlayer p, @Nullable Entity shooter, Vec3 from, Vec3 to, float momentum) {
+        if (shooter == p || shooter instanceof LivingEntity s && Allies.of(p, s))
+            return null;
+        Vec3 at = enters(p, from, to);
+        CoilDrive c = at == null ? null : CoilDrive.of(p, false);
+        if (c == null)
+            return null;
+        c.run(p, momentum * CoilTuning.FIELD_STOP_EU);
+        CastFx.shards(p.serverLevel(), at, CastFx.ICE, 0.5f, 5);
+        CastFx.sound(p.serverLevel(), at, FSounds.CAST_LOCK.get(), 0.7f, 1.6f);
+        return new Stopped(p, at);
+    }
+
+    private static float mass(AbstractArrow a) {
+        float m = a instanceof ThrownWeapon t ? WornLoad.of(t.stack()) : 0f;
+        return m > 0f ? m : CoilTuning.ARROW_MU;
     }
 
     /** Where the way from {@code from} to {@code to} comes into {@code p}'s field from ahead, or null. */
@@ -209,8 +239,8 @@ public final class CatchField {
             if (v.lengthSqr() < 0.04 || a.noPhysics || f.hung.stream().anyMatch(h -> h.arrow == a)
                     || !(a instanceof ThrownWeapon t ? Coils.takes(t.stack()) : LodeKinds.metal(a)))
                 continue;
-            Stopped s = meets(p.serverLevel(), a.getOwner(), a.position(), a.position().add(v), (float) v.length());
-            if (s == null || s.by() != p)
+            Stopped s = stops(p, a.getOwner(), a.position(), a.position().add(v), mass(a) * (float) v.length() * FTuning.TICKS_PER_SECOND);
+            if (s == null)
                 continue;
             Hung h = new Hung(a, s.at().subtract(middle(p)), v, a.isNoGravity());
             a.setNoGravity(true);
@@ -221,7 +251,10 @@ public final class CatchField {
 
     private static void hang(Hung h, Vec3 mid) {
         Vec3 at = mid.add(h.at);
-        h.arrow.setPos(at.x, at.y, at.z);
+        // Held where it is rather than pushed into a wall, where it would stick.
+        if (h.arrow.level().noCollision(h.arrow, new AABB(at, at).inflate(0.3)))
+            h.arrow.setPos(at.x, at.y, at.z);
+        h.arrow.hasImpulse = true; // sends its place as well as its motion
         h.arrow.setDeltaMovement(h.came.normalize().scale(1e-3)); // so it keeps pointing the way it came
         h.arrow.hurtMarked = true;
         if (h.arrow.tickCount % 4 == 0 && h.arrow.level() instanceof net.minecraft.server.level.ServerLevel l)

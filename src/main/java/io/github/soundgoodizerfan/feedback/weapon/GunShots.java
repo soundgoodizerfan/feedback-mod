@@ -1425,8 +1425,10 @@ public final class GunShots {
             for (Shot s : shots)
                 if (s.held == p) {
                     n++;
-                    if (aim != null) {
+                    if (aim != null || s.shooter.isRemoved())
                         s.shooter = p;
+                    if (aim != null) {
+                        s.gun = ItemStack.EMPTY; // the gun it left has no more part in what it does
                         s.maxLife = s.age + GunTuning.GUN_MAX_LIFE_TICKS;
                     }
                     loose(p.serverLevel(), s, aim == null ? new Vec3(0, -0.2, 0) : aim.subtract(s.pos).normalize().scale(s.velocity.length()));

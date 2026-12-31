@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -22,8 +25,15 @@ import net.minecraft.world.phys.Vec3;
 /** Rail Run: the coil in the boots turned against a magnetic block, which throws the fighter off it. The same block throws nobody twice until they have landed. */
 final class RailRun {
 
-    /** The block that last threw each fighter in the air. */
-    private static final Transient<BlockPos> LAST = Transient.create();
+    /** The blocks that have thrown a fighter since they last stood, and when the latest did. */
+    private static final class Run {
+        final Set<BlockPos> used = new HashSet<>();
+        long at;
+    }
+
+    private static final Transient<Run> RUNS = Transient.create();
+    /** Ticks a thrown fighter may still seem to stand. */
+    private static final int LEAVING = 4;
 
     private RailRun() {
     }
@@ -37,9 +47,12 @@ final class RailRun {
         BlockHitResult hit = metal(p, CoilTuning.RAIL_NEAR * c.reach());
         if (hit == null)
             return Casts.refuse(p, "coil_block");
-        if (!p.onGround() && hit.getBlockPos().equals(LAST.get(p.getUUID())))
+        Run run = RUNS.get(p.getUUID());
+        if (run == null)
+            RUNS.put(p.getUUID(), run = new Run());
+        if (!run.used.add(hit.getBlockPos().immutable()))
             return Casts.refuse(p, "coil_same");
-        LAST.put(p.getUUID(), hit.getBlockPos().immutable());
+        run.at = p.level().getGameTime();
         c.run(p, CoilTuning.RAIL_EU);
         Vec3 off = Vec3.atLowerCornerOf(hit.getDirection().getNormal());
         double k = Math.min(1.3, Math.sqrt(c.pull()));
@@ -54,6 +67,13 @@ final class RailRun {
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_SURGE.get(), 1f, 1.6f);
         Feedback.LOGGER.info("[rail] {} off {} at {} blocks a tick", p.getScoreboardName(), hit.getBlockPos().toShortString(), v.scale(k));
         return true;
+    }
+
+    /** {@code p} stands: every block may throw them again. */
+    static void landed(ServerPlayer p) {
+        Run run = RUNS.get(p.getUUID());
+        if (run != null && p.level().getGameTime() - run.at > LEAVING)
+            RUNS.remove(p.getUUID());
     }
 
     private static Vec3 flat(Vec3 look) {

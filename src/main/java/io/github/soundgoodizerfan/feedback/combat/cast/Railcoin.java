@@ -40,7 +40,7 @@ final class Railcoin {
             return Casts.refuse(p, "coil_coin");
         c.run(p, CoilTuning.COIN_EU);
         Material m = coin.material();
-        float mass = m.density().muPerMb() * GunFuTuning.COIN_MB;
+        float mass = m.density().muPerMb() * GunFuTuning.COIN_MB / 1000f;
         float hurt = CoilTuning.COIN_HURT * couples(m) * (float) Math.sqrt(mass / CoilTuning.COIN_MASS) * c.power() * Casts.power(p);
         float energy = hurt / GunTuning.GUN_DAMAGE_PER_WORK, mps = (float) Math.sqrt(2 * energy / mass);
         GunFigures f = new GunFigures(new Pu(0f), new Pu(0f), mps / FTuning.TICKS_PER_SECOND, energy, new Mu(mass), new Mu(0f), mass * mps, 0, 0f, 0f, 0f, 0f, 1f);
