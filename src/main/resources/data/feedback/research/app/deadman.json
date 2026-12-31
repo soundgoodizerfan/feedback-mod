@@ -1,0 +1,7 @@
+{
+  "title": "A key that presses itself",
+  "subject": "minecraft:glistering_melon_slice",
+  "eureka": {"kind": "crafted", "item": "minecraft:glistering_melon_slice", "threshold": 1, "ink": 3},
+  "goal": "DEADMAN",
+  "words": ["DEADMAN", "TRIGGER", "RELEASE", "FAILING", "HEALTHY", "PULSING", "RESCUES", "PRESSED", "LIMITED", "WOUNDED", "GRIPPED"]
+}

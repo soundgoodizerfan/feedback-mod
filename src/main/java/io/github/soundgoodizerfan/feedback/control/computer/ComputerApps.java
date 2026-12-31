@@ -41,7 +41,9 @@ public final class ComputerApps {
             AppDef.of("power"), AppDef.of("arcade"), AppDef.of("cabinet"), AppDef.of("puzzlehall"), AppDef.of("cardtable"), AppDef.of("edutainment"),
             AppDef.of("blueprint"), AppDef.of("network"), AppDef.of("desktop"), AppDef.of("kobald", "desktop"), AppDef.of("ked", "desktop"),
             AppDef.of("honeycrisp", "desktop"), AppDef.of("portholez", "desktop"), AppDef.of("viz", "editor"), AppDef.of("edmac", "editor"),
-            AppDef.of("commander", "files"), AppDef.of("exploder", "files"), AppDef.of("seeker", "files"));
+            AppDef.of("commander", "files"), AppDef.of("exploder", "files"), AppDef.of("seeker", "files"),
+            // these four run on an exo bracer (suit/WristBlobs); a Computer's window for one only says so
+            AppDef.of("targeting"), AppDef.of("pager"), AppDef.of("breadcrumbs"), AppDef.of("deadman"));
 
     /** Every blob id in {@link #ALL} order. */
     public static final List<String> DISK_APPS = ALL.stream().map(AppDef::id).toList();

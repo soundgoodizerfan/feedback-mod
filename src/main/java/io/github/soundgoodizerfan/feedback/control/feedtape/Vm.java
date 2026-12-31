@@ -955,6 +955,7 @@ final class Vm implements Host.Args, Host.Out {
                 else
                     result(new Shared(tbl(0)), count);
             }
+            case Lib.PAGE -> result(host.page(text(a0)), count);
             case Lib.LINK -> {
                 Device dev = host.link(str(0));
                 result(dev == null ? Values.NONE : dev, count);

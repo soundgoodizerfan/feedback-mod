@@ -55,6 +55,22 @@ public final class Skills {
         return false;
     }
 
+    /** As {@link #owned}, leaving out what the worn items {@code skip} matches grant. */
+    public static boolean ownedWithout(Player player, String move, java.util.function.Predicate<net.minecraft.world.item.ItemStack> skip) {
+        var id = io.github.soundgoodizerfan.feedback.Feedback.id(move);
+        for (var stack : io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.worn(player)) {
+            var grants = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.GRANTS.get());
+            boolean whole = !(stack.isDamageableItem() && stack.getDamageValue() >= stack.getMaxDamage() - 1);
+            if (whole && grants != null && grants.contains(id) && !skip.test(stack))
+                return true;
+        }
+        SkillPools pools = SkillPools.of(player);
+        for (Styles.Unlocker u : Styles.get().unlockers(move))
+            if (u.from().map(parent -> owned(player, parent)).orElseGet(() -> pools.level(u.style()) >= u.level()))
+                return true;
+        return false;
+    }
+
     /** Multiplier on the poison a fume dose gives. */
     public static float fumeShare(LivingEntity who) {
         if (io.github.soundgoodizerfan.feedback.suit.Seal.sealed(who))

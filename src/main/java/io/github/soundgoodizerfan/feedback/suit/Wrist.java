@@ -28,6 +28,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import io.github.soundgoodizerfan.feedback.net.WristPayload;
 import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -53,7 +54,7 @@ public final class Wrist {
 
     private static final String SLOT = "bracer";
     /** The disk sockets, in the order {@link #blobs} lists them. */
-    private static final String[] DISKS = {"disk", "disk_2", "disk_3"};
+    static final String[] DISKS = {"disk", "disk_2", "disk_3"};
 
     /** One wearer's live state. */
     private static final class Run {
@@ -68,10 +69,14 @@ public final class Wrist {
         /** The view last sent. */
         WristSyncPayload sent = WristSyncPayload.OFF;
         Winch.Line line;
-        /** The baked figures {@link #mod}, {@link #casts} and {@link #wiring} were last read from. */
+        /** The figures {@link #mod}, {@link #casts} and {@link #wiring} come from; null on a broken bracer. */
         ModularFigures figures;
-        /** The {@link WristState} switches they were read with. */
-        int off;
+        /** What they were read from, kept to see a change: the stack's figures, its {@link WristState} switches and its damage. */
+        ModularFigures baked;
+        int off, damage = -1;
+        /** The parts the blobs were read from. */
+        GearBuild design;
+        final WristBlobs blobs = new WristBlobs();
         float[] mod;
         int casts;
         float wiring = 1f;
@@ -111,6 +116,12 @@ public final class Wrist {
     public static boolean powered(Player p) {
         Run r = RUNS.get(p.getUUID());
         return r != null && r.powered;
+    }
+
+    /** The blobs of the bracer {@code p} wears, or null with none worn. */
+    static WristBlobs blobsOf(Player p) {
+        Run r = RUNS.get(p.getUUID());
+        return r == null ? null : r.blobs;
     }
 
     /** Draws {@code eu} for something on the bracer; false, with nothing taken, when neither battery can pay. */
@@ -191,12 +202,20 @@ public final class Wrist {
 
     /** Reads the modules' figures again when the bracer's bake has changed. */
     private static void refresh(Run r, ItemStack stack) {
-        ModularFigures f = ModularStacks.broken(stack) ? null : ModularStacks.figures(stack);
-        int off = WristState.of(stack).off();
-        if (f == r.figures && off == r.off)
+        ModularFigures baked = ModularStacks.figures(stack);
+        GearBuild parts = ModularStacks.build(stack);
+        WristState state = WristState.of(stack);
+        int off = state.off(), damage = stack.getDamageValue();
+        if (baked == r.baked && parts == r.design && off == r.off && damage == r.damage)
             return;
-        r.figures = f;
+        r.baked = baked;
+        r.design = parts;
         r.off = off;
+        r.damage = damage;
+        boolean whole = !ModularStacks.broken(stack);
+        ModularFigures f = whole ? baked : null;
+        r.figures = f;
+        r.blobs.read(whole ? parts : null, state);
         r.mod = null;
         r.casts = 0;
         r.wiring = 1f;
@@ -244,16 +263,17 @@ public final class Wrist {
         r.powered = powered;
         if (r.reel && (!powered || (r.casts & SuitCast.REEL.bit()) == 0))
             stopReel(p, r);
-        if (powered) {
-            float drawn = (r.reel ? SuitTuning.REEL_AMPS : 0f) + SuitModules.heater(r.mod);
-            // the last of the bracer's own charge goes when neither battery can pay a whole tick
-            if (drawn > 0f && !pay(p, r, stack, drawn))
-                r.pending += Math.max(0f, ownLeft(stack, r));
-        }
+        float drawn = powered ? (r.reel ? SuitTuning.REEL_AMPS : 0f) + SuitModules.heater(r.mod) + r.blobs.draw() : 0f;
+        // the last of the bracer's own charge goes when neither battery can pay a whole tick
+        if (drawn > 0f && !pay(p, r, stack, drawn))
+            r.pending += Math.max(0f, ownLeft(stack, r));
+        r.blobs.tick(p, WristState.of(stack), powered);
         if (r.mod != null && r.mod[SuitModules.PROGRAM_FN] > 0f && !Prototypes.is(stack))
             SuitPrograms.tick(p, SuitPrograms.Seat.WRIST, stack);
         else
             SuitPrograms.forget(p, SuitPrograms.Seat.WRIST);
+        r.sent = WristBlobs.sync(p, r.sent, powered, powered && ownLeft(stack, r) <= 0f, r.watched, drawn,
+                r.mod != null && r.mod[SuitModules.PROGRAM_FN] > 0f);
         if (++r.sinceWrite >= SuitTuning.WRITE_TICKS)
             write(stack, r);
     }
@@ -285,8 +305,10 @@ public final class Wrist {
         if (isBracer(stack))
             write(stack, r);
         stopReel(p, r);
+        r.blobs.leave(p);
         SuitPrograms.forget(p, SuitPrograms.Seat.WRIST);
         RUNS.remove(p.getUUID());
+        PacketDistributor.sendToPlayer(p, WristSyncPayload.OFF);
         Feedback.LOGGER.debug("[wrist] {} no longer runs an exo bracer", p.getScoreboardName());
     }
 
@@ -353,7 +375,7 @@ public final class Wrist {
                 if (!SuitPulses.heal(p, SuitModules.doseMb(SuitModules.arg(r.mod, SuitModules.DOSE))))
                     return false;
             }
-            case SCAN -> SuitPulses.fire(p, c, power, r.mod);
+            case SCAN -> SuitScan.fire(p, power, r.mod, r.blobs.pair);
             default -> {
                 return false;
             }

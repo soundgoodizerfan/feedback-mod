@@ -73,6 +73,11 @@ public final class SuitScan {
 
     /** Fires the scan at the wearer's feet with the module's {@code power}, the held circuit's figures read from {@code mods}. */
     static void fire(ServerPlayer p, float power, float[] mods) {
+        fire(p, power, mods, null);
+    }
+
+    /** As {@link #fire(ServerPlayer, float, float[])}, posted under {@code own} (an exo bracer's pair) rather than the suit's when it has one. */
+    static void fire(ServerPlayer p, float power, float[] mods, @Nullable UUID own) {
         var level = p.serverLevel();
         double r = SuitTuning.SCAN_RADIUS * (0.5 + 0.5 * power);
         float noise = SuitModules.noise(mods);
@@ -96,7 +101,7 @@ public final class SuitScan {
         }
         LAST.put(p.getUUID(), new float[] {hostile, nearest == Double.MAX_VALUE ? 0f : (float) nearest});
         level.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7f, 1.8f);
-        var pair = ExoSuit.state(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)).pair();
+        var pair = own != null ? java.util.Optional.of(own) : ExoSuit.state(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)).pair();
         if (pair.isPresent()) {
             float seen = nearest == Double.MAX_VALUE ? 0f
                     : (float) (nearest * (1f + (p.getRandom().nextFloat() * 2f - 1f) * SuitTuning.SCAN_JITTER * noise));

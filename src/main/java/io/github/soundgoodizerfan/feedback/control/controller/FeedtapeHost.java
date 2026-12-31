@@ -421,6 +421,15 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
     }
 
     @Override
+    public boolean page(String text) {
+        for (DataRequest.Candidate c : names().values())
+            if (c.node() instanceof io.github.soundgoodizerfan.feedback.machine.ender.DataPortBlockEntity port && port.isNodeValid()
+                    && io.github.soundgoodizerfan.feedback.suit.WristBlobs.page(port, text))
+                return true;
+        return false;
+    }
+
+    @Override
     public void self(String method, Args args, Out out) {
         Runtime rt = rt();
         switch (method) {

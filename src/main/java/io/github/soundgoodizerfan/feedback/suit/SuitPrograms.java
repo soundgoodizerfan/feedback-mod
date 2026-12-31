@@ -2,13 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.suit;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
+import io.github.soundgoodizerfan.feedback.combat.cast.MarkAndFire;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Runtime;
+import io.github.soundgoodizerfan.feedback.net.WristSyncPayload;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
@@ -77,10 +82,53 @@ public final class SuitPrograms {
                 Casts.fire(player, key);
             else if (key >= 0)
                 Casts.release(player, key);
+            else if (value)
+                mark(player, c);
         }
     }
 
     private static final Map<UUID, Host> HOSTS = new HashMap<>();
+
+    /** A program working Mark and Fire; {@link MarkAndFire} refuses a wearer with neither the skill nor a Targeting blob. */
+    private static void mark(ServerPlayer p, WearerChannel c) {
+        switch (c) {
+            case MARK_PREV -> MarkAndFire.programPick(p, -1);
+            case MARK_NEXT -> MarkAndFire.programPick(p, 1);
+            case MARK_HEAD -> MarkAndFire.programPart(p, 0);
+            case MARK_CHEST -> MarkAndFire.programPart(p, 1);
+            case MARK_LEGS -> MarkAndFire.programPart(p, 2);
+            case MARK_FEET -> MarkAndFire.programPart(p, 3);
+            case MARK_LAY -> MarkAndFire.programLay(p);
+            case MARK_FIRE -> MarkAndFire.programFire(p);
+            default -> {
+            }
+        }
+    }
+
+    /** What the bracer's program is doing, as {@link WristSyncPayload} numbers it; {@code module} says a program module is on it. */
+    static int state(ServerPlayer p, boolean module) {
+        Host h = HOSTS.get(p.getUUID());
+        if (h == null || h.seat != Seat.WRIST)
+            return module ? WristSyncPayload.STOPPED : WristSyncPayload.NONE;
+        Runtime r = h.core.runtime();
+        if (r != null)
+            return r.stopped() ? WristSyncPayload.FAILED : r.finished() ? WristSyncPayload.STOPPED : WristSyncPayload.RUNNING;
+        if (h.core.program() == null)
+            return WristSyncPayload.NONE;
+        return h.core.program().runnable() ? WristSyncPayload.STOPPED : WristSyncPayload.FAILED;
+    }
+
+    /** The last lines the bracer's program printed, oldest first. */
+    static List<String> log(ServerPlayer p) {
+        Host h = HOSTS.get(p.getUUID());
+        if (h == null || h.seat != Seat.WRIST)
+            return List.of();
+        List<String> out = new ArrayList<>();
+        for (Runtime.Line line : h.core.lines())
+            if (line.key() == null)
+                out.add(line.text().length() > WristSyncPayload.LINE_LENGTH ? line.text().substring(0, WristSyncPayload.LINE_LENGTH) : line.text());
+        return out.size() > WristSyncPayload.LOG_LINES ? List.copyOf(out.subList(out.size() - WristSyncPayload.LOG_LINES, out.size())) : out;
+    }
 
     /** One reading of the wearer for a sensor card. */
     static float read(ServerPlayer p, WearerChannel c) {
@@ -98,6 +146,11 @@ public final class SuitPrograms {
             case ON_FIRE -> p.isOnFire() ? 1f : 0f;
             case SCAN_HOSTILES -> SuitScan.lastHostile(p);
             case SCAN_NEAREST -> SuitScan.lastNearest(p);
+            case MARK_PICKED -> MarkAndFire.picked(p) ? 1f : 0f;
+            case MARK_DISTANCE -> MarkAndFire.pickDistance(p);
+            case MARK_CHANCE -> MarkAndFire.pickChance(p);
+            case MARK_COUNT -> MarkAndFire.marked(p);
+            case BRACER_CHARGE -> Wrist.chargeShare(p);
             default -> 0f;
         };
     }

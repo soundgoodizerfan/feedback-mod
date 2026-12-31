@@ -1,0 +1,7 @@
+{
+  "title": "A line to the wrist",
+  "subject": "minecraft:bell",
+  "eureka": {"kind": "used", "item": "minecraft:bell", "threshold": 4, "ink": 2},
+  "goal": "MESSAGE",
+  "words": ["MESSAGE", "SUMMONS", "BEEPING", "RINGING", "CALLING", "TEXTING", "CHIMING", "NOTICES", "SIGNALS", "RECEIVE", "ALERTED"]
+}

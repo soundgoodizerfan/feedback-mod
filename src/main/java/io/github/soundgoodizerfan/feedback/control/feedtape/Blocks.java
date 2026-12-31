@@ -394,7 +394,7 @@ public final class Blocks {
     /** What a library function's input is called on its block. */
     public static String argLabel(String fn, int i) {
         String[] names = switch (fn) {
-            case "print" -> new String[] { "text" };
+            case "print", "page" -> new String[] { "text" };
             case "link" -> new String[] { "name" };
             case "sleep" -> new String[] { "time" };
             case "avg", "delta" -> new String[] { "reading", "time" };

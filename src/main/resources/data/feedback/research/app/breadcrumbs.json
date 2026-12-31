@@ -1,0 +1,7 @@
+{
+  "title": "The way you came",
+  "subject": "minecraft:bread",
+  "eureka": {"kind": "crafted", "item": "minecraft:bread", "threshold": 8, "ink": 2},
+  "goal": "RETRACE",
+  "words": ["RETRACE", "FOOTING", "PATHWAY", "TRAILED", "MARKERS", "WAYBACK", "RETURNS", "WANDERS", "ROUTING", "HEADING", "STRAYED"]
+}
