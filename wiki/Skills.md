@@ -85,7 +85,7 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Thirteen casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf and Slingshot. Without the skill, the gear's tooltip carries a hint.
+Eighteen casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf, Snowplow and Slingshot. Without the skill, the gear's tooltip carries a hint.
 
 | Cast | Skill | Gear | Tooltip hint without the skill |
 | --- | --- | --- | --- |
@@ -102,6 +102,11 @@ Thirteen casts open when you know a skill and have the gear that suits it. They 
 | [Rescue Line](#rescue-line) | [Step In](#rally) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A medic would pull people out with this." |
 | [Disarm](#disarm) | [Riposte](#parry) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A duelist would take weapons away with this." |
 | [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
+| [Snowplow](#snowplow) | Shield Surf | A shield in either hand | "Somebody surfing on this could take everyone along." |
+| [Discus](#discus) | [Throw](#heavy) | A shield in either hand | "A brawler could throw this." |
+| [Toro](#toro) | [Challenge](#parry) | A worn [cloak](Accessories.md#cloak) | "Somebody good at parrying could make a bull of a foe with this." |
+| [Empty Coat](#empty-coat) | [Afterimage](#dodge) | A worn [cloak](Accessories.md#cloak) | "Somebody hard to hit could leave this standing in their place." |
+| [Sun Flash](#sun-flash) | [Stare Down](#parry) | A bright shield in either hand or a bright worn chestplate | "Somebody good at parrying could throw the sun with this." |
 
 The five casts opened by a Module Thruster burn stamina, fuel from your pack and the suit's charge, with the [Jet flight](Exosuit.md#jet-flight) switch on or off. The suit needs a battery bay. With no power, nothing to burn or no air to burn it in, the cast is refused at no cost. Rocket Uppercut, Scorch, Air Step and Afterburner are also refused while you are staggered, riding or in a liquid.
 
@@ -202,6 +207,45 @@ Within 2 seconds of parrying a blow struck by hand, takes the weapon out of the 
 
 - A creature loses the weapon for good. It comes to you only as often as the creature would have dropped it, and otherwise breaks.
 - A player's weapon goes into their pack and cannot be used for 3 seconds. With a full pack it stays in their hand, unusable for that time.
+
+### Toro
+
+A held cast, with a worn cloak: hold the cloak out for up to 2 seconds. You walk slowly and cannot strike. The first foe who strikes you by hand or charges into you runs through the cloak and out behind you, does no damage and is blind for 2 seconds (a player for 1). It costs 15 stamina, then 5 a second. Rearms on a timer. Leaves unaware.
+
+- The cloak takes some wear for each foe it turns.
+- Arrows, bullets, blasts and spells still hit you.
+
+### Empty Coat
+
+A cast, with a worn cloak: your cloak comes off and stands where you are for 8 seconds, and whatever was after you attacks it. It costs 20 stamina. Rearms on a timer. Leaves unaware.
+
+- Blows wear the cloak but never break it.
+- Right-click it to take it back early.
+- After 8 seconds it drops. It also drops if you die, log out or leave the dimension.
+- A dropped cloak does not despawn, and for 1 minute only you can pick it up. Picking it up puts it back on if your cloak slot is empty.
+
+### Sun Flash
+
+A cast, by day under open sky: a shield or chestplate of bright metal throws the sun into the eyes of everyone in a cone ahead. They are blind for 2 seconds (a player for 1), and the undead catch fire, helmet or shade or not. [Allies](Combat.md#allies) are not affected. It costs 20 stamina. Rearms on a timer. Leaves unaware.
+
+- Bright metals include aluminum, brass, gold, silver, nickel, chromium, electrum, zinc and platinum. Mirror glass also works. Iron and steel are too dull.
+- A [smear](Combat.md#sticky-springy-and-hot-gear) on the shield or chestplate stops it.
+- It reaches 10 blocks under a high sun and less under a low one. Rain stops it.
+
+### Discus
+
+A cast, with a shield: throw the shield itself. A heavier shield and a harder rim hit harder. It costs 25 stamina and 1 wear on the shield. Rearms on a timer. Leaves staggered.
+
+- A shield drops at the first body or wall it meets. For 1 minute only you can pick it up, and it does not despawn.
+- A springy one (a slime or rubber face or coat) that hits something hard, such as stone or iron plate armor, bounces off. It goes for another foe within 8 blocks, if there is one, and flies back to the hand it left.
+- It cannot be thrown while you ride it.
+
+### Snowplow
+
+A cast, while you [Shield Surf](Combat.md#shield-surf): tip the shield's nose up. For 4 seconds up to four bodies you ride into are carried in front of you, and each slows you by its weight. They fly off ahead when the 4 seconds or the ride ends. It costs 20 stamina. Rearms on a timer. Leaves staggered and airborne.
+
+- A body too heavy to ram still stops you, as does someone [Unmoved](#tank).
+- A player slips free after 1 second.
 
 ## Heavy and light weapons
 
@@ -406,6 +450,9 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Cast | Normal | Full hold | Tap |
 | --- | --- | --- | --- |
 | Shield Wall | 3 s | 4.5 s | 1.5 s |
+| Sun Flash blinding, creature | 2 s | 3 s | 1 s |
+| Empty Coat | 8 s | 12 s | 4 s |
+| Snowplow | 4 s | 6 s | 2 s |
 | Unmoved | 4 s | 6 s | 2 s |
 | Challenge radius | 10 blocks | 15 blocks | 5 blocks |
 | Hook pin | 2 s | 3 s | 1 s |

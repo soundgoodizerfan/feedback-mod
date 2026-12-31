@@ -136,6 +136,8 @@ The Full Cloak covers the most and the Half Cape the least, with the Split Cape 
 
 All worn pieces together cut at most half of fire and freezing damage.
 
+A worn cloak opens two [casts](Skills.md#casts-opened-by-gear): [Toro](Skills.md#toro) and [Empty Coat](Skills.md#empty-coat).
+
 ## Cowl
 
 A cloth hood worn in the cowl slot over any helmet, analog or exo. It keeps heat and cold off. A cowl hides head ornaments and circlets.

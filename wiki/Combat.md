@@ -101,6 +101,8 @@ A bar under the crosshair shows the window and the recovery.
 
 A shield's face sets which it is: a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). Faces come round, kite, heater and rectangular. The held shield is drawn to its shape: the face outline, a rim round it, the boss and the strap, each in its own material.
 
+A shield also opens [casts](Skills.md#casts-opened-by-gear): [Discus](Skills.md#discus) throws it, and one faced in bright metal can [Sun Flash](Skills.md#sun-flash).
+
 ### Shield Surf
 
 A fighter who has [Slide](Skills.md#dodge) can ride a shield held in either hand. It is a [cast opened by gear](Skills.md#casts-opened-by-gear): slot it, hold its key and slide. The slide costs its usual 10 stamina, and from then on holding the key keeps you on the shield.
@@ -115,7 +117,7 @@ A fighter who has [Slide](Skills.md#dodge) can ride a shield held in either hand
 
 **Wear.** Hard ground throws sparks and wears the face about 1 point every 8 blocks, sooner on ground harder than the face. Ice does not wear it, nor do sand, snow, gravel, concrete powder, soul sand or the blocks [harmless to your foot](#boots-and-your-foot).
 
-**Ramming.** At speed, each body in your path is hurt, can be staggered and is knocked aside, harder the faster and heavier you are. Each costs you speed by its weight. Something over three times your mass (armor counts), such as an iron golem, stops you dead, as does someone [Unmoved](Skills.md#tank). A player with [Catch](Skills.md#tank) can catch you.
+**Ramming.** At speed, each body in your path is hurt, can be staggered and is knocked aside, harder the faster and heavier you are. Each costs you speed by its weight. Something over three times your mass (armor counts), such as an iron golem, stops you dead, as does someone [Unmoved](Skills.md#tank). A player with [Catch](Skills.md#tank) can catch you. The [Snowplow](Skills.md#snowplow) cast carries bodies in front of you.
 
 While riding you cannot parry or raise a guard, and the hand holding the ridden shield does not strike. The ride also ends at a wall, in water or lava, when you are staggered, when you roll, when you slow to a crawl or when the shield breaks.
 
