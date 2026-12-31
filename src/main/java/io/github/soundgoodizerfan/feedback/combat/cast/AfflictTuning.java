@@ -48,5 +48,7 @@ public final class AfflictTuning {
     static final double SCORCH_REACH = 6, SCORCH_RADIUS = 1.5, SCORCH_SINK = 0.4, SCORCH_LEAN = 0.2;
     static final io.github.soundgoodizerfan.feedback.core.unit.Mu SCORCH_BODY = new io.github.soundgoodizerfan.feedback.core.unit.Mu(240f);
     static final int SCORCH_EVERY = 15, SCORCH_GROUND_EVERY = 5, SCORCH_BLOCKS = 4;
-    static final float SCORCH_DRAIN = 0.5f;
+    static final float SCORCH_DRAIN = 0.3f;
+    /** STAND-IN: what the suit takes from its own exhaust each tick; a cool suit cuts out after about nine seconds. */
+    static final io.github.soundgoodizerfan.feedback.core.unit.Tu SCORCH_HEAT = new io.github.soundgoodizerfan.feedback.core.unit.Tu(0.6f);
 }

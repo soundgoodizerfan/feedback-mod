@@ -72,6 +72,8 @@ final class Scorch {
             return false;
         }
         TICKS.put(p.getUUID(), ticks + 1);
+        // Hanging in its own exhaust, the suit cooks.
+        SuitServer.warm(p, AfflictTuning.SCORCH_HEAT.value());
         // Thrust that does not carry the weight only slows the fall.
         double spare = lift * AfflictTuning.SCORCH_BODY.value() / (BodyMass.of(p) + BodyMass.worn(p)) - 1;
         Vec3 look = p.getLookAngle();

@@ -673,6 +673,13 @@ public final class SuitServer {
         return blast(p, 1);
     }
 
+    /** Heat from outside the servos goes into {@code p}'s suit, toward its cut-out. */
+    public static void warm(ServerPlayer p, float tu) {
+        Run r = RUNS.get(p.getUUID());
+        if (r != null && r.heat > 0f)
+            r.heat += tu;
+    }
+
     /** {@code ticks} ticks of {@link #lift} burned in one: their fuel, charge and heat for one hard push. */
     public static float blast(ServerPlayer p, int ticks) {
         Run r = RUNS.get(p.getUUID());
