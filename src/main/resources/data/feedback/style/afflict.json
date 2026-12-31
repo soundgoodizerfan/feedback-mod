@@ -15,7 +15,7 @@
     {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "undermine", "rearm": "time", "leaves": ["pinned"]}},
     {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "steam_burst", "rearm": "time", "leaves": ["disordered"]}},
     {"stat": "affliction_stamina", "amount": 1},
-    {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "flashpoint", "rearm": "time", "needs": ["hot"], "consumes": true}},
+    {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "flashpoint", "rearm": "time", "needs": ["hot"], "consumes": true, "opens": [{"id": "slow_cooker", "rearm": "time", "needs_feature": "coil"}]}},
     {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "panic", "rearm": "time", "needs": ["staggered", "pinned", "disordered", "hot"]}},
     {"stat": "ground_reach", "amount": 0.5, "modifier": "hands_off"},
     {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "quake_leap", "rearm": "time", "leaves": ["staggered"], "moves_you": true}},

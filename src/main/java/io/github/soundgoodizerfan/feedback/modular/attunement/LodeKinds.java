@@ -188,7 +188,7 @@ public final class LodeKinds {
     }
 
     /** Metal-bearing: a trident, or an arrow whose item's material is magnetic. */
-    private static boolean metal(AbstractArrow arrow) {
+    public static boolean metal(AbstractArrow arrow) {
         if (arrow instanceof ThrownTrident)
             return true;
         return Material.find(MaterialTable.get().materials(), arrow.getPickupItemStackOrigin().getItem())

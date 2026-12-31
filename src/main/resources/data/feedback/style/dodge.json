@@ -15,7 +15,7 @@
     {"stat": "safe_fall", "amount": 1, "skill": {"id": "hamstring", "rearm": "time", "needs_feature": "quick", "leaves": ["pinned"]}},
     {"stat": "quiet", "amount": 0.12, "skill": {"id": "follow_through", "rearm": "time"}},
     {"stat": "roll_rest", "amount": 0.05},
-    {"stat": "sprint", "amount": 0.04, "skill": {"id": "wall_kick", "rearm": "time"}},
+    {"stat": "sprint", "amount": 0.04, "skill": {"id": "wall_kick", "rearm": "time", "opens": [{"id": "rail_run", "rearm": "time", "needs_feature": "coil_boots", "moves_you": true}]}},
     {"stat": "safe_fall", "amount": 1, "skill": {"id": "friendly_fire", "rearm": "time"}},
     {"stat": "quiet", "amount": 0.12, "modifier": "fade"},
     {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "smoke_step", "rearm": "time", "leaves": ["unaware"]}},

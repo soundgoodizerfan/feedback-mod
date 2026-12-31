@@ -21,6 +21,7 @@ public final class SkillKey {
     public static final String BRACE = "brace";
     public static final String BREAK_FREE = "break_free";
     public static final String CAN_OPENER = "can_opener";
+    public static final String CATCH_FIELD = "catch_field";
     public static final String CAUTERIZE = "cauterize";
     public static final String CHAIN_GANG = "chain_gang";
     public static final String CHALLENGE = "challenge";
@@ -40,8 +41,10 @@ public final class SkillKey {
     public static final String GRIT_TEETH = "grit_teeth";
     public static final String GROUND_SHOCK = "ground_shock";
     public static final String HUMAN_SHIELD = "human_shield";
+    public static final String JOLT = "jolt";
     public static final String KICK = "kick";
     public static final String LET_IT_RIDE = "let_it_ride";
+    public static final String LODESTONE = "lodestone";
     public static final String NO_BREATHING_ROOM = "no_breathing_room";
     public static final String OPENING = "opening";
     public static final String PASS_IT_ON = "pass_it_on";
@@ -52,6 +55,8 @@ public final class SkillKey {
     public static final String QUAKE_LEAP = "quake_leap";
     public static final String QUICK_SWITCH = "quick_switch";
     public static final String QUIET_KILL = "quiet_kill";
+    public static final String RAILCOIN = "railcoin";
+    public static final String RAIL_RUN = "rail_run";
     public static final String RECKONING = "reckoning";
     public static final String REEL_IN = "reel_in";
     public static final String RESCUE_LINE = "rescue_line";
@@ -68,6 +73,7 @@ public final class SkillKey {
     public static final String SLINGSHOT = "slingshot";
     public static final String SLIP = "slip";
     public static final String SLIP_THROUGH = "slip_through";
+    public static final String SLOW_COOKER = "slow_cooker";
     public static final String SMOKE_STEP = "smoke_step";
     public static final String SPREAD = "spread";
     public static final String STAFF_GUARD = "staff_guard";

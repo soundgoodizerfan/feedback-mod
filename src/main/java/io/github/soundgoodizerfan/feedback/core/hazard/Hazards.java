@@ -34,6 +34,7 @@ import net.minecraft.world.level.Level;
 public final class Hazards {
 
     public static final ResourceKey<DamageType> HOT_CONTACT = key("hot_contact");
+    public static final ResourceKey<DamageType> COOKED = key("cooked");
     public static final ResourceKey<DamageType> SCALD = key("scald");
     public static final ResourceKey<DamageType> CHEMICAL_BURN = key("chemical_burn");
     public static final ResourceKey<DamageType> SHOCK = key("shock");

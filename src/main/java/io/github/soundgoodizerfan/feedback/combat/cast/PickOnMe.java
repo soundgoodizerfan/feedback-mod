@@ -31,6 +31,13 @@ public final class PickOnMe {
         LivingEntity t = event.getEntity();
         if (event.getNewDamage() <= 0f || !(event.getSource().getEntity() instanceof ServerPlayer p) || p == t || !t.isAlive() || Allies.of(p, t) || !Skills.unlocked(p, SkillKey.PICK_ON_ME))
             return;
+        pick(p, t);
+    }
+
+    /** {@code t} is {@code p}'s now, as if they had hit it; nothing without the skill. */
+    static void pick(ServerPlayer p, LivingEntity t) {
+        if (!Skills.unlocked(p, SkillKey.PICK_ON_ME))
+            return;
         if (!p.getUUID().equals(PICKED.get(t.getUUID())))
             CastFx.shards(p.serverLevel(), t.getBoundingBox().getCenter().add(0, t.getBbHeight() * 0.6, 0), CastFx.STEEL, 0.8f, 6);
         PICKED.put(t.getUUID(), p.getUUID());

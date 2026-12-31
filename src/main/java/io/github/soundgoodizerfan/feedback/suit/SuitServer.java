@@ -683,11 +683,16 @@ public final class SuitServer {
 
     /** {@code eu} of winding on the chest winch: its charge and its heat, with the next tick's. */
     static boolean wind(ServerPlayer p, float eu) {
+        return wind(p, eu, SuitModules.CHEST);
+    }
+
+    /** {@code eu} of work by a module on {@code piece}: its charge and its heat, with the next tick's. */
+    static boolean wind(ServerPlayer p, float eu, int piece) {
         Run r = RUNS.get(p.getUUID());
         if (r == null)
             return false;
         r.liftDraw += eu;
-        r.liftWaste += eu * ExoSuit.of(p).lossOf(SuitModules.CHEST);
+        r.liftWaste += eu * ExoSuit.of(p).lossOf(piece);
         return true;
     }
 

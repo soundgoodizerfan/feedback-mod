@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.combat.cast.CatchField;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -63,7 +65,12 @@ public final class GunShots {
     }
 
     private static final class Shot {
-        final LivingEntity shooter;
+        LivingEntity shooter;
+        /** The fighter whose Catch Field it hangs in, and where from their middle; null in flight. */
+        ServerPlayer held;
+        Vec3 heldAt;
+        /** The cast that sent it, whose states it leaves on who it hits, or null. */
+        String move;
         Vec3 pos;
         Vec3 velocity;
         final float muzzleSpeed;
@@ -165,18 +172,24 @@ public final class GunShots {
      * @param traits what the payload material is (sticky glues, fibrous tethers); {@code seed} is a seed it plants on farmland.
      * @param vial   a potion the round carries, let go where it lands, or null.
      * @param brittle the slug shatters on a harder face (see {@code Cartridge.brittle}).
+     * @param magnetic the slug is of a metal a magnet takes hold of, so a Catch Field stops it.
      * @param perks  what the payload does to a living thing struck ({@link io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks#affect}).
      */
     public record Flight(float drag, float damage, float ease, float glance, java.util.Map<io.github.soundgoodizerfan.feedback.process.Material.Perk, Integer> perks,
                          io.github.soundgoodizerfan.feedback.potion.PotionState vial,
                          java.util.Set<io.github.soundgoodizerfan.feedback.process.Material.Trait> traits,
                          net.minecraft.resources.ResourceLocation seed, Cartridge.Fuse fuse, float motorKgPerTick, float exhaust, int burn, int pellets,
-                         float proximity, boolean brittle) {
-        public static final Flight PLAIN = new Flight(1f, 1f, 1f, 1f, java.util.Map.of(), null, java.util.Set.of(), null, null, 0f, 0f, 0, 1, 0f, false);
+                         float proximity, boolean brittle, boolean magnetic) {
+        public static final Flight PLAIN = new Flight(1f, 1f, 1f, 1f, java.util.Map.of(), null, java.util.Set.of(), null, null, 0f, 0f, 0, 1, 0f, false, false);
 
         /** This flight with a launcher's fuse control setting: its fuse and, for a proximity one, the radius the circuit senses to (0 keeps the base radius). */
         public Flight withFuse(Cartridge.Fuse set, float radius) {
-            return new Flight(drag, damage, ease, glance, perks, vial, traits, seed, set, motorKgPerTick, exhaust, burn, pellets, radius, brittle);
+            return new Flight(drag, damage, ease, glance, perks, vial, traits, seed, set, motorKgPerTick, exhaust, burn, pellets, radius, brittle, magnetic);
+        }
+
+        /** A plain flight of a magnetic thing. */
+        static Flight magnet() {
+            return new Flight(1f, 1f, 1f, 1f, java.util.Map.of(), null, java.util.Set.of(), null, null, 0f, 0f, 0, 1, 0f, false, true);
         }
 
         /** The flight of {@code round} in {@code materials}. */
@@ -194,7 +207,8 @@ public final class GunShots {
             }
             return new Flight(round.drag(materials), round.shape().damage(), round.shape().ease(), round.shape().glance(),
                     round.payloadPerks(materials), round.vial().orElse(null), round.payloadTraits(materials), round.seed().orElse(null),
-                    round.fuse().orElse(null), kgPerTick, exhaust, burn, round.fuse().isPresent() && round.shot() ? round.pellets() : 1, 0f, round.brittle(materials));
+                    round.fuse().orElse(null), kgPerTick, exhaust, burn, round.fuse().isPresent() && round.shot() ? round.pellets() : 1, 0f, round.brittle(materials),
+                    materials.get(round.slugMaterial()) != null && materials.get(round.slugMaterial()).separation().magnetic());
         }
     }
 
@@ -1395,19 +1409,56 @@ public final class GunShots {
         }
     }
 
+    /** A held shot flies again, at {@code velocity}. */
+    private static void loose(ServerLevel level, Shot s, Vec3 velocity) {
+        s.held = null;
+        s.pierced.clear();
+        s.velocity = velocity;
+        io.github.soundgoodizerfan.feedback.net.GunTracerPayload.send(level, s.id, false, s.pos, s.velocity, s.argb, s.dragMult);
+    }
+
+    /** Lets go of every shot in {@code p}'s Catch Field: toward {@code aim} as fast as each came, theirs now, or with none to fall. @return how many */
+    public static int release(ServerPlayer p, Vec3 aim) {
+        List<Shot> shots = LIVE.get(p.serverLevel());
+        int n = 0;
+        if (shots != null)
+            for (Shot s : shots)
+                if (s.held == p) {
+                    n++;
+                    if (aim != null) {
+                        s.shooter = p;
+                        s.maxLife = s.age + GunTuning.GUN_MAX_LIFE_TICKS;
+                    }
+                    loose(p.serverLevel(), s, aim == null ? new Vec3(0, -0.2, 0) : aim.subtract(s.pos).normalize().scale(s.velocity.length()));
+                }
+        return n;
+    }
+
+    /** Sends one plain shot from {@code from} with no gun and no report: a cast's, whose {@code move} leaves its states on who it hits. */
+    public static void launch(ServerPlayer p, Vec3 from, Vec3 dir, GunFigures f, float hardness, boolean magnetic, int argb, String move) {
+        Shot s = new Shot(p, from, dir.scale(f.muzzleSpeed()), f);
+        s.hardness = hardness;
+        s.argb = argb;
+        s.move = move;
+        s.flight = magnetic ? Flight.magnet() : Flight.PLAIN;
+        io.github.soundgoodizerfan.feedback.net.GunTracerPayload.send(p.serverLevel(), s.id, false, s.pos, s.velocity, s.argb, s.dragMult);
+        BORN.computeIfAbsent(p.serverLevel(), l -> new ArrayList<>()).add(s);
+        LIVE.computeIfAbsent(p.serverLevel(), l -> new ArrayList<>()); // so the next tick looks for it
+    }
+
     /** One tick's travel. @return whether the shot is still flying. */
     private static boolean step(ServerLevel level, Shot s) {
-        if (s.shooter.isRemoved() || ++s.age > s.maxLife)
+        if (s.held == null && s.shooter.isRemoved() || ++s.age > s.maxLife)
             return false;
         if (s.hold > 0) {
             if (--s.hold == GunFuTuning.COIN_HOLD_TICKS / 2)
                 CoinShot.ring(level, s.pos);
             return true;
         }
-        if (s.bend != 0)
+        if (s.bend != 0 && s.held == null)
             s.velocity = io.github.soundgoodizerfan.feedback.modular.attunement.LodeKinds.bend(level, s.shooter, s.pos, s.velocity, s.bend);
         // A rocket's motor pushes it along its own heading while the grain burns; the clients are told its new course now and then.
-        if (s.burnLeft > 0) {
+        if (s.burnLeft > 0 && s.held == null) {
             s.burnLeft--;
             s.velocity = s.velocity.add(s.velocity.normalize().scale(s.accel));
             if (s.age % 2 == 0) {
@@ -1425,6 +1476,17 @@ public final class GunShots {
             detonate(level, s, s.pos);
             s.stopAt = s.pos;
             return false;
+        }
+        if (s.held != null) {
+            s.maxLife++;
+            if (CatchField.up(s.held) && s.held.level() == level) {
+                s.pos = CatchField.middle(s.held).add(s.heldAt);
+                if (s.age % 3 == 0)
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, s.pos.x, s.pos.y, s.pos.z, 1, 0.03, 0.03, 0.03, 0);
+                level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(Vec3.fromRGB24(s.argb & 0xFFFFFF).toVector3f(), 0.5f), s.pos.x, s.pos.y, s.pos.z, 1, 0, 0, 0, 0);
+                return true;
+            }
+            loose(level, s, new Vec3(0, -0.2, 0));
         }
         Vec3 from = s.pos, to = from.add(s.velocity);
 
@@ -1446,6 +1508,19 @@ public final class GunShots {
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(level, s.shooter, from, end,
                 new AABB(from, end).inflate(1.0),
                 e -> e.isPickable() && !e.isSpectator() && e != s.shooter && !s.pierced.contains(e.getId()));
+        // A field that is up between here and whatever it would strike holds it where it comes in.
+        if (s.flight.magnetic() && CatchField.any()) {
+            Vec3 till = hit == null ? end : hit.getEntity().getBoundingBox().inflate(0.3).clip(from, end).orElse(end);
+            CatchField.Stopped by = CatchField.meets(level, s.shooter, from, till, s.momentum());
+            if (by != null) {
+                s.held = by.by();
+                s.heldAt = by.at().subtract(CatchField.middle(by.by()));
+                s.pos = by.at();
+                io.github.soundgoodizerfan.feedback.net.GunTracerPayload.send(level, s.id, true, s.pos, s.velocity, s.argb, s.dragMult);
+                Feedback.LOGGER.info("[catch] {} stops a bullet of {} kg m/s", by.by().getScoreboardName(), s.momentum());
+                return true;
+            }
+        }
         if (hit != null) {
             Entity target = hit.getEntity();
             float damage = s.energy() * GunTuning.GUN_DAMAGE_PER_WORK * s.flight.damage() * s.damageMult;
@@ -1477,6 +1552,8 @@ public final class GunShots {
             } finally {
                 inBullet = false;
             }
+            if (s.move != null && s.shooter instanceof ServerPlayer caster && target instanceof LivingEntity struck && struck.isAlive())
+                io.github.soundgoodizerfan.feedback.combat.cast.StateMoves.land(caster, s.move, struck);
             io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicGuns.postAttack(level, s.shooter, target, s.gun);
             if (target instanceof net.minecraft.world.entity.monster.EnderMan && s.shooter instanceof net.minecraft.world.entity.player.Player shotBy)
                 io.github.soundgoodizerfan.feedback.core.Awards.give(shotBy, "combat/dodge_this");

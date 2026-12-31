@@ -13,7 +13,7 @@
     {"stat": "mark_time", "amount": 40, "skill": {"id": "opening", "rearm": "time"}},
     {"stat": "bank_share", "amount": 0.04, "modifier": "duelist"},
     {"stat": "mark_time", "amount": 40, "skill": {"id": "tell", "rearm": "time"}},
-    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "coin_flip", "rearm": "strike", "leaves": ["marked"]}},
+    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "coin_flip", "rearm": "strike", "leaves": ["marked"], "opens": [{"id": "railcoin", "rearm": "time", "needs_feature": "coil", "leaves": ["marked"]}]}},
     {"stat": "rebound", "amount": 4},
     {"stat": "marked_damage", "amount": 0.03, "skill": {"id": "let_it_ride", "rearm": "time"}},
     {"stat": "mark_time", "amount": 40, "skill": {"id": "pass_it_on", "rearm": "time"}},

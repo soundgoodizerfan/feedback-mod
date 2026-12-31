@@ -4,6 +4,7 @@
     "feedback:bullet_pierce",
     "feedback:gun_recoil",
     "feedback:shock",
+    "feedback:cooked",
     "feedback:neutron"
   ]
 }

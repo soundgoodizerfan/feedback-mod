@@ -54,6 +54,9 @@ public final class Features {
             case "staff" -> staff(main);
             case "thrust" -> who instanceof Player p && thrust(p);
             case "winch" -> who instanceof Player p && WinchDrive.fitted(p);
+            case "coil" -> coil(who.getItemBySlot(EquipmentSlot.CHEST), "chest", false);
+            case "coil_cell" -> coil(who.getItemBySlot(EquipmentSlot.CHEST), "chest", true);
+            case "coil_boots" -> coil(who.getItemBySlot(EquipmentSlot.FEET), "feet", false);
             case "heavy" -> heavy(struck(who));
             case "quick" -> quick(who);
             case "light" -> !struck(who).isEmpty() && quick(who);
@@ -69,6 +72,9 @@ public final class Features {
             case "mirror" -> mirror(stack);
             case "thrust" -> thruster(stack);
             case "winch" -> winch(stack);
+            case "coil" -> coil(stack, "chest", false);
+            case "coil_cell" -> coil(stack, "chest", true);
+            case "coil_boots" -> coil(stack, "feet", false);
             default -> false;
         };
     }
@@ -93,6 +99,20 @@ public final class Features {
         if (type.behaviour().equals("held_module"))
             return f != null && Math.round(f.get(Fig.SUIT_ATT_1)) == SuitModules.WINCH;
         return (type.equip().equals("chest") || stack.is(FModular.EXO_BRACER.get())) && SuitModules.has(stack, SuitModules.WINCH);
+    }
+
+    /** A field coil module, or the piece worn on {@code slot} with one fitted; with {@code cell}, one that holds a cell. */
+    private static boolean coil(ItemStack stack, String slot, boolean cell) {
+        GearBuild d = ModularStacks.build(stack);
+        GearType type = d == null ? null : GearData.known().types().get(d.type());
+        ModularFigures f = type == null || ModularStacks.broken(stack) ? null : ModularStacks.figures(stack);
+        if (f == null || !type.behaviour().equals("held_module") && !type.equip().equals(slot))
+            return false;
+        int slots = type.behaviour().equals("held_module") ? 1 : Fig.ATTACHMENTS;
+        for (int i = 0; i < slots; i++)
+            if (Math.round(f.get(Fig.att(i))) == SuitModules.COIL && f.get(Fig.pow(i)) > 0f && (!cell || (Math.round(f.get(Fig.sup(i))) & Fig.SUP_CELL) != 0))
+                return true;
+        return false;
     }
 
     /** A thruster module, or a chestplate or boots with one fitted: a thruster on the legs only dashes. */

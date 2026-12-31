@@ -19,7 +19,7 @@ final class OnYourFeet {
     private OnYourFeet() {
     }
 
-    private static boolean down(LivingEntity e) {
+    static boolean down(LivingEntity e) {
         return CombatState.of(e).phase() == CombatPhase.STAGGER || e.hasData(FCombat.TETHERS) && Brace.roped(e);
     }
 

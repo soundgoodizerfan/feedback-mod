@@ -130,6 +130,25 @@ public final class CoinShot {
         }
     }
 
+    /** A coin taken out of a pack: one of the stack, its metal, and the colour it is drawn in. */
+    public record Taken(ItemStack stack, Material material, int rgb) {
+    }
+
+    /** Takes the first coin of a metal {@code wanted} takes from {@code p}'s pack: any item whose material form is {@code coin}. Null with none. */
+    public static Taken take(ServerPlayer p, java.util.function.Predicate<Material> wanted) {
+        var materials = MaterialTable.get().materials();
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            ItemStack stack = p.getInventory().getItem(i);
+            var found = stack.isEmpty() ? java.util.Optional.<Material.Located>empty() : Material.find(materials, stack);
+            if (found.isEmpty() || !found.get().form().equals("coin") || !wanted.test(found.get().material()))
+                continue;
+            ItemStack one = stack.copyWithCount(1);
+            stack.shrink(1);
+            return new Taken(one, found.get().material(), 0xFF000000 | io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(found.get().id()));
+        }
+        return null;
+    }
+
     /**
      * A flip press: needs the skill and a coin to hand; the rearm is the caller's. Two coins at most are up at a time
      * (the second press, while the first is still in the air).
@@ -137,21 +156,16 @@ public final class CoinShot {
     public static boolean flip(ServerPlayer p) {
         List<Coin> up = COINS.computeIfAbsent(p.getUUID(), k -> new ArrayList<>());
         boolean ok = !p.isSpectator() && Skills.unlocked(p, SkillKey.COIN_FLIP) && (up.isEmpty() || followUp(p));
-        var materials = MaterialTable.get().materials();
-        for (int i = 0; ok && i < p.getInventory().getContainerSize(); i++) {
-            ItemStack stack = p.getInventory().getItem(i);
-            var found = stack.isEmpty() ? java.util.Optional.<Material.Located>empty() : Material.find(materials, stack);
-            if (found.isEmpty() || !found.get().form().equals("coin"))
-                continue;
-            Material m = found.get().material();
-            ItemStack one = stack.copyWithCount(1);
-            stack.shrink(1);
+        Taken taken = ok ? take(p, any -> true) : null;
+        if (taken != null) {
+            Material m = taken.material();
+            ItemStack one = taken.stack();
             Vec3 look = p.getLookAngle().multiply(1, 0, 1);
             Vec3 fwd = look.lengthSqr() < 1e-6 ? Vec3.ZERO : look.normalize();
             Vec3 right = fwd.cross(new Vec3(0, 1, 0));
             // The second coin goes up beside the first and a little higher, so one can be shot into the other.
             Vec3 origin = p.getEyePosition().add(fwd.scale(0.6)).add(0, -0.3 + 0.3 * up.size(), 0).add(right.scale(0.35 * up.size()));
-            int rgb = 0xFF000000 | io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(found.get().id());
+            int rgb = taken.rgb();
             Coin made = new Coin(NEXT_ID++, rgb, p.getUUID(), origin, p.level().getGameTime(), Casts.power(p), m.hardness().value(),
                     m.density().muPerMb() * GunFuTuning.COIN_MB, one);
             up.add(made);

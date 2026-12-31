@@ -7,7 +7,7 @@
     {"stat": "guard_wear", "amount": 0.1},
     {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "riposte", "rearm": "parry", "leaves": ["marked"], "opens": [{"id": "disarm", "rearm": "parry", "needs_feature": "winch"}]}},
     {"stat": "parry_window", "amount": 1},
-    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "return_fire", "rearm": "time"}},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "return_fire", "rearm": "time", "opens": [{"id": "catch_field", "rearm": "time", "needs_feature": "coil"}]}},
     {"stat": "guard_wear", "amount": 0.1},
     {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "throwback", "rearm": "parry", "leaves": ["staggered"]}},
     {"stat": "parry_stamina", "amount": 2, "skill": {"id": "staff_guard", "rearm": "time", "needs_feature": "staff"}},
