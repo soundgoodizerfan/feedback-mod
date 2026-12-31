@@ -54,6 +54,8 @@ Four mechanisms work on a bracer. Each needs its usual [support part](Exosuit.md
 | Module Dispenser | **Dose**: a measured dose from a vial in your pack. |
 | Module Program Host | Runs the [Feedtape](Feedtape_Language.md) program on its Punch Card. |
 
+A Module Winch also opens seven [winch casts](Skills.md#winch-casts) for skills you know: Reel In, Wrecking Ball, Slingshot, String Up, Chain Gang, Rescue Line and Disarm. On a bracer they draw charge and make no heat. A winch in a powered suit chest is used first.
+
 A Module Program Host works as it does in a helm ([Program host](Exosuit.md#program-host)). You run one program at a time: a host in your powered helm takes over from the bracer's, which waits.
 
 A bracer with a bonded Endernet Upgrade posts its Scan to the far [Data Port](Data_Port.md), as a suit does ([Sharing a scan](Exosuit.md#sharing-a-scan)).

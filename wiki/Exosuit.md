@@ -207,6 +207,16 @@ A Module Thruster in the chest or the boots also opens [casts for skills you kno
 - [Afterburner](Skills.md#afterburner), with [Barge](Skills.md#tank).
 - [Exhaust Seal](Skills.md#exhaust-seal), with [Cauterize](Skills.md#rally).
 
+A powered Module Winch in the chest also opens [casts for skills you know](Skills.md#winch-casts). They heat the suit and draw its charge:
+
+- [Reel In](Skills.md#reel-in), with [Grab](Skills.md#tank).
+- [Wrecking Ball](Skills.md#wrecking-ball), with [Throw](Skills.md#heavy).
+- [Slingshot](Skills.md#slingshot), with [Vault](Skills.md#dodge).
+- [String Up](Skills.md#string-up), with [Size Up](Skills.md#finisher).
+- [Chain Gang](Skills.md#chain-gang), with [Drag In](Skills.md#afflict).
+- [Rescue Line](Skills.md#rescue-line), with [Step In](Skills.md#rally).
+- [Disarm](Skills.md#disarm), with [Riposte](Skills.md#parry).
+
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
 A module fitted to a piece where its mechanism does nothing gives nothing there, and the diagnostic screen lists it as idle.

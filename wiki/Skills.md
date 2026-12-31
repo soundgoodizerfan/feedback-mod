@@ -85,7 +85,7 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Six casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars all of them except Exhaust Seal. Without the skill, the gear's tooltip carries a hint.
+Thirteen casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf and Slingshot. Without the skill, the gear's tooltip carries a hint.
 
 | Cast | Skill | Gear | Tooltip hint without the skill |
 | --- | --- | --- | --- |
@@ -94,6 +94,13 @@ Six casts open when you know a skill and have the gear that suits it. They cost 
 | [Air Step](#air-step) | [Shadow Step](#dodge) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody quick could sidestep in the air with this." |
 | [Afterburner](#afterburner) | [Barge](#tank) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Someone who charges people down would not have to stop." |
 | [Exhaust Seal](#exhaust-seal) | [Cauterize](#rally) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "A medic would see a hot iron in this exhaust." |
+| [Reel In](#reel-in) | [Grab](#tank) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A Tank would pull people in with this." |
+| [Wrecking Ball](#wrecking-ball) | [Throw](#heavy) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A brawler would swing somebody on this line." |
+| [Slingshot](#slingshot) | [Vault](#dodge) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody quick could swing round people on this." |
+| [String Up](#string-up) | [Size Up](#finisher) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Someone patient would hang a mark from this line." |
+| [Chain Gang](#chain-gang) | [Drag In](#afflict) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A cruel mind would tie two people together with this." |
+| [Rescue Line](#rescue-line) | [Step In](#rally) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A medic would pull people out with this." |
+| [Disarm](#disarm) | [Riposte](#parry) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A duelist would take weapons away with this." |
 | [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
 
 The five casts opened by a Module Thruster burn stamina, fuel from your pack and the suit's charge, with the [Jet flight](Exosuit.md#jet-flight) switch on or off. The suit needs a battery bay. With no power, nothing to burn or no air to burn it in, the cast is refused at no cost. Rocket Uppercut, Scorch, Air Step and Afterburner are also refused while you are staggered, riding or in a liquid.
@@ -146,6 +153,55 @@ A cast: your exhaust closes a wound, with no hot piece in hand. It heals six hea
 
 - Whoever is healed takes the burn: two hearts, then fire for about 4 seconds. Fire resistance prevents it, and armor that cuts fire damage softens it.
 - It is refused on a wound of two hearts or less, unless the hurt one is immune to fire or has fire resistance.
+
+### Winch casts
+
+Seven casts run a line from a powered winch: a [Module Winch](Exosuit.md#upgrade-modules) in an exosuit's chest or in an [Exo Bracer](Exo_Bracer.md). A [Line Launcher](Bracer_Fittings.md#line-launcher) or a [grapple](Grapple.md) does not open them.
+
+- They cost stamina and the winch's charge. A suit's chest winch also heats the suit; a bracer's has no heat. With no power the cast is refused at no cost.
+- They are refused while you are staggered or riding.
+- Where one body is drawn to another, the lighter one moves.
+- A line does not reach through walls. You have one out at a time: a new one lets the last go, and a winch cast ends a Reel in progress.
+- A [utility blade's right-click](Tools_and_Weapons.md#blade-shapes), [Break Free](#tank) and [On Your Feet](#rally) take a line off a body.
+- The reaches below are for the strongest winch line. A weaker line material reaches less.
+
+### Reel In
+
+Draws the foe you look at, up to 10 blocks off, into your hands as a [Grab](#tank) does. One heavier than you, or one riding or ridden, brings you to it, and you hold nothing. One lighter than you but too heavy to grab lands at your feet. It is refused while your hands are full. It costs 20 stamina. Rearms on a timer. Leaves pinned.
+
+### Wrecking Ball
+
+A held cast, with a foe in your hands: the body goes out on the line and swings round you, faster over 3 seconds, striking everyone near. Its mass and speed set how hard it hits. You are slow while it swings. It costs 25 stamina, then 10 a second. Rearms on a timer.
+
+- Let go and the body flies where you look. A creature is thrown that way by itself after 3 seconds.
+- A wall stops the body, hurts it and ends the swing.
+- A player slips free after 1 second in all, counting the time you held them before the cast.
+- A weak winch swings a heavy body slower.
+
+It leaves the body airborne.
+
+### Slingshot
+
+Hooks a body up to 8 blocks off and swings you half round it. You leave with the speed you came with, so run first. A wall ends the swing. It costs 20 stamina. Rearms on a timer.
+
+### String Up
+
+Cast at a body you have marked, up to 12 blocks off, with something solid up to 8 blocks above it. The line goes over that and hoists the body, which hangs pinned for 5 seconds (a player for 1). At the end it is hauled to the top and falls. One too heavy for the winch only stumbles. Breaking the block it hangs from drops it. It costs 25 stamina. Rearms on a timer. Leaves pinned.
+
+### Chain Gang
+
+Ties the foe you look at, up to 10 blocks off, to the foe nearest it, within 8 blocks and in its sight. For 8 seconds (3 with a player) the two stay within 4 blocks of each other, and throwing one drags the other. [Spread](#afflict) passes along the line while they can see each other. A tied player cuts it by striking the other end. It costs 25 stamina. Rearms on a timer.
+
+### Rescue Line
+
+Pulls the ally, villager or golem you look at, up to 10 blocks off, out to you, and they take no fall damage. One heavier than you brings you to them. It costs 20 stamina. Rearms on a timer.
+
+### Disarm
+
+Within 2 seconds of parrying a blow struck by hand, takes the weapon out of the attacker's hands, up to 8 blocks off. It costs 20 stamina. Rearms on a landed parry.
+
+- A creature loses the weapon for good. It comes to you only as often as the creature would have dropped it, and otherwise breaks.
+- A player's weapon goes into their pack and cannot be used for 3 seconds. With a full pack it stays in their hand, unusable for that time.
 
 ## Heavy and light weapons
 
@@ -353,6 +409,8 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Unmoved | 4 s | 6 s | 2 s |
 | Challenge radius | 10 blocks | 15 blocks | 5 blocks |
 | Hook pin | 2 s | 3 s | 1 s |
+| String Up hang, creature | 5 s | 7.5 s | 2.5 s |
+| Chain Gang tie, creatures | 8 s | 12 s | 4 s |
 | Bind | 3 s | 4.5 s | 1.5 s |
 | Cauterize health back, searing piece | 12 | 18 | 6 |
 | Cauterize health back, burning piece | 6 | 9 | 3 |
@@ -370,7 +428,7 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Pocket Sand blinding, on sand | 3 s | 4.5 s | 1.5 s |
 | Flurry with a gun or bow | 3 shots | 5 shots | 2 shots |
 
-The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. Shake It Off, On Your Feet, Share Dose and Step In work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
+The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. Shake It Off, On Your Feet, Share Dose, Step In, Reel In, Slingshot, Rescue Line and Disarm work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
 
 ### Pressure
 
