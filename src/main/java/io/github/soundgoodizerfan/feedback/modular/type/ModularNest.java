@@ -44,12 +44,13 @@ public final class ModularNest {
             return "circuit";
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem)
             return "spell_core";
+        // a disk with a blob is no program medium, though a floppy disk is a program card: held for its blob
+        if (io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.isApp(stack))
+            return "blob_disk";
         // a punch card is held for its printed program, read off the card itself
         if (stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.PUNCH_CARDS))
             return "punch_card";
-        // a blob disk is held for its blob, a bonded endernet upgrade for its pair; both read off the stack
-        if (io.github.soundgoodizerfan.feedback.control.computer.ComputerApps.isApp(stack))
-            return "blob_disk";
+        // a bonded endernet upgrade is held for its pair, read off the stack
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.EndernetUpgradeItem
                 && io.github.soundgoodizerfan.feedback.item.EndernetUpgradeItem.pairOf(stack) != null)
             return "endernet_pair";
