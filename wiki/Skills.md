@@ -364,6 +364,8 @@ A combo tells six **kinds of hit** apart: cut, pierce, blunt, fist, kick and sho
 
 ### Mark and Fire
 
+An [Exo Bracer](Exo_Bracer.md#targeting) with a Targeting disk gives this cast without the skill, and a [program](Exosuit.md#program-host) can work it.
+
 Hold the cast key with a loaded gun in your main hand. The sights snap to the creature nearest your crosshair, within 40 blocks and in sight. You walk at half speed while you hold it.
 
 | Control | What it does |
@@ -480,4 +482,4 @@ feedback:unlearning_token
 
 ## Skills from gear
 
-A worn curio can **grant** a technique directly, as if you'd learned it. The [Feedbacker](Special_Loot.md#feedbacker) bracer grants its projectile punch and the [Knuckleblaster](Special_Loot.md#knuckleblaster) bracer its heavy punch this way.
+A worn curio can **grant** a technique directly, as if you'd learned it. The [Feedbacker](Special_Loot.md#feedbacker) bracer grants its projectile punch and the [Knuckleblaster](Special_Loot.md#knuckleblaster) bracer its heavy punch this way. An [Exo Bracer](Exo_Bracer.md) grants its modules' casts, and Mark and Fire with a Targeting disk.

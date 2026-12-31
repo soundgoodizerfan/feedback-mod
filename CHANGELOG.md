@@ -4,6 +4,9 @@ Newest first. Player-facing changes only.
 
 ## 2026-12-30
 
+- Exo Bracer: a forearm computer for the bracer slot that runs Scan, Reel, Dose and programs with or without an exosuit, with a wrist screen on J and four blob disks: Targeting, Pager, Breadcrumbs and Deadman (see Exo Bracer). Exo chestplates take no bracer addon.
+- Feedtape has page("text") to message an Exo Bracer, and program hosts can work Mark and Fire (see Feedtape Language, Exosuit).
+- The winch's Reel pulls, and a Module Optic can be built with the circuit that Scan needs.
 - Sticky, springy and hot gear: smear honey, slime, rubber and the like on a tool, glove, boots or shield, or heat the piece, and casts such as Grab, Throw, Kick, Slam and Brace change with it (see Combat, Sticky, springy and hot gear).
 - A hot hafted tool is safe to hold by an insulating haft, and a hot worn glove burns an unlined hand (see Hazards).
 - Rocket Uppercut: with Uppercut and thrusters on the Exosuit's chest or boots, carry the body you strike up with you (see Skills, Casts opened by gear).

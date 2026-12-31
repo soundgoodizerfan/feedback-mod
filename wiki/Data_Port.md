@@ -48,4 +48,6 @@ A port can be tuned to a **channel**, a plain number. Tuning is off until you ri
 - **Each signal costs** a share of the channel's allowance, plus the port's own teleportant and bandwidth over the distance, as any crossing does.
 - **Robots and suits come first.** A port whose pair carries a [robot's leash](Robots.md#endernet-leash) or a [suit's scan](Exosuit.md#sharing-a-scan) gives its channels to that and offers no slots.
 
+A port paired with an [Exo Bracer](Exo_Bracer.md#pager) sends it lines of text from a program.
+
 A [Computer](Endernet_Upgrade.md#sending-between-computers) sends messages and programs over a channel as well.

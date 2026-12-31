@@ -63,6 +63,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 | Drawing | Shows |
 | --- | --- |
 | [Waist belt](Accessories.md#waist-belt) | Roll distance, roll recovery, roll invulnerability, durability and mass. |
+| [Exo Bracer](Exo_Bracer.md) | Armor, durability and mass. |
 | [Bracer](Accessories.md#bracer) | Parry window, share taken off the weapon's joint, armor, durability and mass. |
 | [Back plate](Accessories.md#back-plate) | Carried mass, durability and mass. |
 | [Cloak](Accessories.md#cloak) | Heat kept off, fall softening, slowness, durability and mass. |

@@ -40,9 +40,9 @@ A piece that holds a matching profile and parts takes its set's name in place of
 
 | Set | Helm | Chest | Legs | Boots |
 | --- | --- | --- | --- | --- |
-| Stark | Full; Eyes view, Module Optic, Module Program Host | Slim; bracer, Module Thruster, any mount | Slim; knee servo, Module Actuator, Module Thruster | Boot; toe cap, Module Thruster, Module Spring |
+| Stark | Full; Eyes view, Module Optic, Module Program Host | Slim; Module Thruster, any mount | Slim; knee servo, Module Actuator, Module Thruster | Boot; toe cap, Module Thruster, Module Spring |
 | Marine | Full; Visor view, chin guard, Module Plating | Plate; pauldron, belt, Module Plating | Slim; greaves, Module Plating | Boot; instep plate, Module Plating |
-| Mecha | Full; faceplate, cheek plates, Module Optic, Module Program Host | Tiered; pauldron, bracer, Module Actuator | Slim; hip skirt, Module Actuator | Boot; toe cap, Module Actuator |
+| Mecha | Full; faceplate, cheek plates, Module Optic, Module Program Host | Tiered; pauldron, Module Actuator | Slim; hip skirt, Module Actuator | Boot; toe cap, Module Actuator |
 | Gapnaut's | Fishbowl; Module Filter, Module Optic | Shell; Module Filter, Module Heat Pump, Module Dispenser, heat plate | Strut; heat plate, conduit | Sealed; Module Coil, Module Tread |
 | Wastelander's | Trapezoid; Module Optic, Module Filter | Slab; pauldron, Module Dispenser, Module Plating | Slab; Module Actuator, Module Plating | Heavy; Module Tread, Module Spring |
 | Bounty Hunter's | Full; T Visor view, Module Optic | Plate; pauldron, Module Thruster, Module Winch, any mount | Slim; hip mount, Module Thruster | none |
@@ -87,7 +87,7 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 Each frame variant has its own inventory icon, in the frame's color with the underlayer's color on a second layer. A loose frame shows the same icon as the finished piece.
 
-The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove) or [Exo Gloves](#exo-gloves). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
+The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove) or [Exo Gloves](#exo-gloves). A worn [bracer](Accessories.md#bracer) or [Exo Bracer](Exo_Bracer.md) with its Curios visibility on hides the chest's vambraces so it shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
 
 An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Full helm the trim is a faceplate with a different design per pattern, and on the Slab chest, legs and boots it is a paint job on the vambraces and thighs, and a badge on the breastplate. A fitted pauldron takes the chest's trim pattern, and the slab pauldron shows the painted livery.
 
@@ -97,18 +97,17 @@ An air cylinder fitted on the chest shows back tanks with hoses.
 
 Every exo piece takes optional addon parts at the Blueprint Table, on any profile. An addon is drawn on the worn suit in its own material's color. An addon that repeats a shape the frame variant already draws is not drawn a second time. Most give a small armor share or only add weight; the rest add a fitting's effect (see [Armor](Armor.md#fittings)).
 
-Six addons are shaped parts, made at the part bench from plate, sheet or ingot stock:
+Five addons are shaped parts, made at the part bench from plate, sheet or ingot stock:
 
 | Part | Piece | Variants |
 | --- | --- | --- |
 | **Exo Faceplate** | helm | jaw, brow |
 | **Exo Crest** | helm | one ridge with a **height** axis (20 to 100 mm) |
 | **Exo Pauldron** | chest | round, winged, slab |
-| **Exo Bracer** | chest | round, finned, ribbed, block |
 | **Exo Belt** | chest, legs | plain, wide, buckled |
 | **Exo Toe Cap** | boots | round, blunt, spike |
 
-The crest's height band (low, mid, tall) picks the crest's look; a taller crest weighs more. A bracer worn with its Curios visibility on hides the chest's drawn bracer. The belt also takes leather or cloth.
+The crest's height band (low, mid, tall) picks the crest's look; a taller crest weighs more. The belt also takes leather or cloth.
 
 | Piece | Addon | What it gives |
 | --- | --- | --- |
@@ -120,7 +119,7 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Helm | Antenna (rod or wire) | Radio links reach further: one antenna about 22% further, a pair on both ends of a link 50%. |
 | Helm | Glare brim (ingot or plate) | Blinding and darkness last about 30% shorter, as with a glare curio, and the view is slightly dimmed. |
 | Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. |
-| Chest | Bracer, spine plate | A small armor share. |
+| Chest | Spine plate | A small armor share. |
 | Chest | Neck ring | Works as a collar. |
 | Chest, legs | Conduit (wire with good electrical conduction), belt | Weight only. |
 | Legs | Knee servo | Works as a poleyn: a more competent metal raises durability. |
@@ -166,6 +165,7 @@ Charge the battery by taking the suit's battery out and seating it in a [Charger
 ## Controls
 
 - `J`: the Suit diagnostic screen. It lists the suit's switches; the number keys `1` to `9` toggle them in the order listed.
+- With an [Exo Bracer](Exo_Bracer.md) worn, the diagnostic screen has a **Wrist** button.
 - The five **cast keys** fire the suit's casts, which sit in cast slots like any other technique ([Combat](Combat.md#casts-and-stamina)).
 
 ## Switches and casts
@@ -231,7 +231,7 @@ To fit a module, put the armor piece in the item slot of the Engineering Table's
 
 A Module Actuator has a **Bore** (in mm, up to 40) that you set on the drawing and cut with a drill. It wants a bore of about 16 mm: the closer the cut is to that size, the stronger the upgrade; far off, it works at about half strength. A part left uncut still works.
 
-Modules work whenever the suit is powered; some draw charge as they act.
+Modules work whenever the suit is powered; some draw charge as they act. An [Exo Bracer](Exo_Bracer.md#modules) also runs the optic (Scan), winch, dispenser and program host.
 
 | Mechanism | Needs | On which piece, and what it does |
 | --- | --- | --- |
@@ -244,7 +244,7 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
 | Module Winch | Dynamotor in the motor slot | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
 | Module Gun Mount | Dynamotor in the motor slot | **Chest, legs, Exo Gloves:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
-| Module Program Host | circuit | **Helm:** runs a [Feedtape](Feedtape_Language.md) program from a Punch Card on the suit; see [Program host](#program-host). |
+| Module Program Host | circuit | **Helm** and [Exo Bracer](Exo_Bracer.md): runs a [Feedtape](Feedtape_Language.md) program from a Punch Card; see [Program host](#program-host). |
 | Module Blade | Dynamotor in the motor slot | **Exo Gloves:** Blades; see [Blades](#blades). Blade length runs from 20 to 60 cm. |
 
 ### Gun mounts
@@ -266,7 +266,7 @@ The module refuses a gun its kind does not take. A mount in the wrong piece does
 
 ### Program host
 
-A **Module Program Host** in the helm holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit is powered. The circuit sets how fast it steps and how large the program may be ([Capacity](Programming.md#capacity)). A program larger than the circuit allows is refused. The module draws power and makes heat like any module. The program restarts when you log in.
+A **Module Program Host** in the helm or an [Exo Bracer](Exo_Bracer.md) holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit or bracer holding it is powered. The circuit sets how fast it steps and how large the program may be ([Capacity](Programming.md#capacity)). A program larger than the circuit allows is refused. The module draws power and makes heat like any module. The program restarts when you log in.
 
 Write the card at the [Programmer](Programming.md). The program reaches the wearer's channels through the `self` table, as `self.health()` or `self.switch_night()` ([Feedtape](Feedtape_Language.md#self)); a channel is named in lower case with underscores.
 
@@ -278,11 +278,14 @@ Senses a program can read:
 - in water, on fire
 - from the last [Scan](#switches-and-casts): the number of hostiles and the nearest one's distance
 - the state of each of the suit's switches
+- the charge of a worn Exo Bracer's battery, as a share (`bracer_charge`)
+- during [Mark and Fire](Skills.md#mark-and-fire): whether a creature is picked (`mark_picked`), its distance (`mark_distance`), the hit chance of the chosen part (`mark_chance`) and the marks laid (`mark_count`)
 
 Actions a program can drive:
 
 - each switch of the suit, on or off, if the suit can run it
 - the five cast keys. A signal turning on presses the key and fires whatever you have slotted there, a ring or bangle cast included, with every check a key press has (ready, rearm, stamina, charge). A held cast stays held while the signal stays on and is released when it turns off.
+- [Mark and Fire](Skills.md#mark-and-fire), with the skill or a running [Targeting](Exo_Bracer.md#targeting) disk. Each acts when its signal turns on: `mark_prev`, `mark_next`, `mark_head`, `mark_chest`, `mark_legs`, `mark_feet`, `mark_lay` and `mark_fire`. All but `mark_fire` start the cast if it is not held, at its usual stamina cost.
 
 Examples: Vent when the suit's heat passes a figure; fire a healing cast when health falls under a share; switch Jet flight on when you fall fast; fire Scan every few seconds and switch Thermal mask on when a hostile is near.
 
@@ -365,7 +368,7 @@ A module's circuit is a [circuit](Electronic_Circuit.md), read at the warmth it 
 
 ### Sharing a scan
 
-Use an [Endernet Upgrade](Endernet_Upgrade.md) in the air while wearing the suit to bond the suit to its [Data Port](Data_Port.md). Each scan posts what it found to the port at the other end, which offers it to a [Controller](Controller.md) as sense channels: **creatures**, **hostile**, **nearest** (blocks) and **reach** (blocks). Each reading spends [Liquid Teleportant](Liquid_Teleportant.md) and bandwidth from the port, more for a greater distance, and works in one dimension only. A reading goes stale after a short while without a new scan. A robot leashed to the same port takes precedence.
+Use an [Endernet Upgrade](Endernet_Upgrade.md) in the air while wearing the suit to bond the suit to its [Data Port](Data_Port.md). An [Exo Bracer](Exo_Bracer.md) holding a bonded upgrade posts its scans to its own pair. Each scan posts what it found to the port at the other end, which offers it to a [Controller](Controller.md) as sense channels: **creatures**, **hostile**, **nearest** (blocks) and **reach** (blocks). Each reading spends [Liquid Teleportant](Liquid_Teleportant.md) and bandwidth from the port, more for a greater distance, and works in one dimension only. A reading goes stale after a short while without a new scan. A robot leashed to the same port takes precedence.
 
 ## Weight and heat
 

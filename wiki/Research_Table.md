@@ -35,7 +35,7 @@ Ward's entry takes two kinds of offering. One that meets its toughness bar write
 
 ### Blobs
 
-The Blobs tab lists every blob a [Computer](Computer.md#blobs) can run from a disk. A blob has a slot for a **disk**, a blank [Floppy Disk](Programming.md#media) with no program and no blob on it, and a slot for **About**, the thing the blob is about: a spyglass for Scope, a compass for Link Map, a book for Notes, a clock for Converter, redstone for Calculator, a redstone lamp for Power, a note block for Arcade, a stone button for Cabinet, a barrel for Puzzle Hall, green carpet for Card Table, paper for Blueprint, an Ender Pearl or Synthetic Pearl for Network, and a Lectern for the Desktop, Edutainment, KOBALD Desktop, KED Plaster Desktop, Honeycrisp Desktop and Portholez EXP Desktop blobs, the Viz Editor and Edmac Editor, and the Dusk Commander, Porthole'z Exploder and Seeker file managers.
+The Blobs tab lists every blob that comes on a disk, for a [Computer](Computer.md#blobs) or an [Exo Bracer](Exo_Bracer.md#blob-disks). A blob has a slot for a **disk**, a blank [Floppy Disk](Programming.md#media) with no program and no blob on it, and a slot for **About**, the thing the blob is about: a spyglass for Scope, a compass for Link Map, a book for Notes, a clock for Converter, redstone for Calculator, a redstone lamp for Power, a note block for Arcade, a stone button for Cabinet, a barrel for Puzzle Hall, green carpet for Card Table, paper for Blueprint, an Ender Pearl or Synthetic Pearl for Network, a target for Targeting, a bell for Pager, bread for Breadcrumbs, a glistering melon slice for Deadman, and a Lectern for the Desktop, Edutainment, KOBALD Desktop, KED Plaster Desktop, Honeycrisp Desktop and Portholez EXP Desktop blobs, the Viz Editor and Edmac Editor, and the Dusk Commander, Porthole'z Exploder and Seeker file managers.
 
 The **Research** button opens a green phosphor terminal. A column of hex addresses sits beside a dump of junk characters, two columns of 16 rows. Hidden in the dump are 8 to 12 words of equal length, all from the blob's own vocabulary (Arcade: ARCADE, SCORES, TOKENS and the like). One of them is the answer. The longer and more alike the words, the harder the blob. A log column at the right records what you try, and pips show the tries left.
 
@@ -49,17 +49,21 @@ A plain run has 3 tries and 5 bracket pairs. Each ink above the base of seven ad
 | --- | --- | --- |
 | Arcade | crafted 8 note blocks | 2 |
 | Blueprint | crafted 32 paper | 2 |
+| Breadcrumbs | crafted 8 bread | 2 |
 | Cabinet | crafted 8 stone buttons | 2 |
 | Card Table | crafted 8 green carpets | 2 |
 | Edutainment | crafted 8 lecterns | 2 |
 | Calculator | crafted 8 repeaters | 2 |
 | Converter | crafted 2 clocks | 3 |
+| Deadman | crafted 1 glistering melon slice | 3 |
 | Link Map | crafted 2 compasses | 2 |
 | Network | used 8 ender pearls | 3 |
 | Notes | crafted 4 books | 2 |
+| Pager | used 4 bells | 2 |
 | Power | crafted 4 redstone lamps | 2 |
 | Puzzle Hall | crafted 8 barrels | 2 |
 | Scope | crafted 1 spyglass | 3 |
+| Targeting | crafted 1 target | 3 |
 
 A three-step guide shows over the terminal the first time you play it in a game session; click to dismiss it, and the **?** button in the top right corner brings it back.
 
