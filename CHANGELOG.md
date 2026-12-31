@@ -2,6 +2,12 @@
 
 Newest first. Player-facing changes only.
 
+## 2026-12-31
+
+- A bracer or Exo Bracer takes one fitting: a Sprung Plate punches projectiles back, a Blast Chamber gives a heavy punch and a shockwave that burns powder, a Line Launcher throws a barbed spear on a line (see Bracer Fittings).
+- The Feedbacker, Knuckleblaster and Whiplash are found bracers with a look of their own, in nether fortresses, woodland mansions and desert temples, and no longer crafted relics. The Pip-Boy, an Exo Bracer, joins them in trial chambers and ancient cities (see Special Loot).
+- Worn armor, bracers, gloves and exosuit pieces can be repaired with stock of their own material.
+
 ## 2026-12-30
 
 - Exo Bracer: a forearm computer for the bracer slot that runs Scan, Reel, Dose and programs with or without an exosuit, with a wrist screen on J and four blob disks: Targeting, Pager, Breadcrumbs and Deadman (see Exo Bracer). Exo chestplates take no bracer addon.

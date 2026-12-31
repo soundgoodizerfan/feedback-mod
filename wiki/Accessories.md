@@ -64,6 +64,7 @@ feedback:bracer
 
 - **Bracer shell** (ingot, plate, sheet, hide or board): Cuff, Vambrace, Splinted or Deflector. Measures: **length** (8 to 28 cm) and **flare** (0 to 4 cm).
 - **Strap** (hide or cord).
+- **Fitting** (optional, one): a [Sprung Plate, Blast Chamber or Line Launcher](Bracer_Fittings.md).
 
 A harder shell **widens your parry window** (up to +2 ticks). A tougher or harder shell takes a share of each blow off your weapon's joint (up to half), so the weapon parries heavier hits before it takes extra wear.
 
@@ -82,7 +83,7 @@ The shell is drawn on the forearm: a Cuff as a plain cuff, a Vambrace as a guard
 
 ### Deflector shell
 
-A deflector shell in any material is worn as a rune-etched vambrace and grants a spell-turning parry. Press **G** (parry) with **nothing in your hand that parries**. A window opens in a 160° cone for 8 ticks (plus up to 2 from a worn bracer's window), followed by 24 ticks of recovery.
+A deflector shell in any material is worn as a rune-etched vambrace and grants a spell-turning parry. Press **G** (parry) with **nothing in your hand that parries**. A window opens in a 160° cone for 8 ticks (plus up to 2 from a worn bracer's window), followed by 24 ticks of recovery. With a [Sprung Plate](Bracer_Fittings.md#sprung-plate) on the shell, the window and recovery are the plate's, which are shorter at its default travel. With a [Blast Chamber](Bracer_Fittings.md#blast-chamber), the key punches when you hold no parrying weapon.
 
 How well a spell is turned depends on the shell's material. A spell of one side of an element is turned by the material's [attunement capacity](Materials.md#attunement-capacity) on the opposite side; a mirror spell is turned by the written side's capacity. A material [null](Materials.md#null-materials) to the element turns both sides as if it held the maximum. A spell is turned only if it lands inside its share of the window: the higher the capacity, the longer into the window it still turns. Magic with no element tag counts as Thelema, turned by Moros capacity. Fire, frost and lightning of the plain world are not turned.
 
@@ -91,8 +92,6 @@ How well a spell is turned depends on the shell's material. A spell of one side 
 - **A creature caster** is staggered.
 
 A turned spell wears the bracer by 1 point plus **3 for every point of damage** turned. A spell that cannot be turned wears it more. At its last point it stays in the slot and stops turning spells. Spells from other mods that count as magic are turned the same way.
-
-The three [relic bracers](Special_Loot.md#relic-bracers) are bracers with a relic shell.
 
 ## Back plate
 
@@ -494,7 +493,7 @@ A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of 
 
 - adds damage to **barehanded swings only** (weapons get nothing, and the fist moves scale with it);
 - adds **armor** while worn, by hardness;
-- lets a bare hand **parry** a melee blow (the same tight window as the [Feedbacker](Special_Loot.md#feedbacker); projectiles are not parried), wearing the glove as it does;
+- lets a bare hand **parry** a melee blow (a tight window; projectiles are not parried), wearing the glove as it does;
 - **slows your swing** by its weight times how far out on the arm it sits: about 7.8% of attack speed per Mu at the hand, up to 40% (**Swing drag** on the tooltip);
 - puts what is written on the plate (its [attunements](Enchanting_Table.md), using the blade's effect unless the effect has its own plate row) and its material's blow perks on every barehanded hit.
 
@@ -514,4 +513,4 @@ Padding from a soft lining steadies a piece held in the hand while [filing](Hand
 
 ## Granting techniques
 
-Some gear **grants** techniques while worn, the same as learning the [skill](Skills.md#skills-from-gear) from a style. The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [deflector shell](#deflector-shell), which parries spells.
+Some gear **grants** techniques while worn, the same as learning the [skill](Skills.md#skills-from-gear) from a style. [Bracer fittings](Bracer_Fittings.md) do so, and so does the [deflector shell](#deflector-shell), which parries spells.

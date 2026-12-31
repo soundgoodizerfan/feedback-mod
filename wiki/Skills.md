@@ -482,4 +482,4 @@ feedback:unlearning_token
 
 ## Skills from gear
 
-A worn curio can **grant** a technique directly, as if you'd learned it. The [Feedbacker](Special_Loot.md#feedbacker) bracer grants its projectile punch and the [Knuckleblaster](Special_Loot.md#knuckleblaster) bracer its heavy punch this way. An [Exo Bracer](Exo_Bracer.md) grants its modules' casts, and Mark and Fire with a Targeting disk.
+A worn curio can **grant** a technique directly, as if you'd learned it. A bracer's [fitting](Bracer_Fittings.md) grants its projectile punch, heavy punch or spear throw this way. An [Exo Bracer](Exo_Bracer.md) grants its modules' casts, and Mark and Fire with a Targeting disk.
