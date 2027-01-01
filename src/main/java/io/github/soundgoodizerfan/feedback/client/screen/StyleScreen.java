@@ -45,6 +45,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
@@ -680,6 +681,8 @@ public class StyleScreen extends Screen {
         int w = Math.min(width - 24, 200);
         addRenderableWidget(GuiStyle.tabs(SKIN, (width - w) / 2, 6, w, 14, List.of(Component.translatable("screen.feedback.skills.tab.styles"), Component.translatable("screen.feedback.skills.tab.equip")),
                 () -> tab, this::show));
+        if (tab == EQUIP)
+            addRenderableWidget(hudButton((width - w) / 2));
         if (tab == STYLES) {
             for (Climb c : climbs) {
                 if (c.level() >= Style.LEVELS || c.shut())
@@ -697,6 +700,24 @@ public class StyleScreen extends Screen {
                     b -> PacketDistributor.sendToServer(new CastPayloads.Equip(m.slot.ordinal(), in ? "" : m.getSerializedName())),
                     width - panelW() + PAD, TOP + panelH() - 22, panelW() - 2 * PAD, 14, FSounds.UI_STAMP));
         }
+    }
+
+    /** The cast HUD's layout, top right in {@code room} pixels: a press takes the next one. The name alone where the whole label does not fit. */
+    private AbstractWidget hudButton(int room) {
+        var layout = ClientSettings.castLayout();
+        String key = "screen.feedback.skills.hud." + layout.name().toLowerCase(Locale.ROOT);
+        Component name = Component.translatable(key), label = Component.translatable("screen.feedback.skills.hud", name);
+        int most = room - 2 * MARGIN;
+        if (font.width(label) + 8 > most)
+            label = name;
+        int w = Math.min(most, font.width(label) + 12);
+        var b = GuiStyle.button(SKIN, label, p -> {
+            var all = ClientSettings.CastLayout.values();
+            ClientSettings.castLayout(all[(layout.ordinal() + 1) % all.length]);
+            rebuildWidgets();
+        }, width - MARGIN - w, 6, w, 14);
+        b.setTooltip(Tooltip.create(Component.translatable(key + ".tip")));
+        return b;
     }
 
     private void show(int next) {
@@ -1068,6 +1089,7 @@ public class StyleScreen extends Screen {
     /** The panel that tells all of the picked row. */
     private void details(GuiGraphics g, int mouseX, int mouseY) {
         int w = panelW(), x = width - w, mid = PAD + BIG / 2;
+        g.fill(x, 0, width, TOP, 0xE005070C); // the game's effect icons lie behind the layout button
         g.fill(x, TOP, width, TOP + panelH(), 0xB005070C); // the glass alone lets the world show through the text
         SKIN.panel(g, x, TOP, w, panelH());
         if (pickedIdx < 0) {

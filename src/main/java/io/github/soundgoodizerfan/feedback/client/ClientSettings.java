@@ -61,10 +61,10 @@ public final class ClientSettings {
             .defineEnum("aimHudSize", AimSize.SMALL);
 
     /** How the cast HUD (stamina bar and cast slots) is laid out. */
-    public enum CastLayout { CARD, BAR, STRIP }
+    public enum CastLayout { CARD, BAR, STRIP, HERO }
 
     private static final ModConfigSpec.EnumValue<CastLayout> CAST_LAYOUT = B
-            .comment("Cast HUD layout: CARD (top-right card), BAR (chips above the hotbar), STRIP (bare row, top right).")
+            .comment("Cast HUD layout: CARD (top-right card), BAR (chips above the hotbar), STRIP (bare row, top right), HERO (icon tiles, bottom right).")
             .defineEnum("castLayout", CastLayout.CARD);
 
     private static final ModConfigSpec.DoubleValue CAST_IDLE_OPACITY = B
@@ -113,6 +113,13 @@ public final class ClientSettings {
 
     public static CastLayout castLayout() {
         return SPEC.isLoaded() ? CAST_LAYOUT.get() : CastLayout.CARD;
+    }
+
+    /** Changes the cast HUD's layout and writes the file. */
+    public static void castLayout(CastLayout layout) {
+        if (!SPEC.isLoaded()) return;
+        CAST_LAYOUT.set(layout);
+        CAST_LAYOUT.save();
     }
 
     public static float castIdleOpacity() {

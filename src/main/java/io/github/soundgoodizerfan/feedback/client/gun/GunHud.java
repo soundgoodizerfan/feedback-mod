@@ -15,6 +15,7 @@ import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 import io.github.soundgoodizerfan.feedback.weapon.MagazineItem;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
+import io.github.soundgoodizerfan.feedback.client.hud.CastHud;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -76,7 +77,7 @@ public final class GunHud {
         if (design == null)
             return;
         Font font = mc.font;
-        int edge = left ? 12 : g.guiWidth() - 12, y = g.guiHeight() - 80;
+        int edge = left ? 12 : g.guiWidth() - 12, y = g.guiHeight() - 80 - (left ? 0 : CastHud.corner(g));
 
         int loaded = GunAmmo.count(gun);
         var materials = ClientMaterials.on(mc.level);
@@ -135,7 +136,7 @@ public final class GunHud {
         Font font = mc.font;
         var spec = io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun.specOf(gun);
         long game = mc.level.getGameTime();
-        int edge = left ? 12 : g.guiWidth() - 12, y = g.guiHeight() - 80;
+        int edge = left ? 12 : g.guiWidth() - 12, y = g.guiHeight() - 80 - (left ? 0 : CastHud.corner(g));
         boolean tether = spec != null && spec.tethered();
         float charge = tether ? tetherCharge(mc, spec) : io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun.chargeFraction(gun);
         Component count = Component.literal(charge < 0f ? "--" : Math.round(charge * 100f) + "%");

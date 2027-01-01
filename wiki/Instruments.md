@@ -109,7 +109,7 @@ A refusal or result inside an open screen (the Mixer, a part bench filing, the e
 
 The card takes the look of the tool in your hand (brass and wood, forge iron, lab enamel, console, mystic). The **aimHudSize** option in `feedback-client.toml` sets the size of the crosshair elements: small, medium or large.
 
-The cast slots and stamina bar have three layouts, set by **castLayout** in `feedback-client.toml`: `CARD` (the top-right card), `BAR` (three chips and a stamina bar above the hotbar) and `STRIP` (a bare row, top right). **castIdleOpacity** (1 never fades, 0 hides) is how visible they stay when you have not struck, been struck, cast or spent stamina for **castFadeDelay** seconds.
+The layouts of the stamina bar and cast slots are under [Cast HUD](Combat.md#cast-hud).
 
 ## Printing a reading
 

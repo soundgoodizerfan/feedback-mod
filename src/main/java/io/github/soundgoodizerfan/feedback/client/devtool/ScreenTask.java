@@ -9,7 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiCheck;
+import io.github.soundgoodizerfan.feedback.combat.cast.CastState;
 import io.github.soundgoodizerfan.feedback.compat.jei.JeiShots;
 
 import com.mojang.blaze3d.platform.NativeImage;
@@ -50,6 +52,7 @@ final class ScreenTask implements DevTask {
     private final List<Runnable> holds = new java.util.ArrayList<>();
     private int ticks, mark, nextAction, variantIndex, scaleIndex, originalScale = -1, pagesWithOverlaps;
     private boolean opened, clientTried;
+    private ClientSettings.CastLayout layoutBefore;
     private List<String> answer;
     private List<Runnable> actions = new ArrayList<>();
     private List<Variant> variants = new ArrayList<>();
@@ -125,6 +128,10 @@ final class ScreenTask implements DevTask {
                     capture(mc);
             }
             case CLOSE -> {
+                if (layoutBefore != null) {
+                    ClientSettings.castLayout(layoutBefore);
+                    layoutBefore = null;
+                }
                 if (mc.screen != null && mc.player != null) {
                     mc.player.closeContainer();
                     mc.setScreen(null);
@@ -186,6 +193,28 @@ final class ScreenTask implements DevTask {
             }
             opened = true;
             mc.setScreen(io.github.soundgoodizerfan.feedback.client.minigame.DesignFixShot.of(shot));
+            return;
+        }
+        if ("hud".equals(shot.get("task"))) {
+            // Not a block and no screen: the cast HUD in play (scripts/devtool.sh hud [layout=hero] [casts=uppercut:0,chase:130] [stamina=60]), a cast's figure being its wait.
+            if (ticks - mark == 1)
+                commands(mc);
+            if (ticks - mark < 30)
+                return;
+            layoutBefore = ClientSettings.castLayout(); // the developer's own setting, put back at the end
+            if (shot.containsKey("layout"))
+                ClientSettings.castLayout(ClientSettings.CastLayout.valueOf(shot.get("layout").toUpperCase(java.util.Locale.ROOT)));
+            var state = CastState.EMPTY.withStamina(Integer.parseInt(shot.getOrDefault("stamina", "100")));
+            List<Integer> waits = new ArrayList<>(state.waits());
+            String[] casts = shot.getOrDefault("casts", "uppercut").split(",");
+            for (int i = 0; i < Math.min(casts.length, CastState.SLOTS); i++) {
+                String[] v = casts[i].split(":");
+                state = state.slotted(i, v[0]);
+                waits.set(i, v.length > 1 ? Integer.parseInt(v[1]) : 0);
+            }
+            CastState.set(mc.player, state.withWaits(waits)); // this client's copy alone: the server does not send its own until it changes
+            phase = Phase.SETTLE;
+            mark = ticks;
             return;
         }
         if (!opened && "feedback:preferred_configs".equals(shot.get("task"))) {

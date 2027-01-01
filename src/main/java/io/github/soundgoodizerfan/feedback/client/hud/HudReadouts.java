@@ -63,7 +63,7 @@ public final class HudReadouts {
         boolean gun = mc.player.getMainHandItem().getItem() instanceof GunItem
                 && io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(mc.player.getMainHandItem()) != null;
         int right = g.guiWidth() - 12;
-        int bottom = g.guiHeight() - (gun ? 86 + GAP : 16);
+        int bottom = g.guiHeight() - (gun ? 86 + GAP : 16) - CastHud.corner(g);
         for (int i = LIVE.size() - 1; i >= 0; i--) {
             Entry e = LIVE.get(i);
             float a = Mth.clamp((e.until() - now) / (float) FADE_MS, 0f, 1f);

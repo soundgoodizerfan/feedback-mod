@@ -42,7 +42,7 @@ public final class StoredHud {
         ItemStack held = mc.player.getMainHandItem();
         charge = ChargeKinds.fill(held, mc.player);
         xp = ReservoirKinds.fill(held);
-        int x = g.guiWidth() - BAR_W - MARGIN, y = g.guiHeight() - MARGIN - BAR_H;
+        int x = g.guiWidth() - BAR_W - MARGIN, y = g.guiHeight() - MARGIN - BAR_H - CastHud.corner(g);
         if (charge >= 0) {
             CHARGE.render(g, SKIN, x, y, BAR_W, BAR_H);
             y -= GAP;

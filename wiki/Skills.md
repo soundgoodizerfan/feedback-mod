@@ -39,7 +39,7 @@ Cooking, forging, hazards, salvage and pushing vehicles pay nothing.
 
 ## The skill screen
 
-**K** opens the **Combat Styles** screen; **Esc** or **K** closes it. It has two tabs, **Styles** and **Equip**. The cast HUD is hidden while the screen is open.
+**K** opens the **Combat Styles** screen; **Esc** or **K** closes it. It has two tabs, **Styles** and **Equip**. The [cast HUD](Combat.md#cast-hud) is hidden while the screen is open; the Equip tab has the button that changes its layout.
 
 ### Styles tab
 

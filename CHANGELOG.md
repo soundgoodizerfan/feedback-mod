@@ -4,6 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2027-01-01
 
+- A new look for the cast HUD: Hero puts your casts in the bottom right corner as big icons with their keys, under a segmented stamina bar. Pick a layout with the Cast HUD button on the Equip tab of the skills screen (K).
 - Fifty-five more casts opened by gear (see Skills, Casts opened by gear). Each is a skill you know plus a piece that can do more:
   - Fighting: Return Salvo, Broadside, Split Fire, Scissor, Mincer, Reaper, Pogo, Spring Heel, Warm Body, Dogfight, Meteor, Backblast, Rodeo, Everything Must Go and Toll.
   - Getting about: Grind, Toboggan, Updraft, Kite, Pendulum, Zipline, Skim, Ice Line, Blast Jump, Kickback, Pole Vault, Cling, Pinball, Follow the Blade, Burrow and Rotor.
