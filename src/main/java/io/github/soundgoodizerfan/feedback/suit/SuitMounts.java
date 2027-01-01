@@ -325,7 +325,7 @@ public final class SuitMounts {
             return false; // a prototype fires from a hand only
         Tu before = ItemHeat.get(gun, p.level());
         boolean fired;
-        io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(origin);
+        io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(origin, m.pieceIndex * SuitModules.SLOTS + m.slotPart);
         try {
             fired = mech.trigger(p.serverLevel(), p, gun, yaw, pitch, System.currentTimeMillis(), true, net.minecraft.world.InteractionHand.MAIN_HAND);
         } finally {

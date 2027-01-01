@@ -34,7 +34,7 @@ import java.util.function.Predicate;
 public final class MoveGear {
 
     /** STAND-INS: the recoil, m/s of the gun, that counts as strong; the head size and blade width, cm, of a wide head; the hardness of a hard sole, St. */
-    public static final float KICK_RECOIL = 3f, WIDE_HEAD = 17.5f, WIDE_BLADE = 5.5f, HARD_SOLE = 7f;
+    public static final float KICK_RECOIL = 1.25f, WIDE_HEAD = 17.5f, WIDE_BLADE = 5.5f, HARD_SOLE = 7f;
 
     private MoveGear() {
     }
@@ -105,11 +105,11 @@ public final class MoveGear {
         return any(stack, m -> m.get(MaterialFacets.PERKS).containsKey(Material.Perk.CHILL));
     }
 
-    /** Boots colder than freezing, or with a material in them that is cold of itself. */
+    /** Boots colder than freezing, with a material in them that is cold of itself, or worn where the air itself is freezing. */
     private static boolean cold(LivingEntity who) {
         ItemStack stack = who.getItemBySlot(EquipmentSlot.FEET);
         return !stack.isEmpty() && !ModularStacks.broken(stack)
-                && (chilling(stack) || ItemHeat.get(stack, who.level()).value() < AmbientTable.FREEZING_TU);
+                && (chilling(stack) || AmbientTable.freezing(who.level(), who.blockPosition()) || ItemHeat.get(stack, who.level()).value() < AmbientTable.FREEZING_TU);
     }
 
     /** Boots with a sole plate or plating, or whose own plate is hard. */

@@ -220,10 +220,14 @@ public final class GunShots {
     /** Shots made while the live ones are being stepped (a cluster's pellets): they join the flight when the step is done. */
     private static final Map<ServerLevel, List<Shot>> BORN = new HashMap<>();
     /** Earliest wall-clock ms each shooter may fire again. */
-    private static final Map<HandKey, Long> NEXT_OK = new HashMap<>();
+    private static final Map<GunKey, Long> NEXT_OK = new HashMap<>();
 
-    /** A shooter's hand: each gun keeps its own cycle, so a pistol in each hand is two guns and not one. */
-    private record HandKey(UUID id, boolean off) {
+    /** One of a shooter's guns: each keeps its own cycle, so a pistol in each hand is two guns and not one, and so is each suit mount. */
+    private record GunKey(UUID id, int gun) {
+        /** The gun in {@code hand}, or the mount that is firing now ({@link #muzzle(Vec3, int)}). */
+        static GunKey of(LivingEntity shooter, InteractionHand hand) {
+            return new GunKey(shooter.getUUID(), mount >= 0 ? 2 + mount : hand == InteractionHand.OFF_HAND ? 1 : 0);
+        }
     }
     /** When each shooter last fired, wall-clock ms: what an open bolt's first shot reads. */
     private static final Map<UUID, Long> LAST_SHOT = new HashMap<>();
@@ -250,7 +254,7 @@ public final class GunShots {
         // client hacked to fire a little early gains only that, and an honest one never trips it.
         long cycleMs = io.github.soundgoodizerfan.feedback.core.Haste.time(figures.cycleMs(), shooter);
         long tolerance = Math.min(GunTuning.GUN_FIRE_TOLERANCE_MS, cycleMs / 4);
-        HandKey key = new HandKey(shooter.getUUID(), hand == InteractionHand.OFF_HAND);
+        GunKey key = GunKey.of(shooter, hand);
         long earliest = NEXT_OK.getOrDefault(key, 0L);
         if (nowMs + tolerance < earliest)
             return false;
@@ -724,7 +728,7 @@ public final class GunShots {
         ItemStack gun = player.getItemInHand(hand);
         boolean byRound = GunSpec.of(gun).map(d -> d.internalCapacity().isPresent()).orElse(true);
         // A gun still cycling from its last shot cannot be reloaded until it could fire again.
-        long ready = Math.max(nowMs, NEXT_OK.getOrDefault(new HandKey(player.getUUID(), hand == InteractionHand.OFF_HAND), 0L));
+        long ready = Math.max(nowMs, NEXT_OK.getOrDefault(GunKey.of(player, hand), 0L));
         long[] cyl = cylinderBeats(player, gun);
         if (cyl != null)
             STROKES.put(player.getUUID(), new Stroke(gun, nowMs + cyl[2]));
@@ -861,10 +865,18 @@ public final class GunShots {
      */
     /** Set only while a suit mount fires: the muzzle point of the shot, in place of the shooter's eye. */
     private static Vec3 muzzleOverride;
+    /** The number of the mount that is firing, for its own cycle; -1 for a gun in a hand. */
+    private static int mount = -1;
 
     /** Sets (or clears, with null) the muzzle point the next shots leave from; the suit's mounts fire from where they sit, not from the eye. */
     public static void muzzle(Vec3 point) {
+        muzzle(point, -1);
+    }
+
+    /** {@link #muzzle(Vec3)} for the shooter's mount number {@code gun} (0 up), which keeps a cycle of its own. */
+    public static void muzzle(Vec3 point, int gun) {
         muzzleOverride = point;
+        mount = gun;
     }
 
     /** Whether a suit mount is firing the shot now. */
