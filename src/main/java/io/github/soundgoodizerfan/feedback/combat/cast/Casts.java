@@ -285,7 +285,7 @@ public final class Casts {
 
     /** A cast key press: the slotted technique fires if it is owned, rearmed and paid for (with Wind-up on, it starts a charge instead). */
     public static void fire(ServerPlayer p, int slot) {
-        if (slot < 0 || slot >= CastState.SLOTS || p.isSpectator() || p.isPassenger())
+        if (slot < 0 || slot >= CastState.SLOTS || p.isSpectator() || p.isPassenger() || Burrow.under(p))
             return;
         Winding w = WINDING.get(p.getUUID());
         if (w != null) {
@@ -296,10 +296,11 @@ public final class Casts {
         Cast c = find(CastState.of(p).slots().get(slot));
         if (c == null)
             return;
-        if (Skills.owned(p, c.id()) && !Skills.gearAllows(p, c.id()))
+        boolean finishing = finishes(p, c); // the gear it asks for may be what the first press put out of the hand
+        if (!finishing && Skills.owned(p, c.id()) && !Skills.gearAllows(p, c.id()))
             p.displayClientMessage(Component.translatable("message.feedback.cast_refused.needs", Component.translatable("skill.feedback.move." + c.id()),
                     Component.translatable("feature.feedback." + Skills.needsFeature(c.id()).orElseThrow())), true);
-        if (!Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id())) {
+        if (!finishing && !Skills.unlocked(p, c.id()) || Modifiers.refuses(p, c.id())) {
             deny(p, slot, false);
             return;
         }
@@ -779,7 +780,7 @@ public final class Casts {
         List<Integer> waits = new ArrayList<>();
         for (String tech : st.slots()) {
             Cast c = find(tech);
-            waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id())
+            waits.add(c == null || finishes(p, c) ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id())
                     || io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && !Skills.owned(p, c.id()) ? WRONG_GEAR
                     : io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) ? io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id())
                     : reflex(p, c) && !followUp(p, c) ? Modifiers.answering(p) ? 0 : 2 // the code of a parry

@@ -126,6 +126,8 @@ JEI's *Mixing* card lists every alloy with the share of each metal it needs, and
 
 [Furnaces](Furnaces.md) share the tank, so copper and tin make bronze in a furnace as in a crucible.
 
+A weapon guard or shield of bronze or bell metal opens the [Toll](Skills.md#toll) cast.
+
 ### Layered melts
 
 Some pairs of metals will not dissolve in each other:

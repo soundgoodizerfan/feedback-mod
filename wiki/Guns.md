@@ -109,6 +109,7 @@ A gun carries up to three **switches**, in this order: the **fire selector** (se
 Hold the key about 0.2 seconds on a gun with two or more switches and a **wheel** opens, one slice per state of each switch. Point at a slice and release to set it. Release over the middle to cancel.
 
 - **Bipod.** Folded, the bipod gives no brace and the gun stays handy; a stock still braces. Deployed, the legs take about a second to come down and half that to stow. The bipod braces only when fully down, with you crouched and still, and turning is slowed to 60% of normal while the legs are out. A gun starts with its bipod folded.
+- **Casts.** A gun with a bipod opens [Emplacement](Skills.md#emplacement), a loaded gun with a strong kick [Kickback](Skills.md#kickback), and a one-handed gun in each hand [Crossfire](Skills.md#crossfire).
 - **Lit reticle.** With the shutter shut the reticle cuts no spread. A gun starts with the shutter open.
 - A [fluid caster](Fluid_Caster.md#pilot) with a pilot flame has the pilot as its first switch.
 

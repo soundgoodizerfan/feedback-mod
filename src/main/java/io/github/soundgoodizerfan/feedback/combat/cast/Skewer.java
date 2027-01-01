@@ -109,7 +109,8 @@ final class Skewer {
         LivingEntity t = carried;
         blow(t);
         if (t.isAlive() && !Unmoved.on(t)) {
-            int n = Disorder.lasts(p, t instanceof Player ? ShowTuning.SKEWER_PIN_PLAYER : ShowTuning.SKEWER_PIN);
+            // a player is carried and held a second in all, whatever the fighter's stats
+            int n = t instanceof Player ? Math.max(1, ShowTuning.SKEWER_PIN_PLAYER - held) : Disorder.lasts(p, ShowTuning.SKEWER_PIN);
             Casts.fling(t, 0, 0, 0);
             Hobble.put(t, n, 1);
             StateMoves.land(p, SkillKey.SKEWER, t);

@@ -43,7 +43,7 @@ final class Scissor {
         if (Casts.stagger(p, foe, new Work((FightTuning.BLADE_BASE + SuitBlades.damage(glove)) * ParryTuning.WORK_PER_DAMAGE)))
             StateMoves.land(p, SkillKey.SCISSOR, foe);
         if (held && !Unmoved.on(foe)) {
-            int ticks = Casts.span(p, foe instanceof Player ? FightTuning.SCISSOR_PLAYER_TICKS : FightTuning.SCISSOR_TICKS);
+            int ticks = foe instanceof Player ? FightTuning.SCISSOR_PLAYER_TICKS : Casts.span(p, FightTuning.SCISSOR_TICKS);
             Bind.lock(p, foe, ticks, foe instanceof Player ? ticks : Disorder.lasts(p, ticks), p.level().getGameTime());
             wear(p, glove, foe, theirs);
         }

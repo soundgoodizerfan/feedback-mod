@@ -136,7 +136,7 @@ The Full Cloak covers the most and the Half Cape the least, with the Split Cape 
 
 All worn pieces together cut at most half of fire and freezing damage.
 
-A worn cloak opens two [casts](Skills.md#casts-opened-by-gear): [Toro](Skills.md#toro) and [Empty Coat](Skills.md#empty-coat).
+A worn cloak opens [casts](Skills.md#casts-opened-by-gear): [Toro](Skills.md#toro), [Empty Coat](Skills.md#empty-coat), [Updraft](Skills.md#updraft) and [Kite](Skills.md#kite).
 
 ## Cowl
 
@@ -244,9 +244,11 @@ The Back Tube is a sloped case on a chest sling, the Hip Bag a pouch with a flap
 
 Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A small case draws bows and crossbows quicker, by a share of the draw time (**Quick draw**).
 
+A worn quiver opens the [Resupply](Skills.md#resupply) cast.
+
 ## Instrument
 
-A small dial worn on the wrist or hung as a charm. Its reading shows in the top left of the screen while worn.
+A small dial worn on the wrist or hung as a charm. Its reading shows in the top left of the screen while worn. Held or worn, it opens the [Muster](Skills.md#muster) cast, as a horn or bell does.
 
 ```recipe
 feedback:instrument

@@ -30,6 +30,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -37,7 +38,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * stays in free space the whole way, hidden and guarded, so they always come up in a free place and no block is touched.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
-final class Burrow {
+public final class Burrow {
 
     private static final class Dig {
         ServerLevel level;
@@ -59,6 +60,7 @@ final class Burrow {
             return Casts.refuse(p, "burrow_claim");
         Dig d = new Dig();
         d.level = p.serverLevel();
+        p.stopUsingItem();
         UNDER.put(p.getUUID(), d);
         hide(p);
         churn(p, 40);
@@ -152,13 +154,26 @@ final class Burrow {
                 && p.level().noCollision(p, p.getBoundingBox().move(at.subtract(p.position())));
     }
 
-    private static boolean under(net.minecraft.world.entity.Entity e) {
+    /** Whether {@code e} is under the ground, out of reach, and so can strike, shoot, cast and use nothing. */
+    public static boolean under(net.minecraft.world.entity.Entity e) {
         return UNDER.size() > 0 && e instanceof ServerPlayer && UNDER.get(e.getUUID()) != null;
     }
 
     @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
         if (under(event.getEntity()) && (event.getSource().getEntity() != null || event.getSource().is(DamageTypeTags.IS_EXPLOSION)))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onUse(PlayerInteractEvent.RightClickItem event) {
+        if (under(event.getEntity()))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onUseOn(PlayerInteractEvent.EntityInteract event) {
+        if (under(event.getEntity()))
             event.setCanceled(true);
     }
 

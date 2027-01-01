@@ -206,6 +206,13 @@ A Module Thruster in the chest or the boots also opens [casts for skills you kno
 - [Air Step](Skills.md#air-step), with [Shadow Step](Skills.md#dodge).
 - [Afterburner](Skills.md#afterburner), with [Barge](Skills.md#tank).
 - [Exhaust Seal](Skills.md#exhaust-seal), with [Cauterize](Skills.md#rally).
+- [Skim](Skills.md#skim), with [Slide](Skills.md#dodge).
+- [Dogfight](Skills.md#dogfight), with [Chase](Skills.md#pressure).
+- [Meteor](Skills.md#meteor), with [Exploit](Skills.md#finisher).
+- [Backblast](Skills.md#backblast), with [Return Fire](Skills.md#parry).
+- [Long Ball](Skills.md#long-ball), with [Fastball](Skills.md#rally).
+
+Other fittings open casts too: a gun mount ([Return Salvo](Skills.md#return-salvo), [Broadside](Skills.md#broadside), [Split Fire](Skills.md#split-fire)), a Module Blade ([Scissor](Skills.md#scissor), [Mincer](Skills.md#mincer), [Reaper](Skills.md#reaper)), powered Exo Gloves ([Overdrive](Skills.md#overdrive)), a Module Mask ([Warm Body](Skills.md#warm-body)), a battery ([Jump Lead](Skills.md#jump-lead)), a Module Spring ([Pogo](Skills.md#pogo), [Spring Heel](Skills.md#spring-heel), [Pinball](Skills.md#pinball)), a Module Dispenser ([Cloud Nine](Skills.md#cloud-nine) and the other [dispenser casts](Skills.md#dispenser-casts)) and talons ([Cling](Skills.md#cling)).
 
 A powered Module Winch in the chest also opens [casts for skills you know](Skills.md#winch-casts). They heat the suit and draw its charge:
 
@@ -216,6 +223,10 @@ A powered Module Winch in the chest also opens [casts for skills you know](Skill
 - [Chain Gang](Skills.md#chain-gang), with [Drag In](Skills.md#afflict).
 - [Rescue Line](Skills.md#rescue-line), with [Step In](Skills.md#rally).
 - [Disarm](Skills.md#disarm), with [Riposte](Skills.md#parry).
+- [Pendulum](Skills.md#pendulum), with [Wall Kick](Skills.md#dodge).
+- [Zipline](Skills.md#zipline), with [Chase](Skills.md#pressure).
+- [Harpoon](Skills.md#harpoon), with [Leave It In](Skills.md#heavy) and a barbed weapon.
+- [Tow](Skills.md#tow), with [On Your Feet](Skills.md#rally).
 
 A powered Module Coil also opens [casts for skills you know](Skills.md#coil-casts). They heat the suit and draw its charge:
 

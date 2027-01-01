@@ -2,6 +2,14 @@
 
 Newest first. Player-facing changes only.
 
+## 2027-01-01
+
+- Fifty-five more casts opened by gear (see Skills, Casts opened by gear). Each is a skill you know plus a piece that can do more:
+  - Fighting: Return Salvo, Broadside, Split Fire, Scissor, Mincer, Reaper, Pogo, Spring Heel, Warm Body, Dogfight, Meteor, Backblast, Rodeo, Everything Must Go and Toll.
+  - Getting about: Grind, Toboggan, Updraft, Kite, Pendulum, Zipline, Skim, Ice Line, Blast Jump, Kickback, Pole Vault, Cling, Pinball, Follow the Blade, Burrow and Rotor.
+  - Setting up: Skewer, Harpoon, Fungo, Powder Keg, Chain Reaction, Spill, Fan, Tripline, Grave, Emplacement, Overdrive, Lightning Rod, Bank Shot, Through the Floor, Listen, Spotlight and Crossfire.
+  - For allies: Springboard, Tow, Jump Lead, Resupply, Long Ball, Cloud Nine and Muster.
+
 ## 2026-12-31
 
 - Six casts opened by a field coil in an exosuit's chest or boots: Lodestone (Pick on Me) drags everyone in iron or steel to you, Slow Cooker (Flashpoint) heats the armor somebody wears until it burns them, Jolt (On Your Feet) shocks an ally back up, Railcoin (Coin Flip) fires a coin, Catch Field (Return Fire) stops iron and steel shots in the air and sends them where you look, Rail Run (Wall Kick) throws you off iron blocks (see Skills, Casts opened by gear).

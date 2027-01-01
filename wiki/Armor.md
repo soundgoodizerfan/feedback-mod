@@ -128,6 +128,8 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 | **Battery bay** | chestplate | Adds a little armor; a more competent plate adds more. |
 | **Poleyn** | leggings | Raises durability; a more competent plate raises it more. |
 
+Boots open [casts](Skills.md#casts-opened-by-gear): spurs for [Rodeo](Skills.md#rodeo), a sole plate, plating or a hard plate for [Blast Jump](Skills.md#blast-jump), and boots colder than freezing for [Ice Line](Skills.md#ice-line).
+
 ## Accent
 
 An accent is a [Trim Plate](Trim_Plate.md) on a helmet, chestplate, leggings or boots, shown in the color of its own material. It takes [cord](What_a_Part_Slot_Takes.md#shapes) (string, wire, chain, fiber or a leather strip), leather or hide, a nugget or an ingot. Fit it on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab) with the piece in the item slot and the stock in an attachment slot. It adds a little weight and no protection. Its shape sets the pattern drawn on the accent areas: bands on hems and rims and an emblem on the largest accent plate. It is separate from the armor trims applied at the [Smithing Table](Smithing_Table.md).

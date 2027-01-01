@@ -139,6 +139,14 @@ final class Emplacement {
             Stowed.update(p, Stowed.GUN, s.gun);
     }
 
+    /** {@link Stowed} gives the gun back; what showed it goes too. */
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        Nest s = SETS.remove(event.getEntity().getUUID());
+        if (s != null)
+            s.shown.discard();
+    }
+
     /** A display saved with its chunk over a crash is nobody's: the gun is with its owner. */
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {

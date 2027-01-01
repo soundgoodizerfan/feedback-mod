@@ -68,7 +68,7 @@ final class Grave {
             return Casts.refuse(p, "grave_ground");
         boolean loose = ground.is(BlockTags.SAND) || ground.is(Tags.Blocks.GRAVELS) || ground.is(BlockTags.SNOW) || ground.is(BlockTags.SOUL_SPEED_BLOCKS)
                 || ground.is(Tags.Blocks.SANDS) || ground.is(net.minecraft.world.level.block.Blocks.MUD);
-        int ticks = Disorder.lasts(p, t instanceof Player ? ShowTuning.GRAVE_PLAYER : ShowTuning.GRAVE_TICKS);
+        int ticks = t instanceof Player ? ShowTuning.GRAVE_PLAYER : Disorder.lasts(p, ShowTuning.GRAVE_TICKS);
         t.stopRiding();
         Hobble.put(t, ticks, 1);
         StateMoves.land(p, SkillKey.GRAVE, t);

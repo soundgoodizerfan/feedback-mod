@@ -63,6 +63,8 @@ A finished pack takes **fittings**: fit them on the [Fit tab](Engineering_Table.
 | Warm liner | 3 carpets | 1 | Powder-snow chill leaves you faster. |
 | Quick-release buckle | 1 nugget | 1 | Its key (unbound until you set it) drops the pack at once, contents and all. A weak buckle metal cuts the carry rating. |
 
+A bandolier opens the [Everything Must Go](Skills.md#everything-must-go) and [Resupply](Skills.md#resupply) casts, and a lamp bracket opens [Spotlight](Skills.md#spotlight).
+
 ## Attunements
 
 A worn pack takes [attunements](Enchanting_Table.md#on-a-pack) on its parts, and counts with your armor for every effect that reads what you wear. Hold on a mount carries more before you slow, and Free carries less but wears the strap slower; Scatter, Lode, Snap, Spring, Impulse and Pull on the shell or straps act on whoever strikes you, and on the warm liner they act on you; Ward slows the wear from overloading and scorching; Bead on the shell keeps cloth dry; Tide on the shell puts out the fire of whoever strikes you; Bloom on the shell or straps heals whoever strikes you if living and hurts them if undead, and Blight does the reverse.

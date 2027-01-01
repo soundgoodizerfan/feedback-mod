@@ -24,7 +24,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Zipline: the winch's line strung from where the fighter stands to a far block, ridden toward that end by them and any ally who touches it. */
+/** Zipline: the winch's line strung from where the fighter stands to a far block, ridden toward that end by them and any ally who jumps to it. */
 final class Zipline {
 
     private Zipline() {
@@ -75,7 +75,7 @@ final class Zipline {
                 return false;
             Vec3 to = from.add(way.scale(length));
             for (LivingEntity e : by.level().getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(1),
-                    e -> e.isAlive() && !e.isSpectator() && (e == by || Allies.of(by, e))))
+                    e -> e.isAlive() && !e.isSpectator() && (e == by || !e.onGround() && Allies.of(by, e))))
                 if (!riders.containsKey(e) && !e.isShiftKeyDown() && !e.isPassenger() && ticks - left.getOrDefault(e, -MoveTuning.ZIP_AGAIN) >= MoveTuning.ZIP_AGAIN
                         && touches(e, to)) {
                     board(e);

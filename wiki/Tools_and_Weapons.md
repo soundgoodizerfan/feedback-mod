@@ -192,6 +192,8 @@ A thrown weapon lands as an item to pick up.
 
 Any blade has two further axes. **Tines** (1 to 5) spread a stab into a wider cone that catches several targets at once, up to the tine count; each tine is thinner, so it pierces armor less, and every blow is a little weaker. **Barb** (0 to 3): a barbed stab pulls the target toward you and tears the wound, so it takes more damage, and the weapon is held up briefly while you work it free. A thrown barbed head on a lanyard wounds the target you reel in; a lanyard alone only pulls and wounds nothing.
 
+Weapons and tools open [casts](Skills.md#casts-opened-by-gear): a barbed blade with a winch ([Harpoon](Skills.md#harpoon)), a long haft ([Pole Vault](Skills.md#pole-vault)), a long thrusting weapon ([Skewer](Skills.md#skewer)), a wide head ([Rotor](Skills.md#rotor)), a drill ([Burrow](Skills.md#burrow)), a pick or mining hammer ([Through the Floor](Skills.md#through-the-floor)), a shovel ([Grave](Skills.md#grave), [Fan](Skills.md#fan)) and an ice axe ([Cling](Skills.md#cling)).
+
 ### Hammers
 
 Every hammer head does these:

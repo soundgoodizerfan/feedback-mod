@@ -85,7 +85,11 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Thirty-two casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf, Snowplow, Slingshot and Rail Run. Without the skill, the gear's tooltip carries a hint.
+Eighty-seven casts open when you know a skill and have the gear that suits it (Toboggan needs the skill alone). They cost no level. Each takes its own cast slot, separate from the skill it grows out of. The skill screen gives each one's stamina cost, and a cast rearms on a timer unless its entry says otherwise. Without the skill, the gear's tooltip carries a hint.
+
+[Ironfoot](#tank) bars the casts that carry you: Rocket Uppercut, Scorch, Air Step, Afterburner, Skim, Dogfight, Meteor, Slingshot, Pendulum, Zipline, Shield Surf, Snowplow, Grind, Rail Run, Updraft, Kite, Broadside, Reaper, Pogo, Pinball, Rodeo, Ice Line, Blast Jump, Cling, Kickback, Pole Vault, Skewer, Rotor, Follow the Blade, Burrow, Through the Floor and Toboggan.
+
+The table is grouped by gear.
 
 | Cast | Skill | Gear | Tooltip hint without the skill |
 | --- | --- | --- | --- |
@@ -94,6 +98,11 @@ Thirty-two casts open when you know a skill and have the gear that suits it. The
 | [Air Step](#air-step) | [Shadow Step](#dodge) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody quick could sidestep in the air with this." |
 | [Afterburner](#afterburner) | [Barge](#tank) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Someone who charges people down would not have to stop." |
 | [Exhaust Seal](#exhaust-seal) | [Cauterize](#rally) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "A medic would see a hot iron in this exhaust." |
+| [Skim](#skim) | [Slide](#dodge) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody who knew how could run across a lake with this." |
+| [Dogfight](#dogfight) | [Chase](#pressure) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody who knew how could fight somebody in midair with this." |
+| [Meteor](#meteor) | [Exploit](#finisher) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody who knew how could come down on a marked foe from above with this." |
+| [Backblast](#backblast) | [Return Fire](#parry) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody who knew how could send a volley back where it came from with this." |
+| [Long Ball](#long-ball) | [Fastball](#rally) | An [Exosuit](Exosuit.md) with a Module Thruster in the chest or the boots | "Somebody who knew how could send a friend across a battlefield with this." |
 | [Reel In](#reel-in) | [Grab](#tank) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A Tank would pull people in with this." |
 | [Wrecking Ball](#wrecking-ball) | [Throw](#heavy) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A brawler would swing somebody on this line." |
 | [Slingshot](#slingshot) | [Vault](#dodge) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody quick could swing round people on this." |
@@ -101,6 +110,10 @@ Thirty-two casts open when you know a skill and have the gear that suits it. The
 | [Chain Gang](#chain-gang) | [Drag In](#afflict) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A cruel mind would tie two people together with this." |
 | [Rescue Line](#rescue-line) | [Step In](#rally) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A medic would pull people out with this." |
 | [Disarm](#disarm) | [Riposte](#parry) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "A duelist would take weapons away with this." |
+| [Pendulum](#pendulum) | [Wall Kick](#dodge) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who knew how could swing from a ceiling with this." |
+| [Zipline](#zipline) | [Chase](#pressure) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who knew how could string a line for friends to ride with this." |
+| [Harpoon](#harpoon) | [Leave It In](#heavy) | A chest Module Winch or an Exo Bracer with one, and a [barbed](Tools_and_Weapons.md#tines-and-barb) weapon in your main hand | "Somebody who knew how could spear a body on a line and reel it in with this." |
+| [Tow](#tow) | [On Your Feet](#rally) | An [Exosuit](Exosuit.md) with a Module Winch in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who knew how could pull a slower friend along with this." |
 | [Lodestone](#lodestone) | [Pick on Me](#tank) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "A Tank would pull everyone in iron over with this." |
 | [Slow Cooker](#slow-cooker) | [Flashpoint](#afflict) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "Somebody who likes fire could cook a knight with this." |
 | [Jolt](#jolt) | [On Your Feet](#rally) | An [Exosuit](Exosuit.md) with a Module Coil in the chest, with a cell | "Somebody who looks after people could jump-start a friend with this." |
@@ -115,14 +128,60 @@ Thirty-two casts open when you know a skill and have the gear that suits it. The
 | [Needle](#needle) | [Quiet Kill](#finisher) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who kills quietly could do it with a needle." |
 | [Cloud](#cloud) | [Panic](#afflict) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who spreads panic could spread worse with this." |
 | [Drip](#drip) | [Rising Tempo](#pressure) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who never stops hitting would never stop drinking with this." |
+| [Cloud Nine](#cloud-nine) | [Scar Tissue](#rally) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who knew how could carry a healing cloud into a fight with this." |
 | [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
 | [Snowplow](#snowplow) | Shield Surf | A shield in either hand | "Somebody surfing on this could take everyone along." |
 | [Discus](#discus) | [Throw](#heavy) | A shield in either hand | "A brawler could throw this." |
+| [Grind](Combat.md#shield-surf) | Shield Surf | A shield with a metal rim, in either hand | "Somebody who knew how could ride a handrail with this." |
+| [Springboard](#springboard) | [Step In](#rally) | A shield in either hand | "Somebody who knew how could throw a friend over a wall with this." |
+| [Bank Shot](#bank-shot) | [Coin Flip](#finisher) | A shield in either hand, with a gun or a weapon to throw | "Somebody who knew how could bounce one shot off a shield through every marked foe with this." |
 | [Toro](#toro) | [Challenge](#parry) | A worn [cloak](Accessories.md#cloak) | "Somebody good at parrying could make a bull of a foe with this." |
 | [Empty Coat](#empty-coat) | [Afterimage](#dodge) | A worn [cloak](Accessories.md#cloak) | "Somebody hard to hit could leave this standing in their place." |
+| [Updraft](#updraft) | [Quake Leap](#afflict) | A worn [cloak](Accessories.md#cloak) | "Somebody who knew how could rise on the heat of a fire with this." |
+| [Kite](#kite) | [Vault](#dodge) | A worn [cloak](Accessories.md#cloak) | "Somebody who knew how could glide with this." |
 | [Sun Flash](#sun-flash) | [Stare Down](#parry) | A bright shield in either hand or a bright worn chestplate | "Somebody good at parrying could throw the sun with this." |
+| [Return Salvo](#return-salvo) | [Answer](#parry) | A suit [gun mount](Exosuit.md#gun-mounts) with a gun in it | "Somebody who knew how could answer a parry with every gun they carry with this." |
+| [Broadside](#broadside) | [Planted](#heavy) | A suit [gun mount](Exosuit.md#gun-mounts) with a gun in it | "Somebody who knew how could fire every gun at once with this." |
+| [Split Fire](#split-fire) | [Double Booked](#finisher) | A suit [gun mount](Exosuit.md#gun-mounts) with a gun in it | "Somebody who knew how could shoot at several marked foes at once with this." |
+| [Scissor](#scissor) | [Bind](#parry) | [Exo Gloves](Exosuit.md#exo-gloves) with a [Module Blade](Exosuit.md#blades) | "Somebody who knew how could catch a weapon between two blades with this." |
+| [Mincer](#mincer) | [Flurry](#pressure) | [Exo Gloves](Exosuit.md#exo-gloves) with a [Module Blade](Exosuit.md#blades) | "Somebody who knew how could have their blades follow every blow with this." |
+| [Reaper](#reaper) | [Slide](#dodge) | [Exo Gloves](Exosuit.md#exo-gloves) with a [Module Blade](Exosuit.md#blades) | "Somebody who knew how could mow down a crowd at the ankles with this." |
+| [Overdrive](#overdrive) | [Frenzy](#pressure) | Powered [Exo Gloves](Exosuit.md#exo-gloves) | "Somebody who knew how could run their suit gloves far past what they were made for with this." |
+| [Warm Body](#warm-body) | [Afterimage](#dodge) | An [Exosuit](Exosuit.md) with a Module Mask in the chest | "Somebody who knew how could send heat seekers after a copy with this." |
+| [Jump Lead](#jump-lead) | [On Your Feet](#rally) | An [Exosuit](Exosuit.md) with a [battery](Battery.md) in it | "Somebody who knew how could top up a friend in the middle of a fight with this." |
+| [Pogo](#pogo) | [Quake Leap](#afflict) | Boots with a Module Spring | "Somebody who knew how could bounce from foe to foe with this." |
+| [Spring Heel](#spring-heel) | [Kick](#pressure) | Boots with a Module Spring | "Somebody who knew how could turn a long drop into a kick with this." |
+| [Pinball](#pinball) | [Wall Kick](#dodge) | Boots with a Module Spring | "Somebody who knew how could bounce from wall to wall with this." |
+| [Rodeo](#rodeo) | [Grab](#tank) | Boots with [spurs](Armor.md#fittings) | "Somebody who knew how could ride a beast into its friends with this." |
+| [Ice Line](#ice-line) | [Slide](#dodge) | Boots colder than freezing | "Somebody who knew how could freeze a path across water with this." |
+| [Blast Jump](#blast-jump) | [Quake Leap](#afflict) | Boots with a hard sole or plating, and an explosive in either hand | "Somebody who knew how could jump on an explosion with this." |
+| [Cling](#cling) | [Wall Kick](#dodge) | Talons, clawed gloves or an ice axe | "Somebody who knew how could hang on a wall with this." |
+| [Kickback](#kickback) | [Vault](#dodge) | A loaded [gun](Guns.md) with a strong kick | "Somebody who knew how could fly backward on a gunshot with this." |
+| [Emplacement](#emplacement) | [Planted](#heavy) | A [gun](Guns.md) with a bipod | "Somebody who knew how could leave a gun behind and fire it from somewhere else with this." |
+| [Crossfire](#crossfire) | [Flurry](#pressure) | A one-handed [gun](Guns.md) in each hand | "Somebody who knew how could empty two pistols into a crowd while on the move with this." |
+| [Pole Vault](#pole-vault) | [Vault](#dodge) | A weapon with a long haft, or a [staff](Staff.md) | "Somebody who knew how could vault a wall with this." |
+| [Skewer](#skewer) | [Barge](#tank) | A long thrusting weapon | "Somebody who knew how could run a foe through and carry it into a wall with this." |
+| [Rotor](#rotor) | [Whirl](#afflict) | A weapon with a wide head | "Somebody who knew how could hang in the air like a spinning seed with this." |
+| [Follow the Blade](#follow-the-blade) | [Leave It In](#heavy) | A melee weapon or staff with thaumium alienis in it | "Somebody who knew how could step to wherever their weapon went with this." |
+| [Toll](#toll) | [Discharge](#parry) | A weapon guard or shield of bronze or bell metal | "Somebody who knew how could ring a parried blow out like a bell with this." |
+| [Lightning Rod](#lightning-rod) | [Discharge](#parry) | A rod, or a weapon head or staff, that conducts well | "Somebody who knew how could call the lightning down and keep it with this." |
+| [Burrow](#burrow) | [Slip Through](#dodge) | A drill | "Somebody who knew how could tunnel under a foe with this." |
+| [Through the Floor](#through-the-floor) | [Pile Driver](#heavy) | A pick or mining hammer | "Somebody who knew how could drop through the floor onto whoever is below with this." |
+| [Grave](#grave) | [Undermine](#afflict) | A shovel | "Somebody who knew how could bury a foe to the waist where they stand with this." |
+| [Fan](#fan) | [Smoke Step](#dodge) | A shield, shovel or broad hammer | "Somebody who knew how could sweep a cloud of gas back where it came from with this." |
+| [Fungo](#fungo) | [Home Run](#heavy) | A charge in the off hand and a weapon in the main hand | "Somebody who knew how could bat a grenade across a field with this." |
+| [Powder Keg](#powder-keg) | [Uproot](#afflict) | A charge or explosive block in either hand | "Somebody who knew how could throw a lit keg at a crowd with this." |
+| [Chain Reaction](#chain-reaction) | [Flashpoint](#afflict) | A charge or explosive block in either hand | "Somebody who knew how could set off every explosive in the room at once with this." |
+| [Spill](#spill) | [Whirl](#afflict) | A bucket or tank of liquid | "Somebody who knew how could throw a bucket of anything over everyone around them with this." |
+| [Tripline](#tripline) | [Undermine](#afflict) | String, rope or wire in either hand | "Somebody who knew how could string a line across a doorway for the next one who runs in with this." |
+| [Spotlight](#spotlight) | [Challenge](#parry) | A lamp in hand, on your helm or on your pack | "Somebody who knew how could pin a foe in a beam of light with this." |
+| [Everything Must Go](#everything-must-go) | [Medley](#pressure) | A [backpack](Backpack.md#fittings) with a bandolier | "Somebody who knew how could throw everything they have with this." |
+| [Resupply](#resupply) | [With Me](#rally) | A [backpack](Backpack.md#fittings) with a bandolier, or a worn [quiver](Accessories.md#quiver) | "Somebody who knew how could keep a whole line shooting with this." |
+| [Muster](#muster) | [Pick on Me](#tank) | A horn, bell or [instrument](Accessories.md#instrument), held or worn | "Somebody who knew how could call their friends to the fight with this." |
+| [Listen](#listen) | [Size Up](#finisher) | Worn armor or a cloak with [sculk](Sculk.md) in it | "Somebody who knew how could hear a foe move behind a wall with this." |
+| [Toboggan](#toboggan) | [Slide](#dodge) | None | none |
 
-The five casts opened by a Module Thruster burn stamina, fuel from your pack and the suit's charge, with the [Jet flight](Exosuit.md#jet-flight) switch on or off. The suit needs a battery bay. With no power, nothing to burn or no air to burn it in, the cast is refused at no cost. Rocket Uppercut, Scorch, Air Step and Afterburner are also refused while you are staggered, riding or in a liquid.
+The casts opened by a Module Thruster burn stamina, fuel from your pack and the suit's charge, with the [Jet flight](Exosuit.md#jet-flight) switch on or off. The suit needs a battery bay. With no power, nothing to burn or no air to burn it in, the cast is refused at no cost. Rocket Uppercut, Scorch, Air Step and Afterburner are also refused while you are staggered, riding or in a liquid.
 
 The thrusters in the chest and the boots add their lift together, and a thruster in the legs adds none. A single thruster is weaker than a pair. The heavier you are, the slower you move, and thin air at height gives less thrust.
 
@@ -173,9 +232,29 @@ A cast: your exhaust closes a wound, with no hot piece in hand. It heals six hea
 - Whoever is healed takes the burn: two hearts, then fire for about 4 seconds. Fire resistance prevents it, and armor that cuts fire damage softens it.
 - It is refused on a wound of two hearts or less, unless the hurt one is immune to fire or has fire resistance.
 
+### Skim
+
+Hold the key while you slide or run fast to skate over water and other liquids, lava excepted. Your thrusters burn a little. Slow to a walk and you sink.
+
+### Dogfight
+
+Cast at a body in the air or above you. Your thrusters carry you to it and hang you beside it while your blows keep landing, and it stays up too.
+
+### Meteor
+
+Cast from well above a body you have marked to dive on it under thrust. The higher you start, the harder you hit. A miss costs you half the fall. Needs marked.
+
+### Backblast
+
+A burst of exhaust sends incoming shots back the way they came, and throws off and burns those close by.
+
+### Long Ball
+
+Cast at an ally to hurl them far with your thrusters. They take no harm from the fall, and can sneak to come straight down.
+
 ### Winch casts
 
-Seven casts run a line from a powered winch: a [Module Winch](Exosuit.md#upgrade-modules) in an exosuit's chest or in an [Exo Bracer](Exo_Bracer.md). A [Line Launcher](Bracer_Fittings.md#line-launcher) or a [grapple](Grapple.md) does not open them.
+Eleven casts run a line from a powered winch: a [Module Winch](Exosuit.md#upgrade-modules) in an exosuit's chest or in an [Exo Bracer](Exo_Bracer.md). A [Line Launcher](Bracer_Fittings.md#line-launcher) or a [grapple](Grapple.md) does not open them.
 
 - They cost stamina and the winch's charge. A suit's chest winch also heats the suit; a bracer's has no heat. With no power the cast is refused at no cost.
 - They are refused while you are staggered or riding.
@@ -221,6 +300,22 @@ Within 2 seconds of parrying a blow struck by hand, takes the weapon out of the 
 
 - A creature loses the weapon for good. It comes to you only as often as the creature would have dropped it, and otherwise breaks.
 - A player's weapon goes into their pack and cannot be used for 3 seconds. With a full pack it stays in their hand, unusable for that time.
+
+### Pendulum
+
+Hold the key while you look at a block above you. Your line catches it and you swing. Let go to fly off with all your speed.
+
+### Zipline
+
+Cast at a far block to string your line from where you stand. For 8 seconds you, and any ally who jumps up to it, ride toward that block, faster downhill. Sneak to drop off.
+
+### Harpoon
+
+With a barbed weapon in your main hand, throw it into a body on your line. Cast again to pull, and the lighter of you comes to the other. A player can be pulled once. After 8 seconds, or if the line is cut, the weapon comes back.
+
+### Tow
+
+Cast at an ally to offer them a line. If they jump, or look at you and move, they are pulled along behind you for 8 seconds. Sneaking lets go.
 
 ### Coil casts
 
@@ -314,7 +409,7 @@ Cast with a gun in your hand. Until your combo drops, each hit you land draws ab
 
 ### Dispenser casts
 
-Five casts run on a powered [Module Dispenser](Exosuit.md#upgrade-modules), in an exosuit's chest or in an [Exo Bracer](Exo_Bracer.md). A bracer needs no suit.
+Six casts run on a powered [Module Dispenser](Exosuit.md#upgrade-modules), in an exosuit's chest or in an [Exo Bracer](Exo_Bracer.md). A bracer needs no suit.
 
 - They cost stamina and charge. A suit's chest dispenser also heats the suit. With no power the cast is refused at no cost.
 - They use a [potion](Brewing_Stand.md) from your pack, the off hand first, and give the glass bottle back. A dud or faded potion is passed over.
@@ -346,6 +441,10 @@ A bottle is blown out as a cone of vapor 6 blocks long. It hangs for 4 seconds, 
 
 Until your combo drops, each hit you land gives you a sip of potion, an eighth of a bottle. You have 5 seconds to land the first hit. It ends when you run out of potion or charge. It costs 15 stamina. Rearms on a timer.
 
+### Cloud Nine
+
+A bottle from your pack becomes a cloud that follows you for 8 seconds. You, your allies and any foe inside get small doses of it.
+
 ### Toro
 
 A held cast, with a worn cloak: hold the cloak out for up to 2 seconds. You walk slowly and cannot strike. The first foe who strikes you by hand or charges into you runs through the cloak and out behind you, does no damage and is blind for 2 seconds (a player for 1). It costs 15 stamina, then 5 a second. Rearms on a timer. Leaves unaware.
@@ -361,6 +460,14 @@ A cast, with a worn cloak: your cloak comes off and stands where you are for 8 s
 - Right-click it to take it back early.
 - After 8 seconds it drops. It also drops if you die, log out or leave the dimension.
 - A dropped cloak does not despawn, and for 1 minute only you can pick it up. Picking it up puts it back on if your cloak slot is empty.
+
+### Updraft
+
+Hold the key over fire, lava, a lit campfire, magma or a burning body and your cloak carries you up. The higher you are above the heat, the weaker the lift. You can steer a little by looking.
+
+### Kite
+
+Hold the key in the air to fall slowly and glide the way you look. You keep your speed and lose a little of it over time. You cannot attack while you glide.
 
 ### Sun Flash
 
@@ -384,6 +491,188 @@ A cast, while you [Shield Surf](Combat.md#shield-surf): tip the shield's nose up
 
 - A body too heavy to ram still stops you, as does someone [Unmoved](#tank).
 - A player slips free after 1 second.
+
+### Springboard
+
+Hold while crouched, shield overhead. An ally who lands on your head or jumps off it is thrown high the way they were going and takes no harm from that fall. It works for up to three allies each time.
+
+### Bank Shot
+
+With a shield and a gun or a weapon to throw, your next shot within 3 seconds skips off the shield into a marked foe in sight, then carries on to up to three more marked foes. Needs marked.
+
+### Suit casts
+
+These run on [Exosuit](Exosuit.md) fittings.
+
+### Return Salvo
+
+Within 2 seconds of a clean parry, every gun on your mounts fires at whoever you parried. Rearms on a landed parry.
+
+### Broadside
+
+Every gun on your mounts fires at once where you look, and the recoil throws you backward. While [Planted](#heavy) holds, you stand your ground.
+
+### Split Fire
+
+Each gun on your mounts fires at a different marked body you can see, and guns left over share them. The marks stay. Needs marked.
+
+### Scissor
+
+Cast just after parrying a blow struck by hand. Your suit blades lock their weapon and wear down whichever edge is softer. An empty hand is only staggered. Rearms on a landed parry. Leaves staggered.
+
+### Mincer
+
+For 5 seconds, or as long as your combo holds, your suit blades strike again after each melee blow you land.
+
+### Reaper
+
+You slide with your blades at ankle height. Everything you pass is cut once and its legs are slowed for 2 seconds. Leaves staggered.
+
+### Overdrive
+
+Your powered suit gloves raise your attack speed until the battery runs out or the suit overheats. The suit heats up while they run. Cast again to stop.
+
+### Warm Body
+
+You leave a warm copy of yourself and turn cold. Creatures and thermal sights are drawn to the copy. It uses suit power. Leaves unaware.
+
+### Jump Lead
+
+Hold while looking at an ally close by. Charge flows from your suit battery into their suit, bracer or charged gear, and a little is lost as heat.
+
+### Boot and claw casts
+
+### Pogo
+
+Hold the key: every landing throws you up again and shakes those close by. Let go of sneak just as you land to bounce higher. Two misses in a row end it. You take no fall damage while it runs.
+
+### Spring Heel
+
+While the cast is in a slot, your sprung boots keep the height of your last fall for 10 seconds, and a fall while one is kept hurts half as much. The cast is a kick that releases it all, harder and farther for a higher fall.
+
+### Pinball
+
+For 6 seconds each wall kick is a fifth faster than the last, up to double, and you can kick again without landing.
+
+### Rodeo
+
+Hold at a creature bigger than you to climb on and steer it by looking. It attacks what it meets and soon throws you off, sooner if it is strong. Players, bosses and other players' pets cannot be ridden.
+
+### Ice Line
+
+Hold the key while you slide or run and water under and ahead of you freezes. The ice melts again by itself.
+
+### Blast Jump
+
+With a charge or other explosive in either hand, one goes off under your boots and throws you high. Your sole takes most of the hurt, and a harder sole takes more of it. Bodies close by are hurt and knocked away. No blocks break.
+
+### Cling
+
+Hold the key beside a wall in the air to hang on it. Jump to kick off, or let go to drop. Hanging drains stamina slowly. Glass, ice and other slick faces do not hold you.
+
+### Gun casts
+
+### Kickback
+
+Cast in the air to fire your gun where you look. The recoil throws you the other way.
+
+### Emplacement
+
+Sets your bipod gun down. Hold attack or use and it fires from there wherever you look, using what is loaded in it. Cast again to take it back. It comes back by itself after 20 seconds or if you go more than 24 blocks away.
+
+### Crossfire
+
+For 3 seconds both guns fire by themselves at the nearest foe in sight while you slide, vault, run or fall, using what is loaded in them. Standing still on the ground ends it.
+
+### Weapon and tool casts
+
+### Pole Vault
+
+Cast at a run to plant your weapon and go up and over, keeping your speed. A longer haft takes you higher.
+
+### Skewer
+
+You charge with your point out. The first body you meet is carried along on it for up to 14 blocks or 2 seconds. At a wall it is pinned for 3 seconds (a player for 1) and hurt by your speed. A body too heavy to carry stops you and takes the blow. Leaves pinned.
+
+### Rotor
+
+Hold the key in the air to whirl your weapon overhead. You sink slowly, drift where you look, and strike bodies beside you with each turn.
+
+### Follow the Blade
+
+Cast while your thrown or lodged weapon is out to go straight to it and take it back in hand. You take no fall damage on the way. Thaumium alienis is a [Thaumaturge](Mod_Thaumaturge.md) material.
+
+### Toll
+
+Cast after a parry has banked a blow for [Discharge](#parry). It rings out all around as sound, through walls, staggering foes more the closer they are. Creatures hear it. Leaves staggered.
+
+### Lightning Rod
+
+Hold in a thunderstorm under open sky. After 2 seconds lightning strikes you. It does you no harm, and counts as a parried blow that you can give back. The point has to conduct at least half as well as copper.
+
+### Burrow
+
+Cast on soft ground to go under for up to 2 seconds, unseen and safe from blows, and unable to strike, shoot, cast or use anything yourself. You move where you look, and come up under the nearest body, throwing it into the air. Stone ends the dig early.
+
+### Through the Floor
+
+You break the floor under you, three blocks wide, and drop through onto whoever is below, up to three floors or 8 blocks. Only what your tool can mine breaks, and it wears the tool and drops as mining does.
+
+### Grave
+
+Cast at a foe within 4 blocks standing on soft ground. They sink to the waist and are pinned for 3 seconds (a player for 1). In sand, gravel, mud or snow they keep sinking and choke. The ground is not changed. Leaves pinned.
+
+### Fan
+
+One sweep of a broad face drives smoke, gas, vapor, fire and light bodies ahead of you, up to 6 blocks away.
+
+### Thrown and carried casts
+
+### Fungo
+
+You toss the charge from your off hand up and bat it where you look. A heavier weapon sends it farther. It goes off by its own fuse, and one charge is used up.
+
+### Powder Keg
+
+You light the charge or block of explosive in your hand and hurl it. It explodes as it normally would, and one is used up.
+
+### Chain Reaction
+
+Everything explosive within 8 blocks goes off, nearest first, whether it is yours or theirs, along with flammable vapor. Charges, primed blocks, creepers, grenades and gas all count. Nothing you carry is used. A placed explosive goes off only where you could break it.
+
+### Spill
+
+You whirl a measure of liquid out of your bucket or tank in a ring 4 blocks wide. It does what that liquid does on touch: water wets and puts out fire, molten metal burns, oil leaves the ground slick. No liquid is placed, and a bucket is emptied.
+
+### Tripline
+
+Stretches a line to a block you look at within 10 blocks. It lasts 20 seconds and trips the first three foes who run through it; sneaking or walking foes pass. You can have one line at a time. Leaves staggered.
+
+### Spotlight
+
+Hold to shine a beam 14 blocks long where you look. Foes in it are blinded and outlined for you and your allies. Leaves marked.
+
+### Pack, horn and armor casts
+
+### Everything Must Go
+
+You throw one of each thing you can throw from your hotbar, one after another where you look. Pearls stay put.
+
+### Resupply
+
+For 10 seconds, allies close by with no rounds or arrows of their own take them from your hotbar, bandolier and quiver as they reload or shoot.
+
+### Muster
+
+You sound your horn or bell. For 10 seconds allies in earshot see where you are, and every foe you hit is marked for them. Creatures hear it. Leaves marked.
+
+### Listen
+
+Hold while standing still to see everything that moves within 20 blocks, even through walls, and mark the foes. Moving ends it. While you listen, sculk sensors and wardens nearby can hear your heart. Leaves marked.
+
+### Toboggan
+
+Hold the key by a staggered body to ride it along the ground, steering by looking. The ground hurts it the farther you go, and a wall hurts it the faster you go. A player throws you off after 1 second. Needs staggered.
 
 ## Heavy and light weapons
 

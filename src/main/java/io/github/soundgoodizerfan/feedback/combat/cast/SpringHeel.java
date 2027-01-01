@@ -35,6 +35,7 @@ public final class SpringHeel {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onFall(LivingFallEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || event.getDistance() <= FightTuning.HEEL_LEAST
+                || !CastState.of(p).slots().contains(SkillKey.SPRING_HEEL)
                 || !Skills.unlocked(p, SkillKey.SPRING_HEEL) || !Features.has(p, "spring_legs"))
             return;
         if (KEPT.get(p.getUUID()) != null)

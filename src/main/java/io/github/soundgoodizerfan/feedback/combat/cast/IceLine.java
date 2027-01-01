@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.core.Later;
 import io.github.soundgoodizerfan.feedback.combat.skill.Features;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
@@ -89,6 +90,11 @@ final class IceLine {
             return false;
         }
         lv.scheduleTick(at, Blocks.FROSTED_ICE, Mth.nextInt(p.getRandom(), MoveTuning.ICE_MELT_LEAST, MoveTuning.ICE_MELT_MOST));
+        // frosted ice never melts by itself in the dark
+        Later.in(MoveTuning.ICE_MELT_MOST * 5, () -> {
+            if (lv.isLoaded(at) && lv.getBlockState(at).is(Blocks.FROSTED_ICE))
+                lv.setBlockAndUpdate(at, Blocks.WATER.defaultBlockState());
+        });
         if (l.froze++ % 4 == 0) {
             lv.sendParticles(ParticleTypes.SNOWFLAKE, at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5, 3, 0.3, 0.05, 0.3, 0.01);
             lv.playSound(null, at, SoundEvents.GLASS_PLACE, net.minecraft.sounds.SoundSource.PLAYERS, 0.4f, 1.5f);

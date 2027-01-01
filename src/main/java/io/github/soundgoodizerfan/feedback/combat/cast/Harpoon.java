@@ -62,6 +62,7 @@ final class Harpoon {
         private final ThrownWeapon look;
         private final double length;
         private int pulling;
+        private boolean pulled;
 
         Joined(ServerPlayer p, LivingEntity body, ThrownWeapon look, double length) {
             super(p, body);
@@ -70,8 +71,9 @@ final class Harpoon {
         }
 
         boolean pull() {
-            if (Lines.busy(by) || WinchDrive.of(by) == null)
+            if (Lines.busy(by) || WinchDrive.of(by) == null || pulled && body instanceof Player) // a player is drawn once, a second at most
                 return Casts.refuse(by, "harpoon_pull");
+            pulled = true;
             pulling = ShowTuning.HARPOON_PULL_TICKS;
             if (body instanceof Player)
                 pulling /= 2;
