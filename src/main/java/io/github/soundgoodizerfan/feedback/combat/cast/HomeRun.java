@@ -33,6 +33,13 @@ final class HomeRun {
         return true;
     }
 
+    /** The speed {@code p}'s Home Run sends {@code t} off at, in blocks a tick. */
+    static double speed(ServerPlayer p, LivingEntity t) {
+        float heavy = p.getMainHandItem().isEmpty() ? 0f : Wielding.heaviness(p.getMainHandItem());
+        return Math.min(HeavyTuning.HOME_TOP, Mth.clamp(HeavyTuning.HOME_SPEED * (0.8 + 0.4 * heavy) * BodyMass.of(p) / BodyMass.of(t) * BodyMass.drag(t),
+                HeavyTuning.HOME_MIN, HeavyTuning.HOME_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p));
+    }
+
     private static void swing(ServerPlayer p, LivingEntity t) {
         ServerLevel lv = p.serverLevel();
         p.swing(InteractionHand.MAIN_HAND, true);
@@ -45,9 +52,7 @@ final class HomeRun {
         }
         if (!Casts.commit(p, t, Casts.blow(p) * HeavyTuning.HOME_SHARE) || !t.isAlive())
             return;
-        float heavy = p.getMainHandItem().isEmpty() ? 0f : Wielding.heaviness(p.getMainHandItem());
-        double speed = Math.min(HeavyTuning.HOME_TOP, Mth.clamp(HeavyTuning.HOME_SPEED * (0.8 + 0.4 * heavy) * BodyMass.of(p) / BodyMass.of(t) * BodyMass.drag(t),
-                HeavyTuning.HOME_MIN, HeavyTuning.HOME_MAX) * (1f + Stats.of(p, Stat.THROW_POWER)) * Casts.power(p));
+        double speed = speed(p, t);
         Vec3 v = p.getLookAngle().scale(speed);
         Casts.fling(t, v.x, Mth.clamp(v.y, Math.min(HeavyTuning.HOME_LIFT, speed * HeavyTuning.HOME_LIFT_SHARE), HeavyTuning.HOME_LIFT_MAX), v.z);
         t.setOnGround(false);

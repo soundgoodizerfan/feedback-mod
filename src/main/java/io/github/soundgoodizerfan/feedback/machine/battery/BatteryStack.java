@@ -125,6 +125,16 @@ public final class BatteryStack {
         return in * (1f - eff);
     }
 
+    /** The most Eu a tick these cells give. */
+    public static float outRate(CompoundTag t) {
+        return effectiveCapacity(t) / ElectricMachineTuning.BATTERY_DISCHARGE_TICKS;
+    }
+
+    /** The most Eu a tick these cells take. */
+    public static float inRate(CompoundTag t) {
+        return effectiveCapacity(t) / ElectricMachineTuning.BATTERY_CHARGE_TICKS;
+    }
+
     /** Puts {@code eu} straight into the cells (a gun's recoil dynamo), held to what they can hold. */
     public static void store(CompoundTag t, float eu) {
         t.putFloat("Charge", Math.min(effectiveCapacity(t), charge(t) + Math.max(0f, eu)));

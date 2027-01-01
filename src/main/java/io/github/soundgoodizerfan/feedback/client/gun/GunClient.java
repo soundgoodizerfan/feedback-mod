@@ -365,7 +365,8 @@ public final class GunClient {
                         SoundSource.PLAYERS, 0.6f, 1f, false);
                 MAIN.burstLeft = 0;
                 OFF.burstLeft = 0;
-            }
+            } else // nothing of your own: an ally's Resupply may still load it, which only the server knows
+                PacketDistributor.sendToServer(new GunReloadPayload(true));
         } else if (!reloadDown && reloadWasDown) {
             reloadUntilMs = 0;
             io.github.soundgoodizerfan.feedback.client.gun.GunMotion.reloadStop();

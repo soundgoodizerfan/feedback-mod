@@ -13,7 +13,7 @@
     {"stat": "footing", "amount": 0.05, "skill": {"id": "break_free", "rearm": "time"}},
     {"stat": "health", "amount": 1, "modifier": "ironfoot"},
     {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "barge", "rearm": "time", "leaves": ["staggered", "airborne"], "moves_you": true, "opens": [{"id": "afterburner", "rearm": "time", "needs_feature": "thrust", "leaves": ["pinned"], "moves_you": true}, {"id": "skewer", "rearm": "time", "needs_feature": "long_point", "moves_you": true, "leaves": ["pinned"]}]}},
-    {"stat": "carry", "amount": 8, "skill": {"id": "pick_on_me", "rearm": "time", "opens": [{"id": "lodestone", "rearm": "time", "needs_feature": "coil"}]}},
+    {"stat": "carry", "amount": 8, "skill": {"id": "pick_on_me", "rearm": "time", "opens": [{"id": "lodestone", "rearm": "time", "needs_feature": "coil"}, {"id": "muster", "rearm": "time", "needs_feature": "horn", "leaves": ["marked"]}]}},
     {"stat": "footing", "amount": 0.05},
     {"stat": "health", "amount": 1, "skill": {"id": "shield_wall", "rearm": "time", "leaves": ["staggered"]}},
     {"stat": "knockback_resistance", "amount": 0.05, "skill": {"id": "hook", "rearm": "time", "needs_feature": "hook", "leaves": ["pinned"]}},
