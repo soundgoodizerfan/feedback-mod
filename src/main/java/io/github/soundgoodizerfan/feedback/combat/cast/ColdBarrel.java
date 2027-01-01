@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.suit.PumpDrive;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
@@ -55,7 +56,7 @@ final class ColdBarrel {
         gun.set(FDataComponents.TEMPERATURE.get(), at - drawn);
         gun.set(FDataComponents.HEATED_AT.get(), p.level().getGameTime());
         d.run(p, PumpTuning.BARREL_EU);
-        PumpDrive.store(p, drawn * PumpTuning.BARREL_SUIT);
+        PumpDrive.store(p, new Tu(drawn * PumpTuning.BARREL_SUIT));
         Vec3 h = hand(p);
         p.serverLevel().sendParticles(ParticleTypes.SNOWFLAKE, h.x, h.y, h.z, 4, 0.1, 0.1, 0.1, 0.01);
         Feedback.LOGGER.info("[barrel] {}: {} to {} Tu", p.getScoreboardName(), at, at - drawn);

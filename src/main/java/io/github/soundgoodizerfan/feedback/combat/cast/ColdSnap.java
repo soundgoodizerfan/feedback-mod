@@ -54,7 +54,7 @@ final class ColdSnap {
         StateMoves.land(p, SkillKey.COLD_SNAP, t);
         boolean weapon = heat(p, d.power());
         if (!weapon)
-            PumpDrive.store(p, PumpTuning.SNAP_SUIT * k);
+            PumpDrive.store(p, new Tu(PumpTuning.SNAP_SUIT * k));
 
         Vec3 c = t.getBoundingBox().getCenter(), hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, -0.4, 0);
         CastFx.streak(p.serverLevel(), c, hand, CastFx.EMBER, 0.06f, 10);
@@ -65,15 +65,16 @@ final class ColdSnap {
         return true;
     }
 
-    /** Puts what was drawn off in the weapon, if it is metal. */
+    /** Puts what was drawn off in the weapon, if it is metal and not already hotter. */
     private static boolean heat(ServerPlayer p, float power) {
         ItemStack held = p.getMainHandItem();
         Material m = held.isEmpty() ? null : Coils.of(held);
         if (m == null || m.kind().filter(k -> k == Material.Kind.METAL).isEmpty() || held.getMaxStackSize() > 1)
             return false;
         float to = ItemHeat.warmLine(p.level()) + PumpTuning.SNAP_TU * power;
-        if (ItemHeat.get(held, p.level()).value() < to)
-            ItemHeat.set(held, new Tu(to), p.level());
+        if (ItemHeat.get(held, p.level()).value() >= to)
+            return false;
+        ItemHeat.set(held, new Tu(to), p.level());
         return true;
     }
 }

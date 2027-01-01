@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 import io.github.soundgoodizerfan.feedback.core.Transient;
 import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.suit.PumpDrive;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,8 +32,8 @@ public final class HeatSink {
     private static final class Sink {
         final long until;
         final float full;
-        /** The hurt held, and the Tu it put in the suit. */
-        float held, tu;
+        /** The hurt held, the Tu of it still in the suit, and how far over the air the suit last was. */
+        float held, tu, over;
         /** The last burn taken whole and when: burns come every tick, and a body is hurt by one in ten. */
         float last;
         long lastAt = -20;
@@ -88,7 +89,8 @@ public final class HeatSink {
         s.held += more;
         float tu = more * PumpTuning.SINK_TU;
         s.tu += tu;
-        PumpDrive.store(p, tu);
+        PumpDrive.store(p, new Tu(tu));
+        s.over += tu;
         CastFx.gather(p.serverLevel(), p.position().add(0, 1, 0), CastFx.EMBER, 1f, 8);
         CastFx.sound(p.serverLevel(), p.position(), SoundEvents.FIRE_EXTINGUISH, 0.35f, 1.3f + 0.5f * Math.min(1f, s.held / s.full));
     }
@@ -105,6 +107,11 @@ public final class HeatSink {
             blast(p);
             return;
         }
+        // what the suit has lost to the air since is no longer there to let go
+        float over = PumpDrive.over(p).value();
+        if (over < s.over)
+            s.tu *= over / s.over;
+        s.over = over;
         d.run(p, PumpTuning.SINK_TICK_EU);
         if (p.tickCount % 5 == 0)
             p.serverLevel().sendParticles(s.held >= PumpTuning.SINK_LEAST ? ParticleTypes.SMOKE : ParticleTypes.SNOWFLAKE, p.getX(), p.getY() + 1.2, p.getZ(), 2, 0.3, 0.3, 0.3, 0.01);
@@ -119,7 +126,7 @@ public final class HeatSink {
             CastFx.sound(lv, p.position(), SoundEvents.BEACON_DEACTIVATE, 0.5f, 1.6f);
             return;
         }
-        PumpDrive.release(p, s.tu);
+        PumpDrive.release(p, new Tu(s.tu));
         Vec3 eye = p.getEyePosition().add(0, -0.3, 0), look = p.getLookAngle();
         float hurt = Math.min(s.held, s.full) * PumpTuning.SINK_OUT;
         int hit = 0;

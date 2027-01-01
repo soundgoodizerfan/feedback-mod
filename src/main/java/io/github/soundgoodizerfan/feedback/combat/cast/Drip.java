@@ -30,8 +30,8 @@ final class Drip {
     private static boolean step(ServerPlayer p) {
         if (!Vials.has(p) || !DoserDrive.run(p, DoserTuning.SIP_EU))
             return false;
-        FluidStack sip = Vials.draw(p, PotionTuning.BOTTLE_MB / DoserTuning.SIPS);
-        Vials.dose(p, p, sip);
+        FluidStack sip = Vials.draw(p, Math.ceilDiv(PotionTuning.BOTTLE_MB, DoserTuning.SIPS));
+        Vials.inject(p, p, sip, 1f);
         CastFx.sound(p.serverLevel(), p.position(), SoundEvents.GENERIC_DRINK, 0.3f, 1.6f);
         Feedback.LOGGER.info("[drip] {}: {} mB", p.getScoreboardName(), sip.getAmount());
         return true;

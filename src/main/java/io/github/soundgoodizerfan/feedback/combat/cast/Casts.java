@@ -427,7 +427,7 @@ public final class Casts {
 
     /** Whether {@code c} may start now: stamina, and a rearmed technique (a suit cast waits on its own clock). */
     private static boolean canFire(ServerPlayer p, Cast c) {
-        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p))
+        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p) || c.id().equals("heat_sink") && HeatSink.on(p))
             return true;
         if (reflex(p, c)) {
             if (!Modifiers.answering(p))

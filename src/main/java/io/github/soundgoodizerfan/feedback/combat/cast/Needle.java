@@ -30,7 +30,7 @@ final class Needle {
         if (!DoserDrive.run(p, DoserTuning.BOTTLE_EU))
             return false;
         FluidStack bottle = Vials.whole(p);
-        Vials.dose(p, t, bottle, DoserTuning.NEEDLE_MOST);
+        Vials.inject(p, t, bottle, DoserTuning.NEEDLE_MOST);
         StateMoves.land(p, SkillKey.NEEDLE, t);
         if (t instanceof Mob m && m.isAlive())
             Evade.lose(m, p, DoserTuning.NEEDLE_UNNOTICED);

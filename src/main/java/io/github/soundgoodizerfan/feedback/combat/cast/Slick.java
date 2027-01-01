@@ -64,6 +64,8 @@ final class Slick {
     }
 
     private static final class Trail {
+        /** Who lays it, as they were: one who has died and come back lays no more. */
+        final ServerPlayer layer;
         final ServerLevel level;
         final FluidStack fluid;
         final boolean oil;
@@ -73,8 +75,9 @@ final class Slick {
         final Map<Integer, Long> slipped = new HashMap<>();
         int mb;
 
-        Trail(ServerLevel level, FluidStack fluid, boolean oil, int most) {
-            this.level = level;
+        Trail(ServerPlayer layer, FluidStack fluid, boolean oil, int most) {
+            this.layer = layer;
+            this.level = layer.serverLevel();
             this.fluid = fluid;
             this.oil = oil;
             this.most = most;
@@ -100,7 +103,7 @@ final class Slick {
             return false;
         FluidStack fluid = oil ? pour(p, first) : Vials.whole(p);
         int most = oil ? Math.max(1, DoserTuning.SLICK_PATCHES * Math.min(fluid.getAmount(), DoserTuning.SLICK_OIL_MB) / DoserTuning.SLICK_OIL_MB) : DoserTuning.SLICK_PATCHES;
-        TRAILS.put(p.getUUID(), new Trail(p.serverLevel(), fluid, oil, most));
+        TRAILS.put(p.getUUID(), new Trail(p, fluid, oil, most));
         CastFx.sound(p.serverLevel(), p.position(), SoundEvents.BOTTLE_EMPTY, 1f, 0.7f);
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_VEIL.get(), 0.5f, 1.4f);
         return true;
@@ -166,7 +169,7 @@ final class Slick {
             Trail t = en.getValue();
             long now = t.level.getGameTime();
             ServerPlayer p = t.level.getPlayerByUUID(en.getKey()) instanceof ServerPlayer here ? here : null;
-            if (now < t.laying && p != null)
+            if (now < t.laying && p == t.layer && p.isAlive())
                 lay(p, t, now);
             if (now % DoserTuning.SLICK_EVERY == 0)
                 look(p, t, now);

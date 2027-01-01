@@ -4,6 +4,9 @@ package io.github.soundgoodizerfan.feedback.suit;
 
 import org.jetbrains.annotations.Nullable;
 
+import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -28,13 +31,18 @@ public record PumpDrive(float power) {
         SuitServer.wind(p, eu);
     }
 
-    /** Leaves {@code tu} in the suit, toward its cut-out. */
-    public static void store(ServerPlayer p, float tu) {
-        SuitServer.warm(p, tu);
+    /** Leaves {@code heat} in the suit, toward its cut-out. */
+    public static void store(ServerPlayer p, Tu heat) {
+        SuitServer.warm(p, heat.value());
     }
 
-    /** Takes {@code tu} back out of the suit, whether or not it still runs. */
-    public static void release(ServerPlayer p, float tu) {
-        SuitServer.shed(p, tu);
+    /** Takes {@code heat} back out of the suit, whether or not it still runs. */
+    public static void release(ServerPlayer p, Tu heat) {
+        SuitServer.shed(p, heat.value());
+    }
+
+    /** How far over the air round it {@code p}'s suit is, 0 when it is no warmer. */
+    public static Tu over(ServerPlayer p) {
+        return new Tu(Math.max(0f, SuitServer.heatOf(p) - AmbientTable.at(p.level(), p.blockPosition()).value()));
     }
 }

@@ -87,7 +87,7 @@ final class VaporCloud {
         ServerLevel lv = c.level();
         var blower = lv.getPlayerByUUID(owner);
         int mb = c.fluid().getAmount() * DoserTuning.CLOUD_EVERY / DoserTuning.CLOUD_TICKS, n = 0;
-        for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(from, from.add(c.look().scale(c.length()))).inflate(c.length() * 0.5), LivingEntity::isAlive)) {
+        for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, new AABB(from, from.add(c.look().scale(c.length()))).inflate(c.length() * 0.5), e -> e.isAlive() && !e.isSpectator())) {
             Vec3 at = e.getBoundingBox().getCenter(), to = at.subtract(from);
             double d = to.length();
             if (d > c.length() + e.getBbWidth() / 2 || d < 0.5 || to.scale(1 / d).dot(c.look()) < DoserTuning.CLOUD_WIDE

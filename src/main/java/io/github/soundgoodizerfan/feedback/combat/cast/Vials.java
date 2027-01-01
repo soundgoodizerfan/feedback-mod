@@ -116,10 +116,14 @@ public final class Vials {
     static void dose(ServerPlayer p, LivingEntity body, FluidStack drawn, float most) {
         if (drawn.isEmpty())
             return;
-        ServerLevel lv = p.serverLevel();
-        PotionSpray.body(lv, p, body, drawn, drawn.getAmount(), most);
-        PotionSpray.landing(lv, p, body.position(), drawn, drawn.getAmount());
-        splash(lv, body.position().add(0, body.getBbHeight() * 0.6, 0), drawn);
+        inject(p, body, drawn, most);
+        splash(p.serverLevel(), body.position().add(0, body.getBbHeight() * 0.6, 0), drawn);
+    }
+
+    /** {@link #dose(ServerPlayer, LivingEntity, FluidStack, float)} with no bottle broken: nothing is seen or heard of it. */
+    static void inject(ServerPlayer p, LivingEntity body, FluidStack drawn, float most) {
+        PotionSpray.body(p.serverLevel(), p, body, drawn, drawn.getAmount(), most);
+        PotionSpray.landing(p.serverLevel(), p, body.position(), drawn, drawn.getAmount());
     }
 
     /** The bottle breaking: droplets in the potion's colour and glass. */
