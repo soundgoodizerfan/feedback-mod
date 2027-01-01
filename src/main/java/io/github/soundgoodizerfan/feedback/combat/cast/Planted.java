@@ -52,6 +52,12 @@ public final class Planted {
             STANDS.put(p.getUUID(), new Stand(p.position(), p.level().getGameTime()));
     }
 
+    /** Whether {@code p} stands planted now. */
+    static boolean holds(ServerPlayer p) {
+        Stand s = STANDS.get(p.getUUID());
+        return s != null && p.onGround() && p.level().getGameTime() - s.since() >= STILL_TICKS && Skills.unlocked(p, SkillKey.PLANTED);
+    }
+
     /** Run by {@code DamageResolver}, in its phase. */
     public static void onBlow(LivingIncomingDamageEvent event) {
         var source = event.getSource();

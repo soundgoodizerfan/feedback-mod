@@ -125,7 +125,7 @@ public final class SuitMounts {
         return out[0];
     }
 
-    private static List<Mount> mounts(ServerPlayer p) {
+    private static List<Mount> mounts(net.minecraft.world.entity.player.Player p) {
         List<Mount> out = new ArrayList<>();
         ItemStack[] pieces = {p.getItemBySlot(EquipmentSlot.HEAD), p.getItemBySlot(EquipmentSlot.CHEST), p.getItemBySlot(EquipmentSlot.LEGS),
                 p.getItemBySlot(EquipmentSlot.FEET), glove(p)};
@@ -172,6 +172,51 @@ public final class SuitMounts {
         double sin = Mth.sin(yaw), cos = Mth.cos(yaw);
         // forward is (-sin, cos); right is (-cos, -sin)
         return p.position().add(o[2] * -sin + o[0] * -cos, o[1], o[2] * cos + o[0] * -sin);
+    }
+
+    // --- the fight casts' view of the mounts ----------------------------------------------------
+
+    /** Whether {@code p} wears a mount with a gun in it; read off the worn stacks, so both sides answer alike. */
+    public static boolean armed(net.minecraft.world.entity.player.Player p) {
+        return !mounts(p).isEmpty();
+    }
+
+    /** Whether {@code piece} is a suit piece with a gun on a mount in one of its upgrade slots. */
+    public static boolean holdsGun(ItemStack piece) {
+        GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
+        if (d == null)
+            return false;
+        for (var socket : d.sockets().entrySet())
+            if (socket.getKey().startsWith("upgrade"))
+                for (GearBuild.Fill slot : socket.getValue()) {
+                    GearBuild md = slot.held().isEmpty() ? null : ModularStacks.build(slot.held());
+                    GearBuild.Fill held = md == null ? null : md.fill("mounted_gun");
+                    if (held != null && !held.held().isEmpty())
+                        return true;
+                }
+        return false;
+    }
+
+    /**
+     * Every mounted gun fires once, now, the {@code i}th at {@code at.apply(i)}: a fighter's own aim, which no circuit overrides (it still
+     * wanders by its noise). The same shot, supply, charge and heat as a volley.
+     *
+     * @return the summed recoil impulse of the guns that fired (kg m/s), negative when none did
+     */
+    public static float salvo(ServerPlayer p, java.util.function.IntFunction<Vec3> at) {
+        float[] worn = ExoSuit.of(p).mod(), mod = worn == null ? new float[SuitModules.SLOTS] : worn;
+        List<Mount> list = mounts(p);
+        float impulse = 0f;
+        boolean any = false;
+        for (int i = 0; i < list.size(); i++) {
+            Mount m = list.get(i);
+            var figures = m.gun.getItem() instanceof GunItem ? GunItem.figures(m.gun) : null;
+            if (shoot(p, m, mod, at.apply(i))) {
+                any = true;
+                impulse += figures == null ? 0f : figures.impulse();
+            }
+        }
+        return any ? impulse : -1f;
     }
 
     // --- firing ---------------------------------------------------------------------------------
@@ -230,6 +275,11 @@ public final class SuitMounts {
     }
 
     private static boolean shoot(ServerPlayer p, Mount m, float[] mod) {
+        return shoot(p, m, mod, null);
+    }
+
+    /** {@code aim} is the point to hit, or null for the volley's own aim (the look, or what a circuit picks). */
+    private static boolean shoot(ServerPlayer p, Mount m, float[] mod, Vec3 aim) {
         ItemStack gun = m.gun.copy();
         GunMechanism mech = gun.getItem() instanceof GunItem g ? g.mechanism() : null;
         if (mech == null)
@@ -245,7 +295,12 @@ public final class SuitMounts {
         float yaw = p.getYRot(), pitch = p.getXRot();
         float noise = SuitModules.noise(mod);
         // a circuit aims the mount: it picks the nearest hostile in range and line of sight, wide of it by its noise
-        if (SuitModules.hasCircuit(mod)) {
+        if (aim != null) {
+            Vec3 to = aim.subtract(origin);
+            float err = SuitModules.hasCircuit(mod) ? SuitTuning.MOUNT_AIM_NOISE_DEG * noise * (m.kind == 6 && palmBoss(m.piece) ? SuitTuning.PALM_BOSS_STEADY : 1f) : 0f;
+            yaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90f + (p.getRandom().nextFloat() - 0.5f) * 2f * err;
+            pitch = (float) -(Mth.atan2(to.y, Math.hypot(to.x, to.z)) * Mth.RAD_TO_DEG) + (p.getRandom().nextFloat() - 0.5f) * 2f * err;
+        } else if (SuitModules.hasCircuit(mod)) {
             double range = SuitTuning.MOUNT_AIM_BASE + SuitTuning.MOUNT_AIM_RANGE * (SuitModules.reachGain(mod) - 1f) / Math.max(1e-3f, SuitTuning.CIRCUIT_REACH);
             LivingEntity target = null;
             double best = range * range;

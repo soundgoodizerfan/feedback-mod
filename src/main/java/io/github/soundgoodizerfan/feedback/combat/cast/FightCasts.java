@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
 import io.github.soundgoodizerfan.feedback.combat.cast.Casts.Cast;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillKey;
 
 import net.minecraft.server.level.ServerPlayer;
 
@@ -16,7 +17,10 @@ final class FightCasts {
     private FightCasts() {
     }
 
-    static final List<Cast> ALL = List.of();
+    static final List<Cast> ALL = List.of(
+            new Cast(SkillKey.RETURN_SALVO, 20, ReturnSalvo::act),
+            new Cast(SkillKey.BROADSIDE, 25, Broadside::act),
+            new Cast(SkillKey.SPLIT_FIRE, 25, SplitFire::act));
 
     /** The casts a second press finishes, free and with no rearm, and whether that is what a press would do now. */
     static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of();

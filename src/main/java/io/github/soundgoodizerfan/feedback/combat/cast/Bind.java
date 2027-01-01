@@ -25,7 +25,8 @@ public final class Bind {
     private static final int AFTER = 40, TICKS = 60;
     private static final double REACH = 4;
 
-    private record Lock(LivingEntity foe, long until, Hobble.Held theirs, Hobble.Held own) {
+    /** {@code made} is the tick a lock that outlives its own cast was made (else -1): the cast's end, that tick, leaves it. */
+    private record Lock(LivingEntity foe, long until, Hobble.Held theirs, Hobble.Held own, long made) {
     }
 
     /** Whose blow each fighter last parried; each fighter's lock; and who holds each foe. */
@@ -59,20 +60,25 @@ public final class Bind {
             return Casts.refuse(p, "bind");
         PARRIED.remove(p.getUUID());
         int span = Casts.span(p, TICKS), ticks = Hobble.ticks(foe, Disorder.lasts(p, span));
-        foe.stopUsingItem();
         StateMoves.land(p, "bind", foe);
-        LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks, Hobble.pin(p, foe, span, 1), Hobble.put(p, ticks, 1)));
-        HOLDER.put(foe.getUUID(), p.getUUID());
+        lock(p, foe, span, ticks, -1);
         Vec3 mid = p.getEyePosition().add(foe.getEyePosition()).scale(0.5);
         CastFx.shards(p.serverLevel(), mid, CastFx.STEEL, 1.2f, 8);
         CastFx.sound(p.serverLevel(), mid, FSounds.CAST_GUARD.get(), 1f, 0.7f);
         return true;
     }
 
+    /** Holds {@code foe}'s weapon for {@code ticks}, legs and all: its blows do nothing and both stand. */
+    static void lock(ServerPlayer p, LivingEntity foe, int span, int ticks, long made) {
+        foe.stopUsingItem();
+        LOCKS.put(p.getUUID(), new Lock(foe, p.level().getGameTime() + ticks, Hobble.pin(p, foe, span, 1), Hobble.put(p, ticks, 1), made));
+        HOLDER.put(foe.getUUID(), p.getUUID());
+    }
+
     /** Lets go of whatever {@code p} has bound. */
     static void end(ServerPlayer p) {
         Lock l = LOCKS.get(p.getUUID());
-        if (l == null)
+        if (l == null || l.made() == p.level().getGameTime())
             return;
         LOCKS.remove(p.getUUID());
         HOLDER.remove(l.foe().getUUID());

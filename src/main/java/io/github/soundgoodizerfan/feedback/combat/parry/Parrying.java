@@ -438,6 +438,7 @@ public final class Parrying {
         io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.parried(defender, source);
         Rearms.on(defender, Rearm.PARRY);
         io.github.soundgoodizerfan.feedback.combat.cast.Casts.parried(defender, source, amount);
+        io.github.soundgoodizerfan.feedback.combat.cast.ReturnSalvo.parried(defender, attacker);
         if (Skills.unlocked(defender, SkillKey.ANSWER) && Rearms.ready(defender, "answer"))
             ANSWER_UNTIL.put(defender.getUUID(), defender.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
         float impact = amount * ParryTuning.WORK_PER_DAMAGE;

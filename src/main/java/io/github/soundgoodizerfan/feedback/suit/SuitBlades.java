@@ -75,6 +75,20 @@ public final class SuitBlades {
         return best;
     }
 
+    /** Whether {@code glove} is a working glove with a blade module, drawn or not. */
+    public static boolean fitted(ItemStack glove) {
+        return !glove.isEmpty() && !ModularStacks.broken(glove) && blade(glove) != null;
+    }
+
+    /** The hardness of the edge of {@code glove}'s blades (its edge factor read back to the hardness that made it), 0 with none. */
+    public static float hardness(ItemStack glove) {
+        float[] b = blade(glove);
+        if (b == null)
+            return 0f;
+        float share = Math.max(0.01f, Math.min(0.99f, (b[1] - SuitTuning.BLADE_EDGE_SOFT) / (SuitTuning.BLADE_EDGE_HARD - SuitTuning.BLADE_EDGE_SOFT)));
+        return ModularTuning.IRON_CLASS_HARDNESS * share / (1f - share);
+    }
+
     /** What the blades add to a blow: from the short end of the length to the long, times the edge. */
     public static float damage(ItemStack glove) {
         float[] b = blade(glove);
@@ -89,9 +103,7 @@ public final class SuitBlades {
         float[] b = blade(glove);
         if (b == null)
             return;
-        float share = Math.max(0.01f, Math.min(0.99f, (b[1] - SuitTuning.BLADE_EDGE_SOFT) / (SuitTuning.BLADE_EDGE_HARD - SuitTuning.BLADE_EDGE_SOFT)));
-        float edge = ModularTuning.IRON_CLASS_HARDNESS * share / (1f - share);
-        float over = Math.max(0f, io.github.soundgoodizerfan.feedback.combat.kick.Boot.struck(target) - edge);
+        float over = Math.max(0f, io.github.soundgoodizerfan.feedback.combat.kick.Boot.struck(target) - hardness(glove));
         int points = Math.round(SuitTuning.BLADE_WEAR + over * SuitTuning.BLADE_WEAR_PER_HARDNESS);
         if (points > 0)
             glove.hurtAndBreak(points, p.serverLevel(), p, item -> { });
