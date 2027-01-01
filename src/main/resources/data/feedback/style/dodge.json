@@ -18,7 +18,7 @@
     {"stat": "sprint", "amount": 0.04, "skill": {"id": "wall_kick", "rearm": "time", "opens": [{"id": "rail_run", "rearm": "time", "needs_feature": "coil_boots", "moves_you": true}, {"id": "pendulum", "rearm": "time", "needs_feature": "winch", "moves_you": true}, {"id": "cling", "rearm": "time", "needs_feature": "claws", "moves_you": true}, {"id": "pinball", "rearm": "time", "needs_feature": "spring_boots", "moves_you": true}]}},
     {"stat": "safe_fall", "amount": 1, "skill": {"id": "friendly_fire", "rearm": "time"}},
     {"stat": "quiet", "amount": 0.12, "modifier": "fade"},
-    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "smoke_step", "rearm": "time", "leaves": ["unaware"]}},
+    {"stat": "roll_rest", "amount": 0.05, "skill": {"id": "smoke_step", "rearm": "time", "leaves": ["unaware"], "opens": [{"id": "fan", "rearm": "time", "needs_feature": "broad_face"}]}},
     {"stat": "sprint", "amount": 0.04},
     {"stat": "safe_fall", "amount": 1, "skill": {"id": "afterimage", "rearm": "time", "leaves": ["unaware"], "opens": [{"id": "empty_coat", "rearm": "time", "needs_feature": "cloak", "leaves": ["unaware"]}, {"id": "warm_body", "rearm": "time", "needs_feature": "suit_mask", "leaves": ["unaware"]}]}},
     {"stat": "quiet", "amount": 0.12},

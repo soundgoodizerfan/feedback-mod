@@ -3,7 +3,7 @@
   "half": "offence",
   "order": 2,
   "levels": [
-    {"stat": "swing", "amount": 0.03, "skill": {"id": "flurry", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "mincer", "rearm": "time", "needs_feature": "suit_blades"}]}},
+    {"stat": "swing", "amount": 0.03, "skill": {"id": "flurry", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "mincer", "rearm": "time", "needs_feature": "suit_blades"}, {"id": "crossfire", "rearm": "time", "needs_feature": "two_pistols"}]}},
     {"stat": "swing", "amount": 0.03},
     {"stat": "combo_time", "amount": 4, "skill": {"id": "rising_tempo", "rearm": "time", "opens": [{"id": "drip", "rearm": "time", "needs_feature": "doser"}]}},
     {"stat": "combo_cost", "amount": 0.05},
@@ -20,7 +20,7 @@
     {"stat": "combo_cost", "amount": 0.05, "modifier": "neighbours"},
     {"stat": "combo_stamina", "amount": 0.04, "skill": {"id": "dead_to_rights", "rearm": "time"}},
     {"stat": "swing", "amount": 0.03},
-    {"stat": "combo_time", "amount": 4, "skill": {"id": "frenzy", "rearm": "time"}},
+    {"stat": "combo_time", "amount": 4, "skill": {"id": "frenzy", "rearm": "time", "opens": [{"id": "overdrive", "rearm": "time", "needs_feature": "powered_gloves"}]}},
     {"stat": "combo_cost", "amount": 0.05},
     {"stat": "combo_stamina", "amount": 0.04, "skill": {"id": "no_breathing_room", "rearm": "time"}}
   ]

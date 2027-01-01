@@ -50,7 +50,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public final class FumeCloud {
 
     private static final class Cloud {
-        final Vec3 at;
+        Vec3 at;
         int level;
         long until;
         /** Denser than air: it settled to the floor when let go. */
@@ -99,6 +99,13 @@ public final class FumeCloud {
     private static final String EXPOSURE = "FeedbackFume", AT = "FeedbackFumeAt";
 
     private FumeCloud() {
+    }
+
+    /** Drives the clouds {@code from} picks along by {@code by}. */
+    public static void blow(ServerLevel level, java.util.function.Predicate<Vec3> from, Vec3 by) {
+        for (Cloud c : CLOUDS.getOrDefault(level, List.of()))
+            if (from.test(c.at))
+                c.at = c.at.add(by);
     }
 
     /** Lets a cloud of strength {@code toxic} go at {@code at}; one already within a block grows to the stronger and lasts the longer. Server side. */

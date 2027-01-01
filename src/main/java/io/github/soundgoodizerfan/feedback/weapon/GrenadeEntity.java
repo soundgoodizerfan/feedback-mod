@@ -80,6 +80,12 @@ public class GrenadeEntity extends ThrowableItemProjectile {
             setDeltaMovement(v.scale(-0.2));
     }
 
+    /** Sets it off where it is, whatever its fuse says. */
+    public void detonate() {
+        if (level() instanceof ServerLevel server && !isRemoved())
+            explode(server);
+    }
+
     private void explode(ServerLevel server) {
         var packed = Blast.packed(getItem());
         discard();

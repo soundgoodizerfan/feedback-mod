@@ -209,6 +209,9 @@ public final class CoinShot {
      * the segment), and if so what the coin does. A struck coin is spent.
      */
     public static Result resolve(ServerLevel level, LivingEntity shooter, Vec3 from, Vec3 to, float roundMassMu, float roundHardness) {
+        if (io.github.soundgoodizerfan.feedback.combat.cast.BankShot.any()
+                && io.github.soundgoodizerfan.feedback.combat.cast.BankShot.turn(level, shooter) instanceof Result banked)
+            return banked;
         List<Coin> coins = COINS.get(shooter.getUUID());
         if (coins == null)
             return null;
@@ -269,7 +272,7 @@ public final class CoinShot {
     /** An arrow or thrown weapon meets a coin the way a round does: before it moves, the step it is about to take is swept past its owner's coins. */
     @SubscribeEvent
     public static void onArrowTick(EntityTickEvent.Pre event) {
-        if (COINS.isEmpty() && FLAT.isEmpty() || !(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel level))
+        if (COINS.isEmpty() && FLAT.isEmpty() && !io.github.soundgoodizerfan.feedback.combat.cast.BankShot.any() || !(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel level))
             return;
         Integer flat = FLAT.get(arrow);
         if (flat != null && arrow.tickCount >= flat) {
@@ -277,7 +280,7 @@ public final class CoinShot {
             arrow.setNoGravity(false);
         }
         // one stuck in a block keeps its last velocity, so ask the block, as vanilla does
-        if (!(arrow.getOwner() instanceof ServerPlayer p) || !COINS.containsKey(p.getUUID()) || !level.noCollision(arrow.getBoundingBox().inflate(0.06)))
+        if (!(arrow.getOwner() instanceof ServerPlayer p) || !COINS.containsKey(p.getUUID()) && !io.github.soundgoodizerfan.feedback.combat.cast.BankShot.any() || !level.noCollision(arrow.getBoundingBox().inflate(0.06)))
             return;
         var figures = arrow instanceof ThrownWeapon ? ModularStacks.figures(arrow.getWeaponItem()) : null;
         float mass = figures == null ? ARROW_MASS : Math.max(ARROW_MASS, figures.get(ModularFigures.Fig.MASS));

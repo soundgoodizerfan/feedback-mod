@@ -3,7 +3,7 @@
   "half": "defence",
   "order": 3,
   "levels": [
-    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "challenge", "rearm": "time", "opens": [{"id": "toro", "rearm": "time", "needs_feature": "cloak", "leaves": ["unaware"]}]}},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "challenge", "rearm": "time", "opens": [{"id": "toro", "rearm": "time", "needs_feature": "cloak", "leaves": ["unaware"]}, {"id": "spotlight", "rearm": "time", "needs_feature": "lamp", "leaves": ["marked"]}]}},
     {"stat": "guard_wear", "amount": 0.1},
     {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "riposte", "rearm": "parry", "leaves": ["marked"], "opens": [{"id": "disarm", "rearm": "parry", "needs_feature": "winch"}]}},
     {"stat": "parry_window", "amount": 1},
@@ -20,7 +20,7 @@
     {"stat": "parry_stamina", "amount": 2, "modifier": "banked"},
     {"stat": "guard_wear", "amount": 0.1, "skill": {"id": "stare_down", "rearm": "time", "opens": [{"id": "sun_flash", "rearm": "time", "needs_feature": "mirror", "leaves": ["unaware"]}]}},
     {"stat": "parry_stagger", "amount": 0.05},
-    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "discharge", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "toll", "rearm": "time", "needs_feature": "ringing_guard", "leaves": ["staggered"]}]}},
+    {"stat": "parry_stamina", "amount": 2, "skill": {"id": "discharge", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "toll", "rearm": "time", "needs_feature": "ringing_guard", "leaves": ["staggered"]}, {"id": "lightning_rod", "rearm": "time", "needs_feature": "lightning_point"}]}},
     {"stat": "guard_wear", "amount": 0.1},
     {"stat": "parry_stagger", "amount": 0.05, "skill": {"id": "reckoning", "rearm": "stagger", "leaves": ["staggered"]}}
   ]
