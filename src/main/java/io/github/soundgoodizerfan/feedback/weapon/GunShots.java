@@ -347,6 +347,8 @@ public final class GunShots {
     public static boolean trigger(ServerLevel level, Player shooter, net.minecraft.world.item.ItemStack gun,
                                   float yaw, float pitch, long nowMs, boolean aimed, InteractionHand hand) {
         GunMechanism mechanism = GunItem.mechanismOf(gun);
+        if (io.github.soundgoodizerfan.feedback.combat.cast.Kite.holds(shooter))
+            return false;
         // a gun built for a mount is fired by the mount, never by hand
         if (io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(gun))
             return false;

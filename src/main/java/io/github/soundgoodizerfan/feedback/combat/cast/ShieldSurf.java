@@ -214,7 +214,7 @@ public final class ShieldSurf {
 
     @SubscribeEvent
     public static void onAfterTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || p.getData(FCombat.SURF) == 0)
+        if (!(event.getEntity() instanceof ServerPlayer p) || p.getData(FCombat.SURF) == 0 || Grind.riding(p))
             return;
         Ride r = HELD.get(p.getUUID());
         String off = r == null ? "gone" : p.serverLevel() != r.level ? "dimension" : r.moved > DefenceTuning.SURF_TELEPORT ? "teleport" : barred(p);
@@ -305,7 +305,7 @@ public final class ShieldSurf {
         return false;
     }
 
-    private static void strike(ServerPlayer p, LivingEntity t, Vec3 way, double speed, float mine, float theirs, boolean carried) {
+    static void strike(ServerPlayer p, LivingEntity t, Vec3 way, double speed, float mine, float theirs, boolean carried) {
         t.invulnerableTime = 0;
         t.hurt(p.damageSources().playerAttack(p),
                 (float) (DefenceTuning.SURF_RAM_DAMAGE * speed * Mth.clamp(mine / ParryTuning.PLAYER_MASS, 1f, 2f)));
