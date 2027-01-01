@@ -113,7 +113,7 @@ public final class SuitMounts {
     }
 
     /** One mounted gun: where it sits, and where to write it back. */
-    private record Mount(ItemStack piece, String slotSocket, int slotPart, int kind, int pieceIndex, ItemStack module, ItemStack gun) {
+    private record Mount(ItemStack piece, String slotSocket, int slotPart, int kind, int pieceIndex, ItemStack module, ItemStack gun, int number) {
     }
 
     /** The worn exo glove, or empty. */
@@ -151,7 +151,7 @@ public final class SuitMounts {
                     ItemStack gun = held == null ? ItemStack.EMPTY : held.held();
                     if (kind == 0 || gun.isEmpty() || pieceOf(kind) != k)
                         continue;
-                    out.add(new Mount(piece, socket.getKey(), i, kind, k, slot.held(), gun));
+                    out.add(new Mount(piece, socket.getKey(), i, kind, k, slot.held(), gun, out.size()));
                 }
             }
         }
@@ -325,12 +325,13 @@ public final class SuitMounts {
             return false; // a prototype fires from a hand only
         Tu before = ItemHeat.get(gun, p.level());
         boolean fired;
-        io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(origin, m.pieceIndex * SuitModules.SLOTS + m.slotPart);
+        io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(origin, m.number);
         try {
             fired = mech.trigger(p.serverLevel(), p, gun, yaw, pitch, System.currentTimeMillis(), true, net.minecraft.world.InteractionHand.MAIN_HAND);
         } finally {
             io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(null);
         }
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.info("[mount] k={} slot={} {} fired={} left={} yaw={} pitch={} aim={} from={}", m.pieceIndex, m.slotPart, m.slotSocket, fired, GunAmmo.count(gun), yaw, pitch, aim, origin);
         if (!fired)
             return false;
         // the barrel sits against the suit: its heat goes into the suit's, and the gun stays at the heat it had
