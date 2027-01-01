@@ -6,6 +6,7 @@ Newest first. Player-facing changes only.
 
 - A new look for the cast HUD: white symbols on frosted glass, each with its style's color, and a segmented stamina bar. The new Hero layout, big panes in the bottom right corner, is the default. Card, Bar and Strip are redrawn to match, and Card and Strip sit below the status effect icons. Pick one with the Cast HUD button on the Equip tab of the skills screen (K).
 - Every skill on the skills screen has a one-color symbol in its style's color, in place of the painted icons.
+- The Equip tab lists the casts your gear opens under "From gear", together with those from rings, bangles and exo modules.
 - Fifty-five more casts opened by gear (see Skills, Casts opened by gear). Each is a skill you know plus a piece that can do more:
   - Fighting: Return Salvo, Broadside, Split Fire, Scissor, Mincer, Reaper, Pogo, Spring Heel, Warm Body, Dogfight, Meteor, Backblast, Rodeo, Everything Must Go and Toll.
   - Getting about: Grind, Toboggan, Updraft, Kite, Pendulum, Zipline, Skim, Ice Line, Blast Jump, Kickback, Pole Vault, Cling, Pinball, Follow the Blade, Burrow and Rotor.

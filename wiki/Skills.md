@@ -65,11 +65,11 @@ The furthest climbed style of your Defense half and of your Offense half make a 
 
 ### Equip tab
 
-Everything you have learned is listed by kind: **Casts**, **Modifiers**, **Always on** and **Worn gear** (casts granted by rings, bangles and exo modules while worn). A cast has a square icon, a modifier a diamond and an always-on skill a circle. A [cast opened by gear](#casts-opened-by-gear) is listed while you wear or hold that gear, and its panel names the skill it grows out of. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
+Everything you have learned is listed in the groups **Casts**, **Modifiers**, **Always on** and **From gear**. From gear holds the casts granted by rings, bangles and exo modules while worn, and every skill opened by gear you wear or hold. A cast has a square icon, a modifier a diamond and an always-on skill a circle. The panel of a [cast opened by gear](#casts-opened-by-gear) names its style, level and the skill it grows out of. Toboggan needs no gear and is listed under Casts. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
 
 Clicking an entry describes it in a panel on the right: its style and level, kind, stamina and rearm, socket, the [fight states](#fight-states) it needs and leaves, and its description. Pointing at a state's icon explains it. Pointing at an entry rings the ones it sets up or is set up by.
 
-- **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it. Worn gear casts are slotted the same way.
+- **Casts:** click a cast, then a slot; or press a cast key with the cast picked; or drag it onto a slot. With no cast picked, clicking a filled slot clears it. Casts under From gear are slotted the same way.
 - **Modifiers:** equip a learned modifier with the panel's **Equip** button, by clicking its socket while it is picked, or by dragging it onto the socket.
 
 ## Casts, keys and stamina

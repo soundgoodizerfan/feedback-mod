@@ -506,7 +506,7 @@ public class StyleScreen extends Screen {
                     Style.Skill k = l.skill().get();
                     boolean cast = Casts.find(k.id()) != null;
                     (cast ? casts : always).add(row(t.style() + "/" + n, t, n, k, cast ? k.id() : null, null, moveName(k.id()), k.id(), hue(t)));
-                    layOpened(k, t, n, unplaced, casts, always);
+                    layOpened(k, t, n, unplaced, casts, always, gear);
                 }
             }
         for (String id : worn)
@@ -519,16 +519,16 @@ public class StyleScreen extends Screen {
         y = group("screen.feedback.skills.group.casts", casts, cols, y);
         y = group("screen.feedback.skills.group.modifiers", mods, cols, y);
         y = group("screen.feedback.skills.group.always", always, cols, y);
-        y = group("screen.feedback.skills.worn", gear, cols, y);
+        y = group("screen.feedback.skills.group.gear", gear, cols, y);
         scroll.setMax(Math.max(0, y - (height - BAR_H)));
     }
 
-    /** Adds what {@code parent} opens, and what that opens in turn, taking each from {@code unplaced}. */
-    private void layOpened(Style.Skill parent, Style t, int level, List<String> unplaced, List<Row> casts, List<Row> always) {
+    /** Adds what {@code parent} opens, and what that opens in turn, taking each from {@code unplaced}. What is there only while its gear is goes under gear. */
+    private void layOpened(Style.Skill parent, Style t, int level, List<String> unplaced, List<Row> casts, List<Row> always, List<Row> gear) {
         for (Style.Skill k : parent.opens()) {
             if (unplaced.remove(k.id()))
-                (Casts.find(k.id()) != null ? casts : always).add(openedRow(k, t, level, hue(t)));
-            layOpened(k, t, level, unplaced, casts, always);
+                (k.needsFeature().isPresent() ? gear : Casts.find(k.id()) != null ? casts : always).add(openedRow(k, t, level, hue(t)));
+            layOpened(k, t, level, unplaced, casts, always, gear);
         }
     }
 
@@ -622,7 +622,7 @@ public class StyleScreen extends Screen {
         var c = r.cast() == null ? null : Casts.find(r.cast());
         infoName = font.split(r.name(), panelW() - 2 * PAD - BIG - 8);
         String kind = Component.translatable("screen.feedback.skills.kind." + (r.mod() != null ? "modifier" : r.cast() != null ? "cast" : "passive")).getString();
-        infoKind = fit((r.style() == null ? Component.translatable("screen.feedback.skills.worn").getString()
+        infoKind = fit((r.style() == null ? Component.translatable("screen.feedback.skills.group.gear").getString()
                 : Component.translatable("screen.feedback.skills.level", styleName(r.style().style()), r.level()).getString()) + ", " + kind, panelW() - 2 * PAD - BIG - 8);
         if (r.mod() != null)
             line(Component.translatable("screen.feedback.skills.socket", socketName(r.mod().slot)), SKIN.dim(), null, 0);
