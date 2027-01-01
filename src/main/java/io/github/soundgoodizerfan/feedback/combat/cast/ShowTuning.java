@@ -32,11 +32,11 @@ final class ShowTuning {
     static final double SPILL_REACH = 4;
 
     /** Fan: how far it reaches, how wide (dot of the look), the shove in blocks a tick, and the heaviest body it moves (Mu). */
-    static final double FAN_REACH = 6, FAN_WIDE = 0.5, FAN_PUSH = 0.9;
+    static final double FAN_REACH = 6, FAN_WIDE = 0.5, FAN_PUSH = 0.9, FAN_CARRY = 4;
     static final float FAN_LIGHT = 60f;
 
-    /** Tripline: its reach, ticks it lasts, how many it trips, and blocks a tick that counts as running. */
-    static final double TRIP_REACH = 10, TRIP_RUN = 0.2, TRIP_PUSH = 0.5;
+    /** Tripline: its reach, ticks it lasts, how many it trips, and blocks a tick that counts as running (a player, a creature). */
+    static final double TRIP_REACH = 10, TRIP_RUN = 0.25, TRIP_RUN_MOB = 0.09, TRIP_PUSH = 0.5;
     static final int TRIP_TICKS = 400, TRIP_MOST = 3;
     /** The impact a trip staggers with, in Work. */
     static final float TRIP_WORK = 60f;

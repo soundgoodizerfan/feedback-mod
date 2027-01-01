@@ -58,6 +58,12 @@ final class VaporCloud {
         return true;
     }
 
+    /** Drives the cones whose middle {@code from} picks along by {@code by}. */
+    static void blow(ServerLevel level, java.util.function.Predicate<Vec3> from, Vec3 by) {
+        CONES.replaceAll((owner, c) -> c.level() == level && from.test(c.from().add(c.look().scale(c.length() / 2)))
+                ? new Cone(c.level(), c.from().add(by), c.look(), c.length(), c.fluid(), c.since()) : c);
+    }
+
     /** Vapor through the cone, which now starts at {@code from}. */
     private static void show(Cone c, Vec3 from, double thick) {
         var wisp = ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF000000 | PotionSpray.colour(c.fluid()));

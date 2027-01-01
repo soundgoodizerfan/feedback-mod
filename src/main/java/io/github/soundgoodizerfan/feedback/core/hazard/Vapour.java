@@ -132,6 +132,35 @@ public final class Vapour {
         return FIELDS.computeIfAbsent(level, l -> new Field());
     }
 
+    /** The cells of gas within {@code reach} of {@code from} in that level. */
+    public static java.util.List<BlockPos> cells(ServerLevel level, net.minecraft.world.phys.Vec3 from, double reach) {
+        Field f = FIELDS.get(level);
+        if (f == null)
+            return java.util.List.of();
+        return f.cloud.keySet().stream().map(BlockPos::of).filter(c -> c.getCenter().distanceToSqr(from) <= reach * reach).toList();
+    }
+
+    /** A spark in the gas at {@code cell}: it flashes on the next step, as beside a flame. */
+    public static void spark(ServerLevel level, BlockPos cell) {
+        field(level).flame.add(cell.above().asLong());
+    }
+
+    /** Drives the gas in the cells {@code from} along by {@code by} blocks, where there is open air for it. */
+    public static void blow(ServerLevel level, java.util.function.Predicate<net.minecraft.world.phys.Vec3> from, net.minecraft.core.Vec3i by) {
+        Field f = FIELDS.get(level);
+        if (f == null)
+            return;
+        Map<Long, Float> moved = new HashMap<>();
+        f.cloud.entrySet().removeIf(e -> {
+            BlockPos c = BlockPos.of(e.getKey()), to = c.offset(by);
+            if (!from.test(c.getCenter()) || !level.isLoaded(to) || !level.getBlockState(to).isAir())
+                return false;
+            moved.merge(to.asLong(), e.getValue(), Float::sum);
+            return true;
+        });
+        moved.forEach((k, v) -> f.cloud.merge(k, v, (a, b) -> Math.min(HazardTuning.VAPOUR_CAP, a + b)));
+    }
+
     // --- the step ---------------------------------------------------------------------------
 
     @SubscribeEvent

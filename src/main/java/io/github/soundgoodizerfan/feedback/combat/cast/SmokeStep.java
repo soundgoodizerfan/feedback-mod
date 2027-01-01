@@ -55,6 +55,12 @@ final class SmokeStep {
         CastFx.sound(c.level(), c.at(), FSounds.CAST_VEIL.get(), 1f, 1f);
     }
 
+    /** Drives the clouds {@code from} picks along by {@code by}. */
+    static void blow(ServerLevel level, java.util.function.Predicate<Vec3> from, Vec3 by) {
+        CLOUDS.replaceAll(c -> c.level() == level && from.test(c.at())
+                ? new Cloud(c.owner(), c.level(), c.at().add(by), c.radius(), c.until(), c.ground()) : c);
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         if (CLOUDS.isEmpty())

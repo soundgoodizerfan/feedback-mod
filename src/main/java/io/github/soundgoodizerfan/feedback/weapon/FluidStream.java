@@ -212,6 +212,20 @@ public final class FluidStream {
     }
 
     /**
+     * What {@code mb} of {@code fluid} thrown over a body does to it on touch, as a stream of it with no force behind it would: it wets, scalds,
+     * freezes, eats, poisons or, if the body is alight and it burns, feeds the fire.
+     */
+    public static void splash(ServerLevel level, LivingEntity shooter, LivingEntity target, FluidStack fluid, int mb) {
+        Material m = material(fluid);
+        boolean potion = PotionFluids.is(fluid);
+        boolean water = fluid.is(FluidTags.WATER) || potion && PotionSpray.wet(fluid);
+        Figures f = Figures.of(m, FluidHeat.of(fluid).value(), m == null ? 1f : (float) m.density().muPerMb(), water);
+        hit(level, shooter, target, Vec3.ZERO, mb, 0f, f, target.isOnFire() && burnable(fluid), false);
+        if (potion)
+            PotionSpray.body(level, shooter, target, fluid, mb);
+    }
+
+    /**
      * The pilot's flame lights what it touches: a campfire or candle (an unlit block with the lit property, not waterlogged), a fire where
      * a flammable block is beside the tip, and a flammable block the tip is in (it catches, as tnt does). By tag and property, never by block.
      */

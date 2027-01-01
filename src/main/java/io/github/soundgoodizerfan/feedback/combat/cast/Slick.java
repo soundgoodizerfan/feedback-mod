@@ -76,13 +76,17 @@ final class Slick {
         int mb;
 
         Trail(ServerPlayer layer, FluidStack fluid, boolean oil, int most) {
+            this(layer, fluid, oil, most, DoserTuning.SLICK_LAY);
+        }
+
+        Trail(ServerPlayer layer, FluidStack fluid, boolean oil, int most, int lays) {
             this.layer = layer;
             this.level = layer.serverLevel();
             this.fluid = fluid;
             this.oil = oil;
             this.most = most;
             this.mb = fluid.getAmount();
-            this.laying = level.getGameTime() + DoserTuning.SLICK_LAY;
+            this.laying = level.getGameTime() + lays;
         }
     }
 
@@ -109,6 +113,22 @@ final class Slick {
         return true;
     }
 
+    /** Pools {@code fluid}, an oil, in a ring round the fighter: a trail already laid, that lasts, slips and burns as one. */
+    static void ring(ServerPlayer p, FluidStack fluid, double radius) {
+        Trail t = new Trail(p, fluid, true, 0, 0);
+        long until = t.level.getGameTime() + DoserTuning.SLICK_TICKS;
+        int patches = (int) Math.ceil(2 * Math.PI * radius / DoserTuning.SLICK_APART);
+        for (int i = 0; i < patches; i++) {
+            double a = 2 * Math.PI * i / patches;
+            Vec3 high = p.position().add(Math.cos(a) * radius, 1.5, Math.sin(a) * radius);
+            var ground = t.level.clip(new net.minecraft.world.level.ClipContext(high, high.add(0, -4, 0),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+            if (ground.getType() != net.minecraft.world.phys.HitResult.Type.MISS)
+                t.patches.add(new Patch(ground.getLocation(), until));
+        }
+        TRAILS.put(p.getUUID(), t);
+    }
+
     private static ItemStack first(ServerPlayer p) {
         if (usable(p, p.getOffhandItem()))
             return p.getOffhandItem();
@@ -123,7 +143,7 @@ final class Slick {
     }
 
     /** Whether {@code s} holds a liquid that is slippery and burns: thick, and slow to burn, which an explosive is not. */
-    private static boolean oily(ItemStack s) {
+    static boolean oily(ItemStack s) {
         IFluidHandler h = s.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
         if (h == null || h.getTanks() == 0 || h.getFluidInTank(0).isEmpty())
             return false;

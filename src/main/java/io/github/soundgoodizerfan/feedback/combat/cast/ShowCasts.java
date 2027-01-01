@@ -21,8 +21,14 @@ final class ShowCasts {
             new Cast(SkillKey.SKEWER, 25, Skewer::act),
             new Cast(SkillKey.HARPOON, 20, Harpoon::act),
             new Cast(SkillKey.FUNGO, 20, Fungo::act),
-            new Cast(SkillKey.POWDER_KEG, 25, PowderKeg::act));
+            new Cast(SkillKey.POWDER_KEG, 25, PowderKeg::act),
+            new Cast(SkillKey.CHAIN_REACTION, 30, ChainReaction::act),
+            new Cast(SkillKey.SPILL, 20, Spill::act),
+            new Cast(SkillKey.FAN, 15, Fan::act),
+            new Cast(SkillKey.TRIPLINE, 20, Tripline::act),
+            new Cast(SkillKey.GRAVE, 25, Grave::act),
+            new Cast(SkillKey.OVERDRIVE, 30, Overdrive::act));
 
     /** The casts a second press finishes, free and with no rearm, and whether that is what a press would do now. */
-    static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of(SkillKey.HARPOON, Harpoon::waiting);
+    static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of(SkillKey.HARPOON, Harpoon::waiting, SkillKey.OVERDRIVE, Overdrive::running);
 }
