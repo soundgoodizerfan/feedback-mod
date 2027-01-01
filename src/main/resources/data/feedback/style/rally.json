@@ -10,7 +10,7 @@
     {"stat": "bandaging", "amount": 0.05, "skill": {"id": "cauterize", "rearm": "time", "opens": [{"id": "exhaust_seal", "rearm": "time", "needs_feature": "thrust"}]}},
     {"stat": "healing_taken", "amount": 0.05},
     {"stat": "loose_time", "amount": 6, "skill": {"id": "on_your_feet", "rearm": "time", "opens": [{"id": "jolt", "rearm": "time", "needs_feature": "coil_cell"}]}},
-    {"stat": "healing_given", "amount": 0.05, "skill": {"id": "share_dose", "rearm": "time"}},
+    {"stat": "healing_given", "amount": 0.05, "skill": {"id": "share_dose", "rearm": "time", "opens": [{"id": "mist", "rearm": "time", "needs_feature": "doser"}]}},
     {"stat": "bandaging", "amount": 0.05, "modifier": "blood_price"},
     {"stat": "healing_taken", "amount": 0.05, "skill": {"id": "walk_it_off", "rearm": "time"}},
     {"stat": "loose_time", "amount": 6, "skill": {"id": "back_to_back", "rearm": "time"}},

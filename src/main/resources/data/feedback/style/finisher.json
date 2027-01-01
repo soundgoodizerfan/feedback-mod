@@ -7,7 +7,7 @@
     {"stat": "mark_time", "amount": 40},
     {"stat": "bank_share", "amount": 0.04, "skill": {"id": "exploit", "rearm": "strike", "needs": ["marked"], "consumes": true}},
     {"stat": "marked_damage", "amount": 0.03},
-    {"stat": "mark_time", "amount": 40, "skill": {"id": "quiet_kill", "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true}},
+    {"stat": "mark_time", "amount": 40, "skill": {"id": "quiet_kill", "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true, "opens": [{"id": "needle", "rearm": "time", "needs_feature": "doser", "needs": ["unaware"]}]}},
     {"stat": "bank_share", "amount": 0.04},
     {"stat": "marked_damage", "amount": 0.03, "skill": {"id": "weak_point", "rearm": "time"}},
     {"stat": "mark_time", "amount": 40, "skill": {"id": "opening", "rearm": "time"}},

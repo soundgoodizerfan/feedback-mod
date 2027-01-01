@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.combat.cast.Bind;
 import io.github.soundgoodizerfan.feedback.combat.cast.Brace;
 import io.github.soundgoodizerfan.feedback.combat.cast.Catching;
 import io.github.soundgoodizerfan.feedback.combat.cast.GritTeeth;
+import io.github.soundgoodizerfan.feedback.combat.cast.HeatSink;
 import io.github.soundgoodizerfan.feedback.combat.cast.HumanShield;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelCharms;
 import io.github.soundgoodizerfan.feedback.combat.cast.JewelStates;
@@ -88,7 +89,7 @@ public final class DamageResolver {
     }
 
     private static final List<Consumer<LivingIncomingDamageEvent>> AVOID = List.of(Rolling::onIncoming, Sliding::onIncoming, Bind::onIncoming, StaffGuard::onIncoming, Toro::onIncoming, Parrying::onIncoming,
-            Catching::onIncoming,
+            Catching::onIncoming, HeatSink::onIncoming,
             JewelCharms::onHurt);
     private static final List<Consumer<LivingIncomingDamageEvent>> REDIRECT = List.of(StepIn::onIncoming, HumanShield::onIncoming, Brace::onBraced, MarkAndFire::onDamage,
             Unmoved::onIncoming, Parrying::onAnswer);

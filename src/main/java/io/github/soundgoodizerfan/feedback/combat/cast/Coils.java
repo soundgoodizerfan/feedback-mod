@@ -45,7 +45,7 @@ final class Coils {
 
     /** What the piece {@code stack} is made of, or null. */
     @Nullable
-    private static Material of(ItemStack stack) {
+    static Material of(ItemStack stack) {
         Material m = Boot.wearingMaterial(stack);
         return m != null ? m : Material.find(MaterialTable.get().materials(), stack).map(Material.Located::material).orElse(null);
     }

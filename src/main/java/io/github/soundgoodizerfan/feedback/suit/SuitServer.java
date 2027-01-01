@@ -675,10 +675,15 @@ public final class SuitServer {
 
     /** The module figures of a chest winch under power, or null. */
     static float[] winch(ServerPlayer p) {
-        if (!live(p) || !gives(p, SuitCast.REEL))
+        return running(p, SuitCast.REEL, SuitModules.REEL);
+    }
+
+    /** The suit's module figures while it is live and its module {@code f}, which gives {@code c}, has power; else null. */
+    static float[] running(ServerPlayer p, SuitCast c, int f) {
+        if (!live(p) || !gives(p, c))
             return null;
         float[] m = ExoSuit.of(p).mod();
-        return m == null || m[SuitModules.REEL] <= 0f ? null : m;
+        return m == null || m[f] <= 0f ? null : m;
     }
 
     /** {@code eu} of winding on the chest winch: its charge and its heat, with the next tick's. */
@@ -701,6 +706,17 @@ public final class SuitServer {
         Run r = RUNS.get(p.getUUID());
         if (r != null && r.heat > 0f)
             r.heat += tu;
+    }
+
+    /** Takes {@code tu} back out of {@code p}'s suit, no lower than the air round it; a suit cut out by heat comes back once cool enough. */
+    static void shed(ServerPlayer p, float tu) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null || r.heat <= 0f)
+            return;
+        float amb = AmbientTable.at(p.level(), p.blockPosition()).value();
+        r.heat = Math.max(Math.min(r.heat, amb), r.heat - tu);
+        if (r.cut && r.heat < SuitTuning.RESUME_TU)
+            r.cut = false;
     }
 
     /** {@code ticks} ticks of {@link #lift} burned in one: their fuel, charge and heat for one hard push. */

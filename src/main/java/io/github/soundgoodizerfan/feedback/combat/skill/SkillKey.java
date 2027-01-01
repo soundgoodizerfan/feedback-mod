@@ -22,6 +22,14 @@ public final class SkillKey {
     public static final String BREAK_FREE = "break_free";
     public static final String CAN_OPENER = "can_opener";
     public static final String CATCH_FIELD = "catch_field";
+    public static final String CLOUD = "cloud";
+    public static final String COLD_BARREL = "cold_barrel";
+    public static final String COLD_SNAP = "cold_snap";
+    public static final String DRIP = "drip";
+    public static final String HEAT_SINK = "heat_sink";
+    public static final String MIST = "mist";
+    public static final String NEEDLE = "needle";
+    public static final String SLICK = "slick";
     public static final String CAUTERIZE = "cauterize";
     public static final String CHAIN_GANG = "chain_gang";
     public static final String CHALLENGE = "challenge";

@@ -55,6 +55,12 @@ public final class Vials {
         return drawn;
     }
 
+    /** A whole bottle from the pack, or with none left what is still in the opened one; empty if the fighter carries no live potion. */
+    static FluidStack whole(ServerPlayer p) {
+        FluidStack fresh = openBottle(p);
+        return fresh.isEmpty() ? draw(p, PotionTuning.BOTTLE_MB) : fresh;
+    }
+
     /** Whether a draw of any size would find a potion. */
     public static boolean has(ServerPlayer p) {
         return !OPEN.getOrDefault(p.getUUID(), FluidStack.EMPTY).isEmpty() || find(p) != null;
@@ -71,7 +77,7 @@ public final class Vials {
         return null;
     }
 
-    private static boolean live(ServerLevel lv, ItemStack s) {
+    static boolean live(ServerLevel lv, ItemStack s) {
         if (!s.is(FItems.POTION.get()))
             return false;
         var state = s.get(FDataComponents.POTION_STATE.get());

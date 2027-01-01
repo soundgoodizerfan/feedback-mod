@@ -226,6 +226,14 @@ public final class Casts {
             new Cast("slow_cooker", 15, SlowCooker::act, SlowCooker.HOLD),
             new Cast("rail_run", 15, false, RailRun::act),
             new Cast("jolt", 15, Jolt::act),
+            new Cast("cold_snap", 20, ColdSnap::act),
+            new Cast("heat_sink", 20, HeatSink::act),
+            new Cast("cold_barrel", 15, ColdBarrel::act),
+            new Cast("mist", 20, Mist::act),
+            new Cast("slick", 15, Slick::act),
+            new Cast("needle", 20, Needle::act),
+            new Cast("cloud", 20, VaporCloud::act),
+            new Cast("drip", 15, Drip::act),
             new Cast("exploit", 30, io.github.soundgoodizerfan.feedback.combat.skill.Weakness::exploit),
             new Cast("called_out", 30, CalledOut::act),
             new Cast("quiet_kill", 25, Finishers::quietKill),
@@ -330,7 +338,7 @@ public final class Casts {
 
     /** What {@code c} costs {@code p} now. */
     private static float cost(ServerPlayer p, Cast c) {
-        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p) || reflex(p, c) || c.hold() == null && Evade.free(p))
+        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p) || c.id().equals("heat_sink") && HeatSink.on(p) || reflex(p, c) || c.hold() == null && Evade.free(p))
             return 0f;
         return Combo.count(p) > 0 ? c.cost() * (1f - Stats.of(p, Stat.COMBO_COST)) : c.cost();
     }
@@ -392,9 +400,10 @@ public final class Casts {
         armed = true;
     }
 
-    /** Whether {@code c} is only being finished, which takes no rearm: Second coin's other coin, or a weapon left in a body. */
+    /** Whether {@code c} is only being finished, which takes no rearm: Second coin's other coin, a weapon left in a body, or the heat in a Heat Sink. */
     private static boolean followUp(ServerPlayer p, Cast c) {
-        return c.id().equals("coin_flip") && CoinShot.followUp(p) || c.id().equals("leave_it_in") && LeaveItIn.waiting(p);
+        return c.id().equals("coin_flip") && CoinShot.followUp(p) || c.id().equals("leave_it_in") && LeaveItIn.waiting(p)
+                || c.id().equals("heat_sink") && HeatSink.on(p);
     }
 
     /** One committed blow of a big cast on {@code t}. @return whether it landed: a guard or a miss is what {@link DoubleDown} is for */

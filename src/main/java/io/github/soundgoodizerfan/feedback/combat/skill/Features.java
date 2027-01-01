@@ -13,6 +13,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.suit.DoserDrive;
 import io.github.soundgoodizerfan.feedback.suit.ExoSuit;
 import io.github.soundgoodizerfan.feedback.suit.SuitModules;
 import io.github.soundgoodizerfan.feedback.suit.SuitServer;
@@ -54,9 +55,11 @@ public final class Features {
             case "staff" -> staff(main);
             case "thrust" -> who instanceof Player p && thrust(p);
             case "winch" -> who instanceof Player p && WinchDrive.fitted(p);
-            case "coil" -> coil(who.getItemBySlot(EquipmentSlot.CHEST), "chest", false);
-            case "coil_cell" -> coil(who.getItemBySlot(EquipmentSlot.CHEST), "chest", true);
-            case "coil_boots" -> coil(who.getItemBySlot(EquipmentSlot.FEET), "feet", false);
+            case "coil" -> fitted(who.getItemBySlot(EquipmentSlot.CHEST), "chest", SuitModules.COIL, false);
+            case "coil_cell" -> fitted(who.getItemBySlot(EquipmentSlot.CHEST), "chest", SuitModules.COIL, true);
+            case "coil_boots" -> fitted(who.getItemBySlot(EquipmentSlot.FEET), "feet", SuitModules.COIL, false);
+            case "pump" -> fitted(who.getItemBySlot(EquipmentSlot.CHEST), "chest", SuitModules.HEATPUMP, false);
+            case "doser" -> who instanceof Player p && DoserDrive.fitted(p);
             case "heavy" -> heavy(struck(who));
             case "quick" -> quick(who);
             case "light" -> !struck(who).isEmpty() && quick(who);
@@ -72,9 +75,11 @@ public final class Features {
             case "mirror" -> mirror(stack);
             case "thrust" -> thruster(stack);
             case "winch" -> winch(stack);
-            case "coil" -> coil(stack, "chest", false);
-            case "coil_cell" -> coil(stack, "chest", true);
-            case "coil_boots" -> coil(stack, "feet", false);
+            case "coil" -> fitted(stack, "chest", SuitModules.COIL, false);
+            case "coil_cell" -> fitted(stack, "chest", SuitModules.COIL, true);
+            case "coil_boots" -> fitted(stack, "feet", SuitModules.COIL, false);
+            case "pump" -> fitted(stack, "chest", SuitModules.HEATPUMP, false);
+            case "doser" -> fitted(stack, "chest", SuitModules.DISPENSER, false) || stack.is(FModular.EXO_BRACER.get()) && SuitModules.has(stack, SuitModules.DISPENSER);
             default -> false;
         };
     }
@@ -101,8 +106,8 @@ public final class Features {
         return (type.equip().equals("chest") || stack.is(FModular.EXO_BRACER.get())) && SuitModules.has(stack, SuitModules.WINCH);
     }
 
-    /** A field coil module, or the piece worn on {@code slot} with one fitted; with {@code cell}, one that holds a cell. */
-    private static boolean coil(ItemStack stack, String slot, boolean cell) {
+    /** A module of {@code mechanism}, or the piece worn on {@code slot} with one fitted; with {@code cell}, one that holds a cell. */
+    private static boolean fitted(ItemStack stack, String slot, int mechanism, boolean cell) {
         GearBuild d = ModularStacks.build(stack);
         GearType type = d == null ? null : GearData.known().types().get(d.type());
         ModularFigures f = type == null || ModularStacks.broken(stack) ? null : ModularStacks.figures(stack);
@@ -110,7 +115,7 @@ public final class Features {
             return false;
         int slots = type.behaviour().equals("held_module") ? 1 : Fig.ATTACHMENTS;
         for (int i = 0; i < slots; i++)
-            if (Math.round(f.get(Fig.att(i))) == SuitModules.COIL && f.get(Fig.pow(i)) > 0f && (!cell || (Math.round(f.get(Fig.sup(i))) & Fig.SUP_CELL) != 0))
+            if (Math.round(f.get(Fig.att(i))) == mechanism && f.get(Fig.pow(i)) > 0f && (!cell || (Math.round(f.get(Fig.sup(i))) & Fig.SUP_CELL) != 0))
                 return true;
         return false;
     }

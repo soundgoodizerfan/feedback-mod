@@ -372,8 +372,13 @@ public final class Wrist {
 
     /** The module figures of the bracer's winch under power, or null. */
     static float[] winch(ServerPlayer p) {
+        return running(p, SuitCast.REEL);
+    }
+
+    /** The module figures of the bracer while it is under power and gives {@code c}, or null. */
+    static float[] running(ServerPlayer p, SuitCast c) {
         Run r = RUNS.get(p.getUUID());
-        return r == null || !r.powered || (r.casts & SuitCast.REEL.bit()) == 0 || r.mod == null ? null : r.mod;
+        return r == null || !r.powered || (r.casts & c.bit()) == 0 || r.mod == null ? null : r.mod;
     }
 
     /** Whether {@code p} wears a bracer with a winch, from the stack itself: a client has no run. */

@@ -203,6 +203,7 @@ public final class Combo {
             return;
         Chase.hit(p, event.getEntity());
         MeleeStances.hit(p, event.getEntity());
+        Streak.hit(p);
         if (!Skills.unlocked(p, SkillKey.RISING_TEMPO))
             return;
         long now = p.level().getGameTime();
