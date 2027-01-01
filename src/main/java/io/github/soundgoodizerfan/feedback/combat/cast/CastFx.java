@@ -122,6 +122,11 @@ public final class CastFx {
         show(p.serverLevel(), (byte) 11, p.getId(), Vec3.ZERO, Vec3.ZERO, 0, 1f, life);
     }
 
+    /** {@code p} is not drawn at all for {@code life} ticks: gone under the ground. */
+    static void under(ServerPlayer p, int life) {
+        show(p.serverLevel(), (byte) 17, p.getId(), Vec3.ZERO, Vec3.ZERO, 0, 1f, life);
+    }
+
     /** {@code p}'s own shape left where they stand, fading. */
     static void ghost(ServerPlayer p, int rgb, int life) {
         show(p.serverLevel(), (byte) 12, p.getId(), Vec3.ZERO, Vec3.ZERO, rgb, 1f, life);

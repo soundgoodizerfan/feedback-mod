@@ -69,7 +69,7 @@ final class MoveTuning {
 
     /** Cling: how near a wall must be, the stamina spent each tick, and the slipperiness over which a face is too slick. */
     static final double CLING_NEAR = 0.35;
-    static final float CLING_DRAIN = 0.4f, CLING_SLICK = 0.7f;
+    static final float CLING_DRAIN = 0.3f, CLING_SLICK = 0.7f;
 
     /** Pinball: ticks it lasts, what each kick adds to the speed of the last, and the most. */
     static final int PINBALL_TICKS = 120;

@@ -76,6 +76,9 @@ public final class CastVisuals {
     /** Heat rising off the entity's hands and a red edge on its own screen. */
     public static final byte FRENZY = 16;
 
+    /** The entity itself is not drawn while this lasts. */
+    public static final byte UNDER = 17;
+
     private static final int MAX = 160, TRAIL_POINTS = 14;
 
     static final class Fx {
@@ -113,7 +116,7 @@ public final class CastVisuals {
         else if (f.kind == GHOST && level.getEntity(f.entity) instanceof LivingEntity e) {
             f.a = e.position();
             f.stance = CastMarks.Stance.of(e);
-        } else if (f.kind == CHARGE || f.kind == FRENZY)
+        } else if (f.kind == CHARGE || f.kind == FRENZY || f.kind == UNDER)
             LIVE.removeIf(o -> o.kind == f.kind && o.entity == f.entity);
         if (LIVE.size() >= MAX)
             LIVE.remove(0);
@@ -146,6 +149,15 @@ public final class CastVisuals {
             }
         }
         LIVE.removeIf(f -> f.age > f.life + (f.kind == TRAIL ? TRAIL_POINTS : 0));
+    }
+
+    @SubscribeEvent
+    public static void onBody(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
+        for (Fx f : LIVE)
+            if (f.kind == UNDER && f.entity == event.getEntity().getId()) {
+                event.setCanceled(true);
+                return;
+            }
     }
 
     @SubscribeEvent

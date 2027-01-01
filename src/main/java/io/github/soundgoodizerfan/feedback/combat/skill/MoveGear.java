@@ -7,7 +7,6 @@ import io.github.soundgoodizerfan.feedback.combat.cast.Touch;
 import io.github.soundgoodizerfan.feedback.combat.kick.Boot;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
-import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
@@ -17,6 +16,7 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialFacets;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
+import io.github.soundgoodizerfan.feedback.suit.SuitModules;
 import io.github.soundgoodizerfan.feedback.weapon.GunAmmo;
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
@@ -125,7 +125,7 @@ public final class MoveGear {
     }
 
     private static boolean sprung(ItemStack stack) {
-        return boots(stack) && ModularStacks.build(stack).fill("module_spring") != null;
+        return boots(stack) && (ModularStacks.build(stack).fill("module_spring") != null || SuitModules.has(stack, SuitModules.SPRING));
     }
 
     private static boolean kicking(ItemStack stack) {
