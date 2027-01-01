@@ -116,7 +116,7 @@ public final class Brace {
     /** The ropes on {@code body} but that of their own grapple. */
     private static java.util.List<Tether> ropes(LivingEntity body) {
         return body.getData(FCombat.TETHERS).all().stream()
-                .filter(t -> t.reelRate() != Tether.CARRY && !(((ServerLevel) body.level()).getEntity(t.sourceId()) instanceof Projectile own && own.getOwner() == body)).toList();
+                .filter(t -> t.reelRate() != Tether.CARRY && t.reelRate() != Tether.SWING && !(((ServerLevel) body.level()).getEntity(t.sourceId()) instanceof Projectile own && own.getOwner() == body)).toList();
     }
 
     /** Whether anything but their own grapple holds {@code body}. */

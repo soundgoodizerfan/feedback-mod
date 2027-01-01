@@ -20,7 +20,11 @@ final class MoveCasts {
             new Cast("grind", 15, Grind::act, Grind.HOLD),
             new Cast("toboggan", 15, Toboggan::act, Toboggan.HOLD),
             new Cast("updraft", 15, Updraft::act, Updraft.HOLD),
-            new Cast("kite", 10, Kite::act, Kite.HOLD));
+            new Cast("kite", 10, Kite::act, Kite.HOLD),
+            new Cast("pendulum", 20, Pendulum::act, Pendulum.HOLD),
+            new Cast("zipline", 25, Zipline::act),
+            new Cast("skim", 15, Skim::act, Skim.HOLD),
+            new Cast("ice_line", 10, IceLine::act, IceLine.HOLD));
 
     /** The casts a second press finishes, free and with no rearm, and whether that is what a press would do now. */
     static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of();
