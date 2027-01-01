@@ -560,7 +560,7 @@ Hold at a creature bigger than you to climb on and steer it by looking. It attac
 
 ### Ice Line
 
-Hold the key while you slide or run and water under and ahead of you freezes. The ice melts again by itself.
+Hold the key while you slide or run and water under and ahead of you freezes. The ice melts again by itself, within half a minute. Any armor boots are cold enough in a snowy place. Elsewhere chilled boots warm up in a second or two, unless a material in them is cold of itself, such as cursium.
 
 ### Blast Jump
 
@@ -574,7 +574,7 @@ Hold the key beside a wall in the air to hang on it. Jump to kick off, or let go
 
 ### Kickback
 
-Cast in the air to fire your gun where you look. The recoil throws you the other way.
+Cast in the air to fire your gun where you look. The recoil throws you the other way. A bolt action or automatic rifle kicks hard enough; a light carbine does not.
 
 ### Emplacement
 

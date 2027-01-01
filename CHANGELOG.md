@@ -9,6 +9,7 @@ Newest first. Player-facing changes only.
   - Getting about: Grind, Toboggan, Updraft, Kite, Pendulum, Zipline, Skim, Ice Line, Blast Jump, Kickback, Pole Vault, Cling, Pinball, Follow the Blade, Burrow and Rotor.
   - Setting up: Skewer, Harpoon, Fungo, Powder Keg, Chain Reaction, Spill, Fan, Tripline, Grave, Emplacement, Overdrive, Lightning Rod, Bank Shot, Through the Floor, Listen, Spotlight and Crossfire.
   - For allies: Springboard, Tow, Jump Lead, Resupply, Long Ball, Cloud Nine and Muster.
+- Volley fires every gun on an exosuit's mounts. It fired only the first before.
 
 ## 2026-12-31
 

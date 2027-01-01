@@ -331,7 +331,6 @@ public final class SuitMounts {
         } finally {
             io.github.soundgoodizerfan.feedback.weapon.GunShots.muzzle(null);
         }
-        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.info("[mount] k={} slot={} {} fired={} left={} yaw={} pitch={} aim={} from={}", m.pieceIndex, m.slotPart, m.slotSocket, fired, GunAmmo.count(gun), yaw, pitch, aim, origin);
         if (!fired)
             return false;
         // the barrel sits against the suit: its heat goes into the suit's, and the gun stays at the heat it had

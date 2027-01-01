@@ -128,7 +128,7 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 | **Battery bay** | chestplate | Adds a little armor; a more competent plate adds more. |
 | **Poleyn** | leggings | Raises durability; a more competent plate raises it more. |
 
-Boots open [casts](Skills.md#casts-opened-by-gear): spurs for [Rodeo](Skills.md#rodeo), a sole plate, plating or a hard plate for [Blast Jump](Skills.md#blast-jump), and boots colder than freezing for [Ice Line](Skills.md#ice-line).
+Boots open [casts](Skills.md#casts-opened-by-gear): spurs for [Rodeo](Skills.md#rodeo), a sole plate, plating or a hard plate for [Blast Jump](Skills.md#blast-jump), and boots colder than freezing, or any boots in a snowy place, for [Ice Line](Skills.md#ice-line).
 
 ## Accent
 
