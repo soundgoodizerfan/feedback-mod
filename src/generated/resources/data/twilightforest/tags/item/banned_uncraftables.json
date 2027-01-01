@@ -357,6 +357,10 @@
       "required": false
     },
     {
+      "id": "feedback:blast_chamber",
+      "required": false
+    },
+    {
       "id": "feedback:blast_furnace",
       "required": false
     },
@@ -1429,6 +1433,10 @@
       "required": false
     },
     {
+      "id": "feedback:exo_bracer_body",
+      "required": false
+    },
+    {
       "id": "feedback:exo_chest",
       "required": false
     },
@@ -2073,6 +2081,10 @@
       "required": false
     },
     {
+      "id": "feedback:kill_counter",
+      "required": false
+    },
+    {
       "id": "feedback:kiln",
       "required": false
     },
@@ -2198,6 +2210,10 @@
     },
     {
       "id": "feedback:light_meter",
+      "required": false
+    },
+    {
+      "id": "feedback:line_launcher",
       "required": false
     },
     {
@@ -4294,6 +4310,10 @@
     },
     {
       "id": "feedback:spring_mount",
+      "required": false
+    },
+    {
+      "id": "feedback:sprung_plate",
       "required": false
     },
     {
