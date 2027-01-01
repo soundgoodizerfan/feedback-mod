@@ -10,6 +10,7 @@ Newest first. Player-facing changes only.
   - Setting up: Skewer, Harpoon, Fungo, Powder Keg, Chain Reaction, Spill, Fan, Tripline, Grave, Emplacement, Overdrive, Lightning Rod, Bank Shot, Through the Floor, Listen, Spotlight and Crossfire.
   - For allies: Springboard, Tow, Jump Lead, Resupply, Long Ball, Cloud Nine and Muster.
 - Volley fires every gun on an exosuit's mounts. It fired only the first before.
+- A pommel can be made of an ender pearl or a synthetic pearl.
 
 ## 2026-12-31
 

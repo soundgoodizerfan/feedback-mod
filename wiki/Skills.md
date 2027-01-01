@@ -162,7 +162,7 @@ The table is grouped by gear.
 | [Pole Vault](#pole-vault) | [Vault](#dodge) | A weapon with a long haft, or a [staff](Staff.md) | "Somebody who knew how could vault a wall with this." |
 | [Skewer](#skewer) | [Barge](#tank) | A long thrusting weapon | "Somebody who knew how could run a foe through and carry it into a wall with this." |
 | [Rotor](#rotor) | [Whirl](#afflict) | A weapon with a wide head | "Somebody who knew how could hang in the air like a spinning seed with this." |
-| [Follow the Blade](#follow-the-blade) | [Leave It In](#heavy) | A melee weapon or staff with thaumium alienis in it | "Somebody who knew how could step to wherever their weapon went with this." |
+| [Follow the Blade](#follow-the-blade) | [Leave It In](#heavy) | A melee weapon with an ender pearl pommel, or a melee weapon or staff with xenium in it | "Somebody who knew how could step to wherever their weapon went with this." |
 | [Toll](#toll) | [Discharge](#parry) | A weapon guard or shield of bronze or bell metal | "Somebody who knew how could ring a parried blow out like a bell with this." |
 | [Lightning Rod](#lightning-rod) | [Discharge](#parry) | A rod, or a weapon head or staff, that conducts well | "Somebody who knew how could call the lightning down and keep it with this." |
 | [Burrow](#burrow) | [Slip Through](#dodge) | A drill | "Somebody who knew how could tunnel under a foe with this." |
@@ -600,7 +600,7 @@ Hold the key in the air to whirl your weapon overhead. You sink slowly, drift wh
 
 ### Follow the Blade
 
-Cast while your thrown or lodged weapon is out to go straight to it and take it back in hand. You take no fall damage on the way. Thaumium alienis is a [Thaumaturge](Mod_Thaumaturge.md) material.
+Cast while your thrown or lodged weapon is out to go straight to it and take it back in hand. You take no fall damage on the way. A [pommel](Composed_Parts.md) of an ender pearl or a [Synthetic Pearl](Synthetic_Pearl.md) is enough. Xenium is a [Thaumaturge](Mod_Thaumaturge.md) material.
 
 ### Toll
 

@@ -12,10 +12,12 @@
       "takes": [
         "@lump",
         "@gem",
-        "@board"
+        "@board",
+        "pearl"
       ],
-      "needs": [
-        "structural"
+      "any_needs": [
+        "structural",
+        "blink"
       ],
       "share": 3,
       "default_material": "feedback:wrought_iron"

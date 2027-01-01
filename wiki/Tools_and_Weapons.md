@@ -277,7 +277,7 @@ Beyond the parts of the pattern, a finished tool takes optional **fittings**, pu
 | Fitting | On | Does |
 | --- | --- | --- |
 | binding | blade, hammer, hand drill, bow, crossbow and the digging tools | Lashing where head meets handle: takes some of the shock. On a bow or crossbow, a stronger binding relieves more of the joint's strain. |
-| pommel | blade, hammer, axe, pickaxe | A knob, ball, wheel or counterweight at the butt that moves the weight toward your hand. |
+| pommel | blade, hammer, axe, pickaxe | A knob, ball, wheel or counterweight at the butt that moves the weight toward your hand. An ender pearl makes a pommel too, and opens [Follow the Blade](Skills.md#follow-the-blade). |
 | tip | blade, hammer and the digging tools | A hard piece set in the head. |
 | spring | blade, hammer | Wire or rod of metal. Right-click cocks it, the next blow lets it go for extra damage, then it resets for 1.5 seconds; a blade's release also lunges you forward. A sprung weapon is thrown faster. [Spring wear](#springs) is below. |
 | lanyard | blade, axe, hammer | A chain to the hand. Thrown, it reels what it hits and pulls the weapon weakly back at a cost in throw speed; held, a disarming shot cannot strip it. |

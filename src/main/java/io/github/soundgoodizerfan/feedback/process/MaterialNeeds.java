@@ -18,7 +18,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Unit;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 /**
- * What a role asks of a material, by name: a stated trait ({@code fibrous}), a built-in ({@code magnetic}, {@code edible}), a band of a
+ * What a role asks of a material, by name: a stated trait ({@code fibrous}), a built-in ({@code magnetic}, {@code edible}, {@code blink}: it has that perk), a band of a
  * figure's ladder ({@code hardness<=yielding}, {@code strength>=fair}, {@code heat_conduction:insulator}) or a composite that names a
  * use ({@code cushioning}). Ladders and composites are {@code data/feedback/trait_rule/<name>.json}, read once from the jar like
  * {@link FormShape}; the bands are absolute, so "soft" never means soft for a metal. A figure a material does not state is on no band.
@@ -115,6 +115,8 @@ public final class MaterialNeeds {
                 return m.propellant().isPresent();
             case "fluid":
                 return m.kind().filter(k -> k == Material.Kind.FLUID).isPresent();
+            case "blink":
+                return m.get(MaterialFacets.PERKS).containsKey(Material.Perk.BLINK);
             default:
         }
         Composite c = composites.get(need);
@@ -197,7 +199,7 @@ public final class MaterialNeeds {
             Ladder l = ladders.get(need.substring(0, at));
             return l != null && l.rank(need.substring(at + (eq == at ? 1 : 2))) >= 0;
         }
-        if (need.equals("magnetic") || need.equals("edible") || need.equals("propellant") || need.equals("fluid"))
+        if (need.equals("magnetic") || need.equals("edible") || need.equals("propellant") || need.equals("fluid") || need.equals("blink"))
             return true;
         Composite c = composites.get(need);
         if (c != null)
