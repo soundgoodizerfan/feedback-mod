@@ -1170,7 +1170,6 @@ Same source and licence as the batch above (free for any use, attribution apprec
 | `textures/gui/skill/rising_tempo.png` | `spell/soulwarden/galvanize.png` |
 | `textures/gui/skill/frenzy.png` | `spell/battlemage/tempest.png` |
 | `textures/gui/skill/catch_breath.png` | `spell/legacy/coldbuff.png` |
-| `textures/gui/skill/spring_heel.png` | `spell/legacy/bolster.png` |
 | `textures/gui/skill/kick.png` | `spell/legacy/feather_lash.png` |
 | `textures/gui/skill/breach_kick.png` | `spell/legacy/shield_charge.png` |
 | `textures/gui/skill/dropkick.png` | `spell/legacy/phoenix_down.png` |
