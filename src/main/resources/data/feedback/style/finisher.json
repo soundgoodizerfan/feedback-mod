@@ -5,7 +5,7 @@
   "levels": [
     {"stat": "marked_damage", "amount": 0.03, "skill": {"id": "size_up", "rearm": "time", "leaves": ["marked"], "opens": [{"id": "string_up", "rearm": "time", "needs_feature": "winch", "leaves": ["pinned"]}]}},
     {"stat": "mark_time", "amount": 40},
-    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "exploit", "rearm": "strike", "needs": ["marked"], "consumes": true}},
+    {"stat": "bank_share", "amount": 0.04, "skill": {"id": "exploit", "rearm": "strike", "needs": ["marked"], "consumes": true, "opens": [{"id": "meteor", "rearm": "time", "needs_feature": "thrust", "moves_you": true, "needs": ["marked"]}]}},
     {"stat": "marked_damage", "amount": 0.03},
     {"stat": "mark_time", "amount": 40, "skill": {"id": "quiet_kill", "rearm": "time", "needs": ["unaware", "disordered"], "consumes": true, "opens": [{"id": "needle", "rearm": "time", "needs_feature": "doser", "needs": ["unaware"]}]}},
     {"stat": "bank_share", "amount": 0.04},
@@ -20,7 +20,7 @@
     {"stat": "bank_share", "amount": 0.04, "modifier": "cull"},
     {"stat": "rebound", "amount": 4, "skill": {"id": "called_out", "rearm": "time", "needs": ["marked"]}},
     {"stat": "marked_damage", "amount": 0.03},
-    {"stat": "mark_time", "amount": 40, "skill": {"id": "double_booked", "rearm": "time"}},
+    {"stat": "mark_time", "amount": 40, "skill": {"id": "double_booked", "rearm": "time", "opens": [{"id": "split_fire", "rearm": "time", "needs_feature": "gun_mount", "needs": ["marked"]}]}},
     {"stat": "bank_share", "amount": 0.04},
     {"stat": "rebound", "amount": 4, "skill": {"id": "execute", "rearm": "time", "needs": ["pinned"], "consumes": true}}
   ]
