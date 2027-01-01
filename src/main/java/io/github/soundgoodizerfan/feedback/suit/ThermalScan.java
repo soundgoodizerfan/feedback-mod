@@ -87,9 +87,9 @@ final class ThermalScan {
         // 2. living things, by body-heat class (a long focal length sees a narrow cone, a short one all round)
         net.minecraft.world.phys.Vec3 look = p.getLookAngle();
         for (Entity e : near) {
-            if (out.size() >= cap || e.distanceToSqr(p) > rr || e.distanceToSqr(p) > 9 && e.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(look) < cosField || !(e instanceof LivingEntity living) || living.isSpectator() || living instanceof net.minecraft.world.entity.player.Player other && SuitServer.cloaked(other) || living.isInvisible() && !living.isCurrentlyGlowing())
+            if (out.size() >= cap || e.distanceToSqr(p) > rr || e.distanceToSqr(p) > 9 && e.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(look) < cosField || !(e instanceof LivingEntity living) || living.isSpectator() || living instanceof net.minecraft.world.entity.player.Player other && SuitServer.cloaked(other) || living.isInvisible() && !living.isCurrentlyGlowing() || io.github.soundgoodizerfan.feedback.combat.cast.WarmBody.cold(living))
                 continue;
-            float body = MobHeat.get().tu(e);
+            float body = io.github.soundgoodizerfan.feedback.combat.cast.WarmBody.warm(e) ? io.github.soundgoodizerfan.feedback.combat.cast.WarmBody.TU : MobHeat.get().tu(e);
             float veil = io.github.soundgoodizerfan.feedback.modular.trait.CamoNetting.signatureMult(living);
             if (veil < 1f) {
                 // netting leaves only a share of how far the body stands from ambient, and hides it under the scan's threshold

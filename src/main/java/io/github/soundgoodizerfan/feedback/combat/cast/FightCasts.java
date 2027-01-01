@@ -25,7 +25,11 @@ final class FightCasts {
             new Cast(SkillKey.MINCER, 30, Mincer::act),
             new Cast(SkillKey.REAPER, 25, Reaper::act),
             new Cast(SkillKey.POGO, 20, Pogo::act, Pogo.HOLD),
-            new Cast(SkillKey.SPRING_HEEL, 15, SpringHeel::act));
+            new Cast(SkillKey.SPRING_HEEL, 15, SpringHeel::act),
+            new Cast(SkillKey.WARM_BODY, 20, WarmBody::act),
+            new Cast(SkillKey.DOGFIGHT, 20, Dogfight::act),
+            new Cast(SkillKey.METEOR, 25, Meteor::act),
+            new Cast(SkillKey.BACKBLAST, 20, Backblast::act));
 
     /** The casts a second press finishes, free and with no rearm, and whether that is what a press would do now. */
     static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of();

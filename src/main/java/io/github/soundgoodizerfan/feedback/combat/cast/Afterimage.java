@@ -30,8 +30,14 @@ final class Afterimage extends ArmorStand {
     private static final int TICKS = 50;
     private static final double REACH = 16;
 
-    private Afterimage(ServerPlayer p) {
+    /** Ticks this one stands, and whether it gives off a living body's heat ({@link WarmBody}). */
+    private final int stands;
+    private final boolean warm;
+
+    private Afterimage(ServerPlayer p, int stands, boolean warm) {
         super(p.level(), p.getX(), p.getY(), p.getZ());
+        this.stands = stands;
+        this.warm = warm;
         setYRot(p.getYRot());
         yBodyRot = yHeadRot = p.getYRot();
         setShowArms(true);
@@ -47,12 +53,28 @@ final class Afterimage extends ArmorStand {
     }
 
     static void leave(ServerPlayer p) {
+        leave(p, TICKS, false);
+    }
+
+    static Afterimage leave(ServerPlayer p, int stands, boolean warm) {
         ServerLevel lv = p.serverLevel();
-        Afterimage copy = new Afterimage(p);
+        Afterimage copy = new Afterimage(p, stands, warm);
         lv.addFreshEntity(copy);
-        lure(p, copy, TICKS, REACH);
+        lure(p, copy, stands, REACH);
         CastFx.pulse(lv, p.position().add(0, 1, 0), Vec3.ZERO, CastFx.SHADOW, 1.2f, 8);
         CastFx.sound(lv, p.position(), FSounds.CAST_VEIL.get(), 0.8f, 1.4f);
+        return copy;
+    }
+
+    boolean warm() {
+        return warm;
+    }
+
+    /** The copy goes now. */
+    void fade() {
+        CastFx.shards((ServerLevel) level(), position().add(0, 1, 0), CastFx.SHADOW, 1.2f, 6);
+        release(this, REACH);
+        discard();
     }
 
     /** Every creature after {@code p} within {@code reach} goes for {@code decoy} instead, for {@code ticks}. */
@@ -79,11 +101,8 @@ final class Afterimage extends ArmorStand {
     @Override
     public void tick() {
         super.tick();
-        if (tickCount < TICKS)
-            return;
-        CastFx.shards((ServerLevel) level(), position().add(0, 1, 0), CastFx.SHADOW, 1.2f, 6);
-        release(this, REACH);
-        discard();
+        if (tickCount >= stands)
+            fade();
     }
 
     @Override

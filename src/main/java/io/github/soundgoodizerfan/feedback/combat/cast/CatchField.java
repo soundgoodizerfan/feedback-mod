@@ -147,7 +147,7 @@ public final class CatchField {
     }
 
     /** {@code a} is {@code p}'s shot now, though no more theirs to pick up than it was. What a player threw by hand stays the thrower's, since it goes back to them. */
-    private static void own(AbstractArrow a, ServerPlayer p) {
+    static void own(AbstractArrow a, ServerPlayer p) {
         if (a.getOwner() instanceof Player && (a instanceof ThrownWeapon || a instanceof ThrownTrident))
             return;
         AbstractArrow.Pickup before = a.pickup;

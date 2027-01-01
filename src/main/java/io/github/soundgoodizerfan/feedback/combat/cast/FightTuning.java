@@ -46,4 +46,25 @@ final class FightTuning {
     /** STAND-INS: Spring Heel's reach, and the damage and speed of the kick for each block kept. */
     static final double HEEL_REACH = 4, HEEL_SPEED = 0.6, HEEL_SPEED_PER = 0.08;
     static final float HEEL_PER = 0.7f;
+
+    // --- mask --------------------------------------------------------------------------------
+
+    /** STAND-INS: ticks the warm copy stands and you are cold, the charge to start and each tick. */
+    static final int WARM_TICKS = 60;
+    static final float WARM_EU = 300f, WARM_EU_TICK = 10f;
+
+    // --- thrusters ---------------------------------------------------------------------------
+
+    /** STAND-INS: how far Dogfight picks a body and how much higher than you counts as above, its speed, and how far off you hang. */
+    static final double DOGFIGHT_REACH = 12, DOGFIGHT_ABOVE = 1, DOGFIGHT_SPEED = 0.9, DOGFIGHT_BESIDE = 1.8;
+    /** STAND-INS: ticks Dogfight lasts, ticks between blows that keep it, and ticks a player it strikes is held up. */
+    static final int DOGFIGHT_TICKS = 60, DOGFIGHT_BEAT = 20, DOGFIGHT_PLAYER = 20;
+    /** STAND-INS: the least height Meteor dives from, its speed, its longest dive, and the damage each block fallen adds. */
+    static final double METEOR_HEIGHT = 4, METEOR_SPEED = 1.8;
+    static final int METEOR_TICKS = 60;
+    static final float METEOR_PER_BLOCK = 1.2f, METEOR_MISS = 0.5f;
+    /** STAND-INS: how far Backblast turns shots and pushes bodies, how hard, the burn's temperature and seconds, and the ticks of thrust it burns. */
+    static final double BACKBLAST_SHOTS = 5, BACKBLAST_BODIES = 3, BACKBLAST_PUSH = 1.1;
+    static final float BACKBLAST_TU = 600f, BACKBLAST_BURNS = 4f;
+    static final int BACKBLAST_BURST = 10;
 }

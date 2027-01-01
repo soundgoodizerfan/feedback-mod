@@ -1436,6 +1436,30 @@ public final class GunShots {
         return n;
     }
 
+    /**
+     * Turns every shot in flight that is within {@code radius} of {@code p} and coming at them back the way it came, theirs now; an ally's
+     * flies on. @return how many
+     */
+    public static int turnBack(ServerPlayer p, double radius) {
+        List<Shot> shots = LIVE.get(p.serverLevel());
+        int n = 0;
+        Vec3 mid = p.getBoundingBox().getCenter();
+        if (shots != null)
+            for (Shot s : shots) {
+                Vec3 to = mid.subtract(s.pos);
+                if (s.held != null || s.shooter == p || io.github.soundgoodizerfan.feedback.combat.Allies.of(p, s.shooter)
+                        || to.lengthSqr() > radius * radius || s.velocity.dot(to) <= 0)
+                    continue;
+                s.shooter = p;
+                s.gun = ItemStack.EMPTY; // the gun it left has no more part in what it does
+                s.maxLife = s.age + GunTuning.GUN_MAX_LIFE_TICKS;
+                s.pierced.clear();
+                loose(p.serverLevel(), s, s.velocity.scale(-1));
+                n++;
+            }
+        return n;
+    }
+
     /** Sends one plain shot from {@code from} with no gun and no report: a cast's, whose {@code move} leaves its states on who it hits. */
     public static void launch(ServerPlayer p, Vec3 from, Vec3 dir, GunFigures f, float hardness, boolean magnetic, int argb, String move) {
         Shot s = new Shot(p, from, dir.scale(f.muzzleSpeed()), f);
