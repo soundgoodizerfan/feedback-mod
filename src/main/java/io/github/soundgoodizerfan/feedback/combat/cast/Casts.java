@@ -156,7 +156,7 @@ public final class Casts {
     /** The wait code (see {@link Rearms#wait}) for a skill that needs a trait the held weapon lacks. */
     public static final int WRONG_GEAR = 4;
 
-    public static final List<Cast> ALL = List.of(
+    private static final List<Cast> OWN = List.of(
             new Cast("kick", 10, false, Casts::kick),
             new Cast("field_dressing", 0, FieldDressing::act, FieldDressing.HOLD),
             new Cast("staff_guard", 5, false, StaffGuard::act, StaffGuard.HOLD),
@@ -239,6 +239,26 @@ public final class Casts {
             new Cast("quiet_kill", 25, Finishers::quietKill),
             new Cast("flashpoint", 25, Flashpoint::act),
             new Cast("execute", 30, Finishers::execute));
+
+    public static final List<Cast> ALL = java.util.stream.Stream.of(OWN, MoveCasts.ALL, FightCasts.ALL, ShowCasts.ALL, TeamCasts.ALL).flatMap(List::stream).toList();
+
+    /** The casts a second press finishes, which is free and takes no rearm: a weapon left in a body, the heat in a Heat Sink. */
+    private static final java.util.Map<String, Predicate<ServerPlayer>> FINISH = new java.util.HashMap<>();
+
+    static {
+        FINISH.put("leave_it_in", LeaveItIn::waiting);
+        FINISH.put("heat_sink", HeatSink::on);
+        FINISH.putAll(MoveCasts.FINISH);
+        FINISH.putAll(FightCasts.FINISH);
+        FINISH.putAll(ShowCasts.FINISH);
+        FINISH.putAll(TeamCasts.FINISH);
+    }
+
+    /** Whether a press of {@code c} now would finish what an earlier one began. */
+    private static boolean finishes(ServerPlayer p, Cast c) {
+        Predicate<ServerPlayer> begun = FINISH.get(c.id());
+        return begun != null && begun.test(p);
+    }
 
     private Casts() {
     }
@@ -338,7 +358,7 @@ public final class Casts {
 
     /** What {@code c} costs {@code p} now. */
     private static float cost(ServerPlayer p, Cast c) {
-        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p) || c.id().equals("heat_sink") && HeatSink.on(p) || reflex(p, c) || c.hold() == null && Evade.free(p))
+        if (finishes(p, c) || reflex(p, c) || c.hold() == null && Evade.free(p))
             return 0f;
         return Combo.count(p) > 0 ? c.cost() * (1f - Stats.of(p, Stat.COMBO_COST)) : c.cost();
     }
@@ -400,10 +420,9 @@ public final class Casts {
         armed = true;
     }
 
-    /** Whether {@code c} is only being finished, which takes no rearm: Second coin's other coin, a weapon left in a body, or the heat in a Heat Sink. */
+    /** Whether {@code c} is only being finished, which takes no rearm: Second coin's other coin, or one of {@link #FINISH}. */
     private static boolean followUp(ServerPlayer p, Cast c) {
-        return c.id().equals("coin_flip") && CoinShot.followUp(p) || c.id().equals("leave_it_in") && LeaveItIn.waiting(p)
-                || c.id().equals("heat_sink") && HeatSink.on(p);
+        return c.id().equals("coin_flip") && CoinShot.followUp(p) || finishes(p, c);
     }
 
     /** One committed blow of a big cast on {@code t}. @return whether it landed: a guard or a miss is what {@link DoubleDown} is for */
@@ -427,7 +446,7 @@ public final class Casts {
 
     /** Whether {@code c} may start now: stamina, and a rearmed technique (a suit cast waits on its own clock). */
     private static boolean canFire(ServerPlayer p, Cast c) {
-        if (c.id().equals("leave_it_in") && LeaveItIn.waiting(p) || c.id().equals("heat_sink") && HeatSink.on(p))
+        if (finishes(p, c))
             return true;
         if (reflex(p, c)) {
             if (!Modifiers.answering(p))

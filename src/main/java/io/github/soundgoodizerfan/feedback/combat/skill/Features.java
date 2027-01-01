@@ -63,7 +63,7 @@ public final class Features {
             case "heavy" -> heavy(struck(who));
             case "quick" -> quick(who);
             case "light" -> !struck(who).isEmpty() && quick(who);
-            default -> false;
+            default -> MoveGear.has(who, feature) || FightGear.has(who, feature) || ShowGear.has(who, feature) || TeamGear.has(who, feature);
         };
     }
 
@@ -80,7 +80,7 @@ public final class Features {
             case "coil_boots" -> fitted(stack, "feet", SuitModules.COIL, false);
             case "pump" -> fitted(stack, "chest", SuitModules.HEATPUMP, false);
             case "doser" -> fitted(stack, "chest", SuitModules.DISPENSER, false) || stack.is(FModular.EXO_BRACER.get()) && SuitModules.has(stack, SuitModules.DISPENSER);
-            default -> false;
+            default -> MoveGear.carries(stack, feature) || FightGear.carries(stack, feature) || ShowGear.carries(stack, feature) || TeamGear.carries(stack, feature);
         };
     }
 

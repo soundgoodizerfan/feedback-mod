@@ -120,4 +120,61 @@ public final class SkillKey {
 
     /** Ids that only worn gear grants, so no style teaches them. */
     public static final java.util.Set<String> GEAR_ONLY = java.util.Set.of();
+
+    // Casts gear opens: MoveCasts, FightCasts, ShowCasts, TeamCasts.
+    public static final String BACKBLAST = "backblast";
+    public static final String BANK_SHOT = "bank_shot";
+    public static final String BLAST_JUMP = "blast_jump";
+    public static final String BROADSIDE = "broadside";
+    public static final String BURROW = "burrow";
+    public static final String CHAIN_REACTION = "chain_reaction";
+    public static final String CLING = "cling";
+    public static final String CLOUD_NINE = "cloud_nine";
+    public static final String CROSSFIRE = "crossfire";
+    public static final String DOGFIGHT = "dogfight";
+    public static final String EMPLACEMENT = "emplacement";
+    public static final String EVERYTHING_MUST_GO = "everything_must_go";
+    public static final String FAN = "fan";
+    public static final String FOLLOW_THE_BLADE = "follow_the_blade";
+    public static final String FUNGO = "fungo";
+    public static final String GRAVE = "grave";
+    public static final String GRIND = "grind";
+    public static final String HARPOON = "harpoon";
+    public static final String ICE_LINE = "ice_line";
+    public static final String JUMP_LEAD = "jump_lead";
+    public static final String KICKBACK = "kickback";
+    public static final String KITE = "kite";
+    public static final String LIGHTNING_ROD = "lightning_rod";
+    public static final String LISTEN = "listen";
+    public static final String LONG_BALL = "long_ball";
+    public static final String METEOR = "meteor";
+    public static final String MINCER = "mincer";
+    public static final String MUSTER = "muster";
+    public static final String OVERDRIVE = "overdrive";
+    public static final String PENDULUM = "pendulum";
+    public static final String PINBALL = "pinball";
+    public static final String POGO = "pogo";
+    public static final String POLE_VAULT = "pole_vault";
+    public static final String POWDER_KEG = "powder_keg";
+    public static final String REAPER = "reaper";
+    public static final String RESUPPLY = "resupply";
+    public static final String RETURN_SALVO = "return_salvo";
+    public static final String RODEO = "rodeo";
+    public static final String ROTOR = "rotor";
+    public static final String SCISSOR = "scissor";
+    public static final String SKEWER = "skewer";
+    public static final String SKIM = "skim";
+    public static final String SPILL = "spill";
+    public static final String SPLIT_FIRE = "split_fire";
+    public static final String SPOTLIGHT = "spotlight";
+    public static final String SPRING_HEEL = "spring_heel";
+    public static final String SPRINGBOARD = "springboard";
+    public static final String THROUGH_THE_FLOOR = "through_the_floor";
+    public static final String TOBOGGAN = "toboggan";
+    public static final String TOLL = "toll";
+    public static final String TOW = "tow";
+    public static final String TRIPLINE = "tripline";
+    public static final String UPDRAFT = "updraft";
+    public static final String WARM_BODY = "warm_body";
+    public static final String ZIPLINE = "zipline";
 }
