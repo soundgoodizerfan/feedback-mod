@@ -122,7 +122,7 @@ final class Slick {
         return !s.isEmpty() && (Vials.live(p.serverLevel(), s) || oily(s));
     }
 
-    /** Whether {@code s} holds a liquid that is slippery and burns: thick, and with no oxygen of its own, which would make it an explosive. */
+    /** Whether {@code s} holds a liquid that is slippery and burns: thick, and slow to burn, which an explosive is not. */
     private static boolean oily(ItemStack s) {
         IFluidHandler h = s.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
         if (h == null || h.getTanks() == 0 || h.getFluidInTank(0).isEmpty())
@@ -132,7 +132,7 @@ final class Slick {
         if (m == null || Fluids.phase(in.getFluid()) != FluidPhase.LIQUID)
             return false;
         var fire = m.get(MaterialFacets.COMBUSTION).orElse(null);
-        return fire != null && fire.flameTemperature().isPresent() && fire.oxygenBalance() <= 0f
+        return fire != null && fire.flameTemperature().isPresent() && fire.burnTicks().orElse(0) >= DoserTuning.SLICK_SLOW
                 && m.molten().viscosity().orElse(1f) >= DoserTuning.SLICK_THICK
                 && in.getFluidType().getTemperature(in) < HOT_KELVIN;
     }
@@ -197,7 +197,8 @@ final class Slick {
             all = all == null ? box : all.minmax(box);
         }
         if (t.oil)
-            spread(t, now);
+            for (int i = 0; i < DoserTuning.SLICK_RUN; i++)
+                spread(t, now);
         for (Entity e : t.level.getEntities((Entity) null, all, x -> x.isAlive() && !x.isSpectator())) {
             Patch on = under(t, e);
             if (on == null)

@@ -85,7 +85,7 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Twenty-four casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf, Snowplow, Slingshot and Rail Run. Without the skill, the gear's tooltip carries a hint.
+Thirty-two casts open when you know a skill and have the gear that suits it. They cost no level. Each takes its own cast slot, separate from the skill it grows out of. [Ironfoot](#tank) bars Rocket Uppercut, Scorch, Air Step, Afterburner, Shield Surf, Snowplow, Slingshot and Rail Run. Without the skill, the gear's tooltip carries a hint.
 
 | Cast | Skill | Gear | Tooltip hint without the skill |
 | --- | --- | --- | --- |
@@ -107,6 +107,14 @@ Twenty-four casts open when you know a skill and have the gear that suits it. Th
 | [Railcoin](#railcoin) | [Coin Flip](#finisher) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "Somebody who flips coins would try one down this." |
 | [Catch Field](#catch-field) | [Return Fire](#parry) | An [Exosuit](Exosuit.md) with a Module Coil in the chest | "Somebody good at parrying could stop bullets with this." |
 | [Rail Run](#rail-run) | [Wall Kick](#dodge) | An [Exosuit](Exosuit.md) with a Module Coil in the boots | "Somebody who kicks off walls could fly off iron ones in these." |
+| [Cold Snap](#cold-snap) | [Steam Burst](#afflict) | An [Exosuit](Exosuit.md) with a Module Heat Pump in the chest | "Somebody who makes steam could freeze a wet foe with this." |
+| [Heat Sink](#heat-sink) | [Grit Teeth](#tank) | An [Exosuit](Exosuit.md) with a Module Heat Pump in the chest | "Somebody who can take a beating could drink fire with this." |
+| [Cold Barrel](#cold-barrel) | [Walking Fire](#pressure) | An [Exosuit](Exosuit.md) with a Module Heat Pump in the chest | "Somebody who shoots on the move could keep a barrel cool with this." |
+| [Mist](#mist) | [Share Dose](#rally) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who shares a dose could share it with everyone with this." |
+| [Slick](#slick) | [Pocket Sand](#dodge) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who throws sand in eyes could grease the floor with this." |
+| [Needle](#needle) | [Quiet Kill](#finisher) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who kills quietly could do it with a needle." |
+| [Cloud](#cloud) | [Panic](#afflict) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who spreads panic could spread worse with this." |
+| [Drip](#drip) | [Rising Tempo](#pressure) | An [Exosuit](Exosuit.md) with a Module Dispenser in the chest, or an [Exo Bracer](Exo_Bracer.md) with one | "Somebody who never stops hitting would never stop drinking with this." |
 | [Shield Surf](Combat.md#shield-surf) | [Slide](#dodge) | A shield in either hand | "Somebody quick on their feet could ride this." |
 | [Snowplow](#snowplow) | Shield Surf | A shield in either hand | "Somebody surfing on this could take everyone along." |
 | [Discus](#discus) | [Throw](#heavy) | A shield in either hand | "A brawler could throw this." |
@@ -274,6 +282,69 @@ Near an iron or steel block, the coil in your boots throws you off it, about twi
 - Each block throws you once until you land.
 - The throw cancels the fall you have built up.
 - It is refused while you are [Unmoved](#tank).
+
+### Heat pump casts
+
+Three casts run on a [Module Heat Pump](Exosuit.md#upgrade-modules) in an exosuit's chest.
+
+- They cost stamina and the suit's charge, and heat the suit. With no charge, or with the suit cut out by heat, the cast is refused at no cost.
+- The pump's strength sets how long Cold Snap holds, how hot it leaves a weapon, how much Heat Sink takes and how fast Cold Barrel cools. A heat pump of a good heat conductor on four turns of copper wire gives full strength. A finer one adds up to half again to the weapon's heat, Heat Sink's room and Cold Barrel's cooling.
+
+### Cold Snap
+
+Your heat pump draws the heat out of the body you look at, up to 6 blocks off, and puts out any fire on it. It costs 20 stamina. Rearms on a timer.
+
+- A dry body is slowed for 3 seconds.
+- A wet one freezes where it stands for 2 seconds (a player for 1) and stays wet. It is left pinned.
+- The heat goes into the metal weapon in your hand, which is then hot enough for [Steam Burst](#afflict). It goes into your suit if you hold no metal weapon or the weapon is already that hot.
+- A body immune to freezing, or someone [Unmoved](#tank), is refused at no cost.
+
+### Heat Sink
+
+For up to 10 seconds, fire, lava and scalds heat your suit and do you no damage. Cast again to blast what it took out ahead as a scalding cone 5 blocks long. It costs 20 stamina; the second cast is free. Rearms on a timer.
+
+- A full-strength pump takes about 10 hearts of burning, and the cone deals four fifths of what it holds.
+- It also goes off by itself when it is full, when the 10 seconds end, or when the suit loses power or overheats.
+- The cone burns everyone in it, friends included.
+- The blast takes the heat it stored back out of the suit, less what the suit has already shed.
+
+### Cold Barrel
+
+Cast with a gun in your hand. Until your combo drops, each hit you land draws about a third of the gun's heat off and puts some of it into your suit. You have 5 seconds to land the first hit. It costs 15 stamina. Rearms on a timer.
+
+### Dispenser casts
+
+Five casts run on a powered [Module Dispenser](Exosuit.md#upgrade-modules), in an exosuit's chest or in an [Exo Bracer](Exo_Bracer.md). A bracer needs no suit.
+
+- They cost stamina and charge. A suit's chest dispenser also heats the suit. With no power the cast is refused at no cost.
+- They use a [potion](Brewing_Stand.md) from your pack, the off hand first, and give the glass bottle back. A dud or faded potion is passed over.
+- They take a whole bottle whatever the dispenser's dose setting. With no full bottle left, they use what remains of one already opened.
+
+### Mist
+
+One bottle is split evenly between you and every [ally](Combat.md#allies) in sight within 5 blocks. Up to five of you get a full dose each; with more, each gets less. It costs 20 stamina. Rearms on a timer.
+
+### Slick
+
+For 3 seconds you leave a trail on the ground behind you. Each part of it lasts 8 seconds. It uses the first potion or oil in your pack, the off hand first. It costs 15 stamina. Rearms on a timer.
+
+- A potion trail doses anyone else who steps in it, friend or foe, until the bottle is used up.
+- An oil trail makes foes who walk on it slip, stagger and slide on. [Allies](Combat.md#allies) and anyone [Unmoved](#tank) keep their footing.
+- Fire, or a burning body, lights an oil trail. The flame runs along it for a few seconds and burns anybody on it, you included.
+- Oil means any thick liquid that burns slowly, such as crude oil, heavy oil, diesel, soybean oil, bone oil or soul oil. Kerosene is too thin, and nitroglycerin burns too fast.
+- A trail takes a quarter of a bucket of oil, and less makes a shorter one. A vanilla-style bucket, which cannot pour a part, is emptied whole.
+
+### Needle
+
+A whole bottle goes into an unaware body within 3 blocks, lasting up to three times as long as a dose. The body does not notice. It costs 20 stamina. Rearms on a timer. Needs unaware.
+
+### Cloud
+
+A bottle is blown out as a cone of vapor 6 blocks long. It hangs for 4 seconds, drifting the way you blew it, and doses everyone in it, you included. A wall cuts it short. It costs 20 stamina. Rearms on a timer.
+
+### Drip
+
+Until your combo drops, each hit you land gives you a sip of potion, an eighth of a bottle. You have 5 seconds to land the first hit. It ends when you run out of potion or charge. It costs 15 stamina. Rearms on a timer.
 
 ### Toro
 
@@ -520,6 +591,7 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Sun Flash blinding, creature | 2 s | 3 s | 1 s |
 | Empty Coat | 8 s | 12 s | 4 s |
 | Snowplow | 4 s | 6 s | 2 s |
+| Cold Snap on a wet creature | 2 s | 3 s | 1 s |
 | Unmoved | 4 s | 6 s | 2 s |
 | Challenge radius | 10 blocks | 15 blocks | 5 blocks |
 | Hook pin | 2 s | 3 s | 1 s |
@@ -542,7 +614,7 @@ Wind-Up scales the main effect of each cast by 1.5 on a full hold and 0.5 on a t
 | Pocket Sand blinding, on sand | 3 s | 4.5 s | 1.5 s |
 | Flurry with a gun or bow | 3 shots | 5 shots | 2 shots |
 
-The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. Shake It Off, On Your Feet, Share Dose, Step In, Reel In, Slingshot, Rescue Line and Disarm work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
+The rest scale without a figure on the page. Cauterize takes that much more or less heat from the piece. Throw speed and the Bowling knock follow the hold, and Uproot throws faster and so farther. Drag In pulls harder or softer, and Walk Away deals more or less damage. Coin Flip's coin hangs 1.5 times or half as long. Barge charges longer or shorter and bodies fly harder or softer. Heat Sink holds more or less heat. Flurry with a gun or bow uses that much ammunition. Fastball throws faster or slower. Shake It Off, On Your Feet, Share Dose, Step In, Reel In, Slingshot, Rescue Line, Disarm, Cold Barrel, Mist, Slick, Needle, Cloud and Drip work the same on a tap and a full hold. The waits of Unmoved and Hamstring start when their effect ends.
 
 ### Pressure
 

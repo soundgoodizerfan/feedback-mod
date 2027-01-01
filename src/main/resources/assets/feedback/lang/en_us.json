@@ -15849,7 +15849,7 @@
   "skill.feedback.move.mist.desc": "Cast: your dispenser shares one potion from your pack evenly between you and every ally within five blocks. With up to five of you each gets a full dose; with more, each gets less.",
   "skill.feedback.move.mist.hint": "Somebody who shares a dose could share it with everyone with this.",
   "skill.feedback.move.slick": "Slick",
-  "skill.feedback.move.slick.desc": "Cast: for three seconds you leave a trail behind you, which lasts eight. It is the first potion or oil in your pack, the off hand first; a bucket of oil is emptied whole. A potion doses anybody else who steps in it until the bottle is used up. Oil, or any thick liquid that burns, makes foes who walk on it slip, and a flame runs along it and burns anybody, you too.",
+  "skill.feedback.move.slick.desc": "Cast: for three seconds you leave a trail behind you, which lasts eight. It is the first potion or oil in your pack, the off hand first. A potion doses anybody else who steps in it until the bottle is used up. Oil, or any thick liquid that burns slowly, makes foes who walk on it slip, and a flame runs along it and burns anybody, you too.",
   "skill.feedback.move.slick.hint": "Somebody who throws sand in eyes could grease the floor with this.",
   "skill.feedback.move.needle": "Needle",
   "skill.feedback.move.needle.desc": "Cast, at something unaware within three blocks: a whole potion from your pack goes into it, for up to three times as long as a dose. It does not notice.",

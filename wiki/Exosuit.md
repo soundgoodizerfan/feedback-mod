@@ -226,6 +226,20 @@ A powered Module Coil also opens [casts for skills you know](Skills.md#coil-cast
 - [Catch Field](Skills.md#catch-field), chest, with [Return Fire](Skills.md#parry).
 - [Rail Run](Skills.md#rail-run), boots, with [Wall Kick](Skills.md#dodge).
 
+A powered Module Heat Pump in the chest also opens [casts for skills you know](Skills.md#heat-pump-casts). They heat the suit and draw its charge:
+
+- [Cold Snap](Skills.md#cold-snap), with [Steam Burst](Skills.md#afflict).
+- [Heat Sink](Skills.md#heat-sink), with [Grit Teeth](Skills.md#tank).
+- [Cold Barrel](Skills.md#cold-barrel), with [Walking Fire](Skills.md#pressure).
+
+A powered Module Dispenser in the chest also opens [casts for skills you know](Skills.md#dispenser-casts). They heat the suit and draw its charge:
+
+- [Mist](Skills.md#mist), with [Share Dose](Skills.md#rally).
+- [Slick](Skills.md#slick), with [Pocket Sand](Skills.md#dodge).
+- [Needle](Skills.md#needle), with [Quiet Kill](Skills.md#finisher).
+- [Cloud](Skills.md#cloud), with [Panic](Skills.md#afflict).
+- [Drip](Skills.md#drip), with [Rising Tempo](Skills.md#pressure).
+
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
 A module fitted to a piece where its mechanism does nothing gives nothing there, and the diagnostic screen lists it as idle.

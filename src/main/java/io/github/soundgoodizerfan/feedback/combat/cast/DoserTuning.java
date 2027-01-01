@@ -32,10 +32,14 @@ final class DoserTuning {
     static final int SLICK_DOSE_MB = 25, SLICK_OIL_MB = 250;
     /** How thick a liquid must be, against water, to be slippery underfoot. */
     static final float SLICK_THICK = 4f;
+    /** How many ticks an oil takes to burn, at least. */
+    static final int SLICK_SLOW = 400;
     /** Slipping: the least speed (blocks a tick) that loses its footing, how far it is carried on, the stagger (Work), and ticks before the same body slips again. */
     static final double SLIP_SPEED = 0.04, SLIP_PUSH = 0.45;
     static final float SLIP_WORK = 60f;
     static final int SLIP_AGAIN = 30;
+    /** Patches on that a flame runs at each look. */
+    static final int SLICK_RUN = 3;
     /** Seconds a burning patch sets a body alight for. */
     static final float SLICK_FIRE = 3f;
 }
