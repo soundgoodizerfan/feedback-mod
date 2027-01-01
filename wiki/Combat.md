@@ -135,29 +135,33 @@ The stamina bar starts at **100** and [grows with training](#training-stamina). 
 
 ### Cast HUD
 
-The cast HUD shows your stamina bar and five cast slots. It has four layouts:
+The cast HUD shows your stamina bar and your filled cast slots. It has four layouts:
 
 | Layout | What it shows |
 | --- | --- |
-| Card (default) | A card in the top right corner: a chip for each slot, then the stamina bar |
-| Bar | The chips side by side above the hotbar, with the stamina bar under them |
-| Strip | A row of chips with a thin stamina bar, top right, with no card |
-| Hero | Frosted glass panes in the bottom right corner, with your stamina over them |
+| Hero (default) | Large leaning panes of frosted glass in the bottom right corner, with your stamina over them |
+| Card | A frosted glass list in the top right corner: a row for each cast with its symbol, name and key, and your stamina at the foot |
+| Bar | Small upright glass panes above the hotbar, with the stamina bar on top and your stamina number to its left |
+| Strip | Bare symbols in their style's color in the top right corner, with their keys and a thin stamina bar under them |
 
-The button at the top right of the skill screen's [Equip tab](Skills.md#equip-tab), **Cast HUD**, takes the next layout with each click. **castLayout** in `feedback-client.toml` sets it too.
+The button at the top right of the skill screen's [Equip tab](Skills.md#equip-tab), **Cast HUD**, takes the next layout with each click. **castLayout** in `feedback-client.toml` sets it too. Card and Strip sit below the status effect icons. A gun's ammo card, message cards and the stored charge and experience gauges sit above the Hero layout, whose panes are smaller on a small window or a large GUI scale.
 
-The Hero layout has a leaning pane of frosted glass for each filled slot, which blurs the world behind it. The pane shows the cast's symbol in white, with its key under it and a strip of its style's color along the bottom edge. Jewel and suit casts have no style, so their strip is white, and a jewel cast with no icon shows its first letter. Over the panes, your stamina is a large number with the maximum small beside it, then a leaning bar with one segment for each 10 stamina (20 if your maximum is over 200). The number and bar turn red below a quarter. The panes are smaller on a small window or a large GUI scale. A gun's ammo card, message cards and the stored charge and experience gauges sit above the Hero layout. A pane shows the cast's state:
+The stamina bar has one segment for each 10 stamina (20 if your maximum is over 200) and turns red below a quarter. Hero and Card show your stamina as a large number with the maximum small beside it.
 
-- **On a timer:** dark with a faint symbol and the seconds left in big digits. Light climbs the pane as the timer runs.
-- **Waiting on something else:** dark, and it names what: land a hit, parry, stagger or wrong gear.
-- **Not enough stamina:** dark with a dimmed symbol, and the bottom strip turns red.
+On the Hero and Bar panes, each symbol is white over a strip of its style's color. Jewel and suit casts have no style, so their color is white. In every layout, a jewel cast with no icon shows its first letter. A cast shows its state:
+
+- **On a timer:** dimmed, with the seconds left. On the Hero and Bar panes, light climbs the pane as the timer runs.
+- **Waiting on something else:** dimmed, and it names what: land a hit, parry, stagger or wrong gear.
+- **Not enough stamina:** dimmed. Card turns the cost and the row's edge red; Hero and Bar turn the bottom strip red.
 - **Picked in the cast radial:** its key is gold.
+
+Card shows a cast's stamina cost under its name, except while the cast is waiting.
 
 **castIdleOpacity** in `feedback-client.toml` (1 never fades, 0 hides) is how visible the HUD stays when you have not struck, been struck, cast or spent stamina for **castFadeDelay** seconds.
 
 ### Cast feedback
 
-A cast press that does nothing makes a click, and the reason flashes: the stamina bar when you are too tired, otherwise the cast's chip or pane. A cast coming off its wait ticks and its chip or pane flashes white. A landing cast has impact: a camera kick, a flash and a sound. Reduce motion calms the camera effects, removes Execute's screen dim and holds Frenzy's red edge still.
+A cast press that does nothing makes a click, and the reason flashes: the stamina bar when you are too tired, otherwise the cast's slot on the HUD. A cast coming off its wait ticks and its slot flashes white. A landing cast has impact: a camera kick, a flash and a sound. Reduce motion calms the camera effects, removes Execute's screen dim and holds Frenzy's red edge still.
 
 Ten casts have their own look and sound:
 

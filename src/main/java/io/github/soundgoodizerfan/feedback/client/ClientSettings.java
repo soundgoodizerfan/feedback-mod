@@ -64,8 +64,8 @@ public final class ClientSettings {
     public enum CastLayout { CARD, BAR, STRIP, HERO }
 
     private static final ModConfigSpec.EnumValue<CastLayout> CAST_LAYOUT = B
-            .comment("Cast HUD layout: CARD (top-right card), BAR (chips above the hotbar), STRIP (bare row, top right), HERO (icon tiles, bottom right).")
-            .defineEnum("castLayout", CastLayout.CARD);
+            .comment("Cast HUD layout: CARD (list with names and costs, top right), BAR (small panes above the hotbar), STRIP (bare symbols, top right), HERO (big panes, bottom right).")
+            .defineEnum("castLayout", CastLayout.HERO);
 
     private static final ModConfigSpec.DoubleValue CAST_IDLE_OPACITY = B
             .comment("Opacity of the cast HUD when out of combat: 1 never fades, 0 hides it.")
@@ -112,7 +112,7 @@ public final class ClientSettings {
     }
 
     public static CastLayout castLayout() {
-        return SPEC.isLoaded() ? CAST_LAYOUT.get() : CastLayout.CARD;
+        return SPEC.isLoaded() ? CAST_LAYOUT.get() : CastLayout.HERO;
     }
 
     /** Changes the cast HUD's layout and writes the file. */

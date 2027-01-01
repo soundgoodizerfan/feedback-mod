@@ -299,7 +299,7 @@ A worn [ring](Accessories.md#ring) takes attunements on its **stone**, and a [ba
 
 A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. Each cast also wears the curio, less on a wider band. Each **overload** flaw on the stone adds one point of wear per cast, and with three or more a burst also hurts you. Nothing is paid when the effect finds nothing to act on.
 
-After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused. The cast HUD and the radial show the pooled charges as xN.
+After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused. The radial and the Card [cast HUD](Combat.md#cast-hud) show the pooled charges as xN; the Hero and Bar panes show the number in a corner.
 
 ## On spectacles
 

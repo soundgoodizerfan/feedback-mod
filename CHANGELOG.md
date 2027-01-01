@@ -4,7 +4,7 @@ Newest first. Player-facing changes only.
 
 ## 2027-01-01
 
-- A new look for the cast HUD: Hero puts your casts in the bottom right corner as white symbols on frosted glass, with the style's color along the bottom, under a big stamina number and a segmented bar. Pick a layout with the Cast HUD button on the Equip tab of the skills screen (K).
+- A new look for the cast HUD: white symbols on frosted glass, each with its style's color, and a segmented stamina bar. The new Hero layout, big panes in the bottom right corner, is the default. Card, Bar and Strip are redrawn to match, and Card and Strip sit below the status effect icons. Pick one with the Cast HUD button on the Equip tab of the skills screen (K).
 - Every skill on the skills screen has a one-color symbol in its style's color, in place of the painted icons.
 - Fifty-five more casts opened by gear (see Skills, Casts opened by gear). Each is a skill you know plus a piece that can do more:
   - Fighting: Return Salvo, Broadside, Split Fire, Scissor, Mincer, Reaper, Pogo, Spring Heel, Warm Body, Dogfight, Meteor, Backblast, Rodeo, Everything Must Go and Toll.
