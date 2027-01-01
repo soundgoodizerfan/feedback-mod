@@ -3,7 +3,7 @@
   "half": "offence",
   "order": 4,
   "levels": [
-    {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "whirl", "rearm": "time", "leaves": ["staggered"]}},
+    {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "whirl", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "rotor", "rearm": "time", "needs_feature": "broad_blade", "moves_you": true}]}},
     {"stat": "cast_reach", "amount": 0.04},
     {"stat": "ground_reach", "amount": 0.5, "skill": {"id": "slam", "rearm": "time", "leaves": ["staggered"], "opens": [{"id": "scorch", "rearm": "time", "needs_feature": "thrust", "moves_you": true}]}},
     {"stat": "affliction_stamina", "amount": 1},
@@ -18,7 +18,7 @@
     {"stat": "affliction_time", "amount": 0.04, "skill": {"id": "flashpoint", "rearm": "time", "needs": ["hot"], "consumes": true, "opens": [{"id": "slow_cooker", "rearm": "time", "needs_feature": "coil"}]}},
     {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "panic", "rearm": "time", "needs": ["staggered", "pinned", "disordered", "hot"], "opens": [{"id": "cloud", "rearm": "time", "needs_feature": "doser"}]}},
     {"stat": "ground_reach", "amount": 0.5, "modifier": "hands_off"},
-    {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "quake_leap", "rearm": "time", "leaves": ["staggered"], "moves_you": true, "opens": [{"id": "pogo", "rearm": "time", "needs_feature": "spring_legs", "moves_you": true}]}},
+    {"stat": "affliction_stamina", "amount": 1, "skill": {"id": "quake_leap", "rearm": "time", "leaves": ["staggered"], "moves_you": true, "opens": [{"id": "pogo", "rearm": "time", "needs_feature": "spring_legs", "moves_you": true}, {"id": "updraft", "rearm": "time", "needs_feature": "cloak", "moves_you": true}, {"id": "blast_jump", "rearm": "time", "needs_feature": "blast_sole", "moves_you": true}]}},
     {"stat": "affliction_time", "amount": 0.04},
     {"stat": "cast_reach", "amount": 0.04, "skill": {"id": "spread", "rearm": "time"}},
     {"stat": "ground_reach", "amount": 0.5},

@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.cast.Cling;
+import io.github.soundgoodizerfan.feedback.combat.cast.Pinball;
 import io.github.soundgoodizerfan.feedback.combat.cast.WallRun;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -69,11 +71,14 @@ public final class WallKicking {
 
     /** The tap: a wall faced is kicked off, one beside you is run along ({@link WallRun}). Either spends the momentum and some hunger. */
     public static void kick(ServerPlayer player) {
+        if (Cling.kick(player))
+            return;
         Long last = MOMENTUM.get(player.getUUID());
         if (player.onGround() || player.isSpectator() || player.isPassenger() || !Skills.unlocked(player, SkillKey.WALL_KICK))
             return;
         boolean faced = facingWall(player);
-        if (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS) {
+        boolean pinball = faced && Pinball.on(player);
+        if (!pinball && (last == null || player.level().getGameTime() - last > WallKickTuning.MOMENTUM_TICKS)) {
             if (!faced || KICKED.get(player.getUUID()) == null || SPRUNG.get(player.getUUID()) != null)
                 return;
             Touch boots = Touch.feet(player);
@@ -92,7 +97,8 @@ public final class WallKicking {
             return;
         Vec3 back = player.getLookAngle().multiply(-1, 0, -1);
         back = back.lengthSqr() < 1e-6 ? Vec3.ZERO : back.normalize();
-        player.setDeltaMovement(back.x * WallKickTuning.PUSH, WallKickTuning.UP, back.z * WallKickTuning.PUSH);
+        double scale = pinball ? Pinball.kick(player) : 1;
+        player.setDeltaMovement(back.x * WallKickTuning.PUSH * scale, WallKickTuning.UP * scale, back.z * WallKickTuning.PUSH * scale);
         player.hurtMarked = true;
         CombatCues.everyone(player, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 1.2f);
     }

@@ -31,6 +31,9 @@ public record Tether(UUID sourceId, Anchor anchor, float ropeLength, float reelR
     /** The {@link #reelRate} of a line that carries the body for its own good: nothing to break free of. */
     public static final float CARRY = -2f;
 
+    /** The {@link #reelRate} of a line a body swings on by its own weight: carried, and held to its length by the swinger's own client. */
+    public static final float SWING = -3f;
+
     /** Whether the line holds the body, rather than tying it to another or carrying it. */
     public boolean holds() {
         return reelRate >= 0f;
@@ -45,6 +48,10 @@ public record Tether(UUID sourceId, Anchor anchor, float ropeLength, float reelR
         }
 
         record AtPoint(Vec3 point) implements Anchor {
+        }
+
+        /** Strung between two points, neither of them on the body that carries the tether. */
+        record Span(Vec3 from, Vec3 to) implements Anchor {
         }
 
         StreamCodec<ByteBuf, Anchor> STREAM_CODEC = StreamCodec.of(
@@ -62,11 +69,18 @@ public record Tether(UUID sourceId, Anchor anchor, float ropeLength, float reelR
                             buf.writeByte(2);
                             buf.writeDouble(p.point().x).writeDouble(p.point().y).writeDouble(p.point().z);
                         }
+                        case Span s -> {
+                            buf.writeByte(3);
+                            buf.writeDouble(s.from().x).writeDouble(s.from().y).writeDouble(s.from().z);
+                            buf.writeDouble(s.to().x).writeDouble(s.to().y).writeDouble(s.to().z);
+                        }
                     }
                 },
                 buf -> switch (buf.readByte()) {
                     case 0 -> new OnEntity(ByteBufCodecs.VAR_INT.decode(buf));
                     case 1 -> new OnBlock(BlockPos.STREAM_CODEC.decode(buf));
+                    case 3 -> new Span(new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()),
+                            new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()));
                     default -> new AtPoint(new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()));
                 });
     }

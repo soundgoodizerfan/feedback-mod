@@ -73,6 +73,11 @@ public final class TetherRopes {
                     boxed = true;
                     continue;
                 }
+                if (t.anchor() instanceof Tether.Anchor.Span span) {
+                    segment(buffer, pose, camera, span.from(), span.to(), 0f);
+                    buffer.endBatch(RenderType.lineStrip());
+                    continue;
+                }
                 GrappleHook hook = hooks.get(t.sourceId());
                 if (hook != null && hook.swingRope() > 0f) {
                     swingLine(buffer, pose, camera, hook, from);
@@ -134,6 +139,7 @@ public final class TetherRopes {
                 yield body == null ? c : body.logicalPose().transformPosition(c);
             }
             case Tether.Anchor.AtPoint p -> p.point();
+            case Tether.Anchor.Span s -> s.to();
         };
     }
 

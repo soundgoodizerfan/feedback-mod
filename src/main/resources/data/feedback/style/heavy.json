@@ -9,7 +9,7 @@
     {"stat": "recovery", "amount": 0.04},
     {"stat": "stagger", "amount": 0.06, "skill": {"id": "planted", "rearm": "time", "opens": [{"id": "broadside", "rearm": "time", "needs_feature": "gun_mount", "moves_you": true}]}},
     {"stat": "grip", "amount": 0.04},
-    {"stat": "throw_power", "amount": 0.08, "skill": {"id": "leave_it_in", "rearm": "time"}},
+    {"stat": "throw_power", "amount": 0.08, "skill": {"id": "leave_it_in", "rearm": "time", "opens": [{"id": "follow_the_blade", "rearm": "time", "needs_feature": "ender_weapon", "moves_you": true}]}},
     {"stat": "recovery", "amount": 0.04, "skill": {"id": "sunder", "rearm": "stagger", "needs_feature": "heavy"}},
     {"stat": "stagger", "amount": 0.06, "modifier": "high_ground"},
     {"stat": "grip", "amount": 0.04, "skill": {"id": "double_down", "rearm": "time"}},
