@@ -104,6 +104,11 @@ public final class ShowGear {
         };
     }
 
+    /** A drill, pick or hammer that mines, and still whole. */
+    public static boolean carriesDigger(ItemStack stack) {
+        return carries(stack, "digger");
+    }
+
     private static boolean longPoint(ItemStack stack) {
         ModularFigures f = ModularStacks.figures(stack);
         return f != null && f.get(StrikeStyle.key("thrust")) > 0f && f.get(Fig.REACH) >= LONG_REACH;
