@@ -20,15 +20,11 @@ import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * The stamina bar and the three cast slots: each slot shows its key and technique, and dims when the
- * stamina in the bar cannot pay for it. Drawn as a corner card, a bar above the hotbar, a bare strip or a hero shooter's icon tiles
+ * stamina in the bar cannot pay for it. Drawn as a corner card, a bar above the hotbar, a bare strip or a hero shooter's panes ({@link HeroHud})
  * ({@link ClientSettings.CastLayout}), and fading out of combat ({@link ClientSettings#castIdleOpacity()}).
  */
 public final class CastHud {
@@ -41,14 +37,12 @@ public final class CastHud {
     private static long lastActive;
 
     /** How long a chip or the bar flashes, in ms. */
-    private static final int DENY_MS = 350, READY_MS = 500;
+    static final int DENY_MS = 350, READY_MS = 500;
     /** Per slot, when its press last did nothing and when its cast last came ready again; and when the bar was last too low for a press. */
-    private static final long[] deniedAt = new long[CastState.SLOTS], readyAt = new long[CastState.SLOTS];
-    private static long tiredAt;
-    /** Per slot, the longest a running timer has read since it began: what a tile's shade is measured against. */
-    private static final int[] longest = new int[CastState.SLOTS];
-    /** Whether a cast has an icon; the textures do not change while the game runs. */
-    private static final Map<String, Boolean> ICONS = new HashMap<>();
+    static final long[] deniedAt = new long[CastState.SLOTS], readyAt = new long[CastState.SLOTS];
+    static long tiredAt;
+    /** Per slot, the longest a running timer has read since it began: what a pane's light is measured against. */
+    static final int[] longest = new int[CastState.SLOTS];
     /** The state last drawn, to see a wait end. */
     private static CastState seen = CastState.EMPTY;
 
@@ -85,7 +79,7 @@ public final class CastHud {
     }
 
     /** A flash of {@code rgb} over the box, begun at {@code at} and fading over {@code ms}. */
-    private static void flash(GuiGraphics g, int x, int y, int w, int h, int rgb, long at, int ms) {
+    static void flash(GuiGraphics g, int x, int y, int w, int h, int rgb, long at, int ms) {
         long age = net.minecraft.Util.getMillis() - at;
         if (at != 0 && age < ms)
             g.fill(x, y, x + w, y + h, (int) (0xB0 * (1f - age / (float) ms)) << 24 | rgb & 0xFFFFFF);
@@ -140,7 +134,7 @@ public final class CastHud {
         switch (ClientSettings.castLayout()) {
             case BAR -> renderBar(g, mc, s);
             case STRIP -> renderStrip(g, mc, s);
-            case HERO -> renderHero(g, mc, s);
+            case HERO -> HeroHud.render(g, mc, s, shown, max(s), fade);
             default -> renderCard(g, mc, s);
         }
         g.flush(); // the batched quads take the tint before it is reset
@@ -178,123 +172,12 @@ public final class CastHud {
         FightPips.hud(g, mc, x0 + total, y0 + CHIP_H + 6, true);
     }
 
-    // --- hero layout: icon tiles in the bottom right corner, each with its key under it, and a segmented stamina bar over them ---
-
-    private static final int TILE_GAP = 4, TAG_H = 10, HERO_BAR_H = 6, EDGE = 6, LIGHT = 0xFFF2F2F2, SHADE = 0xFFB4B8BE, SPENT = 0xFF6C727A, NIGHT = 0xFF202428;
-
-    /** Icon pixels per texel: 2 where five big tiles fit right of the hotbar, else 1. */
-    private static int heroScale(GuiGraphics g) {
-        return g.guiWidth() >= 634 ? 2 : 1;
-    }
-
-    /** How far off the bottom the tiles stand: on a window too narrow for them beside the hotbar, over its status rows. */
-    private static int heroBase(GuiGraphics g) {
-        return g.guiWidth() >= 472 ? 4 : 52;
-    }
-
     /** The height this HUD takes in the bottom right corner (0 in the other layouts), for what else is drawn there to stand on. Steady while it fades. */
     public static int corner(GuiGraphics g) {
-        return ClientSettings.castLayout() != ClientSettings.CastLayout.HERO ? 0 : heroBase(g) + TAG_H + 2 + 16 * heroScale(g) + 4 + 4 + HERO_BAR_H + 4;
+        return ClientSettings.castLayout() == ClientSettings.CastLayout.HERO ? HeroHud.height(g) : 0;
     }
 
-    private static void renderHero(GuiGraphics g, Minecraft mc, CastState s) {
-        int k = heroScale(g), side = 16 * k + 4, x1 = g.guiWidth() - EDGE, tagY = g.guiHeight() - heroBase(g) - TAG_H, y = tagY - 2 - side;
-        int x = x1;
-        for (int i = CastState.SLOTS - 1; i >= 0; i--) { // filled slots only, flush to the corner
-            if (s.slots().get(i).isEmpty())
-                continue;
-            x -= side;
-            tile(g, mc, s, i, x, y, k, side);
-            tag(g, mc, i, x + side / 2, tagY, side + TILE_GAP - 1);
-            x -= TILE_GAP;
-        }
-        int w = Math.max(x1 - x - TILE_GAP, 60 * k), barY = y - 4 - HERO_BAR_H;
-        segments(g, x1 - w, barY, w, max(s));
-        FightPips.hud(g, mc, x1 - w, barY - 11, false);
-    }
-
-    /** One segment to every ten stamina (twenty on a long bar). */
-    private static void segments(GuiGraphics g, int x, int y, int w, int max) {
-        int each = max > 200 ? 20 : 10, n = Mth.positiveCeilDiv(max, each);
-        float points = (float) shown * max;
-        g.fill(x - 1, y - 1, x + w + 1, y + HERO_BAR_H + 1, 0xA0000000);
-        for (int i = 0; i < n; i++) {
-            int a = x + i * (w + 1) / n, b = x + (i + 1) * (w + 1) / n - 1;
-            int lit = Math.round((b - a) * Mth.clamp((points - i * each) / Math.min(each, max - i * each), 0f, 1f));
-            g.fill(a, y, b, y + HERO_BAR_H, 0x50FFFFFF);
-            g.fill(a, y, a + lit, y + HERO_BAR_H, shown < 0.25 ? 0xFFFF5544 : LIGHT);
-        }
-        flash(g, x - 1, y - 1, w + 2, HERO_BAR_H + 2, SKIN.warn(), tiredAt, DENY_MS);
-    }
-
-    /** The key under a tile, centred on {@code cx}, cut to {@code most} pixels. */
-    private static void tag(GuiGraphics g, Minecraft mc, int slot, int cx, int y, int most) {
-        String key = mc.font.plainSubstrByWidth(CombatKeys.castLabel(slot).getString(), most - 4);
-        int w = Math.max(TAG_H, mc.font.width(key) + 4), x = cx - w / 2;
-        g.fill(x, y, x + w, y + TAG_H, LIGHT);
-        g.drawString(mc.font, key, x + (w - mc.font.width(key) + 1) / 2, y + 1, NIGHT, false);
-    }
-
-    private static boolean hasIcon(String tech) {
-        return ICONS.computeIfAbsent(tech, t -> Minecraft.getInstance().getResourceManager().getResource(Feedback.id("textures/gui/skill/" + t + ".png")).isPresent());
-    }
-
-    private static void tile(GuiGraphics g, Minecraft mc, CastState s, int i, int x, int y, int k, int side) {
-        String tech = s.slots().get(i);
-        var cast = Casts.find(tech);
-        int wait = i < s.waits().size() ? s.waits().get(i) : 0;
-        boolean afford = cast != null && afford(s, cast);
-        g.fill(x - 1, y - 1, x + side + 1, y + side + 1, i == CastRadialScreen.selected() ? 0xFF7CFF4F : 0xA0000000);
-        g.fill(x, y, x + side, y + side, wait != 0 ? SPENT : SHADE);
-        g.fill(x, y, x + side - (wait != 0 ? 0 : 1), y + side - (wait != 0 ? 0 : 1), wait != 0 ? SPENT : LIGHT);
-        int in = side - 4, ix = x + 2, iy = y + 2;
-        if (hasIcon(tech)) {
-            RenderSystem.enableBlend();
-            g.blit(Feedback.id("textures/gui/skill/" + tech + ".png"), ix, iy, in, in, 0, 0, 1, 1, 1, 1);
-        } else {
-            g.fill(ix, iy, ix + in, iy + in, NIGHT);
-            if (wait == 0)
-                scaled(g, mc, Component.translatableWithFallback("skill.feedback.move." + tech, tech).getString(1), x + side / 2f, y + side / 2f, k, 0xFFFFFFFF);
-        }
-        if (wait >= 10) {
-            // The shade drains off the top as the timer runs, and the seconds stand over it.
-            int left = Math.round(in * (wait - 10) / (float) Math.max(1, longest[i] - 10));
-            g.fill(ix, iy, ix + in, iy + in, 0x70000000);
-            g.fill(ix, iy + in - Mth.clamp(left, 0, in), ix + in, iy + in, 0x80000000);
-            scaled(g, mc, Integer.toString(((wait - 10) * 5 + 19) / 20), x + side / 2f, y + side / 2f, k, 0xFFFFFFFF);
-        } else if (wait != 0) {
-            g.fill(ix, iy, ix + in, iy + in, 0xC0000000);
-            Component why = Component.translatable("hud.feedback.cast.wait." + (wait == Casts.WRONG_GEAR ? "gear" : wait == 1 ? "strike" : wait == 2 ? "parry" : "stagger"));
-            var lines = mc.font.split(why, 36); // as wide as a big tile; a small one draws the words at half size
-            float size = k / 2f, top = y + side / 2f - (lines.size() - 1) * 4.5f * size;
-            for (int l = 0; l < lines.size(); l++) {
-                g.pose().pushPose();
-                g.pose().translate(x + side / 2f, top + l * 9 * size, 0);
-                g.pose().scale(size, size, 1);
-                g.drawString(mc.font, lines.get(l), -mc.font.width(lines.get(l)) / 2, -4, 0xFFFFD75E, true);
-                g.pose().popPose();
-            }
-        } else if (!afford) { // too little stamina: dark, with a red foot
-            g.fill(ix, iy, ix + in, iy + in, 0x90000000);
-            g.fill(ix, iy + in - 2 * k, ix + in, iy + in, 0xFFFF5544);
-        }
-        int charges = JewelCasts.is(tech) ? JewelCasts.charges(mc.player, tech) : 1;
-        if (charges > 1)
-            g.drawString(mc.font, Integer.toString(charges), x + side - 1 - mc.font.width(Integer.toString(charges)), y + side - 8, 0xFFFFFFFF, true);
-        flash(g, x, y, side, side, SKIN.warn(), deniedAt[i], DENY_MS);
-        flash(g, x, y, side, side, 0xFFFFFF, readyAt[i], READY_MS);
-    }
-
-    /** {@code text} centred on a point, {@code k} times its size. */
-    private static void scaled(GuiGraphics g, Minecraft mc, String text, float cx, float cy, int k, int colour) {
-        g.pose().pushPose();
-        g.pose().translate(cx, cy, 0);
-        g.pose().scale(k, k, 1);
-        g.drawString(mc.font, text, -mc.font.width(text) / 2, -4, colour, true);
-        g.pose().popPose();
-    }
-
-    private static boolean afford(CastState s, Casts.Cast cast) {
+    static boolean afford(CastState s, Casts.Cast cast) {
         return s.stamina() >= cast.cost() || s.modifier(Modifier.Slot.FLOW).equals(Modifier.BLOOD_PRICE.getSerializedName());
     }
 

@@ -152,6 +152,7 @@ public class StyleScreen extends Screen {
     private final int[] slotCx = new int[SLOTS + SOCKETS];
     private final String[] slotLabel = new String[SLOTS + SOCKETS], slotMove = new String[SLOTS + SOCKETS];
     private final ResourceLocation[] slotTex = new ResourceLocation[SLOTS + SOCKETS];
+    private final int[] slotHue = new int[SLOTS + SOCKETS];
     private final int[] slotSide = new int[SLOTS + SOCKETS];
     private final Component[] slotTip = new Component[SLOTS + SOCKETS];
 
@@ -291,7 +292,7 @@ public class StyleScreen extends Screen {
 
     private int icon(String id) {
         return iconSide.computeIfAbsent(id, k -> {
-            var res = Minecraft.getInstance().getResourceManager().getResource(Feedback.id("textures/gui/skill/" + k + ".png"));
+            var res = Minecraft.getInstance().getResourceManager().getResource(symbol(k) ? symbolTex(k) : Feedback.id("textures/gui/skill/" + k + ".png"));
             if (res.isEmpty())
                 return 0;
             try (var in = res.get().open(); var img = NativeImage.read(in)) {
@@ -302,8 +303,28 @@ public class StyleScreen extends Screen {
         });
     }
 
+    /** A skill's symbol (white, tinted here), or the painted icon of a modifier or a style; null without either. */
     private ResourceLocation tex(String name) {
-        return icon(name) > 0 ? Feedback.id("textures/gui/skill/" + name + ".png") : null;
+        return icon(name) == 0 ? null : symbol(name) ? symbolTex(name) : Feedback.id("textures/gui/skill/" + name + ".png");
+    }
+
+    private final Map<String, Boolean> symbols = new HashMap<>();
+
+    private boolean symbol(String name) {
+        return symbols.computeIfAbsent(name, k -> Minecraft.getInstance().getResourceManager().getResource(symbolTex(k)).isPresent());
+    }
+
+    private static ResourceLocation symbolTex(String name) {
+        return Feedback.id("textures/gui/symbol/" + name + ".png");
+    }
+
+    /** Draws an icon {@code size} pixels square: a symbol in {@code hue}, a painted icon in its own colours, both at {@code light}. */
+    private static void picture(GuiGraphics g, ResourceLocation tex, int x, int y, int size, int side, int hue, float light) {
+        boolean tint = tex.getPath().startsWith("textures/gui/symbol/");
+        RenderSystem.enableBlend();
+        g.setColor(light * (tint ? (hue >> 16 & 0xFF) / 255f : 1f), light * (tint ? (hue >> 8 & 0xFF) / 255f : 1f), light * (tint ? (hue & 0xFF) / 255f : 1f), 1f);
+        g.blit(tex, x, y, size, size, 0, 0, side, side, side, side);
+        g.setColor(1f, 1f, 1f, 1f);
     }
 
     /** {@code name} in at most two lines of {@code w} pixels, broken between words. */
@@ -571,6 +592,7 @@ public class StyleScreen extends Screen {
             String icon = what.isEmpty() ? null : what;
             slotTex[i] = icon == null ? null : tex(icon);
             slotSide[i] = icon == null ? 0 : icon(icon);
+            slotHue[i] = StyleHue.ofTechnique(what, SKIN.accent());
             Component label = Component.literal(slotLabel[i] == null ? "" : slotLabel[i]);
             Component name = what.isEmpty() ? Component.translatable("screen.feedback.skills.equip.empty")
                     : sock ? Component.translatableWithFallback("skill.feedback.modifier." + what, what) : Component.literal(moveName(what));
@@ -841,8 +863,8 @@ public class StyleScreen extends Screen {
                 g.fill(mouseX - r, mouseY - r, mouseX + r, mouseY + r, argb(5, acc));
     }
 
-    /** One orb at a screen point: glow, body, ring, and an icon or the first letter; dim if {@code full} is not. */
-    private void orb(GuiGraphics g, int cx, int cy, int shape, int r, boolean full, boolean sel, boolean hot, ResourceLocation tex, int side, String letter, int acc) {
+    /** One orb at a screen point: glow, body, ring, and an icon (a symbol in {@code hue}) or the first letter; dim if {@code full} is not. */
+    private void orb(GuiGraphics g, int cx, int cy, int shape, int r, boolean full, boolean sel, boolean hot, ResourceLocation tex, int side, String letter, int acc, int hue) {
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
         if (full || hot || sel)
@@ -853,12 +875,10 @@ public class StyleScreen extends Screen {
         ring(g, shape, r, 2, argb(0xFF, full ? acc : mix(SKIN.dim(), acc, 0.45f)));
         if (sel)
             ring(g, shape, r + 3, 1, argb(0xFF, SKIN.ink()));
-        int icon = shape == DIAMOND ? 16 : r * 3 / 2; // modifier icons are drawn for the diamond, pixel for pixel
+        int icon = 16; // pixel for pixel
         if (tex != null && side > 0) {
-            RenderSystem.enableBlend();
-            if (icon % 2 == 0)
-                g.pose().translate(0.5f, 0.5f, 0); // the box is 2r+1 wide, so its middle is half a pixel in
-            g.blit(tex, -icon / 2, -icon / 2, icon, icon, 0, 0, side, side, side, side);
+            g.pose().translate(0.5f, 0.5f, 0); // the box is 2r+1 wide, so its middle is half a pixel in
+            picture(g, tex, -icon / 2, -icon / 2, icon, side, hue, 1f);
         } else if (!letter.isEmpty()) {
             String ch = letter.substring(0, 1).toUpperCase(Locale.ROOT);
             g.drawString(font, ch, -(font.width(ch) - 1) / 2, -3, full ? SKIN.ink() : SKIN.dim(), false); // width counts a trailing blank pixel
@@ -905,7 +925,7 @@ public class StyleScreen extends Screen {
         g.pose().translate(0, 0, 400);
         if (dragRow >= 0) {
             Row r = rows.get(dragRow);
-            orb(g, mouseX, mouseY, r.shape(), r.r(), true, true, true, r.tex(), r.side(), r.name().getString(), r.hue());
+            orb(g, mouseX, mouseY, r.shape(), r.r(), true, true, true, r.tex(), r.side(), r.name().getString(), r.hue(), r.hue());
         } else if (opening.settled())
             tips(g, mouseX, mouseY);
         g.pose().popPose();
@@ -1005,10 +1025,9 @@ public class StyleScreen extends Screen {
     private void rungIcon(GuiGraphics g, Climb c, String id, boolean modifier, int x, int y, float light) {
         ResourceLocation tex = tex(id);
         if (tex != null) {
-            RenderSystem.enableBlend();
-            g.setColor(light, light, light, 1f);
-            g.blit(tex, x, y, 16, 16, 0, 0, icon(id), icon(id), icon(id), icon(id));
-            g.setColor(1f, 1f, 1f, 1f);
+            if (!modifier)
+                g.fill(x, y, x + 16, y + 16, argb((int) (0xE0 * light), 0x05070C)); // a symbol is lost on a rung lit in its own colour
+            picture(g, tex, x, y, 16, icon(id), c.hue(), light);
         } else {
             String ch = (modifier ? Component.translatable("skill.feedback.modifier." + id).getString() : moveName(id)).substring(0, 1);
             g.drawString(font, ch, x + (17 - font.width(ch)) / 2, y + 4, 0xFF000000 | mix(0x10141C, c.hue(), light), false);
@@ -1069,7 +1088,7 @@ public class StyleScreen extends Screen {
             int cy = r.y() - sy;
             if (cy < TOP - CELL_H || cy > height - BAR_H + CELL_H)
                 continue;
-            orb(g, r.x(), cy, r.shape(), r.r(), true, i == pickedIdx, i == hover, r.tex(), r.side(), r.name().getString(), r.hue());
+            orb(g, r.x(), cy, r.shape(), r.r(), true, i == pickedIdx, i == hover, r.tex(), r.side(), r.name().getString(), r.hue(), r.hue());
             FightState link = hover < 0 || hover == i ? null : shared(rows.get(hover), r) != null ? shared(rows.get(hover), r) : shared(r, rows.get(hover));
             if (link != null) { // one sets the other up, through this state
                 g.pose().pushPose();
@@ -1107,8 +1126,7 @@ public class StyleScreen extends Screen {
         ring(g, SQUARE, BIG / 2 + 2, 1, argb(0xFF, r.hue()));
         g.pose().translate(0.5f, 0.5f, 0); // BIG is even, its box odd
         if (r.tex() != null && r.side() > 0) {
-            RenderSystem.enableBlend();
-            g.blit(r.tex(), -BIG / 2, -BIG / 2, BIG, BIG, 0, 0, r.side(), r.side(), r.side(), r.side());
+            picture(g, r.tex(), -BIG / 2, -BIG / 2, BIG, r.side(), r.hue(), 1f);
         } else {
             String ch = r.name().getString().substring(0, 1).toUpperCase(Locale.ROOT);
             g.pose().scale(4f, 4f, 1f);
@@ -1155,7 +1173,7 @@ public class StyleScreen extends Screen {
                 ring(g, sock ? DIAMOND : SQUARE, sock ? MOD_R + 2 : SLOT_R + 3, 1, argb((int) (0x60 + 0xA0 * beat), SKIN.accent()));
                 g.pose().popPose();
             }
-            orb(g, slotCx[i], cy, sock ? DIAMOND : SQUARE, sock ? MOD_R : SLOT_R, full, false, i == over && (dragRow < 0 || target), slotTex[i], slotSide[i], slotMove[i], SKIN.accent());
+            orb(g, slotCx[i], cy, sock ? DIAMOND : SQUARE, sock ? MOD_R : SLOT_R, full, false, i == over && (dragRow < 0 || target), slotTex[i], slotSide[i], slotMove[i], SKIN.accent(), slotHue[i]);
             g.drawCenteredString(font, slotLabel[i], slotCx[i], top + 33, full ? SKIN.ink() : SKIN.dim());
         }
     }
