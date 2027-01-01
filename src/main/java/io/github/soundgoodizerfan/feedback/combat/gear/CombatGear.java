@@ -118,6 +118,13 @@ public final class CombatGear {
         }
     }
 
+    /** {@code who} used the cast {@code move}: if only a worn piece's part lends it, that piece takes the wear. */
+    public static void wearLender(net.minecraft.server.level.ServerPlayer who, String move) {
+        ItemStack stack = io.github.soundgoodizerfan.feedback.combat.skill.Skills.lender(who, move);
+        if (!stack.isEmpty())
+            stack.hurtAndBreak(ModularStacks.cap(stack, GearTuning.LENT_WEAR), who.serverLevel(), who, item -> { });
+    }
+
     /** Every technique id any worn curio grants (its {@code feedback:grants} component). */
     public static Set<ResourceLocation> grants(LivingEntity who) {
         Set<ResourceLocation> out = new HashSet<>();

@@ -189,7 +189,7 @@ public final class PartBenchShaping {
                         continue;
                     // a part with no variants is made one way: the plain shape, named ""
                     List<GearPart.Variant> variants = p.getValue().variants().isEmpty()
-                            ? List.of(new GearPart.Variant("", 0f, List.of(), List.of(), "", Map.of(), Optional.empty())) : p.getValue().variants();
+                            ? List.of(new GearPart.Variant("", 0f, List.of(), List.of(), "", Map.of(), Optional.empty(), List.of())) : p.getValue().variants();
                     for (GearPart.Variant v : variants)
                         if (seen.add(p.getKey() + "/" + v.name()))
                             out.add(new Option(e.getKey(), p.getKey(), p.getValue(), v));

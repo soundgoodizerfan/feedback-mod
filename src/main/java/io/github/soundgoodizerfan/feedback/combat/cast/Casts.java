@@ -518,6 +518,8 @@ public final class Casts {
             Rearms.sooner(p, c.id(), -Math.round(LASTS.getOrDefault(c.id(), 0) * power));
             Modifiers.readyNext(p, c.id());
         }
+        if (!followUp && !jewel)
+            io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.wearLender(p, c.id());
         Modifiers.emptyBank(p);
         if (!c.id().equals("bind"))
             Bind.end(p);
@@ -781,7 +783,8 @@ public final class Casts {
         for (String tech : st.slots()) {
             Cast c = find(tech);
             waits.add(c == null || finishes(p, c) ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id())
-                    || io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && !Skills.owned(p, c.id()) ? WRONG_GEAR
+                    // learned is asked first: it is cheap, and owned looks through everything worn
+                    || !JewelCasts.is(c.id()) && !Skills.learned(p, c.id()) && !Skills.owned(p, c.id()) ? WRONG_GEAR
                     : io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) ? io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id())
                     : reflex(p, c) && !followUp(p, c) ? Modifiers.answering(p) ? 0 : 2 // the code of a parry
                     : !c.rearms() || followUp(p, c) ? 0

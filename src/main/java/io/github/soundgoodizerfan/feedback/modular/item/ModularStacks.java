@@ -519,17 +519,25 @@ public final class ModularStacks {
             default -> { }
         }
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attrs.build());
-        if (type.behaviour().equals("glove") && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f) {
-            // an exo glove grants the casts its modules give (the palm mount's volley and ripple)
-            List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.glove(f);
+        if (type.behaviour().equals("glove")) {
+            // a glove grants what its parts lend, an exo glove the casts its modules give too (the palm mount's volley and ripple)
+            List<ResourceLocation> suit = new ArrayList<>();
+            if (!broken && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f)
+                suit.addAll(io.github.soundgoodizerfan.feedback.suit.SuitCasts.glove(f));
+            if (!broken)
+                suit.addAll(partGrants(build, f));
             if (suit.isEmpty())
                 stack.remove(FDataComponents.GRANTS.get());
             else
                 stack.set(FDataComponents.GRANTS.get(), suit);
         }
         if (type.behaviour().equals("armour")) {
-            // an exo piece grants the casts its modules give, while whole
-            List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.grantsOf(f, type.slot());
+            // armour grants what its parts lend, an exo piece the casts its modules give too, while whole
+            List<ResourceLocation> suit = new ArrayList<>();
+            if (!broken) {
+                suit.addAll(io.github.soundgoodizerfan.feedback.suit.SuitCasts.grantsOf(f, type.slot()));
+                suit.addAll(partGrants(build, f));
+            }
             if (suit.isEmpty())
                 stack.remove(FDataComponents.GRANTS.get());
             else
@@ -542,13 +550,13 @@ public final class ModularStacks {
             if (!broken && io.github.soundgoodizerfan.feedback.suit.WristBlobs.seats(build, io.github.soundgoodizerfan.feedback.suit.WristBlobs.TARGETING))
                 wrist.add(Feedback.id("mark_and_fire"));
             if (!broken)
-                partGrants(build).stream().filter(g -> !wrist.contains(g)).forEach(wrist::add);
+                partGrants(build, f).stream().filter(g -> !wrist.contains(g)).forEach(wrist::add);
             if (wrist.isEmpty())
                 stack.remove(FDataComponents.GRANTS.get());
             else
                 stack.set(FDataComponents.GRANTS.get(), wrist);
         } else if (List.of("accessory", "jewel", "ornament").contains(type.behaviour()))
-            grants(stack, build, type, broken);
+            grants(stack, build, type, f, broken);
         Tool tool = broken ? null : tool(build, type, f);
         if (tool == null)
             stack.remove(DataComponents.TOOL);
@@ -558,17 +566,47 @@ public final class ModularStacks {
         io.github.soundgoodizerfan.feedback.compat.irons.IronsGear.apply(stack, build);
     }
 
-    /** The techniques the build's parts name in their data ({@code GearPart#grants}: a bracer's fitting). */
-    private static List<ResourceLocation> partGrants(GearBuild build) {
+    /**
+     * The techniques the build's parts give: those a part or its variant names in its data ({@code GearPart#grants}: a bracer's fitting, hobnails,
+     * a claw plate), and Size Up from a worn lens that magnifies enough to read a creature by.
+     */
+    private static List<ResourceLocation> partGrants(GearBuild build, ModularFigures f) {
         GearData data = GearData.known();
-        return build.fills().stream().map(f -> data.parts().get(f.part())).filter(java.util.Objects::nonNull)
-                .flatMap(p -> p.grants().stream()).distinct().toList();
+        List<ResourceLocation> out = new ArrayList<>();
+        for (GearBuild.Fill fill : build.fills()) {
+            var part = data.parts().get(fill.part());
+            if (part == null)
+                continue;
+            out.addAll(part.grants());
+            part.variant(fill.variant()).ifPresent(v -> out.addAll(v.grants()));
+        }
+        GearType type = data.types().get(build.type());
+        if (type != null && type.behaviour().equals("accessory")
+                && f.get(Fig.MAGNIFICATION) >= io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning.SPECTACLE_SIZE_UP)
+            out.add(Feedback.id(io.github.soundgoodizerfan.feedback.combat.skill.SkillKey.SIZE_UP));
+        return out.stream().distinct().toList();
+    }
+
+    /** The techniques {@code stack}'s own parts lend its wearer, and not those a module, a blob, a stone or a relic gives; none while it is broken. */
+    public static List<ResourceLocation> lends(ItemStack stack) {
+        GearBuild build = build(stack);
+        ModularFigures f = build == null || broken(stack) ? null : figures(stack);
+        return f == null ? List.of() : partGrants(build, f);
+    }
+
+    /** A tooltip line for a technique a piece grants: what it does where it has a line of its own, else the skill's name. */
+    public static net.minecraft.network.chat.Component grantLine(ResourceLocation id) {
+        String key = "technique." + id.getNamespace() + "." + id.getPath();
+        if (!net.minecraft.locale.Language.getInstance().has(key))
+            key = "skill.feedback.move." + id.getPath();
+        return net.minecraft.network.chat.Component.translatable("item.feedback.gear.grants", net.minecraft.network.chat.Component.translatable(key))
+                .withStyle(net.minecraft.ChatFormatting.GOLD);
     }
 
     /** The techniques a curio grants: its relic parts', its jewel's cast, a deflector's and, while it is whole, its parts'. */
-    private static void grants(ItemStack stack, GearBuild build, GearType type, boolean broken) {
+    private static void grants(ItemStack stack, GearBuild build, GearType type, ModularFigures f, boolean broken) {
         GearData data = GearData.known();
-        List<ResourceLocation> out = new ArrayList<>(build.fills().stream().map(f -> MaterialTable.get().materials().get(GearBake.main(f, data)))
+        List<ResourceLocation> out = new ArrayList<>(build.fills().stream().map(fill -> MaterialTable.get().materials().get(GearBake.main(fill, data)))
                 .filter(java.util.Objects::nonNull).flatMap(m -> m.get(MaterialFacets.RELIC).stream()).flatMap(r -> r.grants().stream()).distinct().toList());
         // a ring or bangle whose stone is attuned grants the cast of it
         for (ResourceLocation cast : io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.grantsOf(build))
@@ -580,7 +618,7 @@ public final class ModularStacks {
                 && !out.contains(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT))
             out.add(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT);
         if (!broken)
-            partGrants(build).stream().filter(g -> !out.contains(g)).forEach(out::add);
+            partGrants(build, f).stream().filter(g -> !out.contains(g)).forEach(out::add);
         if (out.isEmpty())
             stack.remove(FDataComponents.GRANTS.get());
         else

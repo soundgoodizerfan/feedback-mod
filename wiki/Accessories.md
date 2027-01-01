@@ -217,7 +217,7 @@ feedback:spectacles
 - **Accent** (optional; a [Trim Plate](Trim_Plate.md) in its own material).
 - **Stone** (optional; gem), with a stone size (2 to 12 mm).
 
-A longer focal length and a material that bends light more strongly magnify more. The Monocle and Visor Band magnify a little less.
+A longer focal length and a material that bends light more strongly magnify more. The Monocle and Visor Band magnify a little less. A pair that magnifies 1.3 times or more [lends Size Up](Skills.md#skills-from-gear).
 
 A darker tint makes the worn lens less see-through. A tint dims your view in first person, and **shortens blindness and darkness**, by up to 80% at the darkest.
 
@@ -501,7 +501,7 @@ A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of 
 - **slows your swing** by its weight times how far out on the arm it sits: about 7.8% of attack speed per Mu at the hand, up to 40% (**Swing drag** on the tooltip);
 - puts what is written on the plate (its [attunements](Enchanting_Table.md), using the blade's effect unless the effect has its own plate row) and its material's blow perks on every barehanded hit.
 
-The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The **gauntlet plate** (ten cells of stock) is a set of large jointed plates over the back of the hand and the fingers. It gives the most armor and slows the swing most.
+The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included, and it [lends Flurry](Skills.md#skills-from-gear). The **gauntlet plate** (ten cells of stock) is a set of large jointed plates over the back of the hand and the fingers. It gives the most armor and slows the swing most.
 
 A gauntlet applies all of the plate's attunements and perks to a hit; knuckles and claws apply half. The body and lining take no attunements.
 
@@ -519,4 +519,4 @@ Padding from a soft lining steadies a piece held in the hand while [filing](Hand
 
 ## Granting techniques
 
-Some gear **grants** techniques while worn, the same as learning the [skill](Skills.md#skills-from-gear) from a style. [Bracer fittings](Bracer_Fittings.md) do so, and so does the [deflector shell](#deflector-shell), which parries spells.
+Some gear **grants** techniques while worn, the same as learning the [skill](Skills.md#skills-from-gear) from a style. [Bracer fittings](Bracer_Fittings.md) do so, and so does the [deflector shell](#deflector-shell), which parries spells. Parts that lend a cast [wear their piece](Skills.md#skills-from-gear) with each use until you learn the skill.

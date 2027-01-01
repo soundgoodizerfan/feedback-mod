@@ -50,6 +50,9 @@ public final class GearTuning {
     /** Glove pad: share of its softness a lining's padding gives, and the pad a plate of full drag takes back. Invented. */
     public static final float GLOVE_PAD_SOFT = 1f, GLOVE_PAD_DRAG_TAKEN = 1.5f;
 
+    /** Wear a worn piece takes each time its wearer uses a cast they have only from it ({@code Skills.lender}). */
+    public static final int LENT_WEAR = 3;
+
     /** The most worn gear may add, whatever the slots hold. */
     public static final float MAX_WINDOW = 2f, MAX_JOINT = 0.5f, MAX_ROLL_DISTANCE = 0.2f,
             MAX_RECOVERY_SHAVE = 4f, MAX_I_FRAMES = 1f, MAX_FIST = 6f;

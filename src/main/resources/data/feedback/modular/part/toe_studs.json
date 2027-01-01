@@ -32,5 +32,8 @@
   "params": {
     "grip_mult": 0.3,
     "visibility_mult": 1.15
-  }
+  },
+  "grants": [
+    "feedback:kick"
+  ]
 }

@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.part.Quiver;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -55,8 +54,7 @@ public class ModularCurio extends ModularItem {
         List<ResourceLocation> grants = stack.get(FDataComponents.GRANTS.get());
         if (grants != null)
             for (ResourceLocation id : grants)
-                tooltip.add(Component.translatable("item.feedback.gear.grants", Component.translatable("technique." + id.getNamespace() + "." + id.getPath()))
-                        .withStyle(ChatFormatting.GOLD));
+                tooltip.add(ModularStacks.grantLine(id));
         Skins.tooltip(stack, tooltip);
     }
 

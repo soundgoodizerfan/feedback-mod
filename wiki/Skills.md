@@ -65,7 +65,7 @@ The furthest climbed style of your Defense half and of your Offense half make a 
 
 ### Equip tab
 
-Everything you have learned is listed in the groups **Casts**, **Modifiers**, **Always on** and **From gear**. From gear holds the casts granted by rings, bangles and exo modules while worn, and every skill opened by gear you wear or hold. A cast has a square icon, a modifier a diamond and an always-on skill a circle. The panel of a [cast opened by gear](#casts-opened-by-gear) names its style, level and the skill it grows out of. Toboggan needs no gear and is listed under Casts. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
+Everything you have learned is listed in the groups **Casts**, **Modifiers**, **Always on** and **From gear**. From gear holds the casts granted by worn rings, bangles, exo modules and [parts that lend a cast](#skills-from-gear), and every skill opened by gear you wear or hold. A cast has a square icon, a modifier a diamond and an always-on skill a circle. The panel of a [cast opened by gear](#casts-opened-by-gear) names its style, level and the skill it grows out of. Toboggan needs no gear and is listed under Casts. The five cast slots and three modifier sockets are along the bottom. A small window scrolls the list.
 
 Clicking an entry describes it in a panel on the right: its style and level, kind, stamina and rearm, socket, the [fight states](#fight-states) it needs and leaves, and its description. Pointing at a state's icon explains it. Pointing at an entry rings the ones it sets up or is set up by.
 
@@ -85,7 +85,7 @@ Some casts act through your glove, boots, weapon or shield, and change when that
 
 ## Casts opened by gear
 
-Eighty-seven casts open when you know a skill and have the gear that suits it (Toboggan needs the skill alone). They cost no level. Each takes its own cast slot, separate from the skill it grows out of. The skill screen gives each one's stamina cost, and a cast rearms on a timer unless its entry says otherwise. Without the skill, the gear's tooltip carries a hint.
+Eighty-seven casts open when you have a skill, learned or [lent by gear](#skills-from-gear), and the gear that suits it (Toboggan needs the skill alone). They cost no level. Each takes its own cast slot, separate from the skill it grows out of. The skill screen gives each one's stamina cost, and a cast rearms on a timer unless its entry says otherwise. Without the skill, the gear's tooltip carries a hint.
 
 [Ironfoot](#tank) bars the casts that carry you: Rocket Uppercut, Scorch, Air Step, Afterburner, Skim, Dogfight, Meteor, Slingshot, Pendulum, Zipline, Shield Surf, Snowplow, Grind, Rail Run, Updraft, Kite, Broadside, Reaper, Pogo, Pinball, Rodeo, Ice Line, Blast Jump, Cling, Kickback, Pole Vault, Skewer, Rotor, Follow the Blade, Burrow, Through the Floor and Toboggan.
 
@@ -1057,5 +1057,26 @@ feedback:unlearning_token
 ```
 
 ## Skills from gear
+
+Some parts **lend** a cast to a wearer who has not learned its skill:
+
+| Part | On | Cast it lends |
+| --- | --- | --- |
+| [Hobnails](Armor.md#fittings) | boots | [Kick](#pressure) |
+| [Toe studs](Exosuit.md#suit-addons) | exo boots | [Kick](#pressure) |
+| [Exo Toe Cap](Exosuit.md#suit-addons), blunt or spike | exo boots | [Kick](#pressure) |
+| [Pauldron](Armor.md#fittings) | chestplate | [Barge](#tank) |
+| [Exo Pauldron](Exosuit.md#suit-addons), any shape | exo chest | [Barge](#tank) |
+| [Poleyn](Armor.md#fittings) | leggings | [Vault](#dodge) |
+| [Knee servo](Exosuit.md#suit-addons) | exo legs | [Vault](#dodge) |
+| [Claw plate](Accessories.md#glove) | [glove](Accessories.md#glove) | [Flurry](#pressure) |
+| [Forearm spike](Exosuit.md#exo-gloves) | Exo Gloves | [Uppercut](#heavy) |
+| [Spectacles](Accessories.md#spectacles) that magnify 1.3 times or more | face | [Size Up](#finisher) |
+
+- A lent cast is listed under **From gear** on the [Equip tab](#equip-tab) and slotted like any cast. It has the same stamina cost and rearm as the learned one.
+- Each use wears the lending piece by 3 points. With the skill learned, the use costs no wear.
+- A lent skill also opens the [gear casts](#casts-opened-by-gear) that grow out of it: a pauldron and a chest Module Thruster give Barge and [Afterburner](#afterburner). Using those wears the lending piece too.
+- A broken piece lends nothing. With the piece off, its slotted cast reads "wrong gear" on the [cast HUD](Combat.md#cast-hud).
+- The tooltip of the armor, glove or spectacles names the cast ("Grants: Kick").
 
 A worn curio can **grant** a technique directly, as if you'd learned it. A bracer's [fitting](Bracer_Fittings.md) grants its projectile punch, heavy punch or spear throw this way. An [Exo Bracer](Exo_Bracer.md) grants its modules' casts, and Mark and Fire with a Targeting disk.

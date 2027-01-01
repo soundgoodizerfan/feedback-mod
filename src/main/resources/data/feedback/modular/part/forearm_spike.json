@@ -25,5 +25,8 @@
     ],
     "count": 1
   },
-  "litres": 0.01
+  "litres": 0.01,
+  "grants": [
+    "feedback:uppercut"
+  ]
 }

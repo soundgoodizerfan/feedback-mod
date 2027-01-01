@@ -43,7 +43,10 @@
       "carry": {
         "strike": 0.9,
         "mass": 0.6
-      }
+      },
+      "grants": [
+        "feedback:flurry"
+      ]
     },
     {
       "name": "gauntlet",

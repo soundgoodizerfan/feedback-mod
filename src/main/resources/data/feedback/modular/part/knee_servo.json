@@ -32,5 +32,8 @@
   "params": {
     "fall_mult": 0.75,
     "stagger_mult": 0.5
-  }
+  },
+  "grants": [
+    "feedback:vault"
+  ]
 }

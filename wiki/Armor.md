@@ -122,11 +122,11 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 | Fitting | On | What its metal does |
 | --- | --- | --- |
 | **Spurs** | boots | Add knockback resistance; a harder metal adds more. Roweled: your [kicks](Combat.md#kick) draw blood (1 damage a second for 4 seconds), a mount you urge forward goes 30% faster, you are noticed 15% sooner and you climb ladders slower. |
-| **Hobnails** | boots | Add knockback resistance; a higher-friction metal adds more. |
+| **Hobnails** | boots | Add knockback resistance; a higher-friction metal adds more. [Lend Kick](Skills.md#skills-from-gear). |
 | **Collar** | chestplate, helmet | Adds pierce resistance; a harder metal adds more. |
-| **Pauldron** | chestplate | Adds armor toughness; a tougher metal adds more. |
+| **Pauldron** | chestplate | Adds armor toughness; a tougher metal adds more. [Lends Barge](Skills.md#skills-from-gear). |
 | **Battery bay** | chestplate | Adds a little armor; a more competent plate adds more. |
-| **Poleyn** | leggings | Raises durability; a more competent plate raises it more. |
+| **Poleyn** | leggings | Raises durability; a more competent plate raises it more. [Lends Vault](Skills.md#skills-from-gear). |
 
 Boots open [casts](Skills.md#casts-opened-by-gear): spurs for [Rodeo](Skills.md#rodeo), a sole plate, plating or a hard plate for [Blast Jump](Skills.md#blast-jump), and boots colder than freezing, or any boots in a snowy place, for [Ice Line](Skills.md#ice-line).
 

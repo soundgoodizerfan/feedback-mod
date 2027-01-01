@@ -59,6 +59,8 @@ public final class CurioTuning {
 
     /** Spectacles: blocks of block interaction range per point of magnification over 1, while worn whole. */
     public static final float SPECTACLE_REACH = 2.5f;
+    /** Spectacles: the magnification from which a worn lens lends Size Up. */
+    public static final float SPECTACLE_SIZE_UP = 1.3f;
 
     /** The curio types whose attunements act passively while worn, at half a level (they carry the armour rows of a face piece or lining). */
     public static final java.util.Set<String> PASSIVE_JEWELS = java.util.Set.of("pendant", "circlet", "mask");

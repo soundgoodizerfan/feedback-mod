@@ -118,16 +118,16 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Helm | Side lamp (lens, gem or glass pane) | Glows while the suit is powered. |
 | Helm | Antenna (rod or wire) | Radio links reach further: one antenna about 22% further, a pair on both ends of a link 50%. |
 | Helm | Glare brim (ingot or plate) | Blinding and darkness last about 30% shorter, as with a glare curio, and the view is slightly dimmed. |
-| Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. |
+| Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. [Lends Barge](Skills.md#skills-from-gear). |
 | Chest | Spine plate | A small armor share. |
 | Chest | Neck ring | Works as a collar. |
 | Chest, legs | Conduit (wire with good electrical conduction), belt | Weight only. |
-| Legs | Knee servo | Works as a poleyn: a more competent metal raises durability. |
+| Legs | Knee servo | Works as a poleyn: a more competent metal raises durability. [Lends Vault](Skills.md#skills-from-gear). |
 | Legs | Greaves | Work as a poleyn: a more competent metal raises durability, and they add a little armor. |
 | Legs | Hip skirt, shin guard | A small armor share. |
-| Boots | Toe cap, sole plate, instep plate | A small armor share. |
+| Boots | Toe cap, sole plate, instep plate | A small armor share. A blunt or spike toe cap [lends Kick](Skills.md#skills-from-gear). |
 | Boots | Talons | The grip, slip resistance and wall climb described under [Frame traits](#frame-traits). |
-| Boots | Toe studs | Work as hobnails: a higher-friction metal adds knockback resistance. |
+| Boots | Toe studs | Work as hobnails: a higher-friction metal adds knockback resistance. [Lend Kick](Skills.md#skills-from-gear). |
 | Boots | Skate blades (ingot or plate) | On ice and other slick blocks you gather speed while pushing, up to about 9 blocks a second. On firm ground they drag and slow you. |
 | Boots | Snow plates (ingot or plate) | Walk on top of powder snow like leather boots; sneak to sink. |
 | Boots | Insulated sole (ingot or plate) | Magma blocks do no damage. |
@@ -146,7 +146,7 @@ feedback:exo_gloves
 - **Underglove** (required; hide, mat or cloth): sets the grip and how much heat stays off the hand.
 - **Lining** (optional), **wrist cuff** (optional; plate or sheet: armor, and a little swing speed lost to its weight) and **accent** (optional; a [Trim Plate](Trim_Plate.md)).
 - **Upgrade slots**: suit modules, as many as the frame powers.
-- **Addons** (optional): knuckle plates (ingot, plate or nugget) make punches harder; finger plates (plate or sheet) add armor and make the grip stiffer and less sure; a palm boss (ingot or plate) adds a little armor, and a palm-mounted gun aimed by a circuit wanders less off its aim and passes less barrel heat into the suit; a forearm spike (ingot, nugget or gem) makes punches a little harder. Harder metal gives more of each.
+- **Addons** (optional): knuckle plates (ingot, plate or nugget) make punches harder; finger plates (plate or sheet) add armor and make the grip stiffer and less sure; a palm boss (ingot or plate) adds a little armor, and a palm-mounted gun aimed by a circuit wanders less off its aim and passes less barrel heat into the suit; a forearm spike (ingot, nugget or gem) makes punches a little harder and [lends Uppercut](Skills.md#skills-from-gear). Harder metal makes each addon's effect stronger.
 
 | Frame | Upgrade slots | Notes |
 | --- | --- | --- |

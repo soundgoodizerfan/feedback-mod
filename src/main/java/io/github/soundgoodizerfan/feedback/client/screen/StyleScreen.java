@@ -510,11 +510,14 @@ public class StyleScreen extends Screen {
                 }
             }
         for (String id : worn)
-            gear.add(row("worn/" + id, null, 0, null, id, null, moveName(id), id, SKIN.accent()));
+            // a skill some style teaches keeps that style's colour and its fight states, but no level: the player has none of it
+            gear.add(Styles.get().unlockers(id).stream().findFirst()
+                    .map(u -> row("worn/" + id, null, 0, u.skill(), id, null, moveName(id), id, hue(u.style())))
+                    .orElseGet(() -> row("worn/" + id, null, 0, null, id, null, moveName(id), id, SKIN.accent())));
         // opened from a skill no climbed level teaches: one that worn gear gives
         for (Styles.Unlocker u : Styles.get().opened())
             if (unplaced.remove(u.skill().id()))
-                gear.add(openedRow(u.skill(), null, 0, SKIN.accent()));
+                gear.add(openedRow(u.skill(), null, 0, hue(u.style())));
         int y = TOP + 6;
         y = group("screen.feedback.skills.group.casts", casts, cols, y);
         y = group("screen.feedback.skills.group.modifiers", mods, cols, y);
@@ -632,7 +635,10 @@ public class StyleScreen extends Screen {
             if (r.skill() != null && c.rearms())
                 line(Component.translatable("screen.feedback.skills.rearm." + r.skill().rearm().getSerializedName()), SKIN.dim(), null, 0);
             var gear = CombatGear.granting(minecraft.player, Feedback.id(r.cast()));
-            if (!gear.isEmpty())
+            var lender = Skills.lender(minecraft.player, r.cast());
+            if (!lender.isEmpty())
+                line(Component.translatable("screen.feedback.skills.equip.lent", lender.getHoverName()), SKIN.dim(), null, 0);
+            else if (!gear.isEmpty())
                 line(Component.translatable("screen.feedback.skills.equip.gear", gear.getHoverName()), SKIN.dim(), null, 0);
             int in = lastSlots.indexOf(r.cast());
             if (in >= 0)

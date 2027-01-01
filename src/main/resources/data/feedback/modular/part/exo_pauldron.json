@@ -38,5 +38,8 @@
   "params": {
     "overhead_mult": 0.7,
     "falling_mult": 0.6
-  }
+  },
+  "grants": [
+    "feedback:barge"
+  ]
 }

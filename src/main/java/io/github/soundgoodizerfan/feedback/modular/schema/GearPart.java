@@ -97,9 +97,10 @@ public record GearPart(List<String> answers, String item, float cells, float lit
      * @param school   the treatise volume that gates it; empty for none.
      * @param params   numbers it sets for the part's features and curves.
      * @param carry    keys of the old model not yet placed; shortcut: emptied as each reader is ported, then removed.
+     * @param grants   technique ids it gives on top of the part's own.
      */
     public record Variant(String name, float cells, List<String> answers, List<String> features, String school, Map<String, Float> params,
-                          Optional<JsonElement> carry) {
+                          Optional<JsonElement> carry, List<net.minecraft.resources.ResourceLocation> grants) {
         public static final Codec<Variant> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("name").forGetter(Variant::name),
                 Codec.FLOAT.optionalFieldOf("cells", 0f).forGetter(Variant::cells),
@@ -107,7 +108,8 @@ public record GearPart(List<String> answers, String item, float cells, float lit
                 Codec.STRING.listOf().optionalFieldOf("features", List.of()).forGetter(Variant::features),
                 Codec.STRING.optionalFieldOf("school", "").forGetter(Variant::school),
                 Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("params", Map.of()).forGetter(Variant::params),
-                ExtraCodecs.JSON.optionalFieldOf("carry").forGetter(Variant::carry)
+                ExtraCodecs.JSON.optionalFieldOf("carry").forGetter(Variant::carry),
+                net.minecraft.resources.ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(Variant::grants)
         ).apply(i, Variant::new));
     }
 

@@ -25,11 +25,17 @@
     },
     {
       "name": "blunt",
-      "cells": 2
+      "cells": 2,
+      "grants": [
+        "feedback:kick"
+      ]
     },
     {
       "name": "spike",
-      "cells": 3
+      "cells": 3,
+      "grants": [
+        "feedback:kick"
+      ]
     }
   ],
   "params": {

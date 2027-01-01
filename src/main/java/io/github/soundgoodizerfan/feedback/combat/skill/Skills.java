@@ -55,6 +55,34 @@ public final class Skills {
         return false;
     }
 
+    /** Whether {@code player} has climbed to a level that teaches {@code move}, or to one whose skill opens it; worn gear is not asked. */
+    public static boolean learned(Player player, String move) {
+        SkillPools pools = SkillPools.of(player);
+        for (Styles.Unlocker u : Styles.get().unlockers(move))
+            if (u.from().map(parent -> learned(player, parent)).orElseGet(() -> pools.level(u.style()) >= u.level()))
+                return true;
+        return false;
+    }
+
+    /**
+     * The worn piece whose own part lends {@code player} the move, or the one that opens it, and so takes the wear of using it. Empty when the
+     * player has learned the skill, and when what gives it is a module, a blob or a stone, which takes its own price.
+     */
+    public static net.minecraft.world.item.ItemStack lender(Player player, String move) {
+        if (learned(player, move))
+            return net.minecraft.world.item.ItemStack.EMPTY;
+        var id = io.github.soundgoodizerfan.feedback.Feedback.id(move);
+        var stack = io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.granting(player, id);
+        if (!stack.isEmpty())
+            return io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.lends(stack).contains(id) ? stack : net.minecraft.world.item.ItemStack.EMPTY;
+        for (Styles.Unlocker u : Styles.get().unlockers(move)) {
+            var from = u.from().map(parent -> lender(player, parent)).orElse(net.minecraft.world.item.ItemStack.EMPTY);
+            if (!from.isEmpty())
+                return from;
+        }
+        return net.minecraft.world.item.ItemStack.EMPTY;
+    }
+
     /** As {@link #owned}, leaving out what the worn items {@code skip} matches grant. */
     public static boolean ownedWithout(Player player, String move, java.util.function.Predicate<net.minecraft.world.item.ItemStack> skip) {
         var id = io.github.soundgoodizerfan.feedback.Feedback.id(move);
