@@ -99,6 +99,16 @@ public final class Kicking {
         strike(player);
     }
 
+    /** What a plain kick of {@code player}'s, in the boots they wear, hurts by. */
+    public static float damage(ServerPlayer player) {
+        return damage(Boot.of(player));
+    }
+
+    private static float damage(Boot boot) {
+        return KickTuning.DAMAGE + boot.mass() * KickTuning.WORK_PER_BOOT_MU / ParryTuning.WORK_PER_DAMAGE
+                * GearTuning.saturate(boot.hardness(), GearTuning.HARDNESS_HALF);
+    }
+
     /** The blow itself, paid for already. */
     static void strike(ServerPlayer player) {
         CombatState.set(player, new CombatState(CombatPhase.KICK, KickTuning.SWING, KickTuning.COOLDOWN - KickTuning.SWING, CombatState.of(player).iFrames()));
@@ -132,8 +142,7 @@ public final class Kicking {
         if (guard)
             breakGuard(target, floor ? KickTuning.DISABLE_MAX : Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
         // A hard, heavy boot cuts as well as shoves: its mass carries the work, its hardness lets it bite.
-        float damage = (KickTuning.DAMAGE + boot.mass() * KickTuning.WORK_PER_BOOT_MU / ParryTuning.WORK_PER_DAMAGE
-                * GearTuning.saturate(boot.hardness(), GearTuning.HARDNESS_HALF));
+        float damage = damage(boot);
         Feedback.LOGGER.info("[kick] hit target={} bootMass={} bootHardness={} struck={} impact={} damage={}",
                 target.getScoreboardName(), boot.mass(), boot.hardness(), hardness, impact, damage);
         // the boot's kill, not the hand's weapon's

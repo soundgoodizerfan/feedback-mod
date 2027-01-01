@@ -20,7 +20,12 @@ final class FightCasts {
     static final List<Cast> ALL = List.of(
             new Cast(SkillKey.RETURN_SALVO, 20, ReturnSalvo::act),
             new Cast(SkillKey.BROADSIDE, 25, Broadside::act),
-            new Cast(SkillKey.SPLIT_FIRE, 25, SplitFire::act));
+            new Cast(SkillKey.SPLIT_FIRE, 25, SplitFire::act),
+            new Cast(SkillKey.SCISSOR, 20, Scissor::act),
+            new Cast(SkillKey.MINCER, 30, Mincer::act),
+            new Cast(SkillKey.REAPER, 25, Reaper::act),
+            new Cast(SkillKey.POGO, 20, Pogo::act, Pogo.HOLD),
+            new Cast(SkillKey.SPRING_HEEL, 15, SpringHeel::act));
 
     /** The casts a second press finishes, free and with no rearm, and whether that is what a press would do now. */
     static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of();

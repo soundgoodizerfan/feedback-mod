@@ -45,6 +45,8 @@ import java.util.UUID;
 public final class Sliding {
 
     private static final Set<UUID> CROUCHED = new HashSet<>();
+    /** Sliders who need not stay crouched: a cast began the slide. */
+    private static final Set<UUID> UPRIGHT = new HashSet<>();
     /** The way each sliding fighter is going. */
     private static final Map<UUID, Vec3> WAY = new HashMap<>();
 
@@ -78,10 +80,25 @@ public final class Sliding {
         }
     }
 
+    /** Puts {@code p} into a slide for a cast: no price or clock of its own, and no crouch to hold. @return whether they are sliding now */
+    public static boolean begin(ServerPlayer p) {
+        if (CombatState.of(p).phase() == CombatPhase.SLIDE && WAY.containsKey(p.getUUID()))
+            return true;
+        if (!p.onGround() || p.isInWater() || p.isPassenger() || p.getAbilities().flying || !CombatState.of(p).ready())
+            return false;
+        CombatState.set(p, new CombatState(CombatPhase.SLIDE, DefenceTuning.SLIDE_TICKS, 0, CombatState.of(p).iFrames()));
+        Vec3 moved = p.getKnownMovement().multiply(1, 0, 1);
+        WAY.put(p.getUUID(), moved.lengthSqr() > 1e-4 ? moved.normalize() : Vec3.directionFromRotation(0, p.getYRot()));
+        UPRIGHT.add(p.getUUID());
+        CombatCues.everyone(p, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 0.8f);
+        return true;
+    }
+
     private static void slide(ServerPlayer p, Vec3 way) {
         CombatState s = CombatState.of(p);
-        if (s.phase() != CombatPhase.SLIDE || !p.isShiftKeyDown() || !p.onGround() || p.isInWater() || p.isInLava() || p.isPassenger() || p.horizontalCollision) {
+        if (s.phase() != CombatPhase.SLIDE || !p.isShiftKeyDown() && !UPRIGHT.contains(p.getUUID()) || !p.onGround() || p.isInWater() || p.isInLava() || p.isPassenger() || p.horizontalCollision) {
             WAY.remove(p.getUUID());
+            UPRIGHT.remove(p.getUUID());
             if (s.phase() == CombatPhase.SLIDE)
                 CombatState.set(p, new CombatState(CombatPhase.IDLE, 0, 0, s.iFrames()));
             return;
@@ -108,6 +125,7 @@ public final class Sliding {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         CROUCHED.remove(event.getEntity().getUUID());
+        UPRIGHT.remove(event.getEntity().getUUID());
         WAY.remove(event.getEntity().getUUID());
     }
 }
