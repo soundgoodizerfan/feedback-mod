@@ -48,13 +48,13 @@ final class Reckoning {
     }
 
     /** The parried blow still held, 0 for none. */
-    private static float held(ServerPlayer p) {
+    static float held(ServerPlayer p) {
         float[] bank = BANK.get(p.getUUID());
         return bank == null || p.level().getGameTime() - (long) bank[1] > CastTuning.RECKON_TICKS ? 0f : bank[0];
     }
 
     /** The held blow is let go, and the weapon goes dark. */
-    private static void spend(ServerPlayer p) {
+    static void spend(ServerPlayer p) {
         BANK.remove(p.getUUID());
         CastFx.charge(p, 0, 0f, 1);
     }

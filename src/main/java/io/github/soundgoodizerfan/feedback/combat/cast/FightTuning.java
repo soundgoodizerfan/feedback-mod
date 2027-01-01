@@ -67,4 +67,20 @@ final class FightTuning {
     static final double BACKBLAST_SHOTS = 5, BACKBLAST_BODIES = 3, BACKBLAST_PUSH = 1.1;
     static final float BACKBLAST_TU = 600f, BACKBLAST_BURNS = 4f;
     static final int BACKBLAST_BURST = 10;
+
+    // --- spurs, bandolier, ringing guard -----------------------------------------------------
+
+    /** STAND-INS: how near a creature must be to mount, ticks the weakest holds you and the least any does, and the health past which it is stronger. */
+    static final double RODEO_REACH = 3;
+    static final int RODEO_TICKS = 120, RODEO_LEAST = 30;
+    static final float RODEO_HEALTH = 20f, RODEO_DRAIN = 0.1f, RODEO_TRAMPLE = 4f;
+    /** STAND-INS: its speed over its own, ticks between its attacks, and how hard it throws you off. */
+    static final double RODEO_PACE = 1.4, RODEO_THROW = 0.6;
+    static final int RODEO_EVERY = 15;
+    /** STAND-INS: the most things Everything Must Go throws, the ticks between, and the most a blade weighs in Mu to count as a dagger. */
+    static final int THROWS_MOST = 8, THROW_EVERY = 4;
+    static final float DAGGER_MU = 1.2f;
+    /** STAND-INS: how far Toll carries, and the share of its force gone at that distance. */
+    static final double TOLL_REACH = 12;
+    static final float TOLL_FADE = 0.75f;
 }
