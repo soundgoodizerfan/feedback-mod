@@ -715,6 +715,7 @@ public final class GunShots {
 
     /** Start a reload of whichever held gun needs it most; it carries on to the other while R is held. */
     public static void reloadStart(Player player, long nowMs) {
+        io.github.soundgoodizerfan.feedback.combat.cast.Resupply.lend(player);
         InteractionHand hand = player.isSpectator() || RELOADS.containsKey(player.getUUID()) ? null : neediest(player);
         if (hand == null)
             return;

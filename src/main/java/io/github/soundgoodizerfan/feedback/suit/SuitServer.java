@@ -97,6 +97,19 @@ public final class SuitServer {
         return true;
     }
 
+    /** Eu a powered suit's battery still holds after what it is owed; 0 when the suit is not powered. */
+    public static float spare(ServerPlayer p) {
+        Run r = RUNS.get(p.getUUID());
+        CompoundTag t = r == null || !r.powered ? null : BatteryStack.state(ExoSuit.battery(p.getItemBySlot(EquipmentSlot.CHEST)));
+        return t == null ? 0f : Math.max(0f, BatteryStack.charge(t) - r.pending);
+    }
+
+    /** Sends {@code eu} out of the suit's battery down a lead, {@code lost} of it warming the suit. */
+    public static void lend(ServerPlayer p, float eu, float lost) {
+        if (draw(p, eu))
+            addHeat(p, lost * SuitTuning.HEAT_PER_WASTE);
+    }
+
     /** Whether switch {@code a} is on for the wearer. */
     static boolean switchOn(net.minecraft.world.entity.player.Player player, Ability a) {
         Run r = RUNS.get(player.getUUID());
