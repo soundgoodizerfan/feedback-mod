@@ -32,6 +32,12 @@ final class Stowed {
             p.getPersistentData().put(key, stack.save(p.registryAccess()));
     }
 
+    /** What is stowed under {@code key} is now {@code stack}: a gun that has fired. */
+    static void update(ServerPlayer p, String key, ItemStack stack) {
+        if (!stack.isEmpty() && p.getPersistentData().contains(key))
+            p.getPersistentData().put(key, stack.save(p.registryAccess()));
+    }
+
     static ItemStack peek(ServerPlayer p, String key) {
         CompoundTag data = p.getPersistentData();
         return data.contains(key) ? ItemStack.parseOptional(p.registryAccess(), data.getCompound(key)) : ItemStack.EMPTY;

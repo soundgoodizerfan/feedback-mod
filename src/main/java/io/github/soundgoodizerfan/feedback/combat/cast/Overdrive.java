@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -23,7 +24,8 @@ final class Overdrive {
     private static final ResourceLocation FAST = Feedback.id("overdrive");
     private static final int BEAT = 10;
 
-    private static final Transient<Boolean> RUNS = Transient.create();
+    /** Who is running the gloves, and in which level: leaving it ends the run. */
+    private static final Transient<Level> RUNS = Transient.create();
 
     private Overdrive() {
     }
@@ -42,7 +44,7 @@ final class Overdrive {
         var speed = p.getAttribute(Attributes.ATTACK_SPEED);
         speed.removeModifier(FAST);
         speed.addTransientModifier(new AttributeModifier(FAST, ShowTuning.DRIVE_SPEED, Operation.ADD_MULTIPLIED_TOTAL));
-        RUNS.put(p.getUUID(), true);
+        RUNS.put(p.getUUID(), p.level());
         CastFx.shards(p.serverLevel(), p.position().add(0, 1, 0), CastFx.EMBER, 1.8f, 8);
         CastFx.sound(p.serverLevel(), p.position(), FSounds.CAST_SURGE.get(), 0.7f, 1.3f);
         Feedback.LOGGER.info("[overdrive] {} runs the gloves", p.getScoreboardName());
@@ -59,7 +61,7 @@ final class Overdrive {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (RUNS.size() == 0 || !(event.getEntity() instanceof ServerPlayer p) || !running(p))
             return;
-        if (!p.isAlive() || !GloveDrive.run(p, ShowTuning.DRIVE_EU, ShowTuning.DRIVE_TU)) {
+        if (!p.isAlive() || RUNS.get(p.getUUID()) != p.level() || !GloveDrive.run(p, ShowTuning.DRIVE_EU, ShowTuning.DRIVE_TU)) {
             end(p);
             return;
         }

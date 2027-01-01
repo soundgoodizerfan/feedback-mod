@@ -28,6 +28,7 @@ final class ShowCasts {
             new Cast(SkillKey.TRIPLINE, 20, Tripline::act),
             new Cast(SkillKey.GRAVE, 25, Grave::act),
             new Cast(SkillKey.OVERDRIVE, 30, Overdrive::act),
+            new Cast(SkillKey.EMPLACEMENT, 20, Emplacement::act),
             new Cast(SkillKey.LIGHTNING_ROD, 20, LightningRod::act, LightningRod.HOLD),
             new Cast(SkillKey.BANK_SHOT, 25, BankShot::act),
             new Cast(SkillKey.THROUGH_THE_FLOOR, 35, ThroughTheFloor::act),
@@ -36,5 +37,6 @@ final class ShowCasts {
             new Cast(SkillKey.CROSSFIRE, 25, Crossfire::act));
 
     /** The casts a second press finishes, free and with no rearm, and whether that is what a press would do now. */
-    static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of(SkillKey.HARPOON, Harpoon::waiting, SkillKey.OVERDRIVE, Overdrive::running);
+    static final Map<String, Predicate<ServerPlayer>> FINISH = Map.of(SkillKey.HARPOON, Harpoon::waiting, SkillKey.OVERDRIVE, Overdrive::running,
+            SkillKey.EMPLACEMENT, Emplacement::standing);
 }

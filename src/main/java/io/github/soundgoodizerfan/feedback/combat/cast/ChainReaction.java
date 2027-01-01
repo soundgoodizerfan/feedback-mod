@@ -33,22 +33,20 @@ final class ChainReaction {
     private ChainReaction() {
     }
 
-    private static final int[] SET_OFF = new int[1];
-
     static boolean act(ServerPlayer p) {
         ServerLevel lv = p.serverLevel();
         Vec3 c = p.position().add(0, 1, 0);
         double reach = ShowTuning.CHAIN_REACH;
-        SET_OFF[0] = 0;
+        int[] set = {0};
         for (Entity e : lv.getEntities(p, new AABB(c, c).inflate(reach), e -> e.isAlive() && e.position().distanceToSqr(c) <= reach * reach)) {
             if (e instanceof PrimedTnt tnt)
-                wave(p, e.position(), () -> tnt.setFuse(1));
+                wave(p, set, e.position(), () -> tnt.setFuse(1));
             else if (e instanceof GrenadeEntity g)
-                wave(p, e.position(), g::detonate);
+                wave(p, set, e.position(), g::detonate);
             else if (e instanceof Creeper creeper)
-                wave(p, e.position(), () -> burst(creeper));
+                wave(p, set, e.position(), () -> burst(creeper));
             else if (e instanceof MinecartTNT cart && !cart.isPrimed() && lv.mayInteract(p, cart.blockPosition()))
-                wave(p, e.position(), cart::primeFuse);
+                wave(p, set, e.position(), cart::primeFuse);
         }
         int r = (int) Math.ceil(reach);
         for (BlockPos at : BlockPos.betweenClosed(BlockPos.containing(c).offset(-r, -r, -r), BlockPos.containing(c).offset(r, r, r))) {
@@ -61,7 +59,7 @@ final class ChainReaction {
             BlockPos pos = at.immutable();
             if (!lv.mayInteract(p, pos) || !HandlessBreak.allowed(lv, p, List.of(pos)))
                 continue;
-            wave(p, pos.getCenter(), () -> {
+            wave(p, set, pos.getCenter(), () -> {
                 if (lv.getBlockEntity(pos) instanceof DemolitionChargeBlockEntity be)
                     be.detonate();
                 else if (lv.getBlockState(pos).getBlock() instanceof TntBlock)
@@ -69,18 +67,18 @@ final class ChainReaction {
             });
         }
         for (BlockPos cell : Vapour.cells(lv, c, reach))
-            wave(p, cell.getCenter(), () -> Vapour.spark(lv, cell));
-        if (SET_OFF[0] == 0)
+            wave(p, set, cell.getCenter(), () -> Vapour.spark(lv, cell));
+        if (set[0] == 0)
             return Casts.refuse(p, "chain_reaction");
         CastFx.pulse(lv, c, Vec3.ZERO, CastFx.EMBER, (float) reach, (int) (reach * ShowTuning.CHAIN_TICKS_PER_BLOCK));
         CastFx.sound(lv, c, FSounds.CAST_CRACK.get(), 1f, 0.8f);
-        Feedback.LOGGER.info("[chain_reaction] {} sets off {}", p.getScoreboardName(), SET_OFF[0]);
+        Feedback.LOGGER.info("[chain_reaction] {} sets off {}", p.getScoreboardName(), set[0]);
         return true;
     }
 
     /** Sets one off when the wave gets to it. */
-    private static void wave(ServerPlayer p, Vec3 at, Runnable then) {
-        SET_OFF[0]++;
+    private static void wave(ServerPlayer p, int[] set, Vec3 at, Runnable then) {
+        set[0]++;
         Casts.later(p, 1 + (int) (at.distanceTo(p.position()) * ShowTuning.CHAIN_TICKS_PER_BLOCK), then);
     }
 
